@@ -165,18 +165,21 @@ export default async function PersonPage({ params }: Args) {
               <p className="empty">No verified results. Pending rows stay in the admin until a second source is added.</p>
             ) : (
               <ul className="results">
-                {results.map((result) => (
-                  <li key={result.id}>
+                {results.map((result) => {
+                  const mark =
+                    result.outcome === 'win' ? 'Won' : result.outcome === 'loss' ? 'Lost' : result.outcome === 'draw' ? 'Drew' : null
+                  return (
+                  <li key={result.id} className="tape">
+                    {mark ? <span className={`tape-mark tape-${result.outcome}`}>{mark}</span> : null}
                     <strong>{result.eventName}</strong>
-                    {result.eventDate ? ` · ${formatUkDate(result.eventDate)}` : null}
-                    {result.tier ? ` · tier ${result.tier}` : null}
-                    <div>
-                      {result.outcome ? `${result.outcome}` : null}
-                      {result.position ? ` · P${result.position}` : null}
-                      {result.opponent ? ` · against ${result.opponent}` : null}
-                      {result.score != null ? ` · figure ${result.score}` : null}
-                    </div>
-                    <div>
+                    <span>
+                      {result.eventDate ? formatUkDate(result.eventDate) : 'Date not stored'}
+                      {result.tier ? ` · tier ${result.tier}` : ''}
+                      {result.position ? ` · P${result.position}` : ''}
+                      {result.opponent ? ` · against ${result.opponent}` : ''}
+                      {result.score != null ? ` · figure ${result.score}` : ''}
+                    </span>
+                    <span>
                       <a href={result.sourceUrl}>Source</a>
                       {result.secondSourceUrl ? (
                         <>
@@ -185,9 +188,10 @@ export default async function PersonPage({ params }: Args) {
                         </>
                       ) : null}
                       {result.checkedOn ? ` · checked ${formatUkDate(result.checkedOn)}` : null}
-                    </div>
+                    </span>
                   </li>
-                ))}
+                  )
+                })}
               </ul>
             )}
           </section>

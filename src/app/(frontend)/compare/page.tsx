@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
 
 import { MoveChip } from '@/components/move-chip'
 import { CountUp, RatingChart, Sparkline } from '@/components/motion'
@@ -105,10 +106,11 @@ export default async function ComparePage({ searchParams }: Args) {
       {left && right && !same ? (
         <>
           <div className="compare-grid">
-            {[left, right].map((side) => {
+            {[left, right].map((side, index) => {
               const theme = sportTheme(side.category.slug)
               return (
-                <section key={side.person.personCode} className={`compare-card ${theme.texture}`}>
+                <Fragment key={side.person.personCode}>
+                <section className={`compare-card ${theme.texture}`}>
                   <Portrait
                     name={side.person.name}
                     texture={theme.texture}
@@ -148,6 +150,12 @@ export default async function ComparePage({ searchParams }: Args) {
                   <Sparkline values={formSeries(side.results)} />
                   <RatingChart points={side.history} />
                 </section>
+                {index === 0 ? (
+                  <p className="compare-vs" aria-hidden="true">
+                    vs
+                  </p>
+                ) : null}
+                </Fragment>
               )
             })}
           </div>
@@ -161,17 +169,17 @@ export default async function ComparePage({ searchParams }: Args) {
             ) : (
               <ul className="results">
                 {meetings.map((meeting) => (
-                  <li key={meeting.key}>
-                    <strong>{meeting.eventName}</strong>
-                    {meeting.eventDate ? ` · ${formatUkDate(meeting.eventDate)}` : null}
-                    <div>
-                      {meeting.left}. {meeting.right}.
-                    </div>
-                    <div>
+                  <li key={meeting.key} className="meeting">
+                    <span>{meeting.left}</span>
+                    <span className="meeting-event">
+                      <strong>{meeting.eventName}</strong>
+                      {meeting.eventDate ? ` · ${formatUkDate(meeting.eventDate)}` : null}
+                      {' · '}
                       <a href={meeting.sourceUrl}>Source</a>
                       {' · '}
                       {meeting.secondNote}
-                    </div>
+                    </span>
+                    <span>{meeting.right}</span>
                   </li>
                 ))}
               </ul>
