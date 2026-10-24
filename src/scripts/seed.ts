@@ -1,0 +1,312 @@
+import type { RequiredDataFromCollectionSlug } from 'payload'
+
+import { categoryCopy, methods } from '../seed/methods'
+import { DEMO_AS_OF, EARLIER_AS_OF, hubs, matches, people, races, sources } from '../seed/catalogue'
+import { recomputeCategory } from '../lib/recompute'
+import { slugify } from '../lib/text'
+
+import { scriptPayload } from './payload'
+
+async function main() {
+  const payload = await scriptPayload()
+  const email = process.env.ADMIN_EMAIL
+  const password = process.env.ADMIN_PASSWORD
+  if (!email || !password || password.length < 12) {
+    throw new Error('Set ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters in .env.')
+  }
+
+  const existingUsers = await payload.find({ collection: 'users', limit: 1, overrideAccess: true })
+  if (existingUsers.totalDocs === 0) {
+    await payload.create({
+      collection: 'users',
+      data: { email, password, name: 'Damon S' },
+      overrideAccess: true,
+    })
+    console.log(`Created admin user ${email}.`)
+  } else {
+    console.log('Admin user already exists.')
+  }
+
+  const sourceIds = new Map<string, number>()
+  for (const source of sources) {
+    const found = await payload.find({
+      collection: 'sources',
+      where: { url: { equals: source.url } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    const doc =
+      found.docs[0] ??
+      (await payload.create({
+        collection: 'sources',
+        data: source,
+        overrideAccess: true,
+      }))
+    sourceIds.set(source.url, doc.id)
+  }
+
+  const categoryIds = new Map<string, number>()
+  for (const hub of hubs) {
+    categoryIds.set(hub.slug, await ensureCategory(payload, {
+      name: hub.name,
+      slug: hub.slug,
+      kind: 'hub',
+      summary: hub.summary,
+      status: 'draft',
+      phase: 'launch',
+    }))
+  }
+  for (const hub of hubs) {
+    if (!('parent' in hub) || !hub.parent) continue
+    await payload.update({
+      collection: 'categories',
+      id: categoryIds.get(hub.slug) as number,
+      data: { parent: categoryIds.get(hub.parent) },
+      overrideAccess: true,
+    })
+  }
+
+  for (const [slug, copy] of Object.entries(categoryCopy)) {
+    const config = methods[slug as keyof typeof methods]
+    const id = await ensureCategory(payload, {
+      name: copy.name,
+      slug,
+      kind: 'ranking',
+      summary: copy.summary,
+      status: 'draft',
+      phase: 'launch',
+      objectivity: copy.objectivity,
+      parent: categoryIds.get(copy.parent),
+      windowMonths: config.windowMonths,
+      decayHalfLifeMonths: config.decayHalfLifeMonths,
+      minActivity: config.minActivity,
+      scoringConfig: config,
+      approvedSources: [sourceIds.get('https://example.com/demo'), sourceIds.get('https://cricsheet.org/'), sourceIds.get('https://www.wikidata.org/')].filter(
+        (value): value is number => typeof value === 'number',
+      ),
+    })
+    categoryIds.set(slug, id)
+  }
+
+  for (const [slug, config] of Object.entries(methods)) {
+    const versionSlug = `${slug}-form-v0-1-0-draft`
+    const found = await payload.find({
+      collection: 'methodology-versions',
+      where: { slug: { equals: versionSlug } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    const data = {
+      name: `${categoryCopy[slug].name} Form`,
+      slug: versionSlug,
+      versionLabel: '0.1.0-draft',
+      category: requiredId(categoryIds, slug),
+      status: 'draft' as const,
+      summary: config.notes.join('\n\n'),
+      changelog: [
+        {
+          date: '2026-10-24',
+          note: 'Draft 0.1.0 opened from the project plan. Weights are not approved. No real results are included.',
+        },
+      ],
+      config,
+    }
+    const version = found.docs[0]
+      ? await payload.update({
+          collection: 'methodology-versions',
+          id: found.docs[0].id,
+          data,
+          overrideAccess: true,
+        })
+      : await payload.create({ collection: 'methodology-versions', data, overrideAccess: true })
+    await payload.update({
+      collection: 'categories',
+      id: categoryIds.get(slug) as number,
+      data: { methodologyVersion: version.id },
+      overrideAccess: true,
+    })
+  }
+
+  const demo = await payload.find({
+    collection: 'people',
+    where: { personCode: { equals: 'BOTP-DEMO-SNK-A' } },
+    limit: 1,
+    overrideAccess: true,
+  })
+  if (demo.totalDocs > 0) {
+    console.log('Demonstration people already exist. Skipping result seed.')
+  } else {
+    const personIds = new Map<string, number>()
+    for (const entry of people) {
+      const created = await payload.create({
+        collection: 'people',
+        overrideAccess: true,
+        data: {
+          personCode: entry.personCode,
+          name: entry.name,
+          slug: entry.slug,
+          aliases: entry.aliases.map((alias) => ({ alias })),
+          nationality: 'Demonstration',
+          status: entry.status,
+          categories: [categoryIds.get(entry.category) as number],
+          isDemo: true,
+          summary:
+            'Fictional demonstration record. Not a real person, and not a real result. Remove every demo row with npm run clear-demo.',
+        },
+      })
+      personIds.set(entry.personCode, created.id)
+    }
+
+    for (const match of matches) {
+      await createHeadToHead(payload, categoryIds, personIds, match)
+    }
+    for (const race of races) {
+      await createRace(payload, categoryIds, personIds, race)
+    }
+    console.log('Seeded fictional demonstration people, events and results.')
+  }
+
+  const snapshots = await payload.find({
+    collection: 'ranking-snapshots',
+    where: { containsDemoData: { equals: true } },
+    limit: 1,
+    overrideAccess: true,
+  })
+  if (snapshots.totalDocs === 0) {
+    for (const slug of Object.keys(methods)) {
+      const earlier = await recomputeCategory(payload, { categorySlug: slug, asOf: EARLIER_AS_OF })
+      const latest = await recomputeCategory(payload, { categorySlug: slug, asOf: DEMO_AS_OF })
+      console.log(
+        `${slug}: snapshot ${earlier.id} then ${latest.id}, ${latest.ranked} ranked, ${latest.provisional} provisional.`,
+      )
+    }
+  } else {
+    console.log('Demonstration snapshots already exist. Run npm run recompute to add another.')
+  }
+
+  process.exit(0)
+}
+
+async function ensureCategory(
+  payload: Awaited<ReturnType<typeof scriptPayload>>,
+  data: RequiredDataFromCollectionSlug<'categories'>,
+): Promise<number> {
+  const found = await payload.find({
+    collection: 'categories',
+    where: { slug: { equals: data.slug } },
+    limit: 1,
+    overrideAccess: true,
+  })
+  if (found.docs[0]) {
+    const updated = await payload.update({
+      collection: 'categories',
+      id: found.docs[0].id,
+      data,
+      overrideAccess: true,
+    })
+    return updated.id
+  }
+  const created = await payload.create({ collection: 'categories', data, overrideAccess: true })
+  return created.id
+}
+
+function requiredId(map: Map<string, number>, key: string): number {
+  const id = map.get(key)
+  if (id == null) throw new Error(`Missing id for ${key}.`)
+  return id
+}
+
+async function createHeadToHead(
+  payload: Awaited<ReturnType<typeof scriptPayload>>,
+  categoryIds: Map<string, number>,
+  personIds: Map<string, number>,
+  match: (typeof matches)[number],
+) {
+  const eventSlug = slugify(`${match.category} ${match.name} ${match.date}`)
+  const event = await payload.create({
+    collection: 'events',
+    overrideAccess: true,
+    data: {
+      name: match.name,
+      slug: eventSlug,
+      category: requiredId(categoryIds, match.category),
+      startDate: match.date,
+      tier: match.tier,
+      isDemo: true,
+      notes: 'Fictional demonstration event.',
+    },
+  })
+  const status = match.status ?? 'verified'
+  const sourceUrl = `https://example.com/demo/${match.category}/${eventSlug}`
+  const secondSourceUrl = status === 'pending' ? undefined : `${sourceUrl}/check`
+  const sides = [
+    { person: match.winner, opponent: match.loser, outcome: 'win' as const },
+    { person: match.loser, opponent: match.winner, outcome: 'loss' as const },
+  ]
+  for (const side of sides) {
+    await payload.create({
+      collection: 'results',
+      overrideAccess: true,
+      data: {
+        category: requiredId(categoryIds, match.category),
+        event: event.id,
+        person: requiredId(personIds, side.person),
+        opponent: requiredId(personIds, side.opponent),
+        outcome: side.outcome,
+        sourceUrl,
+        secondSourceUrl,
+        checkedOn: match.date,
+        status,
+        isDemo: true,
+        notes: 'Fictional demonstration result. Not a real match.',
+      },
+    })
+  }
+}
+
+async function createRace(
+  payload: Awaited<ReturnType<typeof scriptPayload>>,
+  categoryIds: Map<string, number>,
+  personIds: Map<string, number>,
+  race: (typeof races)[number],
+) {
+  const eventSlug = slugify(`${race.category} ${race.name} ${race.date}`)
+  const event = await payload.create({
+    collection: 'events',
+    overrideAccess: true,
+    data: {
+      name: race.name,
+      slug: eventSlug,
+      category: requiredId(categoryIds, race.category),
+      startDate: race.date,
+      tier: race.tier,
+      isDemo: true,
+      notes: 'Fictional demonstration event.',
+    },
+  })
+  const sourceUrl = `https://example.com/demo/${race.category}/${eventSlug}`
+  for (const finisher of race.finishers) {
+    await payload.create({
+      collection: 'results',
+      overrideAccess: true,
+      data: {
+        category: requiredId(categoryIds, race.category),
+        event: event.id,
+        person: requiredId(personIds, finisher.person),
+        position: finisher.position,
+        score: finisher.score,
+        sourceUrl,
+        secondSourceUrl: `${sourceUrl}/check`,
+        checkedOn: race.date,
+        status: 'verified',
+        isDemo: true,
+        notes: 'Fictional demonstration result. Not a real finish.',
+      },
+    })
+  }
+}
+
+main().catch((error) => {
+  console.error(error)
+  process.exit(1)
+})
