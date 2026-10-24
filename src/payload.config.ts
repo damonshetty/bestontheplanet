@@ -7,8 +7,12 @@ import sharp from 'sharp'
 
 import { Categories } from './collections/Categories'
 import { Events } from './collections/Events'
+import { Fixtures } from './collections/Fixtures'
 import { MethodologyVersions } from './collections/MethodologyVersions'
 import { People } from './collections/People'
+import { PredictionEvaluations } from './collections/PredictionEvaluations'
+import { PredictionModels } from './collections/PredictionModels'
+import { Predictions } from './collections/Predictions'
 import { RankingSnapshots } from './collections/RankingSnapshots'
 import { Results } from './collections/Results'
 import { Sources } from './collections/Sources'
@@ -46,6 +50,10 @@ export default buildConfig({
     Sources,
     MethodologyVersions,
     RankingSnapshots,
+    Fixtures,
+    PredictionModels,
+    Predictions,
+    PredictionEvaluations,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,

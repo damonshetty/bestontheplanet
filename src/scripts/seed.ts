@@ -89,7 +89,7 @@ async function main() {
   }
 
   for (const [slug, config] of Object.entries(methods)) {
-    const versionSlug = `${slug}-form-v0-1-0-draft`
+    const versionSlug = `${slug}-form-v0-2-0-draft`
     const found = await payload.find({
       collection: 'methodology-versions',
       where: { slug: { equals: versionSlug } },
@@ -99,7 +99,7 @@ async function main() {
     const data = {
       name: `${categoryCopy[slug].name} Form`,
       slug: versionSlug,
-      versionLabel: '0.1.0-draft',
+      versionLabel: '0.2.0-draft',
       category: requiredId(categoryIds, slug),
       status: 'draft' as const,
       summary: config.notes.join('\n\n'),
@@ -107,6 +107,10 @@ async function main() {
         {
           date: '2026-10-24',
           note: 'Draft 0.1.0 opened from the project plan. Weights are not approved. No real results are included.',
+        },
+        {
+          date: '2026-10-24',
+          note: 'Draft 0.2.0 adds Glicko-2 rating deviation and 95% bands, margin of victory for snooker frames and darts legs, Plackett-Luce for Formula 1, cricket format and role weights, and chess time-control weights with a Davidson draw term. Starting parameters are published here. The forecast retune job may register a later model only when held-out log loss falls by at least 0.01 on at least two events. It does not rewrite this methodology version.',
         },
       ],
       config,
@@ -184,6 +188,9 @@ async function main() {
     console.log('Demonstration snapshots already exist. Run npm run recompute to add another.')
   }
 
+  const { ensureDemoForecasts } = await import('../lib/predictions/demo-seed')
+  await ensureDemoForecasts(payload)
+
   process.exit(0)
 }
 
@@ -239,10 +246,15 @@ async function createHeadToHead(
   const status = match.status ?? 'verified'
   const sourceUrl = `https://example.com/demo/${match.category}/${eventSlug}`
   const secondSourceUrl = status === 'pending' ? undefined : `${sourceUrl}/check`
-  const sides = [
-    { person: match.winner, opponent: match.loser, outcome: 'win' as const },
-    { person: match.loser, opponent: match.winner, outcome: 'loss' as const },
-  ]
+  const sides = match.draw
+    ? [
+        { person: match.winner, opponent: match.loser, outcome: 'draw' as const },
+        { person: match.loser, opponent: match.winner, outcome: 'draw' as const },
+      ]
+    : [
+        { person: match.winner, opponent: match.loser, outcome: 'win' as const },
+        { person: match.loser, opponent: match.winner, outcome: 'loss' as const },
+      ]
   for (const side of sides) {
     await payload.create({
       collection: 'results',
@@ -253,6 +265,8 @@ async function createHeadToHead(
         person: requiredId(personIds, side.person),
         opponent: requiredId(personIds, side.opponent),
         outcome: side.outcome,
+        margin: match.margin,
+        timeControl: match.timeControl,
         sourceUrl,
         secondSourceUrl,
         checkedOn: match.date,
@@ -295,6 +309,8 @@ async function createRace(
         person: requiredId(personIds, finisher.person),
         position: finisher.position,
         score: finisher.score,
+        cricketFormat: race.cricketFormat,
+        cricketRole: race.cricketRole,
         sourceUrl,
         secondSourceUrl: `${sourceUrl}/check`,
         checkedOn: race.date,
