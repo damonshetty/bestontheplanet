@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 
-import { rankSearch, suggestRankings, type CatalogueEntry } from '@/lib/search/rank'
+import { matchReason } from '@/components/move-chip'
+import { rankSearch, suggestRankings, type CatalogueEntry, type RankedMatch } from '@/lib/search/rank'
 
 function subtitle(entry: CatalogueEntry): string {
   if (entry.kind === 'player') {
@@ -32,7 +33,9 @@ export function CommandPalette({
   const titleId = useId()
   const trimmed = query.trim()
   const matches = trimmed ? rankSearch(trimmed, catalogue, 8) : []
-  const shown = trimmed ? matches.map((match) => match.entry) : suggestRankings(catalogue)
+  const shown: RankedMatch[] = trimmed
+    ? matches
+    : suggestRankings(catalogue).map((entry) => ({ entry, score: 0, matchedOn: 'name' }))
   const index = shown.length === 0 ? 0 : Math.min(active, shown.length - 1)
   const activeId = shown[index] ? `${listId}-opt-${index}` : undefined
 
@@ -130,20 +133,26 @@ export function CommandPalette({
           {shown.length === 0 ? (
             <li className="palette-empty">No matches for “{query}”.</li>
           ) : (
-            shown.map((entry, itemIndex) => (
-              <li key={entry.id} id={`${listId}-opt-${itemIndex}`} role="option" aria-selected={itemIndex === index}>
-                <Link
-                  href={entry.href}
-                  className={itemIndex === index ? 'is-active' : undefined}
-                  onMouseEnter={() => setActive(itemIndex)}
-                  onClick={onClose}
-                >
-                  <span className="palette-kind">{entry.kind}</span>
-                  <span className="palette-title">{entry.title}</span>
-                  <span className="palette-sub">{subtitle(entry)}</span>
-                </Link>
-              </li>
-            ))
+            shown.map((match, itemIndex) => {
+              const entry = match.entry
+              const tone = entry.href.split('/').filter(Boolean)[0] ?? 'default'
+              const reason = trimmed ? matchReason(match.matchedOn) : null
+              return (
+                <li key={entry.id} id={`${listId}-opt-${itemIndex}`} role="option" aria-selected={itemIndex === index}>
+                  <Link
+                    href={entry.href}
+                    className={`palette-hit texture-${tone}${itemIndex === index ? ' is-active' : ''}`}
+                    onMouseEnter={() => setActive(itemIndex)}
+                    onClick={onClose}
+                  >
+                    <span className="palette-tick" aria-hidden="true" />
+                    <span className="palette-kind">{entry.kind}</span>
+                    <span className="palette-title">{entry.title}</span>
+                    <span className="palette-sub">{[subtitle(entry), reason].filter(Boolean).join(' · ')}</span>
+                  </Link>
+                </li>
+              )
+            })
           )}
         </ul>
         <div className="palette-foot">

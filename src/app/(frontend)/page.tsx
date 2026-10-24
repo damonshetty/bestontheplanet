@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
 import { JsonLd } from '@/components/json-ld'
+import { MoveChip } from '@/components/move-chip'
 import { CountUp } from '@/components/motion'
 import { DemoFlag, PeoplesRank } from '@/components/shell'
 import { getHome } from '@/lib/data'
-import { movementText } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl, SITE_NAME, siteUrl } from '@/lib/site'
 import { launchOrder, sportTheme } from '@/lib/sports'
@@ -80,9 +80,7 @@ export default async function HomePage() {
                       ) : (
                         <CountUp value={ranking.leaderScore} decimals={2} className="sheet-score" />
                       )}
-                      <span className={`move ${ranking.movementLabel ?? ''}`}>
-                        {ranking.movementLabel ? movementText(ranking.movementLabel, ranking.movement) : 'Not computed'}
-                      </span>
+                      <MoveChip label={ranking.movementLabel} movement={ranking.movement} />
                     </Link>
                   </li>
                 )
