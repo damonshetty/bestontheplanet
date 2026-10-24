@@ -1,9 +1,13 @@
 import configPromise from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
+import { ageOn } from './age'
+import { formSeries } from './form'
 import type { PublicRow } from './recompute'
+import type { CatalogueEntry } from './search/rank'
 import { parseScoringConfig } from './scoring/config'
 import type { ScoringConfig } from './scoring/types'
+import type { Category } from '../payload-types'
 
 export async function db(): Promise<Payload> {
   const config = await configPromise
@@ -26,6 +30,7 @@ export type CategoryCard = {
   movementLabel: string | null
   movement: number | null
   asOf: string | null
+  leaderIsDemo: boolean
 }
 
 export type MethodLink = {
@@ -45,6 +50,27 @@ export type CategoryDetail = CategoryCard & {
   children: CategoryCard[]
 }
 
+export type BoardRow = PublicRow & {
+  nationality: string | null
+  age: number | null
+  form: number[]
+}
+
+export type HistoryPoint = {
+  asOf: string
+  rank: number | null
+  score: number | null
+  elo: number | null
+}
+
+export type ListedEvent = {
+  name: string
+  slug: string
+  date: string
+  tier: number
+  isDemo: boolean
+}
+
 export type SnapshotView = {
   asOf: string
   computedAt: string
@@ -53,9 +79,10 @@ export type SnapshotView = {
   methodSlug: string | null
   methodName: string | null
   status: string | null
-  ranked: PublicRow[]
-  provisional: PublicRow[]
-  inactive: PublicRow[]
+  ranked: BoardRow[]
+  provisional: BoardRow[]
+  inactive: BoardRow[]
+  prior: { kind: string; asOf: string } | null
 }
 
 export type PersonView = {
@@ -69,6 +96,8 @@ export type PersonView = {
   summary: string | null
   aliases: string[]
   wikidataQid: string | null
+  bornOn: string | null
+  age: number | null
 }
 
 export type SearchHit = PersonView & { categorySlug: string | null }
@@ -123,6 +152,77 @@ function ancestorsOf(category: { parent?: unknown }): ParentLink[] {
   return chain
 }
 
+async function categoryExtras(payload: Payload, categoryId: number) {
+  const [people, results, events] = await Promise.all([
+    payload.find({
+      collection: 'people',
+      where: { categories: { equals: categoryId } },
+      limit: 500,
+      depth: 0,
+      pagination: false,
+      overrideAccess: true,
+    }),
+    payload.find({
+      collection: 'results',
+      where: { and: [{ category: { equals: categoryId } }, { status: { equals: 'verified' } }] },
+      limit: 1000,
+      depth: 1,
+      pagination: false,
+      overrideAccess: true,
+    }),
+    payload.find({
+      collection: 'events',
+      where: { category: { equals: categoryId } },
+      sort: '-startDate',
+      limit: 12,
+      depth: 0,
+      overrideAccess: true,
+    }),
+  ])
+  const profiles = new Map<string, { nationality: string | null; bornOn: string | null }>()
+  for (const person of people.docs) {
+    profiles.set(person.personCode, {
+      nationality: person.nationality ?? null,
+      bornOn: text(person.bornOn),
+    })
+  }
+  const grouped = new Map<string, { eventDate: string; outcome: string | null; position: number | null }[]>()
+  for (const result of results.docs) {
+    const person = people.docs.find((candidate) => candidate.id === asId(result.person))
+    if (!person) continue
+    const event = result.event && typeof result.event === 'object' ? result.event : null
+    const series = grouped.get(person.personCode) ?? []
+    series.push({
+      eventDate: text(event?.startDate)?.slice(0, 10) ?? '',
+      outcome: result.outcome ?? null,
+      position: result.position ?? null,
+    })
+    grouped.set(person.personCode, series)
+  }
+  const form = new Map<string, number[]>()
+  for (const [code, series] of grouped) form.set(code, formSeries(series))
+  return {
+    profiles,
+    form,
+    events: events.docs.map((event) => ({
+      name: event.name,
+      slug: event.slug,
+      date: text(event.startDate)?.slice(0, 10) ?? '',
+      tier: event.tier,
+      isDemo: Boolean(event.isDemo),
+    })),
+  }
+}
+
+function asId(value: unknown): number | string | null {
+  if (typeof value === 'number' || typeof value === 'string') return value
+  if (value && typeof value === 'object' && 'id' in value) {
+    const id = (value as { id?: unknown }).id
+    if (typeof id === 'number' || typeof id === 'string') return id
+  }
+  return null
+}
+
 async function latestSnapshot(payload: Payload, categoryId: number): Promise<SnapshotView | null> {
   const found = await payload.find({
     collection: 'ranking-snapshots',
@@ -134,6 +234,17 @@ async function latestSnapshot(payload: Payload, categoryId: number): Promise<Sna
   })
   const doc = found.docs[0]
   if (!doc) return null
+  const priorFound = await payload.find({
+    collection: 'ranking-snapshots',
+    where: {
+      and: [{ category: { equals: categoryId } }, { asOf: { less_than: doc.asOf } }],
+    },
+    sort: '-asOf',
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const priorDoc = priorFound.docs[0]
   const method = doc.methodologyVersion
   const methodRecord = method && typeof method === 'object' ? method : null
   const configStatus = text((doc.summary as { status?: unknown } | null)?.status)
@@ -145,9 +256,12 @@ async function latestSnapshot(payload: Payload, categoryId: number): Promise<Sna
     methodSlug: methodRecord ? text(methodRecord.slug) : null,
     methodName: methodRecord ? text(methodRecord.name) : null,
     status: configStatus ?? (methodRecord ? text(methodRecord.status) : null),
-    ranked: readRows(doc.ranked),
-    provisional: readRows(doc.provisional),
-    inactive: readRows(doc.inactive),
+    ranked: readRows(doc.ranked).map((row) => ({ ...row, nationality: null, age: null, form: [] })),
+    provisional: readRows(doc.provisional).map((row) => ({ ...row, nationality: null, age: null, form: [] })),
+    inactive: readRows(doc.inactive).map((row) => ({ ...row, nationality: null, age: null, form: [] })),
+    prior: priorDoc
+      ? { kind: text(priorDoc.kind) ?? 'recompute', asOf: text(priorDoc.asOf)?.slice(0, 10) ?? '' }
+      : null,
   }
 }
 
@@ -176,6 +290,7 @@ function cardFrom(doc: {
     movementLabel: leader?.movementLabel ?? null,
     movement: leader?.movement ?? null,
     asOf: snapshot?.asOf ?? null,
+    leaderIsDemo: Boolean(leader?.isDemo),
   }
 }
 
@@ -198,7 +313,11 @@ export async function getHome(): Promise<{ rankings: CategoryCard[]; hubs: Categ
   }
 }
 
-export async function getCategory(slug: string): Promise<{ category: CategoryDetail; snapshot: SnapshotView | null } | null> {
+export async function getCategory(slug: string): Promise<{
+  category: CategoryDetail
+  snapshot: SnapshotView | null
+  events: ListedEvent[]
+} | null> {
   const payload = await db()
   const found = await payload.find({
     collection: 'categories',
@@ -218,6 +337,22 @@ export async function getCategory(slug: string): Promise<{ category: CategoryDet
     overrideAccess: true,
   })
   const snapshot = doc.kind === 'ranking' ? await latestSnapshot(payload, doc.id) : null
+  const extras = doc.kind === 'ranking' ? await categoryExtras(payload, doc.id) : null
+  if (snapshot && extras) {
+    const enrich = (rows: BoardRow[]) =>
+      rows.map((row) => {
+        const profile = extras.profiles.get(row.personCode)
+        return {
+          ...row,
+          nationality: profile?.nationality ?? null,
+          age: ageOn(profile?.bornOn, snapshot.asOf),
+          form: extras.form.get(row.personCode) ?? [],
+        }
+      })
+    snapshot.ranked = enrich(snapshot.ranked)
+    snapshot.provisional = enrich(snapshot.provisional)
+    snapshot.inactive = enrich(snapshot.inactive)
+  }
   const method = doc.methodologyVersion && typeof doc.methodologyVersion === 'object' ? doc.methodologyVersion : null
   let config: ScoringConfig | null = null
   if (method?.config) {
@@ -251,6 +386,7 @@ export async function getCategory(slug: string): Promise<{ category: CategoryDet
       children,
     },
     snapshot,
+    events: extras?.events ?? [],
   }
 }
 
@@ -259,6 +395,7 @@ export async function getPerson(categorySlug: string, personSlug: string): Promi
   snapshot: SnapshotView | null
   person: PersonView
   row: PublicRow | null
+  history: HistoryPoint[]
   results: ResultView[]
 } | null> {
   const loaded = await getCategory(categorySlug)
@@ -305,8 +442,11 @@ export async function getPerson(categorySlug: string, personSlug: string): Promi
       summary: person.summary ?? null,
       aliases: (person.aliases ?? []).map((alias) => alias.alias).filter((alias): alias is string => Boolean(alias)),
       wikidataQid: person.wikidataQid ?? null,
+      bornOn: text(person.bornOn),
+      age: ageOn(text(person.bornOn), loaded.snapshot?.asOf || new Date().toISOString().slice(0, 10)),
     },
     row,
+    history: await personHistory(payload, loaded.category.id, person.personCode),
     results: results.docs.map((result) => {
       const event = result.event && typeof result.event === 'object' ? result.event : null
       const opponent = result.opponent && typeof result.opponent === 'object' ? result.opponent : null
@@ -323,8 +463,32 @@ export async function getPerson(categorySlug: string, personSlug: string): Promi
         secondSourceUrl: result.secondSourceUrl ?? null,
         checkedOn: text(result.checkedOn)?.slice(0, 10) ?? '',
       }
-    }),
+    }).sort((a, b) => b.eventDate.localeCompare(a.eventDate) || b.id - a.id),
   }
+}
+
+async function personHistory(payload: Payload, categoryId: number, personCode: string): Promise<HistoryPoint[]> {
+  const snaps = await payload.find({
+    collection: 'ranking-snapshots',
+    where: { category: { equals: categoryId } },
+    sort: 'asOf',
+    limit: 24,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const points: HistoryPoint[] = []
+  for (const doc of snaps.docs) {
+    const lists = [...readRows(doc.ranked), ...readRows(doc.provisional), ...readRows(doc.inactive)]
+    const row = lists.find((entry) => entry.personCode === personCode)
+    if (!row) continue
+    points.push({
+      asOf: text(doc.asOf)?.slice(0, 10) ?? '',
+      rank: row.rank,
+      score: row.score,
+      elo: row.elo ?? null,
+    })
+  }
+  return points
 }
 
 export async function searchPeople(query: string): Promise<SearchHit[]> {
@@ -347,11 +511,89 @@ export async function searchPeople(query: string): Promise<SearchHit[]> {
     summary: person.summary ?? null,
     aliases: (person.aliases ?? []).map((alias) => alias.alias).filter((alias): alias is string => Boolean(alias)),
     wikidataQid: person.wikidataQid ?? null,
+    bornOn: text(person.bornOn),
+    age: ageOn(text(person.bornOn), new Date().toISOString().slice(0, 10)),
     categorySlug:
       Array.isArray(person.categories) && person.categories[0] && typeof person.categories[0] === 'object'
         ? person.categories[0].slug
         : null,
   }))
+}
+
+export async function getCatalogue(): Promise<CatalogueEntry[]> {
+  const payload = await db()
+  const [categories, people, events] = await Promise.all([
+    payload.find({
+      collection: 'categories',
+      limit: 200,
+      depth: 0,
+      pagination: false,
+      overrideAccess: true,
+    }),
+    payload.find({
+      collection: 'people',
+      limit: 500,
+      depth: 1,
+      pagination: false,
+      overrideAccess: true,
+    }),
+    payload.find({
+      collection: 'events',
+      sort: '-startDate',
+      limit: 400,
+      depth: 1,
+      pagination: false,
+      overrideAccess: true,
+    }),
+  ])
+  const entries: CatalogueEntry[] = []
+  for (const category of categories.docs) {
+    entries.push({
+      id: `${category.kind}:${category.slug}`,
+      kind: 'sport',
+      title: category.name,
+      href: `/${category.slug}`,
+      aliases: [],
+      nationality: null,
+      sport: category.name,
+      isDemo: false,
+      detail: category.kind === 'hub' ? 'Hub' : 'Ranking',
+    })
+  }
+  for (const person of people.docs) {
+    const aliases = (person.aliases ?? []).map((alias) => alias.alias).filter((alias): alias is string => Boolean(alias))
+    const cats = (person.categories ?? []).filter((category): category is Category => typeof category === 'object' && category !== null)
+    const targets = cats.length > 0 ? cats : [null]
+    for (const category of targets) {
+      entries.push({
+        id: `player:${person.personCode}:${category?.slug ?? 'none'}`,
+        kind: 'player',
+        title: person.name,
+        href: category ? `/${category.slug}/${person.slug}` : `/search?q=${encodeURIComponent(person.name)}`,
+        aliases,
+        nationality: person.nationality ?? null,
+        sport: category?.name ?? null,
+        isDemo: Boolean(person.isDemo),
+        detail: person.status,
+      })
+    }
+  }
+  for (const event of events.docs) {
+    const category = event.category && typeof event.category === 'object' ? event.category : null
+    if (!category) continue
+    entries.push({
+      id: `event:${event.slug}`,
+      kind: 'event',
+      title: event.name,
+      href: `/${category.slug}#event-${event.slug}`,
+      aliases: [],
+      nationality: null,
+      sport: category.name,
+      isDemo: Boolean(event.isDemo),
+      detail: text(event.startDate)?.slice(0, 10) ?? '',
+    })
+  }
+  return entries
 }
 
 export async function getMethods() {

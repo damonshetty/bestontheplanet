@@ -2,6 +2,8 @@ import Link from 'next/link'
 
 import { isNoindex, SITE_NAME } from '@/lib/site'
 
+import { SearchButton } from './search-button'
+
 export function PreviewBanner() {
   if (!isNoindex()) return null
   return (
@@ -16,20 +18,21 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link href="/" className="wordmark">
-          <span className="wordmark-kicker">Right now</span>
-          <span className="wordmark-name">{SITE_NAME}</span>
+          <span className="wordmark-plate" aria-hidden="true">
+            01
+          </span>
+          <span>
+            <span className="wordmark-kicker">Right now</span>
+            <span className="wordmark-name">{SITE_NAME}</span>
+          </span>
         </Link>
         <nav aria-label="Primary">
           <Link href="/">Rankings</Link>
           <Link href="/methodology">Method</Link>
+          <Link href="/compare">Compare</Link>
           <Link href="/about">About</Link>
         </nav>
-        <form action="/search" role="search" className="search">
-          <label htmlFor="q" className="sr-only">
-            Search people
-          </label>
-          <input id="q" name="q" type="search" placeholder="Search a name" autoComplete="off" />
-        </form>
+        <SearchButton />
       </div>
     </header>
   )
@@ -45,6 +48,7 @@ export function SiteFooter() {
       <p>Operated by Damon S as a personal project in the United Kingdom. No tracking, no advertising, no third-party fonts.</p>
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
+        <Link href="/compare">Head to head</Link>
         <Link href="/about">About and corrections</Link>
         <Link href="/admin">Admin</Link>
       </p>

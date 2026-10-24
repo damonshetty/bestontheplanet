@@ -146,7 +146,8 @@ async function main() {
           name: entry.name,
           slug: entry.slug,
           aliases: entry.aliases.map((alias) => ({ alias })),
-          nationality: 'Demonstration',
+          nationality: entry.nationality,
+          bornOn: entry.bornOn,
           status: entry.status,
           categories: [categoryIds.get(entry.category) as number],
           isDemo: true,
@@ -166,6 +167,9 @@ async function main() {
     console.log('Seeded fictional demonstration people, events and results.')
   }
 
+  await syncDemoProfiles(payload)
+  await ensureWeeklyBasis(payload)
+
   const snapshots = await payload.find({
     collection: 'ranking-snapshots',
     where: { containsDemoData: { equals: true } },
@@ -174,7 +178,7 @@ async function main() {
   })
   if (snapshots.totalDocs === 0) {
     for (const slug of Object.keys(methods)) {
-      const earlier = await recomputeCategory(payload, { categorySlug: slug, asOf: EARLIER_AS_OF })
+      const earlier = await recomputeCategory(payload, { categorySlug: slug, asOf: EARLIER_AS_OF, kind: 'weekly' })
       const latest = await recomputeCategory(payload, { categorySlug: slug, asOf: DEMO_AS_OF })
       console.log(
         `${slug}: snapshot ${earlier.id} then ${latest.id}, ${latest.ranked} ranked, ${latest.provisional} provisional.`,
@@ -208,6 +212,60 @@ async function ensureCategory(
   }
   const created = await payload.create({ collection: 'categories', data, overrideAccess: true })
   return created.id
+}
+
+async function syncDemoProfiles(payload: Awaited<ReturnType<typeof scriptPayload>>) {
+  for (const entry of people) {
+    const found = await payload.find({
+      collection: 'people',
+      where: { personCode: { equals: entry.personCode } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    const doc = found.docs[0]
+    if (!doc) continue
+    await payload.update({
+      collection: 'people',
+      id: doc.id,
+      overrideAccess: true,
+      data: {
+        nationality: entry.nationality,
+        bornOn: entry.bornOn,
+        aliases: entry.aliases.map((alias) => ({ alias })),
+      },
+    })
+  }
+  console.log('Synced fictional nationalities, birth dates and nicknames onto demonstration people.')
+}
+
+async function ensureWeeklyBasis(payload: Awaited<ReturnType<typeof scriptPayload>>) {
+  const categories = await payload.find({
+    collection: 'categories',
+    where: { kind: { equals: 'ranking' } },
+    limit: 50,
+    depth: 0,
+    overrideAccess: true,
+  })
+  for (const category of categories.docs) {
+    const snaps = await payload.find({
+      collection: 'ranking-snapshots',
+      where: { category: { equals: category.id } },
+      sort: 'asOf',
+      limit: 20,
+      depth: 0,
+      overrideAccess: true,
+    })
+    if (snaps.docs.length < 2) continue
+    if (snaps.docs.some((snapshot) => snapshot.kind === 'weekly')) continue
+    const earliest = snaps.docs[0]
+    await payload.update({
+      collection: 'ranking-snapshots',
+      id: earliest.id,
+      overrideAccess: true,
+      data: { kind: 'weekly' },
+    })
+    console.log(`Marked the earliest ${category.slug} snapshot as the weekly basis.`)
+  }
 }
 
 function requiredId(map: Map<string, number>, key: string): number {

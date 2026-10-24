@@ -2,12 +2,16 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/json-ld'
+import { CountUp, RatingChart, Sparkline } from '@/components/motion'
+import { Portrait } from '@/components/portrait'
 import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
+import { ageBandLabel } from '@/lib/age'
 import { getPerson } from '@/lib/data'
+import { formSeries } from '@/lib/form'
 import { formatUkDate, formatUkDateTime, movementText } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
-import { initials } from '@/lib/text'
+import { sportTheme } from '@/lib/sports'
 
 type Args = { params: Promise<{ slug: string; person: string }> }
 
@@ -69,16 +73,20 @@ export default async function PersonPage({ params }: Args) {
         ))}
       </nav>
       <div className="person-head">
-        <span className="tile" aria-hidden="true">
-          {initials(person.name)}
-        </span>
+        <Portrait
+          name={person.name}
+          texture={sportTheme(category.slug).texture}
+          caption={person.isDemo ? 'Photograph to follow · fictional record' : 'Photograph to follow'}
+        />
         <div>
           <p className="kicker">{category.name} · {person.status}</p>
           <h1 className="page-title">{person.name}</h1>
           <p className="meta">
-            {person.nationality ? `${person.nationality}. ` : null}
-            ID {person.personCode}.
+            {[person.nationality, ageBandLabel(person.age), `ID ${person.personCode}`].filter(Boolean).join(' · ')}
             {snapshot?.computedAt ? ` Ranking last updated ${formatUkDateTime(snapshot.computedAt)}.` : null}
+          </p>
+          <p>
+            <Link href={`/compare?a=${category.slug}/${person.slug}`}>Compare with another player</Link>
           </p>
         </div>
       </div>
@@ -94,7 +102,7 @@ export default async function PersonPage({ params }: Args) {
                 <span>{row.rank ? 'Algorithm rank' : 'Not given a rank'}</span>
               </div>
               <div className="stat">
-                <b>{row.score == null ? '–' : row.score.toFixed(2)}</b>
+                {row.score == null ? <b>–</b> : <CountUp value={row.score} decimals={2} className="stat-num" />}
                 <span>Score</span>
               </div>
               <div className="stat">
@@ -111,6 +119,16 @@ export default async function PersonPage({ params }: Args) {
           ) : (
             <p className="empty">Not on the latest ranking. Retired people are left off the live list.</p>
           )}
+          {formSeries(results).length > 0 ? (
+            <div className="form-row">
+              <Sparkline values={formSeries(results)} />
+              <p className="meta">Recent verified results, oldest to newest. A rising line is a win or a better finish.</p>
+            </div>
+          ) : null}
+          <section className="section">
+            <h2>Rating history</h2>
+            <RatingChart points={loaded.history} />
+          </section>
           {row && row.components.length > 0 ? (
             <table className="components">
               <caption className="sr-only">Score components</caption>
