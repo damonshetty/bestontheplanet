@@ -75,6 +75,10 @@ export interface Config {
     sources: Source;
     'methodology-versions': MethodologyVersion;
     'ranking-snapshots': RankingSnapshot;
+    fixtures: Fixture;
+    'prediction-models': PredictionModel;
+    predictions: Prediction;
+    'prediction-evaluations': PredictionEvaluation;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +94,10 @@ export interface Config {
     sources: SourcesSelect<false> | SourcesSelect<true>;
     'methodology-versions': MethodologyVersionsSelect<false> | MethodologyVersionsSelect<true>;
     'ranking-snapshots': RankingSnapshotsSelect<false> | RankingSnapshotsSelect<true>;
+    fixtures: FixturesSelect<false> | FixturesSelect<true>;
+    'prediction-models': PredictionModelsSelect<false> | PredictionModelsSelect<true>;
+    predictions: PredictionsSelect<false> | PredictionsSelect<true>;
+    'prediction-evaluations': PredictionEvaluationsSelect<false> | PredictionEvaluationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -364,6 +372,13 @@ export interface Result {
    */
   checkedOn: string;
   status: 'pending' | 'verified' | 'rejected';
+  /**
+   * Optional positive margin in the sport’s unit: frame difference, leg difference, or contribution gap. Leave blank when it was not published.
+   */
+  margin?: number | null;
+  cricketFormat?: ('test' | 'odi' | 't20') | null;
+  cricketRole?: ('batting' | 'bowling' | 'keeping' | 'all-round') | null;
+  timeControl?: ('classical' | 'rapid' | 'blitz' | 'bullet') | null;
   isDemo?: boolean | null;
   notes?: string | null;
   updatedAt: string;
@@ -438,6 +453,174 @@ export interface RankingSnapshot {
   createdAt: string;
 }
 /**
+ * A fixture the forecast can lock a prediction against. Demonstration rows are fictional. Linking an event lets a verified result evaluate the prediction.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fixtures".
+ */
+export interface Fixture {
+  id: number;
+  name: string;
+  slug: string;
+  category: number | Category;
+  /**
+   * Set this when the fixture is a logged event. Leave it empty for a fixture that has not been played.
+   */
+  event?: (number | null) | Event;
+  startsOn: string;
+  shape: 'head-to-head' | 'field';
+  status: 'scheduled' | 'completed' | 'void';
+  entrants: {
+    person: number | Person;
+    side?: ('a' | 'b') | null;
+    id?: string | null;
+  }[];
+  /**
+   * Race-to distance for a predicted frame or leg score. Leave blank when there is no such score.
+   */
+  distance?: number | null;
+  scoreUnit?: string | null;
+  cricketFormat?: ('test' | 'odi' | 't20') | null;
+  cricketRole?: ('batting' | 'bowling' | 'keeping' | 'all-round') | null;
+  timeControl?: ('classical' | 'rapid' | 'blitz' | 'bullet') | null;
+  isDemo?: boolean | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A forecast model version. The retune job adds a version only when it beats the champion on held-out results. Ranking methodology versions are not rewritten here.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prediction-models".
+ */
+export interface PredictionModel {
+  id: number;
+  name: string;
+  slug: string;
+  versionLabel: string;
+  category: number | Category;
+  methodologyVersion?: (number | null) | MethodologyVersion;
+  role: 'champion' | 'candidate' | 'retired';
+  /**
+   * Scoring config used for this model, including K, half-life and the recent-weight factor.
+   */
+  parameters:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  heldOut?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  notes?: string | null;
+  isDemo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A locked prediction is frozen. Edit notes if you must, not the probabilities, the score, the ratings or the model. The public page reads these rows.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "predictions".
+ */
+export interface Prediction {
+  id: number;
+  label: string;
+  fixture: number | Fixture;
+  model: number | PredictionModel;
+  category: number | Category;
+  predictedAt: string;
+  /**
+   * Locked rows refuse changes to the forecast. Lock before the fixture starts.
+   */
+  locked?: boolean | null;
+  lockedAt?: string | null;
+  probabilities:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  predictedScore?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  ratingsUsed?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * A replay was built from earlier results. It was not issued live.
+   */
+  replay?: boolean | null;
+  isDemo?: boolean | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Written when a fixture’s results are verified. One evaluation per prediction. The prediction itself is not edited.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prediction-evaluations".
+ */
+export interface PredictionEvaluation {
+  id: number;
+  label: string;
+  prediction: number | Prediction;
+  model: number | PredictionModel;
+  fixture: number | Fixture;
+  category: number | Category;
+  evaluatedAt: string;
+  actualId: string;
+  brier: number;
+  logLoss: number;
+  correct?: boolean | null;
+  probabilityOfActual: number;
+  favouriteId?: string | null;
+  favouriteProbability?: number | null;
+  /**
+   * Calibration bin of the favourite’s probability, such as 0.6–0.7.
+   */
+  bucket?: string | null;
+  isDemo?: boolean | null;
+  details?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -492,6 +675,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'ranking-snapshots';
         value: number | RankingSnapshot;
+      } | null)
+    | ({
+        relationTo: 'fixtures';
+        value: number | Fixture;
+      } | null)
+    | ({
+        relationTo: 'prediction-models';
+        value: number | PredictionModel;
+      } | null)
+    | ({
+        relationTo: 'predictions';
+        value: number | Prediction;
+      } | null)
+    | ({
+        relationTo: 'prediction-evaluations';
+        value: number | PredictionEvaluation;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -638,6 +837,10 @@ export interface ResultsSelect<T extends boolean = true> {
   secondSourceUrl?: T;
   checkedOn?: T;
   status?: T;
+  margin?: T;
+  cricketFormat?: T;
+  cricketRole?: T;
+  timeControl?: T;
   isDemo?: T;
   notes?: T;
   updatedAt?: T;
@@ -699,6 +902,98 @@ export interface RankingSnapshotsSelect<T extends boolean = true> {
   provisional?: T;
   inactive?: T;
   summary?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fixtures_select".
+ */
+export interface FixturesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  category?: T;
+  event?: T;
+  startsOn?: T;
+  shape?: T;
+  status?: T;
+  entrants?:
+    | T
+    | {
+        person?: T;
+        side?: T;
+        id?: T;
+      };
+  distance?: T;
+  scoreUnit?: T;
+  cricketFormat?: T;
+  cricketRole?: T;
+  timeControl?: T;
+  isDemo?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prediction-models_select".
+ */
+export interface PredictionModelsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  versionLabel?: T;
+  category?: T;
+  methodologyVersion?: T;
+  role?: T;
+  parameters?: T;
+  heldOut?: T;
+  notes?: T;
+  isDemo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "predictions_select".
+ */
+export interface PredictionsSelect<T extends boolean = true> {
+  label?: T;
+  fixture?: T;
+  model?: T;
+  category?: T;
+  predictedAt?: T;
+  locked?: T;
+  lockedAt?: T;
+  probabilities?: T;
+  predictedScore?: T;
+  ratingsUsed?: T;
+  replay?: T;
+  isDemo?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prediction-evaluations_select".
+ */
+export interface PredictionEvaluationsSelect<T extends boolean = true> {
+  label?: T;
+  prediction?: T;
+  model?: T;
+  fixture?: T;
+  category?: T;
+  evaluatedAt?: T;
+  actualId?: T;
+  brier?: T;
+  logLoss?: T;
+  correct?: T;
+  probabilityOfActual?: T;
+  favouriteId?: T;
+  favouriteProbability?: T;
+  bucket?: T;
+  isDemo?: T;
+  details?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -9,6 +9,20 @@ const tiers = [
   { tier: 1, label: 'Other' },
 ]
 
+export const uncertainty = {
+  initialDeviation: 350,
+  minDeviation: 40,
+  maxDeviation: 350,
+  volatility: 0.06,
+  tau: 0.5,
+  ratingPeriodDays: 7,
+}
+
+export const METHOD_VERSION = '0.2.0-draft'
+
+const extensionNote =
+  '0.2.0-draft keeps an Elo point rating so K stays a parameter, and adds a Glicko-2 rating deviation. The 95% band is the rating ± 1.96 deviations. Deviation starts at 350, falls when results arrive, and widens by one rating period every 7 days without a result, capped at 350. A wide deviation pulls a forecast toward even. It does not invent a result.'
+
 function method(
   version: string,
   inputs: ScoringInput[],
@@ -26,9 +40,12 @@ function method(
     inactiveMonths: 12,
     minCoverage: 0.4,
     elo: draftElo(),
+    uncertainty,
+    marginOfVictory: { enabled: false, alpha: 0, cap: 1 },
+    forecast: { recentWeightFactor: 1 },
     inputs,
     eventTiers: tiers,
-    notes,
+    notes: [extensionNote, ...notes],
     ...overrides,
   }
 }
@@ -38,7 +55,7 @@ const draftNote =
 
 export const methods = {
   snooker: method(
-    '0.1.0-draft',
+    METHOD_VERSION,
     [
       { key: 'recent', label: 'Results in the window, weighted by event tier', block: 'recent_results', weight: 35 },
       { key: 'rating', label: 'Site rating from verified matches', block: 'live_rating', weight: 20 },
@@ -52,9 +69,11 @@ export const methods = {
       'The site rating starts at 1,500 at the opening of the window and moves only on verified results inside it.',
       'Centuries per frame and the official ranking are excluded until a verified figure is stored. Missing is never treated as zero.',
       'Men’s and women’s rankings are not split in this draft.',
+      'Margin of victory uses the frame difference when both scores were published. A missing margin does not shrink the update. The cap is 1.5.',
     ],
+    { adapter: { kind: 'snooker' }, marginOfVictory: { enabled: true, alpha: 0.12, cap: 1.5 } },
   ),
-  darts: method('0.1.0-draft', [
+  darts: method(METHOD_VERSION, [
     { key: 'recent', label: 'Results in the window, weighted by event tier', block: 'recent_results', weight: 30 },
     { key: 'average', label: 'Three-dart average relative to the field', block: 'category_specific', weight: 20 },
     { key: 'rating', label: 'Site rating from verified matches', block: 'live_rating', weight: 20 },
@@ -65,8 +84,9 @@ export const methods = {
     draftNote,
     'Three-dart averages and the Order of Merit are excluded until a verified figure is stored.',
     'PDC and WDF pages are not scraped. Results are logged by hand with a source link.',
-  ]),
-  cricket: method('0.1.0-draft', [
+    'Margin of victory uses the leg difference when it was published. A missing margin is left out. The cap is 1.45.',
+  ], { adapter: { kind: 'darts' }, marginOfVictory: { enabled: true, alpha: 0.1, cap: 1.45 } }),
+  cricket: method(METHOD_VERSION, [
     { key: 'recent', label: 'Runs or wickets in the window, relative to peers', block: 'recent_results', weight: 35 },
     { key: 'opposition', label: 'Opponent strength and conditions', block: 'strength_of_opposition', weight: 20 },
     { key: 'official', label: 'Official ICC player rating', block: 'official_ranking', weight: 20 },
@@ -74,10 +94,19 @@ export const methods = {
     { key: 'consistency', label: 'Spread of scores across innings', block: 'consistency', weight: 10 },
   ], [
     draftNote,
-    'This draft is one combined list. Test, ODI and T20I, and batting, bowling and keeping, are not split yet. A Test window of 24 months is not applied.',
+    'This draft is one combined list. Format and role change the size of the rating step. They do not open separate published tables. A longer Test window is not applied.',
     'Cricsheet may be imported only as a pending lead, with the ODC-By credit, and still needs a second source.',
-  ]),
-  'formula-1': method('0.1.0-draft', [
+    'Format weights, draft: Test 1, ODI 0.75, T20 0.55. Role weights, draft: batting 1, bowling 1, keeping 0.8, all-round 1. A blank format or role stays at 1.',
+    'A cricket match updates ratings pairwise from the stored scores, with each pair divided by the number of opponents so one innings is not several matches. The score gap is the margin when both figures exist.',
+  ], {
+    adapter: {
+      kind: 'cricket',
+      formatWeights: { test: 1, odi: 0.75, t20: 0.55 },
+      roleWeights: { batting: 1, bowling: 1, keeping: 0.8, 'all-round': 1 },
+    },
+    marginOfVictory: { enabled: true, alpha: 0.05, cap: 1.4 },
+  }),
+  'formula-1': method(METHOD_VERSION, [
     { key: 'opposition', label: 'Finish weighted by the strength of the field', block: 'strength_of_opposition', weight: 30 },
     { key: 'recent', label: 'Finishes in the window, weighted by event tier', block: 'recent_results', weight: 25 },
     { key: 'big', label: 'Wins and podiums at the top tier', block: 'big_event', weight: 20, minTier: 4 },
@@ -85,11 +114,12 @@ export const methods = {
     { key: 'consistency', label: 'Classified finishes as a share of starts', block: 'consistency', weight: 10 },
   ], [
     draftNote,
-    'A separate team-mate comparison is not modelled yet. Field strength stands in for it and is marked as such.',
+    'Team-mate comparison is not a separate table. Plackett-Luce scores the stored finishing order against the rest of the field.',
     'formula1.com is not scraped. Classifications are logged by hand from an allowed source, or from a licence if one is agreed.',
-  ]),
+    'Finishing order updates the point rating with a Plackett-Luce gradient. Deviation still moves from one comparison with the rest of the field. There is no time-gap margin in this draft.',
+  ], { adapter: { kind: 'formula-1', model: 'plackett-luce' } }),
   chess: method(
-    '0.1.0-draft',
+    METHOD_VERSION,
     [
       { key: 'official', label: 'Current official classical rating', block: 'official_ranking', weight: 30 },
       { key: 'recent', label: 'Results in elite events in the window', block: 'recent_results', weight: 25 },
@@ -101,8 +131,17 @@ export const methods = {
       draftNote,
       'Open and women’s lists are not split in this draft.',
       'An official rating percentile is excluded until it is logged. Lichess and Wikidata are CC0 leads only.',
+      'Time-control weights, draft: classical 1, rapid 0.55, blitz 0.3, bullet 0.15. A blank control stays at 1. Chess has no margin of victory.',
+      'Forecasts use a Davidson draw term. Draft ν: classical 0.55, rapid 0.35, blitz 0.22, bullet 0.12. Snooker and darts do not use a draw.',
     ],
-    { minActivity: 4 },
+    {
+      minActivity: 4,
+      adapter: {
+        kind: 'chess',
+        timeControlWeights: { classical: 1, rapid: 0.55, blitz: 0.3, bullet: 0.15 },
+        drawNu: { classical: 0.55, rapid: 0.35, blitz: 0.22, bullet: 0.12 },
+      },
+    },
   ),
 } satisfies Record<string, ScoringConfig>
 
@@ -115,7 +154,7 @@ export const categoryCopy: Record<
     parent: 'cue-sports',
     objectivity: 'high',
     summary:
-      'Draft live form ranking for snooker. Demonstration names only. The method is Snooker Form 0.1.0-draft and is not approved.',
+      'Draft live form ranking for snooker. Demonstration names only. The method is Snooker Form 0.2.0-draft and is not approved.',
   },
   darts: {
     name: 'Darts',
@@ -129,7 +168,7 @@ export const categoryCopy: Record<
     parent: 'sports',
     objectivity: 'high',
     summary:
-      'Draft live form ranking for cricket. One combined demonstration list. Formats and roles are not split yet.',
+      'Draft live form ranking for cricket. One combined demonstration list. Format and role change the rating step; they do not yet open separate tables.',
   },
   'formula-1': {
     name: 'Formula 1',

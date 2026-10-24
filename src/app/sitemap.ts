@@ -21,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/'), lastModified: now },
     { url: absoluteUrl('/methodology'), lastModified: now },
+    { url: absoluteUrl('/methodology/forecasting'), lastModified: now },
+    { url: absoluteUrl('/predictions'), lastModified: now },
     { url: absoluteUrl('/about'), lastModified: now },
   ]
   for (const hub of hubs) pages.push({ url: absoluteUrl(`/${hub.slug}`), lastModified: now })

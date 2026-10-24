@@ -1,5 +1,6 @@
-import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
+import { evaluateEvent } from '../lib/predictions/persist'
 import { authenticated, verifiedResultsOnly } from './access'
 
 const labelResult: CollectionBeforeChangeHook = async ({ data, req }) => {
@@ -45,6 +46,15 @@ const labelResult: CollectionBeforeChangeHook = async ({ data, req }) => {
     data.label = data.label || `Result (${data.status ?? 'pending'})`
   }
   return data
+}
+
+const evaluateWhenVerified: CollectionAfterChangeHook = async ({ doc, previousDoc, req }) => {
+  if (doc.status !== 'verified' || previousDoc?.status === 'verified') return doc
+  const event = doc.event
+  const eventId = typeof event === 'object' && event ? event.id : event
+  if (eventId == null) return doc
+  await evaluateEvent(req.payload, eventId)
+  return doc
 }
 
 function sourceUrl(value: unknown): true | string {
@@ -152,10 +162,49 @@ export const Results: CollectionConfig = {
         { label: 'Rejected — does not count', value: 'rejected' },
       ],
     },
+    {
+      name: 'margin',
+      type: 'number',
+      min: 0,
+      admin: {
+        description:
+          'Optional positive margin in the sport’s unit: frame difference, leg difference, or contribution gap. Leave blank when it was not published.',
+      },
+    },
+    {
+      name: 'cricketFormat',
+      type: 'select',
+      options: [
+        { label: 'Test', value: 'test' },
+        { label: 'ODI', value: 'odi' },
+        { label: 'T20', value: 't20' },
+      ],
+    },
+    {
+      name: 'cricketRole',
+      type: 'select',
+      options: [
+        { label: 'Batting', value: 'batting' },
+        { label: 'Bowling', value: 'bowling' },
+        { label: 'Keeping', value: 'keeping' },
+        { label: 'All-round', value: 'all-round' },
+      ],
+    },
+    {
+      name: 'timeControl',
+      type: 'select',
+      options: [
+        { label: 'Classical', value: 'classical' },
+        { label: 'Rapid', value: 'rapid' },
+        { label: 'Blitz', value: 'blitz' },
+        { label: 'Bullet', value: 'bullet' },
+      ],
+    },
     { name: 'isDemo', type: 'checkbox', defaultValue: false },
     { name: 'notes', type: 'textarea' },
   ],
   hooks: {
     beforeChange: [labelResult],
+    afterChange: [evaluateWhenVerified],
   },
 }

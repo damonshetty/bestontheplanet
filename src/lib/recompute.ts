@@ -3,7 +3,7 @@ import type { Payload } from 'payload'
 import { fingerprint } from './scoring/fingerprint'
 import { parseScoringConfig } from './scoring/config'
 import { scoreCategory } from './scoring/engine'
-import type { EnginePerson, EngineResult, EngineRow, PersonStatus, ResultStatus } from './scoring/types'
+import type { CricketFormat, CricketRole, ChessTimeControl, EnginePerson, EngineResult, EngineRow, PersonStatus, ResultStatus } from './scoring/types'
 
 export type PublicRow = {
   personId: number
@@ -19,6 +19,9 @@ export type PublicRow = {
   coverage: number
   excludedInputs: string[]
   elo: number | null
+  ratingDeviation: number | null
+  ratingLow: number | null
+  ratingHigh: number | null
   rankLow: number | null
   rankHigh: number | null
   lastResultDate: string | null
@@ -69,6 +72,9 @@ function toPublic(row: EngineRow, person: { id: number; name: string; slug: stri
     coverage: row.coverage,
     excludedInputs: row.excludedInputs,
     elo: row.elo == null ? null : Math.round(row.elo),
+    ratingDeviation: row.ratingDeviation,
+    ratingLow: row.ratingLow,
+    ratingHigh: row.ratingHigh,
     rankLow: row.rankLow,
     rankHigh: row.rankHigh,
     lastResultDate: row.lastResultDate,
@@ -150,6 +156,12 @@ export async function recomputeCategory(
     const event = events.get(String(asId(result.event)))
     if (!personDoc || !event) continue
     const opponentDoc = people.find((candidate) => candidate.id === asId(result.opponent))
+    const detail = result as typeof result & {
+      margin?: number | null
+      cricketFormat?: CricketFormat | null
+      cricketRole?: CricketRole | null
+      timeControl?: ChessTimeControl | null
+    }
     engineResults.push({
       id: String(result.id),
       personId: personDoc.personCode,
@@ -161,6 +173,10 @@ export async function recomputeCategory(
       score: result.score,
       outcome: result.outcome,
       officialPercentile: result.officialPercentile,
+      margin: detail.margin,
+      cricketFormat: detail.cricketFormat,
+      cricketRole: detail.cricketRole,
+      timeControl: detail.timeControl,
       status: result.status as ResultStatus,
       secondSourceUrl: result.secondSourceUrl,
     })
@@ -214,6 +230,10 @@ export async function recomputeCategory(
         score: result.score ?? null,
         outcome: result.outcome ?? null,
         officialPercentile: result.officialPercentile ?? null,
+        margin: result.margin ?? null,
+        cricketFormat: result.cricketFormat ?? null,
+        cricketRole: result.cricketRole ?? null,
+        timeControl: result.timeControl ?? null,
         status: result.status,
         hasSecondSource: Boolean(result.secondSourceUrl && result.secondSourceUrl.trim()),
       }))
