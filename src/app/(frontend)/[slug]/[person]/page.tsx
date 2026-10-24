@@ -76,7 +76,7 @@ export default async function PersonPage({ params }: Args) {
         <Portrait
           name={person.name}
           texture={sportTheme(category.slug).texture}
-          caption={person.isDemo ? 'Photograph to follow · fictional record' : 'Photograph to follow'}
+          caption={person.isDemo ? 'Fictional plate' : 'Plate'}
         />
         <div>
           <p className="kicker">{category.name} · {person.status}</p>

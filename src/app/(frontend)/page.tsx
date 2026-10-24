@@ -32,13 +32,10 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={website} />
-      <header className="poster">
+      <header className="mast">
         <p className="kicker">Live form · algorithm rank · unofficial</p>
         <h1>
-          <span className="poster-line">Who is best</span>
-          <span className="poster-line">
-            on the planet <em>right now.</em>
-          </span>
+          Who is best on the planet <em>right now</em>
         </h1>
         <p className="dek">
           One question for each sport, answered from verified results over a rolling window. The method is published.
@@ -47,36 +44,51 @@ export default async function HomePage() {
       </header>
       <DemoFlag on={ordered.some((ranking) => ranking.leaderIsDemo)} />
       <section>
-        <h2 className="section-label">Launch rankings</h2>
+        <h2 className="section-label">Number one in each sport</h2>
         {ordered.length === 0 ? (
           <p className="empty">No categories yet. Add one in the admin, then recompute.</p>
         ) : (
-          <ol className="board">
-            {ordered.map((ranking, index) => {
-              const theme = sportTheme(ranking.slug)
-              return (
-                <li key={ranking.slug}>
-                  <Link href={`/${ranking.slug}`} className={`board-card ${theme.texture}`}>
-                    <span className="board-index">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="board-sport">{ranking.name}</span>
-                    <span className="board-epithet">{theme.epithet}</span>
-                    <span className="board-leader">{ranking.leader ?? 'No ranking yet'}</span>
-                    <span className="board-score">
+          <>
+            <p className="sheet-legend">
+              <span>Sport</span>
+              <span>Number one</span>
+              <span>Score</span>
+              <span>Since last week</span>
+            </p>
+            <ol className="sheet">
+              {ordered.map((ranking, index) => {
+                const theme = sportTheme(ranking.slug)
+                return (
+                  <li key={ranking.slug}>
+                    <Link
+                      href={`/${ranking.slug}`}
+                      className={`sheet-row ${theme.texture}${index === 0 ? ' is-lead' : ''}`}
+                    >
+                      <span className="sheet-sport">
+                        <span className="sheet-sport-name">{ranking.name}</span>
+                        <span className="sheet-epithet">{theme.epithet}</span>
+                      </span>
+                      <span className="sheet-who">
+                        <span className="sheet-place">No. 1</span>
+                        <span className="sheet-name">
+                          {ranking.leader ?? 'No ranking yet'}
+                          {ranking.leaderIsDemo ? <span className="demo-pill">Fictional</span> : null}
+                        </span>
+                      </span>
                       {ranking.leaderScore == null ? (
-                        '—'
+                        <span className="sheet-score">—</span>
                       ) : (
-                        <CountUp value={ranking.leaderScore} decimals={2} />
+                        <CountUp value={ranking.leaderScore} decimals={2} className="sheet-score" />
                       )}
-                    </span>
-                    <span className={`move ${ranking.movementLabel ?? ''}`}>
-                      {ranking.movementLabel ? movementText(ranking.movementLabel, ranking.movement) : 'Not computed'}
-                    </span>
-                    {ranking.leaderIsDemo ? <span className="demo-pill">Fictional</span> : null}
-                  </Link>
-                </li>
-              )
-            })}
-          </ol>
+                      <span className={`move ${ranking.movementLabel ?? ''}`}>
+                        {ranking.movementLabel ? movementText(ranking.movementLabel, ranking.movement) : 'Not computed'}
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
+          </>
         )}
       </section>
       <section className="section">
