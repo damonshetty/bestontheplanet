@@ -102,6 +102,8 @@ export function RatingChart({
     return { x, y, point }
   })
   const d = coords.map((coord, index) => `${index === 0 ? 'M' : 'L'} ${coord.x.toFixed(1)} ${coord.y.toFixed(1)}`).join(' ')
+  const floor = height - padB
+  const area = `${d} L ${coords[coords.length - 1].x.toFixed(1)} ${floor} L ${coords[0].x.toFixed(1)} ${floor} Z`
   return (
     <figure className="chart">
       <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
@@ -113,6 +115,7 @@ export function RatingChart({
         <text x={padL - 8} y={height - padB} className="chart-label" textAnchor="end">
           {Math.round(low)}
         </text>
+        <path d={area} className="chart-fill" />
         <path d={d} className="chart-line" pathLength={1} />
         {coords.map((coord) => (
           <g key={coord.point.asOf}>

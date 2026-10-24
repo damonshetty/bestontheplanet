@@ -155,7 +155,7 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
                           className="inputs-note"
                           title="A listed input was missing. The other weights were rescaled. Nothing was stored as zero."
                         >
-                          Partial inputs
+                          Some inputs left out
                         </span>
                       ) : null}
                     </span>
