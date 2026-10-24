@@ -1,0 +1,82 @@
+import Link from 'next/link'
+
+import { isNoindex, SITE_NAME } from '@/lib/site'
+
+export function PreviewBanner() {
+  if (!isNoindex()) return null
+  return (
+    <p className="preview">
+      Private preview. Every page asks search engines not to index this site.
+    </p>
+  )
+}
+
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <div className="header-inner">
+        <Link href="/" className="wordmark">
+          <span className="wordmark-kicker">Right now</span>
+          <span className="wordmark-name">{SITE_NAME}</span>
+        </Link>
+        <nav aria-label="Primary">
+          <Link href="/">Rankings</Link>
+          <Link href="/methodology">Method</Link>
+          <Link href="/about">About</Link>
+        </nav>
+        <form action="/search" role="search" className="search">
+          <label htmlFor="q" className="sr-only">
+            Search people
+          </label>
+          <input id="q" name="q" type="search" placeholder="Search a name" autoComplete="off" />
+        </form>
+      </div>
+    </header>
+  )
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <p>
+        bestontheplanet.org is independent and not affiliated with or endorsed by any governing body, tour, league,
+        club, prize committee or person featured.
+      </p>
+      <p>Operated by Damon S as a personal project in the United Kingdom. No tracking, no advertising, no third-party fonts.</p>
+      <p className="footer-links">
+        <Link href="/methodology">Methodology</Link>
+        <Link href="/about">About and corrections</Link>
+        <Link href="/admin">Admin</Link>
+      </p>
+    </footer>
+  )
+}
+
+export function PeoplesRank({ subject }: { subject?: string }) {
+  return (
+    <aside className="peoples" aria-label="People's rank">
+      <p className="kicker">Opinion · not live</p>
+      <h2>People&apos;s rank</h2>
+      <p>
+        {subject ? `A vote on who is best at ${subject} right now` : 'A vote on who is best right now'} will sit in
+        this panel. Voting is not switched on. When it is, it stays labelled as opinion and it never changes the
+        algorithm rank.
+      </p>
+    </aside>
+  )
+}
+
+export function DraftFlag({ status }: { status: string | null }) {
+  if (status && status !== 'draft') return null
+  return <p className="flag">Draft method. Not an approved ranking.</p>
+}
+
+export function DemoFlag({ on }: { on: boolean }) {
+  if (!on) return null
+  return (
+    <p className="flag demo">
+      Demonstration data. Every name here is fictional, for example Demo Player A. Nothing on this list is a real
+      result.
+    </p>
+  )
+}
