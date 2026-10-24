@@ -2,9 +2,9 @@ import Link from 'next/link'
 
 import { ageBandLabel } from '@/lib/age'
 import type { BoardRow } from '@/lib/data'
-import { movementText } from '@/lib/format'
 import { sportTheme } from '@/lib/sports'
 
+import { MoveChip } from './move-chip'
 import { CountUp, Sparkline } from './motion'
 import { Portrait } from './portrait'
 
@@ -42,7 +42,7 @@ export function HeroCard({
             <span>Form score</span>
           </div>
           <div className="stat">
-            <b className={`move ${leader.movementLabel}`}>{movementText(leader.movementLabel, leader.movement)}</b>
+            <MoveChip label={leader.movementLabel} movement={leader.movement} />
             <span>Since the last weekly snapshot</span>
           </div>
           <Sparkline values={leader.form} />

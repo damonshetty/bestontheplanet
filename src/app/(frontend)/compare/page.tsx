@@ -1,12 +1,13 @@
 import Link from 'next/link'
 
+import { MoveChip } from '@/components/move-chip'
 import { CountUp, RatingChart, Sparkline } from '@/components/motion'
 import { Portrait } from '@/components/portrait'
 import { DemoFlag } from '@/components/shell'
 import { ageBandLabel } from '@/lib/age'
 import { getCatalogue, getPerson, type ResultView } from '@/lib/data'
 import { formSeries } from '@/lib/form'
-import { formatUkDate, movementText } from '@/lib/format'
+import { formatUkDate } from '@/lib/format'
 import { findMeetings, type MeetingSide } from '@/lib/meetings'
 import { pageMetadata } from '@/lib/seo'
 import { sportTheme } from '@/lib/sports'
@@ -137,7 +138,7 @@ export default async function ComparePage({ searchParams }: Args) {
                         <span>Score</span>
                       </div>
                       <div className="stat">
-                        <b className={`move ${side.row.movementLabel}`}>{movementText(side.row.movementLabel, side.row.movement)}</b>
+                        <MoveChip label={side.row.movementLabel} movement={side.row.movement} />
                         <span>Movement</span>
                       </div>
                     </div>

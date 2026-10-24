@@ -14,9 +14,12 @@ export type CatalogueEntry = {
   detail: string
 }
 
+export type MatchField = 'name' | 'nickname' | 'country' | 'sport'
+
 export type RankedMatch = {
   entry: CatalogueEntry
   score: number
+  matchedOn: MatchField
 }
 
 const MIN_SCORE = 520
@@ -93,24 +96,31 @@ function fieldScore(query: string, field: string): number {
   return Math.round(closeness * (760 + 80 * fieldCoverage))
 }
 
-function bestScore(query: string, entry: CatalogueEntry): number {
-  const fields: { value: string; weight: number }[] = [{ value: entry.title, weight: 1 }]
-  for (const alias of entry.aliases) fields.push({ value: alias, weight: 0.97 })
-  if (entry.sport) fields.push({ value: entry.sport, weight: 0.78 })
-  if (entry.nationality) fields.push({ value: entry.nationality, weight: 0.9 })
+function bestScore(query: string, entry: CatalogueEntry): { score: number; matchedOn: MatchField } {
+  const fields: { value: string; weight: number; matchedOn: MatchField }[] = [
+    { value: entry.title, weight: 1, matchedOn: 'name' },
+  ]
+  for (const alias of entry.aliases) fields.push({ value: alias, weight: 0.97, matchedOn: 'nickname' })
+  if (entry.sport) fields.push({ value: entry.sport, weight: 0.78, matchedOn: 'sport' })
+  if (entry.nationality) fields.push({ value: entry.nationality, weight: 0.9, matchedOn: 'country' })
   let best = 0
+  let matchedOn: MatchField = 'name'
   for (const field of fields) {
-    best = Math.max(best, Math.round(fieldScore(query, field.value) * field.weight))
+    const score = Math.round(fieldScore(query, field.value) * field.weight)
+    if (score > best) {
+      best = score
+      matchedOn = field.matchedOn
+    }
   }
-  return best
+  return { score: best, matchedOn }
 }
 
 export function rankSearch(query: string, entries: CatalogueEntry[], limit = 8): RankedMatch[] {
   if (normaliseSearch(query).length < 2) return []
   const scored: RankedMatch[] = []
   for (const entry of entries) {
-    const score = bestScore(query, entry)
-    if (score >= MIN_SCORE) scored.push({ entry, score })
+    const scoredField = bestScore(query, entry)
+    if (scoredField.score >= MIN_SCORE) scored.push({ entry, score: scoredField.score, matchedOn: scoredField.matchedOn })
   }
   scored.sort(
     (a, b) =>

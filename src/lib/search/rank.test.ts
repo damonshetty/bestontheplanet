@@ -90,6 +90,7 @@ describe('rankSearch', () => {
     expect(rankSearch('demo', [playerA])[0]?.entry.title).toBe('Demo Player A')
     expect(rankSearch('Démo Player', [playerA])[0]?.entry.title).toBe('Demo Player A')
     expect(rankSearch('double top', [arrow, playerA])[0]?.entry.title).toBe('Demo Arrow A')
+    expect(rankSearch('Doubel Top', [arrow, playerA])[0]?.matchedOn).toBe('nickname')
   })
 
   it('ranks a tighter name above a longer title that only shares some tokens', () => {
@@ -107,6 +108,7 @@ describe('rankSearch', () => {
   it('searches nationality and sport on the player', () => {
     const byCountry = rankSearch('wales', [wales, playerA, snooker])
     expect(byCountry.map((hit) => hit.entry.title)).toContain('Demo Player C')
+    expect(byCountry.find((hit) => hit.entry.title === 'Demo Player C')?.matchedOn).toBe('country')
     expect(byCountry.map((hit) => hit.entry.title)).not.toContain('Demo Player A')
     const bySport = rankSearch('chess', [chessA, playerA])
     expect(bySport[0]?.entry.title).toBe('Demo Chess Player A')

@@ -6,9 +6,9 @@ import { useLayoutEffect, useMemo, useState } from 'react'
 import { AGE_BANDS, type AgeBandId } from '@/lib/age'
 import type { BoardRow } from '@/lib/data'
 import { applyRankingFilters, FORM_FILTERS, type FormFilterId, type RankingFilters } from '@/lib/filters'
-import { movementText } from '@/lib/format'
 import { previousRankFromMovement } from '@/lib/scoring/movement'
 
+import { MoveChip } from './move-chip'
 import { Sparkline } from './motion'
 
 function shiftsFor(rows: BoardRow[]): Map<string, number> {
@@ -101,6 +101,18 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
               ))}
             </select>
           </label>
+          {country || band || form ? (
+            <button
+              type="button"
+              onClick={() => {
+                setCountry('')
+                setBand('')
+                setForm('')
+              }}
+            >
+              Clear filters
+            </button>
+          ) : null}
         </fieldset>
       </form>
       <p className="meta" aria-live="polite">
@@ -119,8 +131,7 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
           </div>
           <ol className="ranking">
             {shown.map((row) => {
-              const move = movementText(row.movementLabel, row.movement)
-              const range =
+            const range =
                 row.rankLow != null && row.rankHigh != null && row.rankLow !== row.rankHigh
                   ? `Rank range ${row.rankLow}–${row.rankHigh}`
                   : null
@@ -152,10 +163,7 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
                       <Sparkline values={row.form} />
                     </span>
                     <span className="score">{row.score == null ? '–' : row.score.toFixed(2)}</span>
-                    <span className={`move ${row.movementLabel}`}>
-                      <span aria-hidden="true">{row.movementLabel === 'up' ? '▲ ' : row.movementLabel === 'down' ? '▼ ' : ''}</span>
-                      {move}
-                    </span>
+                    <MoveChip label={row.movementLabel} movement={row.movement} />
                   </Link>
                 </li>
               )

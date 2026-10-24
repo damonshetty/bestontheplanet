@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { matchReason } from '@/components/move-chip'
 import { getCatalogue } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
 import { rankSearch } from '@/lib/search/rank'
@@ -46,7 +47,14 @@ export default async function SearchPage({ searchParams }: Args) {
           <li key={hit.entry.id}>
             <Link href={hit.entry.href}>
               <strong>{hit.entry.title}</strong>
-              <div>{subtitle(hit.entry.kind, hit.entry.sport, hit.entry.nationality, hit.entry.isDemo, hit.entry.detail)}</div>
+              <div>
+                {[
+                  subtitle(hit.entry.kind, hit.entry.sport, hit.entry.nationality, hit.entry.isDemo, hit.entry.detail),
+                  matchReason(hit.matchedOn),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </div>
             </Link>
           </li>
         ))}

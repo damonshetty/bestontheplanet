@@ -2,13 +2,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/json-ld'
+import { MoveChip } from '@/components/move-chip'
 import { CountUp, RatingChart, Sparkline } from '@/components/motion'
 import { Portrait } from '@/components/portrait'
 import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
 import { ageBandLabel } from '@/lib/age'
 import { getPerson } from '@/lib/data'
 import { formSeries } from '@/lib/form'
-import { formatUkDate, formatUkDateTime, movementText } from '@/lib/format'
+import { formatUkDate, formatUkDateTime } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { sportTheme } from '@/lib/sports'
@@ -106,7 +107,7 @@ export default async function PersonPage({ params }: Args) {
                 <span>Score</span>
               </div>
               <div className="stat">
-                <b>{movementText(row.movementLabel, row.movement)}</b>
+                <MoveChip label={row.movementLabel} movement={row.movement} />
                 <span>Since previous snapshot</span>
               </div>
               <div className="stat">

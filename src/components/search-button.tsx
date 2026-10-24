@@ -11,13 +11,14 @@ export function SearchButton() {
       ref={buttonRef}
       href="/search"
       className="search-launch"
+      aria-label="Find a player, sport or event"
       data-search-open=""
       onClick={(event) => {
         event.preventDefault()
         openSearch()
       }}
     >
-      <span>Search</span>
+      <span>Find</span>
       <kbd>Ctrl K</kbd>
     </Link>
   )
