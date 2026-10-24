@@ -111,7 +111,7 @@ export default async function ComparePage({ searchParams }: Args) {
                   <Portrait
                     name={side.person.name}
                     texture={theme.texture}
-                    caption={side.person.isDemo ? 'Photograph to follow · fictional record' : 'Photograph to follow'}
+                    caption={side.person.isDemo ? 'Fictional plate' : 'Plate'}
                   />
                   <p className="kicker">{side.category.name}</p>
                   <h2>

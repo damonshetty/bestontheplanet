@@ -24,15 +24,11 @@ export function HeroCard({
       <Portrait
         name={leader.name}
         texture={theme.texture}
-        caption={leader.isDemo ? 'Photograph to follow · fictional record' : 'Photograph to follow'}
+        caption={leader.isDemo ? 'Fictional plate' : 'Plate'}
       />
       <div className="hero-copy">
         <p className="kicker">
-          {theme.epithet} · {categoryName}
-        </p>
-        <p className="hero-rank">
-          <span className="sr-only">Rank </span>
-          {String(leader.rank ?? 0).padStart(2, '0')}
+          No. {leader.rank ?? '—'} · {theme.epithet} · {categoryName}
         </p>
         <h2 className="hero-name">
           <Link href={`/${categorySlug}/${leader.slug}`}>{leader.name}</Link>

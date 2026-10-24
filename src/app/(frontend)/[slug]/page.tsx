@@ -122,9 +122,14 @@ export default async function CategoryPage({ params }: Args) {
         ))}
       </nav>
       <p className="kicker">Algorithm rank · unofficial</p>
-      <h1 className="page-title">
+      <h1 className="page-title sport-question">
         {category.slug === 'formula-1' ? 'Best Formula 1 driver right now' : `Best ${category.name.toLowerCase()} player right now`}
       </h1>
+      <DraftFlag status={category.status} />
+      <DemoFlag on={demo} />
+      {snapshot && snapshot.ranked[0] ? (
+        <HeroCard leader={snapshot.ranked[0]} categorySlug={category.slug} categoryName={category.name} />
+      ) : null}
       <p className="dek">{category.summary}</p>
       <p className="meta">
         {snapshot?.computedAt
@@ -140,16 +145,11 @@ export default async function CategoryPage({ params }: Args) {
           </>
         ) : null}
       </p>
-      <DraftFlag status={category.status} />
-      <DemoFlag on={demo} />
       {snapshot?.prior ? (
         <p className="meta">
           Places moved against the {snapshot.prior.kind === 'weekly' ? 'weekly snapshot' : 'previous snapshot'} of{' '}
           {formatUkDate(snapshot.prior.asOf)}.
         </p>
-      ) : null}
-      {snapshot && snapshot.ranked[0] ? (
-        <HeroCard leader={snapshot.ranked[0]} categorySlug={category.slug} categoryName={category.name} />
       ) : null}
       <div className={`layout sport-page ${sportTheme(category.slug).texture}`}>
         <div>

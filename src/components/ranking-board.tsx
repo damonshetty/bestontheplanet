@@ -109,44 +109,59 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
       {shown.length === 0 ? (
         <p className="empty">Nobody in this ranking matches those filters.</p>
       ) : (
-        <ol className="ranking">
-          {shown.map((row) => {
-            const move = movementText(row.movementLabel, row.movement)
-            const range =
-              row.rankLow != null && row.rankHigh != null && row.rankLow !== row.rankHigh
-                ? `Rank range ${row.rankLow}–${row.rankHigh}`
-                : null
-            const shift = shifts.get(row.personCode) ?? 0
-            return (
-              <li key={row.personCode}>
-                <Link
-                  href={`/${category}/${row.slug}`}
-                  className="rank-row"
-                  data-shift={shift === 0 ? undefined : String(shift)}
-                >
-                  <span className="rank">{row.rank}</span>
-                  <span className="who">
-                    <span className="name">
-                      {row.name}
-                      {row.isDemo ? <span className="demo-pill">Fictional</span> : null}
+        <>
+          <div className="rank-head" aria-hidden="true">
+            <span>Place</span>
+            <span>Player</span>
+            <span>Form</span>
+            <span>Score</span>
+            <span>Week</span>
+          </div>
+          <ol className="ranking">
+            {shown.map((row) => {
+              const move = movementText(row.movementLabel, row.movement)
+              const range =
+                row.rankLow != null && row.rankHigh != null && row.rankLow !== row.rankHigh
+                  ? `Rank range ${row.rankLow}–${row.rankHigh}`
+                  : null
+              const shift = shifts.get(row.personCode) ?? 0
+              return (
+                <li key={row.personCode}>
+                  <Link
+                    href={`/${category}/${row.slug}`}
+                    className="rank-row"
+                    data-shift={shift === 0 ? undefined : String(shift)}
+                  >
+                    <span className="rank">{row.rank}</span>
+                    <span className="who">
+                      <span className="name">
+                        {row.name}
+                        {row.isDemo ? <span className="demo-pill">Fictional</span> : null}
+                      </span>
+                      <span className="range">{[row.nationality, range].filter(Boolean).join(' · ')}</span>
+                      {row.coverage < 0.999 ? (
+                        <span
+                          className="inputs-note"
+                          title="A listed input was missing. The other weights were rescaled. Nothing was stored as zero."
+                        >
+                          Partial inputs
+                        </span>
+                      ) : null}
                     </span>
-                    <span className="range">
-                      {[row.nationality, range, row.coverage < 0.999 ? 'Partial inputs' : null]
-                        .filter(Boolean)
-                        .join(' · ')}
+                    <span className="spark-slot">
+                      <Sparkline values={row.form} />
                     </span>
-                  </span>
-                  <Sparkline values={row.form} />
-                  <span className="score">{row.score == null ? '–' : row.score.toFixed(2)}</span>
-                  <span className={`move ${row.movementLabel}`}>
-                    <span aria-hidden="true">{row.movementLabel === 'up' ? '▲ ' : row.movementLabel === 'down' ? '▼ ' : ''}</span>
-                    {move}
-                  </span>
-                </Link>
-              </li>
-            )
-          })}
-        </ol>
+                    <span className="score">{row.score == null ? '–' : row.score.toFixed(2)}</span>
+                    <span className={`move ${row.movementLabel}`}>
+                      <span aria-hidden="true">{row.movementLabel === 'up' ? '▲ ' : row.movementLabel === 'down' ? '▼ ' : ''}</span>
+                      {move}
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ol>
+        </>
       )}
     </div>
   )

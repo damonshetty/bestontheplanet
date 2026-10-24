@@ -18,13 +18,8 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link href="/" className="wordmark">
-          <span className="wordmark-plate" aria-hidden="true">
-            01
-          </span>
-          <span>
-            <span className="wordmark-kicker">Right now</span>
-            <span className="wordmark-name">{SITE_NAME}</span>
-          </span>
+          <span className="wordmark-live" aria-hidden="true" />
+          <span className="wordmark-name">{SITE_NAME}</span>
         </Link>
         <nav aria-label="Primary">
           <Link href="/">Rankings</Link>
