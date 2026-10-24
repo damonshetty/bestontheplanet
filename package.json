@@ -23,6 +23,7 @@
     "import:wikidata": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-wikidata.ts"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
     "@fontsource/fraunces": "^5.2.9",
     "@fontsource/source-sans-3": "^5.2.8",
     "@payloadcms/db-postgres": "3.92.0",
