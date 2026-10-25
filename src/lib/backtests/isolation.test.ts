@@ -28,7 +28,14 @@ describe('public site isolation', () => {
     ]
     const hits = files.filter((file) => {
       const source = readFileSync(file, 'utf8')
-      return source.includes('data/backtests') || source.includes('backtest-only') || source.includes('lib/backtests')
+      return (
+        source.includes('data/backtests') ||
+        source.includes('backtest-only') ||
+        source.includes('lib/backtests') ||
+        source.includes('data/live') ||
+        source.includes('lib/live') ||
+        source.includes('live-track')
+      )
     })
     expect(hits).toEqual([])
   })

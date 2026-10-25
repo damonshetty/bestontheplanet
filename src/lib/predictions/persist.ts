@@ -6,7 +6,7 @@ import { resolveEventActual } from './backtest'
 import { dayBefore, forecastFixture } from './forecast'
 import { scoreOutcomes } from './metrics'
 import { shouldCreatePrediction } from './locking'
-import { DEFAULT_TUNE_GRID, promotionAllowed, retuneParameters, withCandidate, type TuneCandidate } from './tune'
+import { DEFAULT_TUNE_GRID, nextVersionLabel, promotionAllowed, retuneParameters, withCandidate, type TuneCandidate } from './tune'
 
 type Id = number
 
@@ -391,13 +391,6 @@ export async function evaluateResolvedFixtures(payload: Payload): Promise<number
   return written
 }
 
-function nextLabel(current: string): string {
-  const match = /^(\d+)\.(\d+)\.(\d+)/.exec(current)
-  if (!match) return `${current}-next`
-  const draft = current.includes('draft') ? '-draft' : ''
-  return `${match[1]}.${match[2]}.${Number(match[3]) + 1}${draft}`
-}
-
 export async function retuneChampions(payload: Payload): Promise<{ category: string; improved: boolean; summary: string }[]> {
   const champions = await payload.find({
     collection: 'prediction-models',
@@ -449,7 +442,7 @@ export async function retuneChampions(payload: Payload): Promise<{ category: str
       })
       continue
     }
-    const label = nextLabel(String(champion.versionLabel))
+    const label = nextVersionLabel(String(champion.versionLabel))
     const slug = `${bundle.slug}-forecast-${label.replaceAll('.', '-')}`
     const found = await payload.find({
       collection: 'prediction-models',

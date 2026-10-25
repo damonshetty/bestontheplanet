@@ -43,6 +43,14 @@ export function withCandidate(config: ScoringConfig, candidate: TuneCandidate): 
   }
 }
 
+/** `0.2.0-draft` becomes `0.2.1-draft`. A label without three numeric parts gets a `-next` suffix. */
+export function nextVersionLabel(current: string): string {
+  const match = /^(\d+)\.(\d+)\.(\d+)/.exec(current)
+  if (!match) return `${current}-next`
+  const draft = current.includes('draft') ? '-draft' : ''
+  return `${match[1]}.${match[2]}.${Number(match[3]) + 1}${draft}`
+}
+
 export function currentCandidate(config: ScoringConfig): TuneCandidate {
   return {
     kFactor: config.elo.kFactor,
