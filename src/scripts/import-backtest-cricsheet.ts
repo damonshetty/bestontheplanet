@@ -35,7 +35,7 @@ async function main() {
   const reasons = new Map<string, number>()
   for (const pack of PACKS) {
     assertCollectionAllowed(pack.url)
-    const zip = await download(pack.url, path.join(CACHE, pack.name))
+    const zip = await download(pack.url, path.join(CACHE, pack.name), process.argv.includes('--refresh'))
     const dir = path.join(CACHE, pack.format)
     await rm(dir, { recursive: true, force: true })
     await execFileAsync('unzip', ['-q', '-o', zip, '-d', dir])
@@ -110,17 +110,19 @@ async function main() {
   )
 }
 
-async function download(url: string, file: string): Promise<string> {
+async function download(url: string, file: string, refresh: boolean): Promise<string> {
   const { mkdir, stat } = await import('node:fs/promises')
   await mkdir(path.dirname(file), { recursive: true })
-  try {
-    const existing = await stat(file)
-    if (existing.size > 0) {
-      console.error(`cache ${file}`)
-      return file
+  if (!refresh) {
+    try {
+      const existing = await stat(file)
+      if (existing.size > 0) {
+        console.error(`cache ${file}`)
+        return file
+      }
+    } catch {
+      // Download below.
     }
-  } catch {
-    // Download below.
   }
   console.error(`download ${url}`)
   const response = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/zip' } })

@@ -114,6 +114,16 @@ async function main() {
     floor = Math.min(cut?.whiteElo ?? minElo, cut?.blackElo ?? minElo)
     kept = ranked.filter((record) => Math.min(record.whiteElo ?? 0, record.blackElo ?? 0) >= floor).slice(0, maxGames)
   }
+  const merged = new Map(kept.map((record) => [record.id, record]))
+  try {
+    const prior = JSON.parse(await readFile(out, 'utf8')) as { records?: BacktestRecord[] }
+    for (const record of prior.records ?? []) {
+      if (record && typeof record.id === 'string' && !merged.has(record.id)) merged.set(record.id, record)
+    }
+  } catch {
+    // First import. There is no earlier file to keep.
+  }
+  kept = [...merged.values()]
   kept.sort((a, b) => a.eventDate.localeCompare(b.eventDate) || a.id.localeCompare(b.id))
   const dataset: BacktestDataset = {
     schema: 'backtest-dataset/1',

@@ -80,7 +80,7 @@ export function splitPgnGames(pgn: string): string[] {
 export function isClassicalClock(timeControl: string): boolean {
   const text = timeControl.toLowerCase()
   if (/blitz|rapid|armageddon|bullet/.test(text)) return false
-  const minutes = /(\d+)\s*minutes?/.exec(text)
+  const minutes = /(\d+)\s*(?:minutes?|mins?)\b/.exec(text)
   if (minutes) return Number(minutes[1]) >= 60
   if (text.includes('classical')) return true
   const baseToken = (timeControl.split('+')[0] ?? '').trim()

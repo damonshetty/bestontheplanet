@@ -219,6 +219,8 @@ describe('lichess broadcast parser', () => {
   it('rejects rapid clocks and games under the Elo floor', () => {
     expect(isClassicalClock('900+10')).toBe(false)
     expect(isClassicalClock('90+30')).toBe(true)
+    expect(isClassicalClock('90 min + 30 sec/move')).toBe(true)
+    expect(isClassicalClock('15 min + 10 sec')).toBe(false)
     expect(isClassicalClock('15+10')).toBe(false)
     expect(isClassicalClock('5400+30')).toBe(true)
     expect(isClassicalClock('40/7200:1800+30')).toBe(true)
