@@ -72,6 +72,18 @@ To make a result count:
 
 The public person page lists verified results only, each with its source and the date it was checked.
 
+## Forecasts
+
+Draft 0.2.0 adds a Glicko-2 rating deviation, margin of victory, and sport adapters. The write-up is at `/methodology/forecasting` and on each methodology version. Predictions are a separate page at `/predictions`. `noindex` stays on.
+
+```bash
+npm run predict
+npm run backtest
+npm run retune
+```
+
+`npm run seed` creates fictional fixtures, locks a replay forecast for each past demonstration event, locks a forecast for five upcoming fictional fixtures, evaluates the replays, and runs one retune pass. A new model version is stored only when held-out log loss falls by at least 0.01 on at least two held-out events. Locked probabilities are not edited. `npm run clear-demo` removes the fictional fixtures, predictions, evaluations and demo models with the other demonstration rows.
+
 ## Recompute
 
 ```bash
@@ -146,5 +158,5 @@ Do not commit `.env`, dumps, or media uploads.
 - Sign-in beyond the Payload admin
 - Hosting, Cloudflare, email, backups as a running job, and lifting `noindex`
 - Legal pages with a postal address and ICO number (the about page says they are still to be supplied)
-- Real results. The launch pages are a demonstration.
+- Real results. The launch pages, including predictions, are a demonstration.
 - The all-time GOAT tab

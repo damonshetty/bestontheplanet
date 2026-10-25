@@ -23,6 +23,56 @@ export type ScoringInput = {
   minTier?: number
 }
 
+/** Glicko-2 deviation and volatility. The point rating stays Elo-style so K remains a parameter. */
+export type UncertaintyConfig = {
+  initialDeviation: number
+  minDeviation: number
+  maxDeviation: number
+  /** Glicko-2 σ. Typical draft start is 0.06. */
+  volatility: number
+  /** Glicko-2 system constant τ. Constrains how fast σ moves. */
+  tau: number
+  /** Calendar days in one Glicko rating period. Inactivity adds one period per this many days. */
+  ratingPeriodDays: number
+}
+
+/** Margin multiplies the Elo step. Missing margins stay at multiplier 1. */
+export type MarginConfig = {
+  enabled: boolean
+  /** How fast the multiplier grows with ln(1 + margin). */
+  alpha: number
+  /** Hard cap on the multiplier. */
+  cap: number
+}
+
+export const CRICKET_FORMATS = ['test', 'odi', 't20'] as const
+export type CricketFormat = (typeof CRICKET_FORMATS)[number]
+
+export const CRICKET_ROLES = ['batting', 'bowling', 'keeping', 'all-round'] as const
+export type CricketRole = (typeof CRICKET_ROLES)[number]
+
+export const CHESS_TIME_CONTROLS = ['classical', 'rapid', 'blitz', 'bullet'] as const
+export type ChessTimeControl = (typeof CHESS_TIME_CONTROLS)[number]
+
+export const ADAPTER_KINDS = ['generic', 'snooker', 'darts', 'cricket', 'formula-1', 'chess'] as const
+export type AdapterKind = (typeof ADAPTER_KINDS)[number]
+
+export type SportAdapter = {
+  kind: AdapterKind
+  /** Formula 1 field model. Ignored for other kinds. */
+  model?: 'pairwise' | 'plackett-luce'
+  formatWeights?: Partial<Record<CricketFormat, number>>
+  roleWeights?: Partial<Record<CricketRole, number>>
+  timeControlWeights?: Partial<Record<ChessTimeControl, number>>
+  /** Davidson draw parameter ν. Zero means no draw. */
+  drawNu?: Partial<Record<ChessTimeControl, number>>
+}
+
+export type ForecastConfig = {
+  /** Multiplies the recent-results weight inside the pre-match blend. 1 leaves the published weight. */
+  recentWeightFactor: number
+}
+
 export type ScoringConfig = {
   version: string
   status: ConfigStatus
@@ -39,6 +89,11 @@ export type ScoringConfig = {
     kFactor: number
     scale: number
   }
+  /** Present from method 0.2.0. Absent configs keep the original Elo-only update. */
+  uncertainty?: UncertaintyConfig
+  marginOfVictory?: MarginConfig
+  adapter?: SportAdapter
+  forecast?: ForecastConfig
   inputs: ScoringInput[]
   eventTiers: { tier: number; label: string }[]
   notes: string[]
@@ -67,6 +122,14 @@ export type EngineResult = {
   outcome?: MatchOutcome | null
   /** 0–100, higher is better. Missing is not zero. */
   officialPercentile?: number | null
+  /**
+   * Winner's margin in the sport's unit (frames, legs, or contribution points).
+   * Stored as a positive magnitude on both rows. Missing is not a close result.
+   */
+  margin?: number | null
+  cricketFormat?: CricketFormat | null
+  cricketRole?: CricketRole | null
+  timeControl?: ChessTimeControl | null
   status: ResultStatus
   secondSourceUrl?: string | null
 }
@@ -93,6 +156,12 @@ export type EngineRow = {
   excludedInputs: string[]
   components: ComponentScore[]
   elo: number | null
+  /** Glicko-2 rating deviation after inactivity up to `asOf`. Null when the method has no uncertainty block. */
+  ratingDeviation: number | null
+  /** 95% band, rating − 1.96 RD. */
+  ratingLow: number | null
+  /** 95% band, rating + 1.96 RD. */
+  ratingHigh: number | null
   rankLow: number | null
   rankHigh: number | null
   lastResultDate: string | null

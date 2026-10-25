@@ -1,5 +1,7 @@
+import { usesExtensions } from './config'
 import { daysBetween, monthsToDays, recencyWeight } from './dates'
 import { calculateMovement } from './movement'
+import { replayRatings, type ReplaySample } from './replay'
 import type { EnginePerson, EngineResult, EngineRow, ScoreInput, ScoreOutput, ScoringConfig, ScoringInput } from './types'
 
 /**
@@ -15,15 +17,7 @@ import type { EnginePerson, EngineResult, EngineRow, ScoreInput, ScoreOutput, Sc
  * Equal scores to two decimal places share a rank. There is no hidden tie-break.
  */
 
-type Sample = {
-  personId: string
-  date: string
-  tier: number
-  outcome: number
-  opposition: number | null
-  score: number | null
-  official: number | null
-}
+type Sample = ReplaySample
 
 type PersonFacts = {
   samples: Sample[]
@@ -342,8 +336,9 @@ function classify(config: ScoringConfig, person: EnginePerson, facts: PersonFact
 function scoreOnce(input: ScoreInput): EngineRow[] {
   const { config, asOf } = input
   const halfLifeDays = monthsToDays(config.decayHalfLifeMonths)
-  const sampleMap = buildSamples(config, input.results, asOf)
-  const elo = finishElo(config, input.results, asOf)
+  const extended = usesExtensions(config) ? replayRatings(config, input.results, asOf) : null
+  const sampleMap = extended ? extended.byPerson : buildSamples(config, input.results, asOf)
+  const elo = extended ? extended.elo : finishElo(config, input.results, asOf)
 
   const workings: Working[] = []
   for (const person of input.people) {
@@ -430,6 +425,9 @@ function scoreOnce(input: ScoreInput): EngineRow[] {
       excludedInputs: components.filter((component) => component.raw == null).map((component) => component.label),
       components,
       elo: working.facts.elo,
+      ratingDeviation: extended?.bands.get(working.person.id)?.rd ?? null,
+      ratingLow: extended?.bands.get(working.person.id)?.low ?? null,
+      ratingHigh: extended?.bands.get(working.person.id)?.high ?? null,
       rankLow: null,
       rankHigh: null,
       lastResultDate: working.facts.lastResultDate,
