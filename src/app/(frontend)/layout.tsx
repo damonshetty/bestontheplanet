@@ -1,3 +1,5 @@
+import '@fontsource/barlow-condensed/500.css'
+import '@fontsource/barlow-condensed/600.css'
 import '@fontsource/fraunces/500.css'
 import '@fontsource/fraunces/600-italic.css'
 import '@fontsource/fraunces/600.css'
@@ -7,7 +9,10 @@ import type { Metadata } from 'next'
 import React from 'react'
 
 import { JsonLd } from '@/components/json-ld'
+import { SearchProvider } from '@/components/search-provider'
 import { PreviewBanner, SiteFooter, SiteHeader } from '@/components/shell'
+import { ViewTransitionNavigation } from '@/components/view-transition'
+import { getCatalogue } from '@/lib/data'
 import { absoluteUrl, isNoindex, SITE_NAME, siteUrl } from '@/lib/site'
 
 import './styles.css'
@@ -21,7 +26,8 @@ export const metadata: Metadata = {
   robots: isNoindex() ? { index: false, follow: false } : { index: true, follow: true },
 }
 
-export default function FrontendLayout({ children }: { children: React.ReactNode }) {
+export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
+  const catalogue = await getCatalogue()
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -37,12 +43,14 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
         <a className="skip" href="#content">
           Skip to content
         </a>
-        <PreviewBanner />
-        <SiteHeader />
-        <main id="content" className="shell">
-          {children}
-        </main>
-        <SiteFooter />
+        <SearchProvider catalogue={catalogue}>
+          <PreviewBanner />
+          <SiteHeader />
+          <main id="content" className="shell">
+            <ViewTransitionNavigation>{children}</ViewTransitionNavigation>
+          </main>
+          <SiteFooter />
+        </SearchProvider>
         <JsonLd data={organization} />
       </body>
     </html>

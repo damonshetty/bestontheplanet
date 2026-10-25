@@ -284,7 +284,7 @@ export interface Person {
   name: string;
   slug: string;
   /**
-   * Nicknames, accented spellings, former names and common misspellings.
+   * Nicknames, former names and other spellings. Public search matches these, including typos and missing accents.
    */
   aliases?:
     | {
@@ -293,6 +293,10 @@ export interface Person {
       }[]
     | null;
   nationality?: string | null;
+  /**
+   * Optional. Powers the public age-band filter. The site shows an age band, not the full date of birth.
+   */
+  bornOn?: string | null;
   status: 'active' | 'inactive' | 'retired';
   wikidataQid?: string | null;
   categories?: (number | Category)[] | null;
@@ -795,6 +799,7 @@ export interface PeopleSelect<T extends boolean = true> {
         id?: T;
       };
   nationality?: T;
+  bornOn?: T;
   status?: T;
   wikidataQid?: T;
   categories?: T;
