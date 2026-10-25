@@ -228,6 +228,7 @@ h2 { font-size: 1.7rem; margin: 0 0 0.4rem; }
 .flag.demo { border-left-color: var(--ink); }
 
 .layout { display: grid; gap: 1.5rem; }
+.layout > * { min-width: 0; }
 @media (min-width: 960px) {
   .layout { grid-template-columns: minmax(0, 1fr) 18rem; align-items: start; }
   .layout .peoples { position: sticky; top: 5.5rem; }
@@ -748,7 +749,7 @@ button.retry { background: var(--brass); color: var(--brass-ink); }
 code { font-family: ui-monospace, monospace; font-size: 0.92em; }
 
 .chart { margin: 0.4rem 0 0; }
-.chart svg { width: 100%; height: auto; display: block; }
+.chart svg { width: 100%; max-width: 100%; min-width: 0; height: auto; display: block; }
 .chart-fill { fill: rgba(240, 193, 77, 0.2); stroke: none; }
 .chart-axis { stroke: var(--line); stroke-width: 1; }
 .chart-label { fill: var(--muted); font-size: 12px; font-family: var(--sans); }
@@ -892,6 +893,7 @@ code { font-family: ui-monospace, monospace; font-size: 0.92em; }
 .compare-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.45rem 0 0; padding: 0; list-style: none; font-weight: 700; }
 .compare-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .scroll-x { overflow-x: auto; max-width: 100%; }
+.scroll-x > .weights { width: max-content; min-width: 100%; }
 .stat-table { border-collapse: collapse; width: 100%; min-width: 36rem; }
 .stat-table th, .stat-table td {
   text-align: left;
@@ -916,6 +918,43 @@ code { font-family: ui-monospace, monospace; font-size: 0.92em; }
   color: var(--brass);
   margin-right: 0.35rem;
 }
+.chart-card-head, .chart-actions, .race-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; }
+.chart-card-head { justify-content: space-between; }
+.chart-card-head h2 { margin: 0; }
+.chart-actions button, .race-controls button { min-height: 2.75rem; }
+.race-controls label { display: grid; gap: 0.2rem; font-size: 0.85rem; color: var(--muted); min-width: min(100%, 16rem); }
+.race-controls input[type='range'] { width: 100%; min-height: 2.75rem; }
+.race { position: relative; margin-top: 0.4rem; }
+.race-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2.4rem;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(5rem, 9rem) minmax(0, 1fr) 3.2rem;
+  gap: 0.45rem;
+  align-items: center;
+  transition: transform 480ms ease;
+}
+.race-rank, .race-score { font-family: var(--cond); font-size: 1.25rem; }
+.race-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.race-track { height: 0.7rem; background: rgba(246, 241, 232, 0.08); }
+.race-bar { display: block; height: 100%; }
+.heat-tally { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.heat-tally span, .heat-cell { font-weight: 700; }
+.heat-win { background: #b6f3cf; color: #14281c; }
+.heat-loss { background: #ffb8aa; color: #3a1210; }
+.heat-draw { background: #f0c14d; color: #23180a; }
+.heat-other { border: 1px solid var(--line); color: var(--ink); }
+.heat-tally span { padding: 0.15rem 0.45rem; }
+.chart-card { max-width: 100%; }
+.heat-scroll { overflow-x: auto; width: 100%; max-width: 100%; }
+.heat-layout { display: flex; gap: 0.35rem; width: max-content; }
+.heat-days, .heat-grid { display: grid; grid-template-rows: repeat(7, 1.45rem); gap: 3px; }
+.heat-days { color: var(--muted); font-size: 0.72rem; align-items: center; }
+.heat-grid { grid-auto-flow: column; grid-auto-columns: 1.45rem; }
+.heat-cell { position: relative; display: grid; place-items: center; font-size: 0.72rem; }
+.heat-empty { background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
