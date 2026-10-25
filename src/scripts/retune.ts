@@ -1,15 +1,19 @@
-import { evaluateResolvedFixtures, materialiseForecasts, retuneChampions } from '../lib/predictions/persist'
+import { flag } from './import-shared'
 
-import { scriptPayload } from './payload'
-
+/**
+ * `npm run retune` fits the public demonstration and may register a champion model.
+ * `npm run retune -- --dataset data/backtests/chess.json` fits the offline file only.
+ * It does not write a model, a methodology version, or a public result.
+ */
 async function main() {
-  const payload = await scriptPayload()
-  const reports = await retuneChampions(payload)
-  for (const report of reports) console.log(report.summary)
-  const written = await materialiseForecasts(payload)
-  const evaluated = await evaluateResolvedFixtures(payload)
-  console.log(`After retune: ${written.created} new predictions, ${evaluated} new evaluations. Locked rows were left as stored.`)
-  process.exit(0)
+  const dataset = flag('--dataset')
+  if (dataset) {
+    const { runDatasetCli } = await import('../lib/backtests/cli')
+    await runDatasetCli(dataset, { retune: true, chart: false, backtest: false })
+    return
+  }
+  const { retuneDatabase } = await import('./retune-db')
+  await retuneDatabase()
 }
 
 main().catch((error) => {

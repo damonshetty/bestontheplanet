@@ -6,7 +6,7 @@ import { resolveEventActual } from './backtest'
 import { dayBefore, forecastFixture } from './forecast'
 import { scoreOutcomes } from './metrics'
 import { shouldCreatePrediction } from './locking'
-import { promotionAllowed, retuneParameters, withCandidate, type TuneCandidate } from './tune'
+import { DEFAULT_TUNE_GRID, promotionAllowed, retuneParameters, withCandidate, type TuneCandidate } from './tune'
 
 type Id = number
 
@@ -398,12 +398,6 @@ function nextLabel(current: string): string {
   return `${match[1]}.${match[2]}.${Number(match[3]) + 1}${draft}`
 }
 
-const TUNE_GRID = {
-  kFactor: [16, 24, 32],
-  decayHalfLifeMonths: [4, 6, 9],
-  recentWeightFactor: [0.8, 1, 1.25],
-}
-
 export async function retuneChampions(payload: Payload): Promise<{ category: string; improved: boolean; summary: string }[]> {
   const champions = await payload.find({
     collection: 'prediction-models',
@@ -424,7 +418,7 @@ export async function retuneChampions(payload: Payload): Promise<{ category: str
       config,
       people: bundle.enginePeople,
       results: bundle.results,
-      grid: TUNE_GRID,
+      grid: DEFAULT_TUNE_GRID,
     })
     const heldOut = metricsJson(tuned.current.heldOut, {
       dates: tuned.heldOutDates,

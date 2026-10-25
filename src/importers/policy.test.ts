@@ -8,6 +8,10 @@ describe('collection policy', () => {
     expect(() => assertCollectionAllowed('https://www.atptour.com/en/rankings')).toThrow(/do-not-scrape/)
     expect(() => assertCollectionAllowed('https://www.pdc.tv/order-of-merit')).toThrow(/do-not-scrape/)
     expect(() => assertCollectionAllowed('https://cuetracker.net/players')).toThrow(/do-not-scrape/)
+    expect(() => assertCollectionAllowed('https://www.worldsnooker.com/rankings')).toThrow(/do-not-scrape/)
+    expect(() => assertCollectionAllowed('https://www.wst.tv/rankings')).toThrow(/do-not-scrape/)
+    expect(() => assertCollectionAllowed('https://api.openf1.org/v1/sessions')).toThrow(/do-not-scrape/)
+    expect(() => assertCollectionAllowed('https://api.jolpi.ca/ergast/f1/2024/results.json')).toThrow(/do-not-scrape/)
   })
 
   it('allows the licensed open datasets', () => {
