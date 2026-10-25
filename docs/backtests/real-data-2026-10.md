@@ -2,6 +2,8 @@
 
 Methodology **0.2.0-draft**. Checked on **2026-10-25**. The numbers below are the walk-forward run stored in `data/backtests/report.json`. Charts: `/opt/cursor/artifacts/calibration-cricket.png` and `/opt/cursor/artifacts/calibration-chess.png`.
 
+Study version **0.3.0-draft** (home advantage, format ratings, Test draws, fitted chess ν and White’s first move) is compared with a fresh 0.2.0 run on the same files in [method-0.3.0-2026-10.md](method-0.3.0-2026-10.md). The live champion was left on 0.2.0-draft. The chess file later gained three broadcast games (2,267 in the table below, 2,270 in the comparison).
+
 This file is an offline accuracy study. The public site still serves the fictional demonstration and keeps `noindex` unless `SITE_NOINDEX` is exactly `false`. The JSON datasets are marked `publication: "backtest-only"` and `publicSite: false`. The site code does not import `data/backtests/` or `src/lib/backtests/`.
 
 ## Sources

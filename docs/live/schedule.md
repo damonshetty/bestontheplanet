@@ -44,4 +44,4 @@ Contains information from Cricsheet (https://cricsheet.org/) which is made avail
 
 ## Honest limits
 
-The cricket model has no home term and no draw. A Test draw is stored by Cricsheet and is not scored. Chess locks wait for Lichess pairings; on 25 October 2026 the classical rounds in the broadcast list had empty chapters, so the first locked rows are the cricket fixtures. Draw ν stays at the draft value unless a future grid includes it. Retune cannot change it today.
+The locked champion is still 0.2.0-draft. That cricket model has no home term and no draw. A Test draw is stored by Cricsheet and is not scored. Chess locks wait for Lichess pairings; on 25 October 2026 the classical rounds in the broadcast list had empty chapters, so the first locked rows are the cricket fixtures. Draw ν stays at the draft value. Study version 0.3.0-draft fits a home term, format ratings, Test draws, White’s first move and a rating-dependent ν, and it was not promoted onto these locked rows.

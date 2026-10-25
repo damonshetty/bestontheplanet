@@ -2,6 +2,7 @@ import { scoreCategory } from '../scoring/engine'
 import type { EnginePerson, EngineResult, ScoreOutput, ScoringConfig } from '../scoring/types'
 import { aggregateMetrics, type AggregateMetrics } from './metrics'
 import { dayBefore, forecastFixture, type Forecast } from './forecast'
+import { openMethod030, type ContextFit, type WalkMatchContext } from './method030'
 
 export type ScoredEvent = {
   eventId: string
@@ -18,6 +19,8 @@ export type ScoredEvent = {
 export type BacktestReport = AggregateMetrics & {
   events: ScoredEvent[]
   skipped: number
+  /** Present for method 0.3.0. Expanding fits include every earlier match; frozen fits stop at the training prefix. */
+  contextFit?: ContextFit
 }
 
 type EventGroup = {
@@ -106,18 +109,33 @@ export function backtestHistory(input: {
   scoreDates?: Set<string>
   /** When set, only these `EngineResult.eventId` values are scored. Earlier events still train the ratings. */
   eventIds?: Set<string>
+  /** Home and White identities for method 0.3.0. Keyed by `EngineResult.eventId`. */
+  matchContext?: ReadonlyMap<string, WalkMatchContext>
+  /**
+   * Method 0.3.0 held-out pass. Structural parameters are fit on these dates only.
+   * Dates outside the set are scored with that frozen fit.
+   */
+  structuralTrainDates?: ReadonlySet<string>
 }): BacktestReport {
   const events = groupEvents(input.results)
   const scored: ScoredEvent[] = []
   const preparedByAsOf = new Map<string, ScoreOutput>()
+  const session = openMethod030({
+    config: input.config,
+    results: input.results,
+    matchContext: input.matchContext,
+    structuralTrainDates: input.structuralTrainDates,
+  })
   let skipped = 0
   for (const event of events) {
-    if (input.scoreDates && !input.scoreDates.has(event.date)) continue
     const sourceEventId = event.results[0]?.eventId ?? event.id
-    if (input.eventIds && !input.eventIds.has(sourceEventId)) continue
+    const selected =
+      (!input.scoreDates || input.scoreDates.has(event.date)) &&
+      (!input.eventIds || input.eventIds.has(sourceEventId))
+    if (!selected && !session?.observes(event.date)) continue
     const people = entrants(event)
     if (people.length < 2 || people.some((person) => !person.personId)) {
-      skipped += 1
+      if (selected) skipped += 1
       continue
     }
     const timeControl = event.results.find((result) => result.timeControl)?.timeControl ?? null
@@ -130,6 +148,25 @@ export function backtestHistory(input: {
       )
       preparedByAsOf.set(asOf, prepared)
     }
+    const sideA = people[0]?.personId
+    const sideB = people[1]?.personId
+    const context =
+      session && event.shape === 'head-to-head' && sideA && sideB
+        ? session.forecastContext({
+            date: event.date,
+            eventId: sourceEventId,
+            results: event.results,
+            sideA,
+            sideB,
+            asOf,
+            prepared,
+          })
+        : undefined
+    const actual = actualId(event)
+    if (!selected) {
+      if (sideA && sideB) session?.note(actual, sideA, sideB)
+      continue
+    }
     const forecast = forecastFixture({
       config: input.config,
       people: input.people,
@@ -140,9 +177,10 @@ export function backtestHistory(input: {
       timeControl,
       prepared,
       scoreOptions: { rankBands: false },
+      context,
     })
-    const actual = actualId(event)
     const actualIndex = actual == null ? -1 : forecast.outcomes.findIndex((outcome) => outcome.id === actual)
+    if (sideA && sideB) session?.note(actual, sideA, sideB)
     if (actualIndex < 0) {
       skipped += 1
       continue
@@ -158,5 +196,6 @@ export function backtestHistory(input: {
       forecast,
     })
   }
-  return { ...aggregateMetrics(scored), events: scored, skipped }
+  const contextFit = session?.finish()
+  return { ...aggregateMetrics(scored), events: scored, skipped, ...(contextFit ? { contextFit } : {}) }
 }

@@ -22,6 +22,7 @@
     "retune": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/retune.ts",
     "backtest": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest.ts",
     "backtest:real": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-real.ts",
+    "backtest:030": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-030.ts",
     "import:backtest:cricsheet": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-backtest-cricsheet.ts",
     "import:backtest:lichess": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-backtest-lichess.ts",
     "live": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/live.ts",
