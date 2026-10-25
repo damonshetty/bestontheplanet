@@ -18,6 +18,17 @@ export type TuneResult = {
 
 const IMPROVEMENT = 1e-9
 
+/** The grid `npm run retune` searches. Held-out log loss decides; a tie keeps the current model. */
+export const DEFAULT_TUNE_GRID: {
+  kFactor: number[]
+  decayHalfLifeMonths: number[]
+  recentWeightFactor: number[]
+} = {
+  kFactor: [16, 24, 32],
+  decayHalfLifeMonths: [4, 6, 9],
+  recentWeightFactor: [0.8, 1, 1.25],
+}
+
 /** Job rule: ignore a one-event wobble and any held-out gain under 0.01 log loss. */
 export function promotionAllowed(input: { improved: boolean; heldOutCount: number; gain: number }): boolean {
   return input.improved && input.heldOutCount >= 2 && input.gain >= 0.01
@@ -68,6 +79,7 @@ export function retuneParameters(input: {
   results: EngineResult[]
   grid: { kFactor: number[]; decayHalfLifeMonths: number[]; recentWeightFactor: number[] }
   holdoutFraction?: number
+  onProgress?: (update: { index: number; total: number; candidate: TuneCandidate }) => void
 }): TuneResult {
   const dates = [...new Set(input.results.map((result) => result.eventDate))].sort()
   const fraction = input.holdoutFraction ?? 0.25
@@ -94,11 +106,14 @@ export function retuneParameters(input: {
   }
   if (!candidates.some((candidate) => sameCandidate(candidate, current))) candidates.push(current)
 
-  const scored = candidates.map((candidate) => {
+  const scored: { candidate: TuneCandidate; train: AggregateMetrics }[] = []
+  for (let index = 0; index < candidates.length; index += 1) {
+    const candidate = candidates[index]
+    input.onProgress?.({ index, total: candidates.length, candidate })
     const config = withCandidate(input.config, candidate)
     const train = backtestHistory({ config, people: input.people, results: trainResults })
-    return { candidate, train }
-  })
+    scored.push({ candidate, train })
+  }
   scored.sort((a, b) => {
     const aLoss = a.train.logLoss ?? Number.POSITIVE_INFINITY
     const bLoss = b.train.logLoss ?? Number.POSITIVE_INFINITY

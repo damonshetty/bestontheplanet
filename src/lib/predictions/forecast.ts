@@ -1,8 +1,8 @@
 import { drawNu, plackettLuceWinProbabilities } from '../scoring/adapters'
 import { daysBetween, monthsToDays, recencyWeight } from '../scoring/dates'
-import { scoreCategory } from '../scoring/engine'
+import { scoreCategory, type ScoreOptions } from '../scoring/engine'
 import { uncertaintyShrink } from '../scoring/glicko'
-import type { ChessTimeControl, EnginePerson, EngineResult, ScoringConfig } from '../scoring/types'
+import type { ChessTimeControl, EnginePerson, EngineResult, ScoreOutput, ScoringConfig } from '../scoring/types'
 
 export type OutcomeProbability = {
   id: string
@@ -134,14 +134,23 @@ export function forecastFixture(input: {
   distance?: number | null
   unit?: string | null
   timeControl?: ChessTimeControl | null
+  /** Ratings already computed for the day before `startsOn`. Skips a second pass over history. */
+  prepared?: ScoreOutput
+  scoreOptions?: ScoreOptions
 }): Forecast {
   const asOf = previousDay(input.startsOn)
-  const scored = scoreCategory({
-    config: input.config,
-    people: input.people,
-    results: input.results,
-    asOf,
-  })
+  const scored =
+    input.prepared && input.prepared.asOf === asOf
+      ? input.prepared
+      : scoreCategory(
+          {
+            config: input.config,
+            people: input.people,
+            results: input.results,
+            asOf,
+          },
+          input.scoreOptions ?? { rankBands: false },
+        )
   const rows = [...scored.ranked, ...scored.provisional, ...scored.inactive]
   const rated = (personId: string): RatedSide & { blended: number; rd: number } => {
     const row = rows.find((candidate) => candidate.personId === personId)

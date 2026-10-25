@@ -1,6 +1,7 @@
-import type { EnginePerson, EngineResult, ScoringConfig } from '../scoring/types'
+import { scoreCategory } from '../scoring/engine'
+import type { EnginePerson, EngineResult, ScoreOutput, ScoringConfig } from '../scoring/types'
 import { aggregateMetrics, type AggregateMetrics } from './metrics'
-import { forecastFixture, type Forecast } from './forecast'
+import { dayBefore, forecastFixture, type Forecast } from './forecast'
 
 export type ScoredEvent = {
   eventId: string
@@ -9,6 +10,8 @@ export type ScoredEvent = {
   probabilities: number[]
   actualIndex: number
   actualId: string
+  /** Engine result event id, before the head-to-head pair suffix. */
+  sourceEventId: string
   forecast: Forecast
 }
 
@@ -101,18 +104,32 @@ export function backtestHistory(input: {
   people: EnginePerson[]
   results: EngineResult[]
   scoreDates?: Set<string>
+  /** When set, only these `EngineResult.eventId` values are scored. Earlier events still train the ratings. */
+  eventIds?: Set<string>
 }): BacktestReport {
   const events = groupEvents(input.results)
   const scored: ScoredEvent[] = []
+  const preparedByAsOf = new Map<string, ScoreOutput>()
   let skipped = 0
   for (const event of events) {
     if (input.scoreDates && !input.scoreDates.has(event.date)) continue
+    const sourceEventId = event.results[0]?.eventId ?? event.id
+    if (input.eventIds && !input.eventIds.has(sourceEventId)) continue
     const people = entrants(event)
     if (people.length < 2 || people.some((person) => !person.personId)) {
       skipped += 1
       continue
     }
     const timeControl = event.results.find((result) => result.timeControl)?.timeControl ?? null
+    const asOf = dayBefore(event.date)
+    let prepared = preparedByAsOf.get(asOf)
+    if (!prepared) {
+      prepared = scoreCategory(
+        { config: input.config, people: input.people, results: input.results, asOf },
+        { rankBands: false },
+      )
+      preparedByAsOf.set(asOf, prepared)
+    }
     const forecast = forecastFixture({
       config: input.config,
       people: input.people,
@@ -121,6 +138,8 @@ export function backtestHistory(input: {
       shape: event.shape,
       entrants: people,
       timeControl,
+      prepared,
+      scoreOptions: { rankBands: false },
     })
     const actual = actualId(event)
     const actualIndex = actual == null ? -1 : forecast.outcomes.findIndex((outcome) => outcome.id === actual)
@@ -135,6 +154,7 @@ export function backtestHistory(input: {
       probabilities: forecast.outcomes.map((outcome) => outcome.probability),
       actualIndex,
       actualId: actual as string,
+      sourceEventId,
       forecast,
     })
   }

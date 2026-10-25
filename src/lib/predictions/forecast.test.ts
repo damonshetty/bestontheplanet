@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import type { EngineResult, ScoringConfig } from '../scoring/types'
-import { davidsonProbabilities, forecastFixture, shrinkPair } from './forecast'
+import { scoreCategory } from '../scoring/engine'
+import { davidsonProbabilities, dayBefore, forecastFixture, shrinkPair } from './forecast'
 
 function config(overrides: Partial<ScoringConfig> = {}): ScoringConfig {
   return {
@@ -121,5 +122,53 @@ describe('forecasts', () => {
     expect(total).toBeCloseTo(1, 8)
     const order = forecast.predictedScore?.order as { personId: string }[]
     expect(order[0].personId).toBe('a')
+  })
+
+  it('reuses ratings prepared for the day before the fixture', () => {
+    const results = [
+      verified({
+        id: 'past',
+        personId: 'a',
+        opponentId: 'b',
+        eventId: 'past',
+        eventDate: '2026-01-01',
+        eventTier: 4,
+        outcome: 'win',
+      }),
+    ]
+    const people = [
+      { id: 'a', status: 'active' as const },
+      { id: 'b', status: 'active' as const },
+    ]
+    const startsOn = '2026-02-01'
+    const direct = forecastFixture({
+      config: config(),
+      people,
+      results,
+      startsOn,
+      shape: 'head-to-head',
+      entrants: [
+        { personId: 'a', side: 'a' },
+        { personId: 'b', side: 'b' },
+      ],
+    })
+    const prepared = scoreCategory(
+      { config: config(), people, results, asOf: dayBefore(startsOn) },
+      { rankBands: false },
+    )
+    const cached = forecastFixture({
+      config: config(),
+      people,
+      results,
+      startsOn,
+      shape: 'head-to-head',
+      entrants: [
+        { personId: 'a', side: 'a' },
+        { personId: 'b', side: 'b' },
+      ],
+      prepared,
+    })
+    expect(cached.outcomes).toEqual(direct.outcomes)
+    expect(cached.ratings.map((side) => side.rating)).toEqual(direct.ratings.map((side) => side.rating))
   })
 })
