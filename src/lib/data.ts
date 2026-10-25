@@ -2,8 +2,10 @@ import configPromise from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
 import { ageOn } from './age'
+import { collapseHistory, finiteNumber, type HistoryPoint } from './compare/history'
 import { formSeries } from './form'
 import type { PublicRow } from './recompute'
+import { pickFreshest } from './snapshots'
 import type { CatalogueEntry } from './search/rank'
 import { parseScoringConfig } from './scoring/config'
 import type { ScoringConfig } from './scoring/types'
@@ -56,12 +58,7 @@ export type BoardRow = PublicRow & {
   form: number[]
 }
 
-export type HistoryPoint = {
-  asOf: string
-  rank: number | null
-  score: number | null
-  elo: number | null
-}
+export type { HistoryPoint }
 
 export type ListedEvent = {
   name: string
@@ -228,23 +225,20 @@ async function latestSnapshot(payload: Payload, categoryId: number): Promise<Sna
     collection: 'ranking-snapshots',
     where: { category: { equals: categoryId } },
     sort: '-asOf',
-    limit: 1,
+    limit: 24,
     depth: 1,
     overrideAccess: true,
   })
-  const doc = found.docs[0]
-  if (!doc) return null
-  const priorFound = await payload.find({
-    collection: 'ranking-snapshots',
-    where: {
-      and: [{ category: { equals: categoryId } }, { asOf: { less_than: doc.asOf } }],
-    },
-    sort: '-asOf',
-    limit: 1,
-    depth: 0,
-    overrideAccess: true,
-  })
-  const priorDoc = priorFound.docs[0]
+  const stamped = found.docs.map((doc) => ({
+    doc,
+    asOf: text(doc.asOf)?.slice(0, 10) ?? '',
+    computedAt: text(doc.computedAt) ?? '',
+  }))
+  const current = pickFreshest(stamped)
+  if (!current) return null
+  const doc = current.doc
+  const prior = pickFreshest(stamped.filter((item) => item.asOf !== '' && item.asOf < current.asOf))
+  const priorDoc = prior?.doc
   const method = doc.methodologyVersion
   const methodRecord = method && typeof method === 'object' ? method : null
   const configStatus = text((doc.summary as { status?: unknown } | null)?.status)
@@ -476,19 +470,27 @@ async function personHistory(payload: Payload, categoryId: number, personCode: s
     depth: 0,
     overrideAccess: true,
   })
-  const points: HistoryPoint[] = []
-  for (const doc of snaps.docs) {
-    const lists = [...readRows(doc.ranked), ...readRows(doc.provisional), ...readRows(doc.inactive)]
-    const row = lists.find((entry) => entry.personCode === personCode)
-    if (!row) continue
-    points.push({
-      asOf: text(doc.asOf)?.slice(0, 10) ?? '',
-      rank: row.rank,
-      score: row.score,
-      elo: row.elo ?? null,
-    })
-  }
-  return points
+  return collapseHistory(
+    snaps.docs.map((doc) => {
+      const lists = [...readRows(doc.ranked), ...readRows(doc.provisional), ...readRows(doc.inactive)]
+      const row = lists.find((entry) => entry.personCode === personCode)
+      return {
+        id: doc.id,
+        asOf: text(doc.asOf)?.slice(0, 10) ?? '',
+        computedAt: text(doc.computedAt) ?? '',
+        row: row
+          ? {
+              rank: row.rank,
+              score: row.score,
+              elo: finiteNumber(row.elo),
+              ratingLow: finiteNumber(row.ratingLow),
+              ratingHigh: finiteNumber(row.ratingHigh),
+              ratingDeviation: finiteNumber(row.ratingDeviation),
+            }
+          : null,
+      }
+    }),
+  )
 }
 
 export async function searchPeople(query: string): Promise<SearchHit[]> {
