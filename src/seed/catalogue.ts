@@ -10,6 +10,8 @@ export type SeedPerson = {
   aliases: string[]
   status: PersonStatus
   category: string
+  nationality: string
+  bornOn: string
 }
 
 export type SeedMatch = {
@@ -67,36 +69,57 @@ function person(
   code: string,
   name: string,
   slug: string,
+  nationality: string,
+  bornOn: string,
   status: PersonStatus = 'active',
   aliases: string[] = [],
 ): SeedPerson {
-  return { category, personCode: code, name, slug, status, aliases }
+  return { category, personCode: code, name, slug, status, aliases, nationality, bornOn }
 }
 
 export const people: SeedPerson[] = [
-  person('snooker', 'BOTP-DEMO-SNK-A', 'Demo Player A', 'demo-player-a', 'active', ['Démo Player A', 'The Demo']),
-  person('snooker', 'BOTP-DEMO-SNK-B', 'Demo Player B', 'demo-player-b'),
-  person('snooker', 'BOTP-DEMO-SNK-C', 'Demo Player C', 'demo-player-c'),
-  person('snooker', 'BOTP-DEMO-SNK-D', 'Demo Player D', 'demo-player-d'),
-  person('snooker', 'BOTP-DEMO-SNK-E', 'Demo Player E', 'demo-player-e', 'retired', ['Demo Player E (retired)']),
-  person('snooker', 'BOTP-DEMO-SNK-F', 'Demo Player F', 'demo-player-f', 'inactive'),
-  person('darts', 'BOTP-DEMO-DRT-A', 'Demo Arrow A', 'demo-arrow-a', 'active', ['Démo Arrow A']),
-  person('darts', 'BOTP-DEMO-DRT-B', 'Demo Arrow B', 'demo-arrow-b'),
-  person('darts', 'BOTP-DEMO-DRT-C', 'Demo Arrow C', 'demo-arrow-c'),
-  person('darts', 'BOTP-DEMO-DRT-D', 'Demo Arrow D', 'demo-arrow-d'),
-  person('cricket', 'BOTP-DEMO-CRI-A', 'Demo Batter A', 'demo-batter-a', 'active', ['Démo Batter A']),
-  person('cricket', 'BOTP-DEMO-CRI-B', 'Demo Batter B', 'demo-batter-b'),
-  person('cricket', 'BOTP-DEMO-CRI-C', 'Demo Batter C', 'demo-batter-c'),
-  person('cricket', 'BOTP-DEMO-CRI-D', 'Demo Batter D', 'demo-batter-d'),
-  person('formula-1', 'BOTP-DEMO-F1-A', 'Demo Driver A', 'demo-driver-a', 'active', ['Démo Driver A']),
-  person('formula-1', 'BOTP-DEMO-F1-B', 'Demo Driver B', 'demo-driver-b'),
-  person('formula-1', 'BOTP-DEMO-F1-C', 'Demo Driver C', 'demo-driver-c'),
-  person('formula-1', 'BOTP-DEMO-F1-D', 'Demo Driver D', 'demo-driver-d'),
-  person('chess', 'BOTP-DEMO-CHS-A', 'Demo Chess Player A', 'demo-chess-player-a', 'active', ['Démo Chess Player A']),
-  person('chess', 'BOTP-DEMO-CHS-B', 'Demo Chess Player B', 'demo-chess-player-b'),
-  person('chess', 'BOTP-DEMO-CHS-C', 'Demo Chess Player C', 'demo-chess-player-c'),
-  person('chess', 'BOTP-DEMO-CHS-D', 'Demo Chess Player D', 'demo-chess-player-d'),
-  person('chess', 'BOTP-DEMO-CHS-E', 'Demo Chess Player E', 'demo-chess-player-e'),
+  person('snooker', 'BOTP-DEMO-SNK-A', 'Demo Player A', 'demo-player-a', 'England', '1998-04-12', 'active', [
+    'Démo Player A',
+    'The Baize',
+  ]),
+  person('snooker', 'BOTP-DEMO-SNK-B', 'Demo Player B', 'demo-player-b', 'Scotland', '2003-06-02', 'active', [
+    'Pocket Ghost',
+  ]),
+  person('snooker', 'BOTP-DEMO-SNK-C', 'Demo Player C', 'demo-player-c', 'Wales', '1988-11-03'),
+  person('snooker', 'BOTP-DEMO-SNK-D', 'Demo Player D', 'demo-player-d', 'Australia', '1994-01-19'),
+  person('snooker', 'BOTP-DEMO-SNK-E', 'Demo Player E', 'demo-player-e', 'Netherlands', '1979-08-30', 'retired', [
+    'Demo Player E (retired)',
+  ]),
+  person('snooker', 'BOTP-DEMO-SNK-F', 'Demo Player F', 'demo-player-f', 'India', '2001-02-14', 'inactive'),
+  person('darts', 'BOTP-DEMO-DRT-A', 'Demo Arrow A', 'demo-arrow-a', 'England', '1991-03-03', 'active', [
+    'Démo Arrow A',
+    'Double Top',
+  ]),
+  person('darts', 'BOTP-DEMO-DRT-B', 'Demo Arrow B', 'demo-arrow-b', 'Netherlands', '2004-09-09'),
+  person('darts', 'BOTP-DEMO-DRT-C', 'Demo Arrow C', 'demo-arrow-c', 'Scotland', '1986-12-01'),
+  person('darts', 'BOTP-DEMO-DRT-D', 'Demo Arrow D', 'demo-arrow-d', 'Wales', '1996-07-20'),
+  person('cricket', 'BOTP-DEMO-CRI-A', 'Demo Batter A', 'demo-batter-a', 'India', '1997-05-11', 'active', [
+    'Démo Batter A',
+    'Cover Drive',
+  ]),
+  person('cricket', 'BOTP-DEMO-CRI-B', 'Demo Batter B', 'demo-batter-b', 'Australia', '2002-11-21'),
+  person('cricket', 'BOTP-DEMO-CRI-C', 'Demo Batter C', 'demo-batter-c', 'England', '1984-02-02'),
+  person('cricket', 'BOTP-DEMO-CRI-D', 'Demo Batter D', 'demo-batter-d', 'Pakistan', '1999-09-09'),
+  person('formula-1', 'BOTP-DEMO-F1-A', 'Demo Driver A', 'demo-driver-a', 'Spain', '2000-01-08', 'active', [
+    'Démo Driver A',
+    'Grid Ghost',
+  ]),
+  person('formula-1', 'BOTP-DEMO-F1-B', 'Demo Driver B', 'demo-driver-b', 'Brazil', '1993-04-04'),
+  person('formula-1', 'BOTP-DEMO-F1-C', 'Demo Driver C', 'demo-driver-c', 'Japan', '2005-06-16'),
+  person('formula-1', 'BOTP-DEMO-F1-D', 'Demo Driver D', 'demo-driver-d', 'Norway', '1982-10-10'),
+  person('chess', 'BOTP-DEMO-CHS-A', 'Demo Chess Player A', 'demo-chess-player-a', 'Norway', '2001-12-01', 'active', [
+    'Démo Chess Player A',
+    'The Exchange',
+  ]),
+  person('chess', 'BOTP-DEMO-CHS-B', 'Demo Chess Player B', 'demo-chess-player-b', 'India', '1990-03-22'),
+  person('chess', 'BOTP-DEMO-CHS-C', 'Demo Chess Player C', 'demo-chess-player-c', 'United States', '1995-08-08'),
+  person('chess', 'BOTP-DEMO-CHS-D', 'Demo Chess Player D', 'demo-chess-player-d', 'France', '2006-01-02'),
+  person('chess', 'BOTP-DEMO-CHS-E', 'Demo Chess Player E', 'demo-chess-player-e', 'Germany', '1987-07-07'),
 ]
 
 const snooker: SeedMatch[] = [

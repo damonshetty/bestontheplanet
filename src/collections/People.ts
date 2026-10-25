@@ -36,9 +36,21 @@ export const People: CollectionConfig = {
       type: 'array',
       labels: { singular: 'Alias', plural: 'Aliases' },
       fields: [{ name: 'alias', type: 'text', required: true }],
-      admin: { description: 'Nicknames, accented spellings, former names and common misspellings.' },
+      admin: {
+        description:
+          'Nicknames, former names and other spellings. Public search matches these, including typos and missing accents.',
+      },
     },
     { name: 'nationality', type: 'text' },
+    {
+      name: 'bornOn',
+      type: 'date',
+      admin: {
+        date: { pickerAppearance: 'dayOnly' },
+        description:
+          'Optional. Powers the public age-band filter. The site shows an age band, not the full date of birth.',
+      },
+    },
     {
       name: 'status',
       type: 'select',
@@ -90,7 +102,9 @@ export const People: CollectionConfig = {
               .map((entry) => (entry && typeof entry === 'object' && 'alias' in entry ? String(entry.alias) : ''))
               .filter(Boolean)
           : []
-        const parts = [data.name, data.personCode, ...aliases].filter((part) => typeof part === 'string') as string[]
+        const parts = [data.name, data.personCode, data.nationality, ...aliases].filter(
+          (part) => typeof part === 'string' && part.trim() !== '',
+        ) as string[]
         data.searchText = fold(parts.join(' '))
         return data
       },

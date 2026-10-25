@@ -1,16 +1,8 @@
 import { usesExtensions } from './config'
 import { daysBetween, monthsToDays, recencyWeight } from './dates'
+import { calculateMovement } from './movement'
 import { replayRatings, type ReplaySample } from './replay'
-import type {
-  EnginePerson,
-  EngineResult,
-  EngineRow,
-  MovementLabel,
-  ScoreInput,
-  ScoreOutput,
-  ScoringConfig,
-  ScoringInput,
-} from './types'
+import type { EnginePerson, EngineResult, EngineRow, ScoreInput, ScoreOutput, ScoringConfig, ScoringInput } from './types'
 
 /**
  * Current-form scoring.
@@ -272,13 +264,6 @@ function accumulate(points: { value: number; weight: number }[], mode: 'sum' | '
   return mode === 'sum' ? total : total / weight
 }
 
-function movementLabel(movement: number | null, rank: number | null, hadPrevious: boolean): MovementLabel {
-  if (rank == null) return 'unranked'
-  if (!hadPrevious) return 'new'
-  if (movement == null || movement === 0) return 'unchanged'
-  return movement > 0 ? 'up' : 'down'
-}
-
 function assignRanks(rows: EngineRow[]): void {
   const ranked = rows.filter((row) => row.list === 'ranked' && row.score != null)
   ranked.sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.personId.localeCompare(b.personId))
@@ -515,19 +500,9 @@ function skewWeights(config: ScoringConfig): ScoringConfig {
 function applyMovement(rows: EngineRow[], previous: Record<string, number>): void {
   const hasPrevious = Object.keys(previous).length > 0
   for (const row of rows) {
-    if (row.rank == null) {
-      row.movement = null
-      row.movementLabel = 'unranked'
-      continue
-    }
-    const prior = previous[row.personId]
-    if (!hasPrevious || prior == null) {
-      row.movement = null
-      row.movementLabel = 'new'
-      continue
-    }
-    row.movement = prior - row.rank
-    row.movementLabel = movementLabel(row.movement, row.rank, true)
+    const result = calculateMovement(row.rank, previous[row.personId], hasPrevious)
+    row.movement = result.movement
+    row.movementLabel = result.movementLabel
   }
 }
 

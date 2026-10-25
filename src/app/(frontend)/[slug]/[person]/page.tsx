@@ -2,12 +2,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/json-ld'
+import { MoveChip } from '@/components/move-chip'
+import { CountUp, RatingChart, Sparkline } from '@/components/motion'
+import { Portrait } from '@/components/portrait'
 import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
+import { ageBandLabel } from '@/lib/age'
 import { getPerson } from '@/lib/data'
-import { formatUkDate, formatUkDateTime, movementText } from '@/lib/format'
+import { formSeries } from '@/lib/form'
+import { formatUkDate, formatUkDateTime } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
-import { initials } from '@/lib/text'
+import { sportTheme } from '@/lib/sports'
 
 type Args = { params: Promise<{ slug: string; person: string }> }
 
@@ -69,16 +74,20 @@ export default async function PersonPage({ params }: Args) {
         ))}
       </nav>
       <div className="person-head">
-        <span className="tile" aria-hidden="true">
-          {initials(person.name)}
-        </span>
+        <Portrait
+          name={person.name}
+          texture={sportTheme(category.slug).texture}
+          caption={person.isDemo ? 'Fictional plate' : 'Plate'}
+        />
         <div>
           <p className="kicker">{category.name} · {person.status}</p>
           <h1 className="page-title">{person.name}</h1>
           <p className="meta">
-            {person.nationality ? `${person.nationality}. ` : null}
-            ID {person.personCode}.
+            {[person.nationality, ageBandLabel(person.age), `ID ${person.personCode}`].filter(Boolean).join(' · ')}
             {snapshot?.computedAt ? ` Ranking last updated ${formatUkDateTime(snapshot.computedAt)}.` : null}
+          </p>
+          <p>
+            <Link href={`/compare?a=${category.slug}/${person.slug}`}>Compare with another player</Link>
           </p>
         </div>
       </div>
@@ -94,11 +103,11 @@ export default async function PersonPage({ params }: Args) {
                 <span>{row.rank ? 'Algorithm rank' : 'Not given a rank'}</span>
               </div>
               <div className="stat">
-                <b>{row.score == null ? '–' : row.score.toFixed(2)}</b>
+                {row.score == null ? <b>–</b> : <CountUp value={row.score} decimals={2} className="stat-num" />}
                 <span>Score</span>
               </div>
               <div className="stat">
-                <b>{movementText(row.movementLabel, row.movement)}</b>
+                <MoveChip label={row.movementLabel} movement={row.movement} />
                 <span>Since previous snapshot</span>
               </div>
               <div className="stat">
@@ -111,6 +120,16 @@ export default async function PersonPage({ params }: Args) {
           ) : (
             <p className="empty">Not on the latest ranking. Retired people are left off the live list.</p>
           )}
+          {formSeries(results).length > 0 ? (
+            <div className="form-row">
+              <Sparkline values={formSeries(results)} />
+              <p className="meta">Recent verified results, oldest to newest. A rising line is a win or a better finish.</p>
+            </div>
+          ) : null}
+          <section className="section">
+            <h2>Rating history</h2>
+            <RatingChart points={loaded.history} />
+          </section>
           {row && row.components.length > 0 ? (
             <table className="components">
               <caption className="sr-only">Score components</caption>
@@ -146,18 +165,21 @@ export default async function PersonPage({ params }: Args) {
               <p className="empty">No verified results. Pending rows stay in the admin until a second source is added.</p>
             ) : (
               <ul className="results">
-                {results.map((result) => (
-                  <li key={result.id}>
+                {results.map((result) => {
+                  const mark =
+                    result.outcome === 'win' ? 'Won' : result.outcome === 'loss' ? 'Lost' : result.outcome === 'draw' ? 'Drew' : null
+                  return (
+                  <li key={result.id} className="tape">
+                    {mark ? <span className={`tape-mark tape-${result.outcome}`}>{mark}</span> : null}
                     <strong>{result.eventName}</strong>
-                    {result.eventDate ? ` · ${formatUkDate(result.eventDate)}` : null}
-                    {result.tier ? ` · tier ${result.tier}` : null}
-                    <div>
-                      {result.outcome ? `${result.outcome}` : null}
-                      {result.position ? ` · P${result.position}` : null}
-                      {result.opponent ? ` · against ${result.opponent}` : null}
-                      {result.score != null ? ` · figure ${result.score}` : null}
-                    </div>
-                    <div>
+                    <span>
+                      {result.eventDate ? formatUkDate(result.eventDate) : 'Date not stored'}
+                      {result.tier ? ` · tier ${result.tier}` : ''}
+                      {result.position ? ` · P${result.position}` : ''}
+                      {result.opponent ? ` · against ${result.opponent}` : ''}
+                      {result.score != null ? ` · figure ${result.score}` : ''}
+                    </span>
+                    <span>
                       <a href={result.sourceUrl}>Source</a>
                       {result.secondSourceUrl ? (
                         <>
@@ -166,9 +188,10 @@ export default async function PersonPage({ params }: Args) {
                         </>
                       ) : null}
                       {result.checkedOn ? ` · checked ${formatUkDate(result.checkedOn)}` : null}
-                    </div>
+                    </span>
                   </li>
-                ))}
+                  )
+                })}
               </ul>
             )}
           </section>
