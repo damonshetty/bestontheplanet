@@ -1,7 +1,28 @@
 import { scriptPayload } from './payload'
 
+async function removeDemo(
+  payload: Awaited<ReturnType<typeof scriptPayload>>,
+  collection: 'prediction-evaluations' | 'predictions' | 'fixtures' | 'prediction-models',
+): Promise<number> {
+  const found = await payload.find({
+    collection,
+    where: { isDemo: { equals: true } },
+    limit: 2000,
+    overrideAccess: true,
+    pagination: false,
+  })
+  for (const doc of found.docs) {
+    await payload.delete({ collection, id: doc.id, overrideAccess: true })
+  }
+  return found.docs.length
+}
+
 async function main() {
   const payload = await scriptPayload()
+  const evaluations = await removeDemo(payload, 'prediction-evaluations')
+  const predictions = await removeDemo(payload, 'predictions')
+  const fixtures = await removeDemo(payload, 'fixtures')
+  const models = await removeDemo(payload, 'prediction-models')
   const snapshots = await payload.find({
     collection: 'ranking-snapshots',
     where: { containsDemoData: { equals: true } },
@@ -47,7 +68,7 @@ async function main() {
   }
 
   console.log(
-    `Removed ${people.docs.length} demo people, ${events.docs.length} demo events, ${results.docs.length} demo results and ${snapshots.docs.length} demo snapshots.`,
+    `Removed ${people.docs.length} demo people, ${events.docs.length} demo events, ${results.docs.length} demo results, ${snapshots.docs.length} demo snapshots, ${fixtures} demo fixtures, ${predictions} demo predictions, ${evaluations} demo evaluations and ${models} demo forecast models.`,
   )
   console.log('Category records and draft methods were kept. Run npm run seed to put the demonstration back.')
   process.exit(0)

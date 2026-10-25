@@ -1,4 +1,4 @@
-import type { PersonStatus } from '../lib/scoring/types'
+import type { ChessTimeControl, CricketFormat, CricketRole, PersonStatus } from '../lib/scoring/types'
 
 export const DEMO_AS_OF = '2026-10-24'
 export const EARLIER_AS_OF = '2026-09-01'
@@ -22,6 +22,11 @@ export type SeedMatch = {
   winner: string
   loser: string
   status?: 'verified' | 'pending' | 'rejected'
+  /** Both rows are draws. `winner` and `loser` are only the two names. */
+  draw?: boolean
+  /** Frame or leg difference. Omitted when the fictional card has no margin. */
+  margin?: number
+  timeControl?: ChessTimeControl
 }
 
 export type SeedRace = {
@@ -30,6 +35,8 @@ export type SeedRace = {
   tier: number
   name: string
   finishers: { person: string; position: number; score?: number }[]
+  cricketFormat?: CricketFormat
+  cricketRole?: CricketRole
 }
 
 export const hubs = [
@@ -139,6 +146,47 @@ const snooker: SeedMatch[] = [
   status: 'verified' as const,
 }))
 
+const snookerMargins: Record<string, number> = {
+  'Demo Invitational': 2,
+  'Demo Ranking One': 4,
+  'Demo Invitational Two': 1,
+  'Demo Triple': 7,
+  'Demo Minor': 3,
+  'Demo Ranking Two': 2,
+  'Demo Summer': 5,
+  'Demo Crown': 6,
+  'Demo Ranking Three': 1,
+  'Demo Masters': 4,
+  'Demo Crown Two': 3,
+  'Demo Late': 8,
+  'Demo Ranking Four': 2,
+}
+
+const dartsMargins: Record<string, number> = {
+  'Demo Open': 2,
+  'Demo Major': 5,
+  'Demo Players': 3,
+  'Demo Euro': 1,
+  'Demo Worlds': 6,
+  'Demo Finals': 4,
+}
+
+function decorateMatch(match: SeedMatch): SeedMatch {
+  if (match.category === 'snooker' && match.status !== 'pending' && match.status !== 'rejected') {
+    return { ...match, margin: snookerMargins[match.name] ?? match.margin }
+  }
+  if (match.category === 'darts') return { ...match, margin: dartsMargins[match.name] ?? match.margin }
+  if (match.category === 'chess' && !match.timeControl) {
+    const timeControl: ChessTimeControl = match.name.includes('Rapid')
+      ? 'rapid'
+      : match.name.includes('Side')
+        ? 'blitz'
+        : 'classical'
+    return { ...match, timeControl }
+  }
+  return match
+}
+
 export const matches: SeedMatch[] = [
   ...snooker,
   {
@@ -221,7 +269,18 @@ export const matches: SeedMatch[] = [
     loser: String(loser),
     status: 'verified' as const,
   })),
-]
+  {
+    category: 'chess',
+    date: '2026-04-02',
+    tier: 4,
+    name: 'Demo Draw',
+    winner: 'BOTP-DEMO-CHS-C',
+    loser: 'BOTP-DEMO-CHS-D',
+    status: 'verified',
+    draw: true,
+    timeControl: 'classical',
+  },
+].map((match) => decorateMatch(match as SeedMatch))
 
 export const races: SeedRace[] = [
   {
@@ -274,6 +333,8 @@ export const races: SeedRace[] = [
     date: '2026-05-02',
     tier: 3,
     name: 'Demo Match One',
+    cricketFormat: 't20',
+    cricketRole: 'batting',
     finishers: [
       { person: 'BOTP-DEMO-CRI-A', position: 1, score: 42 },
       { person: 'BOTP-DEMO-CRI-B', position: 2, score: 28 },
@@ -285,6 +346,8 @@ export const races: SeedRace[] = [
     date: '2026-08-01',
     tier: 4,
     name: 'Demo Match Two',
+    cricketFormat: 'odi',
+    cricketRole: 'batting',
     finishers: [
       { person: 'BOTP-DEMO-CRI-A', position: 1, score: 88 },
       { person: 'BOTP-DEMO-CRI-B', position: 2, score: 40 },
@@ -296,6 +359,8 @@ export const races: SeedRace[] = [
     date: '2026-09-10',
     tier: 5,
     name: 'Demo Match Three',
+    cricketFormat: 'test',
+    cricketRole: 'batting',
     finishers: [
       { person: 'BOTP-DEMO-CRI-B', position: 1, score: 91 },
       { person: 'BOTP-DEMO-CRI-A', position: 2, score: 54 },
@@ -307,6 +372,8 @@ export const races: SeedRace[] = [
     date: '2026-10-01',
     tier: 4,
     name: 'Demo Match Four',
+    cricketFormat: 'test',
+    cricketRole: 'bowling',
     finishers: [
       { person: 'BOTP-DEMO-CRI-A', position: 1, score: 70 },
       { person: 'BOTP-DEMO-CRI-B', position: 2, score: 35 },

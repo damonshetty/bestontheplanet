@@ -1,15 +1,21 @@
 import * as migration_20261024_094312_initial from './20261024_094312_initial';
 import * as migration_20261024_191500_people_born_on from './20261024_191500_people_born_on';
+import * as migration_20261024_194840_forecast_models from './20261024_194840_forecast_models';
 
 export const migrations = [
   {
     up: migration_20261024_094312_initial.up,
     down: migration_20261024_094312_initial.down,
-    name: '20261024_094312_initial'
+    name: '20261024_094312_initial',
   },
   {
     up: migration_20261024_191500_people_born_on.up,
     down: migration_20261024_191500_people_born_on.down,
-    name: '20261024_191500_people_born_on'
+    name: '20261024_191500_people_born_on',
+  },
+  {
+    up: migration_20261024_194840_forecast_models.up,
+    down: migration_20261024_194840_forecast_models.down,
+    name: '20261024_194840_forecast_models',
   },
 ];

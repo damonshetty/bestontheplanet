@@ -18,6 +18,9 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed.ts",
     "clear-demo": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/clear-demo.ts",
     "recompute": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/recompute.ts",
+    "predict": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/predict.ts",
+    "retune": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/retune.ts",
+    "backtest": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest.ts",
     "import:cricsheet": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-cricsheet.ts",
     "import:lichess": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-lichess.ts",
     "import:wikidata": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-wikidata.ts"
