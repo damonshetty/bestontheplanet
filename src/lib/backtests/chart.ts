@@ -6,6 +6,7 @@ export function calibrationSvg(input: {
   buckets: CalibrationBucket[]
   counted: number
   logLoss: number | null
+  version?: string
 }): string {
   const width = 960
   const height = 640
@@ -40,11 +41,12 @@ export function calibrationSvg(input: {
     .join('')
   const loss = input.logLoss == null ? 'n/a' : input.logLoss.toFixed(3)
   const title = input.sport === 'cricket' ? 'Cricket' : 'Chess'
+  const version = input.version ? `${input.version} · ` : ''
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="${width}" height="${height}" fill="#f7f4ef"/>
   <text x="${left}" y="36" font-size="28" font-family="Georgia, serif" fill="#1c1917">${title} favourite reliability</text>
-  <text x="${left}" y="58" font-size="16" font-family="Georgia, serif" fill="#57534e">${input.counted} walk-forward forecasts · log loss ${loss} · marker area is the bin count</text>
+  <text x="${left}" y="58" font-size="16" font-family="Georgia, serif" fill="#57534e">${version}${input.counted} walk-forward forecasts · log loss ${loss} · marker area is the bin count</text>
   ${grid}
   <line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="#a8a29e" stroke-dasharray="6 6"/>
   ${points}

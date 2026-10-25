@@ -32,15 +32,20 @@ export async function runDatasetCli(
   return report
 }
 
-export async function writeCalibrationChart(report: StudyReport, directory = '/opt/cursor/artifacts'): Promise<string> {
+export async function writeCalibrationChart(
+  report: StudyReport,
+  directory = '/opt/cursor/artifacts',
+  fileName?: string,
+): Promise<string> {
   const svg = calibrationSvg({
     sport: report.sport,
     buckets: report.calibration,
     counted: report.engine.counted,
     logLoss: report.engine.logLoss,
+    version: report.methodology,
   })
   await mkdir(directory, { recursive: true })
-  const file = path.join(directory, `calibration-${report.sport}.png`)
+  const file = path.join(directory, fileName ?? `calibration-${report.sport}.png`)
   const png = await sharp(Buffer.from(svg)).png().toBuffer()
   await writeFile(file, png)
   console.error(`Wrote ${file}`)

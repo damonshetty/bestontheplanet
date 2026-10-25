@@ -83,6 +83,14 @@ export default function ForecastingPage() {
         When a verified result closes a fixture, the site writes a prediction evaluation: Brier, log loss, whether the
         unique favourite happened, and the calibration bin. Pending and single-source results do not evaluate anything.
       </p>
+      <h2>Study version 0.3.0</h2>
+      <p>
+        Cricket and chess have a study version, 0.3.0-draft. The demonstration ranking on this site stays 0.2.0-draft.
+        Cricket fits a home-advantage offset on earlier matches and adds it to the home side. A neutral venue stays at
+        zero. Each format keeps its own Elo, shrunk toward the pooled rating, and Tests use a Davidson draw term. Chess
+        fits a White first-move offset and a Davidson draw parameter that can rise with the rating level. Both fits see
+        earlier dates only. Real-data scores from that study are kept off this site.
+      </p>
       <p>
         <Link href="/methodology">Back to the scoring methods</Link>
       </p>

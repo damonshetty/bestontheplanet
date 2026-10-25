@@ -2,7 +2,8 @@ import { DEFAULT_TUNE_GRID, promotionAllowed, retuneParameters, type TuneCandida
 import type { AggregateMetrics } from '../predictions/metrics'
 import { aggregateMetrics } from '../predictions/metrics'
 import { backtestHistory, type ScoredEvent } from '../predictions/backtest'
-import type { ScoringConfig } from '../scoring/types'
+import type { ContextFit } from '../predictions/method030'
+import type { EnginePerson, EngineResult, ScoringConfig } from '../scoring/types'
 import { baselineReport, contextByMatch, type MatchContext } from './baselines'
 import { datasetSummary, studyPeople, toStudyResults } from './dataset'
 import type { BacktestDataset } from './types'
@@ -29,6 +30,10 @@ export type StudyReport = {
   baselines: MetricRow[]
   slices: MetricRow[]
   calibration: AggregateMetrics['calibration']
+  /** Method 0.3.0 walk-forward after the last match has been added to the fit. */
+  contextFit: ContextFit | null
+  /** Cricket 0.3.0 rows with a winner. Same matches the 0.2.0 walk-forward scores. */
+  decisive: MetricRow | null
   retune: null | {
     grid: typeof DEFAULT_TUNE_GRID
     trainDates: number
@@ -44,6 +49,7 @@ export type StudyReport = {
     improved: boolean
     gain: number | null
     promotionAllowed: boolean
+    contextFit: { current: ContextFit | null; best: ContextFit | null } | null
   }
 }
 
@@ -53,12 +59,30 @@ export function evaluateDataset(
   options?: { retune?: boolean; onProgress?: (message: string) => void },
 ): StudyReport {
   const onProgress = options?.onProgress
-  const results = toStudyResults(dataset.records)
-  const people = studyPeople(dataset.records)
-  onProgress?.(`${dataset.sport}: walk-forward on ${results.length} scoreable results`)
-  const report = backtestHistory({ config, people, results })
+  const { results, people } = engineResults(dataset, config)
   const context = contextByMatch(dataset.records)
-  const baselines = baselineReport({ sport: dataset.sport, config, events: report.events, context })
+  const method030 = Boolean(config.forecast?.cricketContext || config.forecast?.chessContext)
+  onProgress?.(`${dataset.sport}: walk-forward on ${results.length} results (${config.version})`)
+  const report = backtestHistory({
+    config,
+    people,
+    results,
+    matchContext: method030 ? context : undefined,
+  })
+  const baselineEvents =
+    dataset.sport === 'cricket' && config.forecast?.cricketContext
+      ? report.events.filter((event) => event.actualId !== 'draw')
+      : report.events
+  const baselines = baselineReport({ sport: dataset.sport, config, events: baselineEvents, context })
+  const decisiveEvents = report.events.filter((event) => event.actualId !== 'draw')
+  const decisive =
+    decisiveEvents.length === report.events.length
+      ? null
+      : metric(
+          'Decisive results',
+          aggregateMetrics(decisiveEvents),
+          'Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list.',
+        )
   const summary = datasetSummary(dataset)
   const tuned =
     options?.retune === false
@@ -74,6 +98,10 @@ export function evaluateDataset(
               `${dataset.sport}: retune ${index + 1}/${total} K ${candidate.kFactor}, half-life ${candidate.decayHalfLifeMonths}, recent ${candidate.recentWeightFactor}`,
             )
           },
+          matchContext: method030 ? context : undefined,
+          splitDates: config.forecast?.cricketContext
+            ? [...new Set(toStudyResults(dataset.records).map((result) => result.eventDate))].sort()
+            : undefined,
         })
   return {
     sport: dataset.sport,
@@ -85,12 +113,56 @@ export function evaluateDataset(
       sourceIndexUrl: dataset.licence.sourceIndexUrl,
       licence: dataset.licence.credit,
     },
-    engine: metric('Engine 0.2.0-draft', report, 'Walk-forward. Ratings use only earlier dates, inside the published 12-month window.'),
+    engine: metric(`Engine ${config.version}`, report, engineNote(config)),
+    decisive,
     baselines: baselines.map((row) => metric(row.name, row, row.note)),
     slices: slices(dataset, report.events, context, config),
     calibration: report.calibration,
+    contextFit: report.contextFit ?? null,
     retune: tuned ? retuneBlock(tuned) : null,
   }
+}
+
+function engineResults(
+  dataset: BacktestDataset,
+  config: ScoringConfig,
+): { results: EngineResult[]; people: EnginePerson[] } {
+  const results = toStudyResults(dataset.records)
+  const people = studyPeople(dataset.records)
+  if (!config.forecast?.cricketContext) return { results, people }
+  const seen = new Set(people.map((person) => person.id))
+  for (const record of dataset.records) {
+    if (record.scoreable || record.outcome !== 'draw' || record.cricketFormat !== 'test') continue
+    results.push({
+      id: record.id,
+      personId: record.personId,
+      opponentId: record.opponentId,
+      eventId: record.matchId,
+      eventDate: record.eventDate,
+      eventTier: record.eventTier,
+      outcome: 'draw',
+      cricketFormat: 'test',
+      status: 'verified',
+      secondSourceUrl: record.sourceUrl,
+    })
+    for (const id of [record.personId, record.opponentId]) {
+      if (seen.has(id)) continue
+      seen.add(id)
+      people.push({ id, status: 'active' })
+    }
+  }
+  people.sort((a, b) => a.id.localeCompare(b.id))
+  return { results, people }
+}
+
+function engineNote(config: ScoringConfig): string {
+  if (config.forecast?.cricketContext) {
+    return 'Walk-forward 0.3.0-draft. Format ratings, the home offset and Test ν use only earlier dates. A neutral venue adds 0. Test draws are included here.'
+  }
+  if (config.forecast?.chessContext) {
+    return 'Walk-forward 0.3.0-draft. White’s offset and the draw curve use only earlier games. The cold start is the published classical ν.'
+  }
+  return 'Walk-forward. Ratings use only earlier dates, inside the published 12-month window.'
 }
 
 function slices(
@@ -128,6 +200,19 @@ function slices(
     rows.push(metric('Home venue', aggregateMetrics(atHome), 'A home side was identified. Same forecasts as the full run.'))
     const neutral = events.filter((event) => !atHome.includes(event))
     rows.push(metric('Neutral or unknown venue', aggregateMetrics(neutral), 'No home side was identified.'))
+    const testDraws = events.filter((event) => event.actualId === 'draw' && context.get(event.sourceEventId)?.format === 'test')
+    if (testDraws.length > 0) {
+      const decisiveTests = events.filter(
+        (event) => context.get(event.sourceEventId)?.format === 'test' && event.actualId !== 'draw',
+      )
+      rows.push(
+        metric(
+          'Format TEST, decisive',
+          aggregateMetrics(decisiveTests),
+          'Test matches with a winner. The paired comparison with 0.2.0 uses this row.',
+        ),
+      )
+    }
   }
   return rows
 }
@@ -179,6 +264,7 @@ function retuneBlock(tuned: TuneResult): StudyReport['retune'] {
       heldOutCount: tuned.best.heldOut.counted,
       gain: gain ?? 0,
     }),
+    contextFit: tuned.contextFit ?? null,
   }
 }
 
