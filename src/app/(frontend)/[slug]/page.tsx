@@ -1,13 +1,16 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { HeroCard } from '@/components/hero-card'
 import { JsonLd } from '@/components/json-ld'
-import { PlainList, RankingList } from '@/components/ranking-list'
+import { PlainList } from '@/components/ranking-list'
+import { RankingBoard } from '@/components/ranking-board'
 import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
 import { getCategory } from '@/lib/data'
-import { formatUkDate, formatUkDateTime, movementText } from '@/lib/format'
+import { formatUkDate, formatUkDateTime } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
+import { sportTheme } from '@/lib/sports'
 
 type Args = { params: Promise<{ slug: string }> }
 
@@ -119,9 +122,14 @@ export default async function CategoryPage({ params }: Args) {
         ))}
       </nav>
       <p className="kicker">Algorithm rank · unofficial</p>
-      <h1 className="page-title">
+      <h1 className="page-title sport-question">
         {category.slug === 'formula-1' ? 'Best Formula 1 driver right now' : `Best ${category.name.toLowerCase()} player right now`}
       </h1>
+      <DraftFlag status={category.status} />
+      <DemoFlag on={demo} />
+      {snapshot && snapshot.ranked[0] ? (
+        <HeroCard leader={snapshot.ranked[0]} categorySlug={category.slug} categoryName={category.name} />
+      ) : null}
       <p className="dek">{category.summary}</p>
       <p className="meta">
         {snapshot?.computedAt
@@ -137,9 +145,13 @@ export default async function CategoryPage({ params }: Args) {
           </>
         ) : null}
       </p>
-      <DraftFlag status={category.status} />
-      <DemoFlag on={demo} />
-      <div className="layout">
+      {snapshot?.prior ? (
+        <p className="meta">
+          Places moved against the {snapshot.prior.kind === 'weekly' ? 'weekly snapshot' : 'previous snapshot'} of{' '}
+          {formatUkDate(snapshot.prior.asOf)}.
+        </p>
+      ) : null}
+      <div className={`layout sport-page ${sportTheme(category.slug).texture}`}>
         <div>
           {!snapshot ? (
             <p className="empty">
@@ -147,7 +159,7 @@ export default async function CategoryPage({ params }: Args) {
             </p>
           ) : (
             <>
-              <RankingList rows={snapshot.ranked} category={category.slug} />
+              <RankingBoard rows={snapshot.ranked} category={category.slug} />
               <section className="section">
                 <h2>Provisional</h2>
                 <p className="meta">
@@ -167,16 +179,33 @@ export default async function CategoryPage({ params }: Args) {
               <section className="section prose">
                 <h2>How to read the score</h2>
                 <p>
-                  The score runs from 0 to 100 inside the current pool. Movement is against the previous snapshot
-                  {snapshot.ranked[0] ? ` (${movementText(snapshot.ranked[0].movementLabel, snapshot.ranked[0].movement)} is the leader’s latest move)` : ''}.
-                  A rank range reruns the same results with the half-life at 0.8× and 1.2× and with the weights tilted by 10%.
-                  It is a draft sensitivity check.
+                  The score runs from 0 to 100 inside the current pool. Movement is against the previous snapshot, which the
+                  demonstration seed stores as a weekly snapshot. A rank range reruns the same results with the half-life
+                  at 0.8× and 1.2× and with the weights tilted by 10%. It is a draft sensitivity check.
                 </p>
                 <p>
                   Window {category.windowMonths ?? '—'} months. Half-life {category.decayHalfLifeMonths ?? '—'} months.
                   Missing inputs are left out and the other weights are rescaled. They are never stored as zero.
                 </p>
               </section>
+              {loaded.events.length > 0 ? (
+                <section className="section">
+                  <h2>Recent events</h2>
+                  <ul className="plain-list">
+                    {loaded.events.map((event) => (
+                      <li key={event.slug} id={`event-${event.slug}`} className="event-row">
+                        <span>
+                          {event.name}
+                          {event.isDemo ? ' · fictional' : ''}
+                        </span>
+                        <span>
+                          {event.date ? formatUkDate(event.date) : 'Date not stored'} · tier {event.tier}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
             </>
           )}
         </div>
