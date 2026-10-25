@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { ChartCard } from '@/components/chart-card'
+import { AccuracyChart, CalibrationChart } from '@/components/forecast-charts'
 import { PredictionsBoard } from '@/components/predictions-board'
 import { DemoFlag, DraftFlag } from '@/components/shell'
 import { getPredictionBoard } from '@/lib/predictions/board'
@@ -36,6 +38,26 @@ export default async function PredictionsPage() {
           price.
         </p>
       </div>
+      <ChartCard
+        title="Prediction accuracy"
+        description="Running share of resolved forecasts whose unique favourite happened. The sample is the locked fictional replay."
+        demo={board.demo}
+      >
+        <AccuracyChart
+          rows={board.resolved.map((card) => ({
+            date: card.startsOn,
+            label: card.fixture,
+            correct: card.correct === true,
+          }))}
+        />
+      </ChartCard>
+      <ChartCard
+        title="Calibration"
+        description="Bins of the favourite’s probability against how often that favourite happened."
+        demo={board.demo}
+      >
+        <CalibrationChart buckets={board.calibration} />
+      </ChartCard>
       <PredictionsBoard board={board} />
     </article>
   )
