@@ -30,7 +30,7 @@ export default async function GamesPage() {
         <li>
           <Link href="/games/higher-or-lower">
             <strong>Higher or lower</strong>
-            <span>{daily.higher ? `${daily.higher.category}. Rating or list place.` : 'Needs a ranking with five or more people.'}</span>
+            <span>{daily.higher ? `${daily.higher.category}. A rating, or a place on the list.` : 'Needs a ranking with five or more people.'}</span>
           </Link>
         </li>
         <li>

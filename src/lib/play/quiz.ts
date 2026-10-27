@@ -117,10 +117,10 @@ function leaderQuestion(board: PlayBoard): PlayQuestion | null {
   const demo = involved(board, named)
   return finish({
     id: `ranking:${board.categorySlug}:easy:leader`,
-    question: `Who is number 1 in ${board.category} on the ${board.asOf} ranking?`,
+    question: `Who is number 1 in ${board.category} in the ranking dated ${board.asOf}?`,
     correct: leader.name,
     distractors: people.slice(1, 4).map((person) => person.name),
-    explanation: `${leader.name} is number 1 in ${board.category} on the ranking dated ${board.asOf}. Source: ${citation(board)}.${demoSentence(demo)}`,
+    explanation: `${leader.name} is number 1 in ${board.category} in the ranking dated ${board.asOf}. Source: ${citation(board)}.${demoSentence(demo)}`,
     sourceUrl: board.sourcePath,
     sourceLabel: citation(board),
     difficulty: 'easy',
@@ -139,7 +139,7 @@ function topThreeQuestion(board: PlayBoard): PlayQuestion | null {
   const demo = involved(board, named)
   return finish({
     id: `ranking:${board.categorySlug}:easy:top-three`,
-    question: `Which of these is inside the top 3 in ${board.category} on ${board.asOf}?`,
+    question: `Which of these names is in the top 3 in ${board.category} on ${board.asOf}?`,
     correct: inside.name,
     distractors: outside.map((person) => person.name),
     explanation: `${inside.name} is number ${inside.rank} in ${board.category} on ${board.asOf}. The other names are outside the top 3. Source: ${citation(board)}.${demoSentence(demo)}`,
@@ -161,10 +161,10 @@ function higherPlaceQuestion(board: PlayBoard): PlayQuestion | null {
   const demo = involved(board, [better, worse])
   return finish({
     id: `ranking:${board.categorySlug}:medium:higher-place`,
-    question: `On the ${board.category} ranking dated ${board.asOf}, who is placed higher (closer to number 1)?`,
+    question: `On the ${board.category} ranking dated ${board.asOf}, who is higher on the list?`,
     correct: better.name,
     distractors: [worse.name],
-    explanation: `${better.name} is number ${better.rank}. ${worse.name} is number ${worse.rank}. Source: ${citation(board)}.${demoSentence(demo)}`,
+    explanation: `${better.name} is number ${better.rank}, closer to the top. ${worse.name} is number ${worse.rank}. Source: ${citation(board)}.${demoSentence(demo)}`,
     sourceUrl: board.sourcePath,
     sourceLabel: citation(board),
     difficulty: 'medium',
@@ -187,10 +187,10 @@ function formScoreQuestion(board: PlayBoard): PlayQuestion | null {
   const demo = involved(board, [high, low])
   return finish({
     id: `ranking:${board.categorySlug}:medium:form-score`,
-    question: `Who has the higher form score in ${board.category} on ${board.asOf}?`,
+    question: `Who has the higher current-form score in ${board.category} on ${board.asOf}?`,
     correct: high.name,
     distractors: [low.name],
-    explanation: `${high.name} has a form score of ${formatScore(high.score)}. ${low.name} has ${formatScore(low.score)}. Source: ${citation(board)}.${demoSentence(demo)}`,
+    explanation: `${high.name}'s current-form score is ${formatScore(high.score)}. ${low.name}'s is ${formatScore(low.score)}. A higher score is better recent form. Source: ${citation(board)}.${demoSentence(demo)}`,
     sourceUrl: board.sourcePath,
     sourceLabel: citation(board),
     difficulty: 'medium',
@@ -209,10 +209,10 @@ function ratingQuestion(board: PlayBoard): PlayQuestion | null {
   const demo = involved(board, [high, low])
   return finish({
     id: `ranking:${board.categorySlug}:hard:rating`,
-    question: `Who has the higher form rating in ${board.category} on ${board.asOf}?`,
+    question: `Who has the higher head-to-head rating in ${board.category} on ${board.asOf}?`,
     correct: high.name,
     distractors: [low.name],
-    explanation: `${high.name} has a form rating of ${high.elo}. ${low.name} has ${low.elo}. Source: ${citation(board)}.${demoSentence(demo)}`,
+    explanation: `${high.name}'s head-to-head rating is ${high.elo}. ${low.name}'s is ${low.elo}. A higher number is better. Source: ${citation(board)}.${demoSentence(demo)}`,
     sourceUrl: board.sourcePath,
     sourceLabel: citation(board),
     difficulty: 'hard',
@@ -231,10 +231,10 @@ function resultCountQuestion(board: PlayBoard): PlayQuestion | null {
   const demo = involved(board, [leader])
   return finish({
     id: `ranking:${board.categorySlug}:hard:result-count`,
-    question: `How many results are on the card of the number 1 in ${board.category} on ${board.asOf}?`,
+    question: `How many results are listed for the number 1 in ${board.category} on ${board.asOf}?`,
     correct: String(count),
     distractors,
-    explanation: `${leader.name} is number 1 and the card lists ${count} result${count === 1 ? '' : 's'}. Source: ${citation(board)}.${demoSentence(demo)}`,
+    explanation: `${leader.name} is number 1, and ${count} result${count === 1 ? ' is' : 's are'} listed. Source: ${citation(board)}.${demoSentence(demo)}`,
     sourceUrl: board.sourcePath,
     sourceLabel: citation(board),
     difficulty: 'hard',
@@ -257,10 +257,10 @@ function movementQuestion(board: PlayBoard): PlayQuestion | null {
   const places = best.movement ?? 0
   return finish({
     id: `ranking:${board.categorySlug}:hard:movement`,
-    question: `Who gained the most places in ${board.category} since the previous snapshot, on the ${board.asOf} card?`,
+    question: `Who moved up the most places in ${board.category} between the previous ranking and the one dated ${board.asOf}?`,
     correct: best.name,
     distractors: distractors.map((person) => person.name),
-    explanation: `${best.name} moved up ${places} place${places === 1 ? '' : 's'}. Source: ${citation(board)}.${demoSentence(demo)}`,
+    explanation: `${best.name} moved up ${places} place${places === 1 ? '' : 's'} since the previous ranking. Source: ${citation(board)}.${demoSentence(demo)}`,
     sourceUrl: board.sourcePath,
     sourceLabel: citation(board),
     difficulty: 'hard',
@@ -313,74 +313,77 @@ export function officialMethodQuestions(): PlayQuestion[] {
     methodQuestion({
       id: 'method:easy:second-source',
       difficulty: 'easy',
-      question: 'Which results count toward the live ranking?',
-      correct: 'Verified results inside the rolling window that have a second source',
+      question: 'Which results count in the live ranking?',
+      correct: 'Verified results from the recent period we score, and only if a second source was recorded',
       distractors: [
-        'Every logged result, including pending rows',
-        'Career totals from the start of a record',
+        'Every result that has been logged, including ones still waiting to be checked',
+        'Career totals, going back to the start of the record',
         'An official tour points table',
       ],
       explanation:
-        'Only verified results inside the rolling window count, and only if a second source URL was recorded. Source: Best on the Planet methodology.',
+        'Only verified results from the recent period we score count, and only if a second source was recorded. Source: Best on the Planet methodology.',
       sourceUrl: '/methodology',
       sourceLabel: 'Best on the Planet methodology',
     }),
     methodQuestion({
       id: 'method:easy:opening-rating',
       difficulty: 'easy',
-      question: 'What does the site rating start at when the window opens?',
+      question: 'What rating does every player start on when they first enter our rankings?',
       correct: '1,500',
       distractors: ['1,000', '2,000', '0'],
       explanation:
-        'Head-to-head wins move an Elo-style site rating. It starts at 1,500 at the opening of the window. It is not a career rating. Source: Best on the Planet methodology.',
+        'Wins against other players move a rating in the style of Elo. It starts at 1,500 when a player first enters the rankings. It is not a career rating. Source: Best on the Planet methodology.',
       sourceUrl: '/methodology',
       sourceLabel: 'Best on the Planet methodology',
     }),
     methodQuestion({
       id: 'method:medium:half-life',
       difficulty: 'medium',
-      question: 'At one half-life, how much does a result weigh compared with a result from today?',
+      question:
+        'Older results count for less. After one half-life (halfway through the period we look at), how much does a result count compared with one from today?',
       correct: 'Half as much',
       distractors: ['The same', 'Nothing', 'Twice as much'],
       explanation:
-        'A result loses weight smoothly. At one half-life it weighs half as much as a result from today. Source: Best on the Planet methodology.',
+        'A result fades smoothly as it gets older. At one half-life, halfway through the period we score, it counts half as much as a result from today. Source: Best on the Planet methodology.',
       sourceUrl: '/methodology',
       sourceLabel: 'Best on the Planet methodology',
     }),
     methodQuestion({
       id: 'method:medium:missing-input',
       difficulty: 'medium',
-      question: 'What happens when an input has no verified figure?',
-      correct: 'It is left out and the other weights are rescaled',
-      distractors: ['It is treated as zero', 'The player is removed from the list', 'The ranking is left unpublished'],
+      question: 'What happens when one part of the score has no verified number?',
+      correct: 'That part is left out, and the other parts are scaled so they still make a full score',
+      distractors: ['It is counted as zero', 'The player is taken off the list', 'The ranking is not published'],
       explanation:
-        'If an input has no verified figure, it is left out and the other weights are rescaled. Missing is never zero. Source: Best on the Planet methodology.',
+        'If one part of the score has no verified figure, it is left out and the other parts are scaled to fill the gap. A missing number is never treated as zero. Source: Best on the Planet methodology.',
       sourceUrl: '/methodology',
       sourceLabel: 'Best on the Planet methodology',
     }),
     methodQuestion({
       id: 'method:hard:deviation',
       difficulty: 'hard',
-      question: 'In the forecast draft, what does the Glicko-2 rating deviation start at?',
+      question:
+        'Forecasts also say how sure we are of a rating. What does that uncertainty start at? (In the draft this is the Glicko-2 rating deviation.)',
       correct: '350',
       distractors: ['150', '500', '100'],
       explanation:
-        'Deviation starts at 350, volatility at 0.06, system constant τ at 0.5, and a rating period is 7 days. Source: Best on the Planet forecasting note.',
+        'That uncertainty starts at 350. How fast the uncertainty itself can change (volatility) starts at 0.06, the fixed setting τ starts at 0.5, and each rating period lasts 7 days. Source: Best on the Planet forecasting note.',
       sourceUrl: '/methodology/forecasting',
       sourceLabel: 'Best on the Planet forecasting note',
     }),
     methodQuestion({
       id: 'method:hard:retune',
       difficulty: 'hard',
-      question: 'When does a retune store a new forecast model version?',
-      correct: 'Held-out log loss is lower by at least 0.01 on at least two events',
+      question: 'When do we save a new version of the forecast?',
+      correct:
+        'On events we held back, the forecast is less surprised (log loss lower by at least 0.01), and there are at least two of those events',
       distractors: [
-        'Any lower log loss on the training prefix',
+        'Any time it is less surprised by the events used to choose the version',
         'After every verified result',
-        'When the ranking methodology version changes',
+        'When the ranking method version changes',
       ],
       explanation:
-        'A new prediction-model version is stored only when the candidate held-out log loss is lower by at least 0.01 and the held-out set has at least two events. A locked prediction is not altered. Source: Best on the Planet forecasting note.',
+        'A new forecast version is saved only when log loss (how surprised the forecast was by what happened; lower is better) on the events held back is lower by at least 0.01, and that held-back set has at least two events. A forecast that is already locked is left unchanged. Source: Best on the Planet forecasting note.',
       sourceUrl: '/methodology/forecasting',
       sourceLabel: 'Best on the Planet forecasting note',
     }),

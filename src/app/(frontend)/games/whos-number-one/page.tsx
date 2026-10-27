@@ -10,7 +10,7 @@ import { absoluteUrl } from '@/lib/site'
 
 export const metadata = pageMetadata({
   title: "Who's number 1?",
-  description: 'Three clues from the number 1 ranking card. The same puzzle for everyone on the UK date.',
+  description: 'Three clues about the current number 1. The same puzzle for everyone on the UK date.',
   path: '/games/whos-number-one',
 })
 
@@ -30,7 +30,7 @@ export default async function WhosNumberOnePage() {
       {puzzle ? (
         <ClueGame puzzle={puzzle} dateLabel={formatUkDate(today)} shareUrl={absoluteUrl('/games/whos-number-one')} />
       ) : (
-        <p className="empty">This puzzle needs a ranking snapshot with at least three people. Recompute a category, then come back.</p>
+        <p className="empty">This puzzle needs a ranking with at least three people.</p>
       )}
     </article>
   )

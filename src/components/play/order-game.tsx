@@ -13,9 +13,9 @@ import { usePlaySession } from './use-play'
 
 const HOW_TO = [
   PLAY_COPY.sameDay,
-  'Five names from one ranking. Move them with Up and Down until the best is first.',
-  'The score is how many places each name sits from the right slot. Lower is better.',
-  'The share grid shows those distances, not the names.',
+  'Five names from one ranking. Use Up and Down so the best is at the top.',
+  'Your score is how many places each name is from the right spot. Lower is better.',
+  'The share grid shows how far off you were, not the names.',
   PLAY_COPY.device,
 ]
 
@@ -131,7 +131,7 @@ export function OrderGame({
                 <Citation sourceUrl={puzzle.sourcePath} sourceLabel={puzzle.sourceLabel} />
               </>
             ) : (
-              'Up and Down change the order. Then check it.'
+              'Use Up and Down to change the order, then check it.'
             )}
           </p>
           {errors ? (

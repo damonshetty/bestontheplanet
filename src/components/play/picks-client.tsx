@@ -13,9 +13,9 @@ import { useSoundPreference } from './use-play'
 import { loadDevice, saveDevice, useDevice } from './device'
 
 const HOW_TO = [
-  'Pick who you think finishes first in each fixture. The list is the same on every device.',
+  'Pick who you think will finish first in each match. Everyone sees the same list.',
   PLAY_COPY.noStake,
-  'When a result is in, your call is marked against that result and against the locked forecast’s most likely outcome.',
+  'Once the result is in, your pick is marked against that result and against the outcome the locked forecast thought was most likely.',
   PLAY_COPY.device,
   PLAY_COPY.earlier,
 ]
@@ -168,7 +168,7 @@ export function PicksClient({
               ))}
             </section>
           ))}
-          {current.length === 0 ? <p className="empty">No locked forecasts fall in this UK window.</p> : null}
+          {current.length === 0 ? <p className="empty">No locked forecasts fall in these UK dates.</p> : null}
           {earlier.length > 0 ? (
             <section>
               <h2>Results already in</h2>
