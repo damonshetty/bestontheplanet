@@ -24,6 +24,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/methodology/forecasting'), lastModified: now },
     { url: absoluteUrl('/predictions'), lastModified: now },
     { url: absoluteUrl('/about'), lastModified: now },
+    { url: absoluteUrl('/quizzes'), lastModified: now },
+    { url: absoluteUrl('/quizzes/easy'), lastModified: now },
+    { url: absoluteUrl('/quizzes/medium'), lastModified: now },
+    { url: absoluteUrl('/quizzes/hard'), lastModified: now },
+    { url: absoluteUrl('/games'), lastModified: now },
+    { url: absoluteUrl('/games/higher-or-lower'), lastModified: now },
+    { url: absoluteUrl('/games/order-five'), lastModified: now },
+    { url: absoluteUrl('/games/whos-number-one'), lastModified: now },
+    { url: absoluteUrl('/games/picks'), lastModified: now },
   ]
   for (const hub of hubs) pages.push({ url: absoluteUrl(`/${hub.slug}`), lastModified: now })
   for (const ranking of rankings) pages.push({ url: absoluteUrl(`/${ranking.slug}`), lastModified: now })
