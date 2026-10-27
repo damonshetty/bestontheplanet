@@ -12,9 +12,9 @@ export const metadata = pageMetadata({
 })
 
 const SETS = [
-  { difficulty: 'easy' as const, title: 'Easy', text: 'Who is number 1, and which names are inside the top 3.' },
-  { difficulty: 'medium' as const, title: 'Medium', text: 'Who is placed higher, and who has the higher form score.' },
-  { difficulty: 'hard' as const, title: 'Hard', text: 'Ratings, result counts, movement, and the forecast method.' },
+  { difficulty: 'easy' as const, title: 'Easy', text: 'Who is number 1, and who is in the top 3.' },
+  { difficulty: 'medium' as const, title: 'Medium', text: 'Who is higher on the list, and who has the better current-form score.' },
+  { difficulty: 'hard' as const, title: 'Hard', text: 'Ratings, how many results are listed, who climbed, and how the forecast works.' },
 ]
 
 export default async function QuizzesPage() {

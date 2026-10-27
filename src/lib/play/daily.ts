@@ -81,7 +81,7 @@ function buildHigher(board: PlayBoard, date: string): HigherPuzzle | null {
   if (!built) return null
   const prompt =
     metric === 'rating'
-      ? 'Does the next player have a higher or lower form rating?'
+      ? 'Does the next player have a higher or lower rating?'
       : 'Is the next player higher or lower on the list? Higher means closer to number 1.'
   return {
     id: `higher:${date}:${board.categorySlug}`,
@@ -133,8 +133,8 @@ function buildOrder(board: PlayBoard, date: string): OrderPuzzle | null {
   const display = shuffle(chosen, seededRandom(`${date}:order-display:${board.categorySlug}`)).map((person) => person.personCode)
   const prompt =
     metric === 'rank'
-      ? 'Put these five in order of list place, best (closest to number 1) first.'
-      : 'Put these five in order of form rating, highest first.'
+      ? 'Put these five in order, with the best (closest to number 1) first.'
+      : 'Put these five in order of rating, highest first.'
   return {
     id: `order:${date}:${board.categorySlug}`,
     date,
@@ -172,21 +172,21 @@ function mentions(clue: string, person: PlayPerson): boolean {
 
 function cluePool(board: PlayBoard, leader: PlayPerson): string[] {
   const pool: string[] = []
-  if (leader.nationality) pool.push(`Nationality on the card: ${leader.nationality}.`)
-  if (leader.score != null) pool.push(`Form score on ${board.asOf}: ${leader.score.toFixed(2)}.`)
-  if (leader.movementLabel === 'new') pool.push('They were not on the previous snapshot.')
-  if (leader.movementLabel === 'unchanged') pool.push('Their place is unchanged since the previous snapshot.')
+  if (leader.nationality) pool.push(`Nationality: ${leader.nationality}.`)
+  if (leader.score != null) pool.push(`Current-form score on ${board.asOf}: ${leader.score.toFixed(2)}.`)
+  if (leader.movementLabel === 'new') pool.push('They were not in the previous ranking.')
+  if (leader.movementLabel === 'unchanged') pool.push('Their place is the same as in the previous ranking.')
   if (leader.movementLabel === 'up' && leader.movement != null) {
-    pool.push(`They moved up ${leader.movement} place${leader.movement === 1 ? '' : 's'} since the previous snapshot.`)
+    pool.push(`They have moved up ${leader.movement} place${leader.movement === 1 ? '' : 's'} since the previous ranking.`)
   }
   if (leader.movementLabel === 'down' && leader.movement != null) {
     const places = Math.abs(leader.movement)
-    pool.push(`They moved down ${places} place${places === 1 ? '' : 's'} since the previous snapshot.`)
+    pool.push(`They have moved down ${places} place${places === 1 ? '' : 's'} since the previous ranking.`)
   }
-  if (leader.elo != null) pool.push(`Form rating: ${Math.round(leader.elo)}.`)
-  pool.push(`Results on the card: ${leader.resultCount}.`)
+  if (leader.elo != null) pool.push(`Head-to-head rating: ${Math.round(leader.elo)}. A higher number is better.`)
+  pool.push(`Results listed: ${leader.resultCount}.`)
   if (leader.ratingLow != null && leader.ratingHigh != null) {
-    pool.push(`Rating band: ${Math.round(leader.ratingLow)} to ${Math.round(leader.ratingHigh)}.`)
+    pool.push(`Likely rating range: ${Math.round(leader.ratingLow)} to ${Math.round(leader.ratingHigh)}.`)
   }
   return pool.filter((clue) => !mentions(clue, leader))
 }

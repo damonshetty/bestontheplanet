@@ -1,11 +1,11 @@
 export const PLAY_COPY = {
-  device: 'Streaks, sound and weekly calls stay on this device. There is no account and no leaderboard.',
+  device: 'Your streak, sound setting and weekly picks stay on this device. There is no account and no leaderboard.',
   sound: 'Sound is off until you turn it on. Nothing plays by itself.',
-  sameDay: 'Everyone gets the same puzzle on the UK date.',
-  noStake: 'A weekly call is compared with the locked forecast and with the result once that result is in. Nothing is won or lost.',
+  sameDay: 'Everyone plays the same puzzle on a given UK date.',
+  noStake: 'Your pick is compared with our locked forecast, and with the result once it is in. Nothing is won or lost.',
   demo: 'Demonstration. These names are fictional and are not a real result.',
-  howToFirst: 'How to play comes first. Sound stays off unless you turn it on.',
-  earlier: 'These fixtures already have a result, so a call stored now is marked immediately. It was not made beforehand.',
+  howToFirst: 'Read how to play first. Sound stays off unless you turn it on.',
+  earlier: 'These matches already have a result, so a pick you save now is marked straight away. It was not made before the match.',
 } as const
 
 const BANNED =

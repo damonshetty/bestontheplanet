@@ -10,7 +10,7 @@ import { absoluteUrl } from '@/lib/site'
 
 export const metadata = pageMetadata({
   title: 'Higher or lower',
-  description: 'A daily higher or lower puzzle on form rating or list place. Same puzzle on the UK date.',
+  description: 'A daily higher or lower puzzle on rating or place on the list. Same puzzle on the UK date.',
   path: '/games/higher-or-lower',
 })
 
@@ -30,7 +30,7 @@ export default async function HigherOrLowerPage() {
       {puzzle ? (
         <HigherGame puzzle={puzzle} dateLabel={formatUkDate(today)} shareUrl={absoluteUrl('/games/higher-or-lower')} />
       ) : (
-        <p className="empty">This puzzle needs a ranking snapshot with at least five people. Recompute a category, then come back.</p>
+        <p className="empty">This puzzle needs a ranking with at least five people.</p>
       )}
     </article>
   )

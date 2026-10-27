@@ -117,12 +117,35 @@ describe('quizzes', () => {
   it('keeps official method questions separate from demonstration data', () => {
     const official = officialMethodQuestions()
     expect(official).toHaveLength(6)
+    const byId = new Map(official.map((question) => [question.id, question]))
+    expect(byId.get('method:easy:opening-rating')).toMatchObject({
+      question: 'What rating does every player start on when they first enter our rankings?',
+      sourceUrl: '/methodology',
+      sourceLabel: 'Best on the Planet methodology',
+    })
+    expect(byId.get('method:easy:opening-rating')?.options).toEqual(expect.arrayContaining(['1,500', '1,000', '2,000', '0']))
+    expect(byId.get('method:easy:opening-rating')?.explanation).toContain('1,500')
+    expect(byId.get('method:easy:second-source')?.sourceUrl).toBe('/methodology')
+    expect(byId.get('method:easy:second-source')?.explanation).toContain('second source')
+    expect(byId.get('method:medium:half-life')?.explanation).toContain('half as much')
+    expect(byId.get('method:medium:half-life')?.explanation.toLowerCase()).toContain('halfway')
+    expect(byId.get('method:medium:missing-input')?.explanation.toLowerCase()).toContain('never treated as zero')
+    expect(byId.get('method:hard:deviation')).toMatchObject({ sourceUrl: '/methodology/forecasting' })
+    expect(byId.get('method:hard:deviation')?.explanation).toContain('350')
+    expect(byId.get('method:hard:deviation')?.explanation).toContain('0.06')
+    expect(byId.get('method:hard:deviation')?.explanation).toContain('7 days')
+    expect(byId.get('method:hard:retune')?.explanation).toContain('0.01')
+    expect(byId.get('method:hard:retune')?.explanation).toContain('at least two events')
+    expect(byId.get('method:hard:retune')?.explanation.toLowerCase()).toContain('locked')
     for (const question of official) {
       assertQuizShape(question)
       expect(question.isDemo).toBe(false)
       expect(question.origin).toBe('official')
       expect(question.sourceUrl.startsWith('/methodology')).toBe(true)
-      clean(`${question.question} ${question.explanation} ${question.options.join(' ')}`)
+      const text = `${question.question} ${question.explanation} ${question.options.join(' ')}`
+      expect(text).not.toMatch(/\bwindow\b/i)
+      expect(text).not.toMatch(/\bsnapshot\b/i)
+      clean(text)
     }
     const set = assembleQuizSet(
       buildRankingQuestions([board('snooker'), board('chess')]).filter((question) => question.difficulty === 'easy'),
@@ -208,6 +231,7 @@ describe('daily puzzles', () => {
       expect(answer).toBeTruthy()
       const blob = puzzle?.clues.join(' ').toLowerCase() ?? ''
       expect(blob.includes((answer?.name ?? 'missing').toLowerCase())).toBe(false)
+      expect(blob).not.toMatch(/snapshot|on the card/)
       const share = clueShare('27 Oct 2026', true, 'https://bestontheplanet.org/games/whos-number-one')
       expect(share).not.toContain(answer?.name ?? 'missing')
       clean(share)

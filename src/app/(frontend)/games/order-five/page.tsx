@@ -30,7 +30,7 @@ export default async function OrderFivePage() {
       {puzzle ? (
         <OrderGame puzzle={puzzle} dateLabel={formatUkDate(today)} shareUrl={absoluteUrl('/games/order-five')} />
       ) : (
-        <p className="empty">This puzzle needs a ranking snapshot with at least five people. Recompute a category, then come back.</p>
+        <p className="empty">This puzzle needs a ranking with at least five people.</p>
       )}
     </article>
   )

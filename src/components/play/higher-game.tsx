@@ -12,10 +12,10 @@ import { usePlaySession } from './use-play'
 
 const HOW_TO = [
   PLAY_COPY.sameDay,
-  'You see one form rating or list place, and the next name only.',
-  'Higher on the list means closer to number 1. A higher form rating is a larger number.',
-  'Each answer is marked straight away, with the ranking as the source.',
-  'The share grid has no names. A streak is kept on this device when you finish on consecutive UK dates.',
+  'You see one player’s rating, or their place on the list, and only the name of the next player.',
+  'Closer to number 1 is higher on the list. A higher rating is a bigger number.',
+  'You find out straight away if you were right, with a link to the ranking.',
+  'The share grid has no names. Finish on back-to-back UK days and this device keeps a streak.',
   PLAY_COPY.device,
 ]
 
@@ -54,7 +54,7 @@ export function HigherGame({
     setStep(step + 1)
   }
 
-  const valueLabel = puzzle.metric === 'rating' ? 'Form rating' : 'List place'
+  const valueLabel = puzzle.metric === 'rating' ? 'Rating' : 'Place on the list'
   const shownValue = (value: number) => (puzzle.metric === 'rank' ? `No. ${value}` : String(value))
 
   return (
@@ -127,7 +127,7 @@ export function HigherGame({
                 <Citation sourceUrl={puzzle.sourcePath} sourceLabel={puzzle.sourceLabel} />
               </>
             ) : (
-              'The next value stays hidden until you answer.'
+              'The next number stays hidden until you answer.'
             )}
           </p>
           {picked ? (

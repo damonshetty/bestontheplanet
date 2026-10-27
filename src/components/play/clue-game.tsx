@@ -12,7 +12,7 @@ import { usePlaySession } from './use-play'
 
 const HOW_TO = [
   PLAY_COPY.sameDay,
-  'Three clues describe the current number 1. The name is not in the clues.',
+  'Three clues describe today’s number 1. Their name is not in the clues.',
   'Pick which of the three names the clues describe.',
   'The share grid is one square and does not name anyone.',
   PLAY_COPY.device,
@@ -108,7 +108,7 @@ export function ClueGame({
                 <Citation sourceUrl={puzzle.sourcePath} sourceLabel={puzzle.sourceLabel} />
               </>
             ) : (
-              'The clues are from the ranking card. Pick one name.'
+              'These clues come from the ranking. Pick one name.'
             )}
           </p>
           {picked ? <ShareButton text={clueShare(dateLabel, hit, shareUrl)} /> : null}
