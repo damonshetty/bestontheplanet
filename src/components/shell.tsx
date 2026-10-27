@@ -25,6 +25,8 @@ export function SiteHeader() {
           <Link href="/">Rankings</Link>
           <Link href="/methodology">Method</Link>
           <Link href="/compare">Compare</Link>
+          <Link href="/quizzes">Quizzes</Link>
+          <Link href="/games">Games</Link>
           <Link href="/about">About</Link>
         </nav>
         <SearchButton />
@@ -44,6 +46,8 @@ export function SiteFooter() {
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
         <Link href="/compare">Head to head</Link>
+        <Link href="/quizzes">Quizzes</Link>
+        <Link href="/games">Daily games</Link>
         <Link href="/about">About and corrections</Link>
         <Link href="/admin">Admin</Link>
       </p>

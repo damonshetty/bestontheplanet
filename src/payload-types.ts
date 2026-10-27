@@ -79,6 +79,7 @@ export interface Config {
     'prediction-models': PredictionModel;
     predictions: Prediction;
     'prediction-evaluations': PredictionEvaluation;
+    'quiz-questions': QuizQuestion;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -98,6 +99,7 @@ export interface Config {
     'prediction-models': PredictionModelsSelect<false> | PredictionModelsSelect<true>;
     predictions: PredictionsSelect<false> | PredictionsSelect<true>;
     'prediction-evaluations': PredictionEvaluationsSelect<false> | PredictionEvaluationsSelect<true>;
+    'quiz-questions': QuizQuestionsSelect<false> | QuizQuestionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -625,6 +627,48 @@ export interface PredictionEvaluation {
   createdAt: string;
 }
 /**
+ * Each question needs a citation. Ranking facts should link to our ranking page. Official facts need an official or methodology URL. Tick demonstration when the names or figures are fictional. Lock a row after you edit it, or the next sync from the rankings will overwrite it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quiz-questions".
+ */
+export interface QuizQuestion {
+  id: number;
+  /**
+   * Stable id. Leave blank to build one from the question. Sync matches on this.
+   */
+  questionKey: string;
+  question: string;
+  options: {
+    label: string;
+    id?: string | null;
+  }[];
+  /**
+   * Zero-based index into the options. 0 is the first option.
+   */
+  correctIndex: number;
+  explanation: string;
+  /**
+   * An https URL, or a path on this site such as /snooker or /methodology.
+   */
+  sourceUrl: string;
+  sourceLabel: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  origin: 'ranking' | 'official';
+  category?: (number | null) | Category;
+  /**
+   * Tick this when the question uses fictional demonstration names or figures.
+   */
+  isDemo?: boolean | null;
+  published?: boolean | null;
+  /**
+   * When ticked, syncing from the rankings will not overwrite this row.
+   */
+  editorLocked?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -695,6 +739,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'prediction-evaluations';
         value: number | PredictionEvaluation;
+      } | null)
+    | ({
+        relationTo: 'quiz-questions';
+        value: number | QuizQuestion;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -999,6 +1047,32 @@ export interface PredictionEvaluationsSelect<T extends boolean = true> {
   bucket?: T;
   isDemo?: T;
   details?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quiz-questions_select".
+ */
+export interface QuizQuestionsSelect<T extends boolean = true> {
+  questionKey?: T;
+  question?: T;
+  options?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  correctIndex?: T;
+  explanation?: T;
+  sourceUrl?: T;
+  sourceLabel?: T;
+  difficulty?: T;
+  origin?: T;
+  category?: T;
+  isDemo?: T;
+  published?: T;
+  editorLocked?: T;
   updatedAt?: T;
   createdAt?: T;
 }
