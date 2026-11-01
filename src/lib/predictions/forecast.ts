@@ -1,8 +1,8 @@
 import { drawNu, plackettLuceWinProbabilities } from '../scoring/adapters'
 import { daysBetween, monthsToDays, recencyWeight } from '../scoring/dates'
-import { scoreCategory } from '../scoring/engine'
+import { scoreCategory, type ScoreOptions } from '../scoring/engine'
 import { uncertaintyShrink } from '../scoring/glicko'
-import type { ChessTimeControl, EnginePerson, EngineResult, ScoringConfig } from '../scoring/types'
+import type { ChessTimeControl, EnginePerson, EngineResult, ScoreOutput, ScoringConfig } from '../scoring/types'
 
 export type OutcomeProbability = {
   id: string
@@ -123,6 +123,36 @@ export function dayBefore(iso: string): string {
 
 type Entrant = { personId: string; side?: 'a' | 'b' | null }
 
+/** Pre-match adjustment for method 0.3.0. Omitted fields leave the 0.2.0 forecast unchanged. */
+export type ForecastContext = {
+  /** Replaces the blended rating before the bonus and the shrink. */
+  ratingA?: number
+  ratingB?: number
+  bonusA?: number
+  bonusB?: number
+  /** Replaces the adapter draw parameter. Zero stays a two-outcome forecast. */
+  nu?: number
+}
+
+/** Blended pre-match rating for one side, using a score already prepared for `asOf`. */
+export function blendedSide(
+  config: ScoringConfig,
+  results: EngineResult[],
+  prepared: ScoreOutput,
+  personId: string,
+  asOf: string,
+): { rating: number; blended: number; rd: number } {
+  const rows = [...prepared.ranked, ...prepared.provisional, ...prepared.inactive]
+  const row = rows.find((candidate) => candidate.personId === personId)
+  const rating = row?.elo ?? config.elo.initial
+  const rd = row?.ratingDeviation ?? (config.uncertainty ? config.uncertainty.initialDeviation : 0)
+  return {
+    rating,
+    blended: blendRating(rating, formRating(personId, results, asOf, config), config),
+    rd,
+  }
+}
+
 export function forecastFixture(input: {
   config: ScoringConfig
   people: EnginePerson[]
@@ -134,14 +164,25 @@ export function forecastFixture(input: {
   distance?: number | null
   unit?: string | null
   timeControl?: ChessTimeControl | null
+  /** Ratings already computed for the day before `startsOn`. Skips a second pass over history. */
+  prepared?: ScoreOutput
+  scoreOptions?: ScoreOptions
+  /** Method 0.3.0. Absent leaves the 0.2.0 head-to-head forecast unchanged. */
+  context?: ForecastContext
 }): Forecast {
   const asOf = previousDay(input.startsOn)
-  const scored = scoreCategory({
-    config: input.config,
-    people: input.people,
-    results: input.results,
-    asOf,
-  })
+  const scored =
+    input.prepared && input.prepared.asOf === asOf
+      ? input.prepared
+      : scoreCategory(
+          {
+            config: input.config,
+            people: input.people,
+            results: input.results,
+            asOf,
+          },
+          input.scoreOptions ?? { rankBands: false },
+        )
   const rows = [...scored.ranked, ...scored.provisional, ...scored.inactive]
   const rated = (personId: string): RatedSide & { blended: number; rd: number } => {
     const row = rows.find((candidate) => candidate.personId === personId)
@@ -171,8 +212,15 @@ export function forecastFixture(input: {
     if (!sideA || !sideB) throw new Error('A head-to-head fixture needs two entrants.')
     const a = rated(sideA.personId)
     const b = rated(sideB.personId)
-    const shrunk = shrinkPair(a.blended, b.blended, a.rd, b.rd)
-    const nu = drawNu(input.config.adapter, input.timeControl)
+    const ratingA = input.context?.ratingA ?? a.blended
+    const ratingB = input.context?.ratingB ?? b.blended
+    const shrunk = shrinkPair(
+      ratingA + (input.context?.bonusA ?? 0),
+      ratingB + (input.context?.bonusB ?? 0),
+      a.rd,
+      b.rd,
+    )
+    const nu = input.context?.nu ?? drawNu(input.config.adapter, input.timeControl)
     const probabilities = davidsonProbabilities(shrunk.a, shrunk.b, nu, input.config.elo.scale)
     const outcomes: OutcomeProbability[] =
       nu > 0

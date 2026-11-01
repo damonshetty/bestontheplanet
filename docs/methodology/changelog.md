@@ -1,0 +1,28 @@
+# Methodology changelog
+
+The public demonstration stays on **0.2.0-draft**. Study version **0.3.0-draft** is cricket and chess only. It is not written into the live champion, and it does not rewrite a locked prediction. Real-data scores stay in `docs/backtests/`.
+
+## 0.2.0-draft (2026-10-24)
+
+Elo point rating, K scaled by event tier, Glicko-2 rating deviation, 12-month window, six-month half-life. Cricket format weights are Test 1, ODI 0.75, T20 0.55, on one shared rating. Chess Davidson ν is fixed: classical 0.55, rapid 0.35, blitz 0.22, bullet 0.12. No home term. No White first-move term. Test draws are stored and not scored. `npm run retune` searches K (16, 24, 32), half-life (4, 6, 9 months) and recent-weight factor (0.8, 1, 1.25). A new model version needs a held-out log-loss gain of at least 0.01 on at least two events.
+
+## 0.3.0-draft (2026-10-25)
+
+Turned on only when the forecast block sets `cricketContext` or `chessContext`. A 0.2.0 config is unchanged.
+
+Cricket:
+
+- Separate Elo track per format. The step is the same tier-scaled K times the format weight. The forecast rating is `games / (games + 6) × format Elo + 6 / (games + 6) × pooled blended rating`. A format with no games uses the pooled rating. Uncertainty shrink still uses the pooled deviation.
+- Home offset, in Elo points, fit by log loss on earlier matches. It is added to the home side after the format mix and before the shrink. A neutral or unknown venue gets 0, and matches with no home side do not move the offset. Grid: −40 to 160 in steps of 20.
+- Tests use a Davidson draw parameter fit on earlier matches. Grid: 0.05, 0.15, 0.3, 0.5, 0.8, 1.2, 1.8, 2.5. Limited-overs matches stay two-way. The cold start, before any match, is home 0 and Test ν 0.5.
+
+Chess:
+
+- White’s first-move offset, in Elo points, added to White after the blended rating and before the shrink. White is the player on the White side of the game, which is not the alphabetical side. Grid: 0, 15, 30, 45, 60, 80.
+- Davidson ν = max(0.02, ν0 + slope × (average rating − 1500) / 400). Slope is chosen from 0, 0.25, 0.5, 1, 1.5, so a higher-rated pair is at least as drawish as a lower-rated pair. ν0 grid: 0.4, 0.8, 1.2, 1.8, 2.4, 3.2. The cold start is White 0 and ν 0.55, the published classical value.
+
+The headline walk-forward refits those structural parameters on earlier dates only. Same-day matches share one fit and do not train each other. The held-out retune still searches the 0.2.0 K / half-life / recent-weight grid. Structural parameters for a held-out date are frozen on the training prefix (the same last-quarter date cut as 0.2.0). They are not refit on held-out results.
+
+Ties in the grid prefer the smaller absolute offset, then the Test ν closer to 0.5, or for chess the smaller slope and the ν0 closer to 0.55.
+
+The open-data comparison with 0.2.0-draft is in [docs/backtests/method-0.3.0-2026-10.md](../backtests/method-0.3.0-2026-10.md). Cricket’s held-out log loss did not improve. Chess’s did, by more than 0.01, and the live champion was left on 0.2.0-draft.
