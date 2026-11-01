@@ -1,6 +1,6 @@
 import { fold } from '../text'
 
-export type CatalogueKind = 'player' | 'sport' | 'event'
+export type CatalogueKind = 'player' | 'sport' | 'event' | 'page'
 
 export type CatalogueEntry = {
   id: string
@@ -23,7 +23,7 @@ export type RankedMatch = {
 }
 
 const MIN_SCORE = 520
-const KIND_ORDER: Record<CatalogueKind, number> = { sport: 0, player: 1, event: 2 }
+const KIND_ORDER: Record<CatalogueKind, number> = { sport: 0, page: 1, player: 2, event: 3 }
 
 /** Accent-folded, punctuation-stripped search key. Apostrophes are removed so O'Sullivan matches Osullivan. */
 export function normaliseSearch(value: string): string {

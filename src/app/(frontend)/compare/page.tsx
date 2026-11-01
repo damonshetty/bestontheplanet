@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { Fragment } from 'react'
 
+import { ConfidenceMeter } from '@/components/confidence-meter'
 import { MoveChip } from '@/components/move-chip'
 import { CountUp, RatingChart, Sparkline } from '@/components/motion'
 import { Portrait } from '@/components/portrait'
 import { DemoFlag } from '@/components/shell'
+import { WhyRanked } from '@/components/why-ranked'
 import { ageBandLabel } from '@/lib/age'
 import { getCatalogue, getPerson, type ResultView } from '@/lib/data'
 import { formSeries } from '@/lib/form'
@@ -143,10 +145,38 @@ export default async function ComparePage({ searchParams }: Args) {
                         <MoveChip label={side.row.movementLabel} movement={side.row.movement} />
                         <span>Movement</span>
                       </div>
+                      <div className="stat confidence-stat">
+                        <ConfidenceMeter
+                          deviation={side.row.ratingDeviation}
+                          ratingLow={side.row.ratingLow}
+                          ratingHigh={side.row.ratingHigh}
+                        />
+                      </div>
                     </div>
                   ) : (
                     <p className="empty">Not on the latest ranking.</p>
                   )}
+                  {side.row ? (
+                    <WhyRanked
+                      demo={side.person.isDemo}
+                      id={`why-${side.person.personCode}`}
+                      heading="h3"
+                      input={{
+                        movement: side.row.movement,
+                        movementLabel: side.row.movementLabel,
+                        coverage: side.row.coverage,
+                        excludedInputs: side.row.excludedInputs,
+                        resultCount: side.row.resultCount,
+                        ratingDeviation: side.row.ratingDeviation,
+                        ratingLow: side.row.ratingLow,
+                        ratingHigh: side.row.ratingHigh,
+                        rankLow: side.row.rankLow,
+                        rankHigh: side.row.rankHigh,
+                        components: side.row.components,
+                        results: side.results.map((result) => ({ outcome: result.outcome })),
+                      }}
+                    />
+                  ) : null}
                   <Sparkline values={formSeries(side.results)} />
                   <RatingChart points={side.history} />
                 </section>

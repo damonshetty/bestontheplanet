@@ -179,9 +179,12 @@ export default async function CategoryPage({ params }: Args) {
               <section className="section prose">
                 <h2>How to read the score</h2>
                 <p>
-                  The score runs from 0 to 100 inside the current pool. Movement is against the previous snapshot, which the
-                  demonstration seed stores as a weekly snapshot. A rank range reruns the same results with the half-life
-                  at 0.8× and 1.2× and with the weights tilted by 10%. It is a draft sensitivity check.
+                  The score runs from 0 to 100 inside the current pool. The word under a score is confidence, from the
+                  Glicko-2 rating deviation. High means a tight deviation. Low means it is still near the starting cap of
+                  350. The bar is the same fact drawn out. Movement is against the previous snapshot, which the
+                  demonstration seed stores as a weekly snapshot. Where two places overlap, the row says so. That range
+                  reruns the same results with the half-life at 0.8× and 1.2× and with the weights tilted by 10%. It is a
+                  draft sensitivity check.
                 </p>
                 <p>
                   Window {category.windowMonths ?? '—'} months. Half-life {category.decayHalfLifeMonths ?? '—'} months.
