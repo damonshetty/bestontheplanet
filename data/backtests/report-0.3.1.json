@@ -1,0 +1,3086 @@
+{
+  "checkedOn": "2026-11-01",
+  "publication": "backtest-only",
+  "heldOutGrid": "Published K 24, half-life 6 months, recent-weight 1. The 27-point grid was not searched.",
+  "reference": {
+    "source": "data/backtests/report-0.3.json",
+    "note": "October 2026 study. Chess in that file used the narrower White and slope grids.",
+    "cricket": {
+      "heldOutGain": -0.013870055978946527,
+      "v020": {
+        "methodology": "0.2.0-draft",
+        "sample": {
+          "records": 2233,
+          "scoreable": 2177,
+          "people": 106,
+          "from": "2023-10-01",
+          "to": "2026-10-14",
+          "excluded": {
+            "no result": 48,
+            "tie": 1,
+            "draw": 7
+          },
+          "checkedOn": "2026-10-25",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.2.0-draft",
+          "counted": 2177,
+          "accuracy": 0.5976113918236104,
+          "brier": 0.4625781780119415,
+          "logLoss": 0.6545176191043033,
+          "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+        },
+        "decisive": null,
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 2177,
+            "accuracy": 0.5755627009646302,
+            "brier": 0.8192466697289849,
+            "logLoss": 13.9910277136797,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 2177,
+            "accuracy": 0.5755627009646302,
+            "brier": 0.4825485892086356,
+            "logLoss": 0.6752677139515053,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 2177,
+            "accuracy": 0,
+            "brier": 0.5,
+            "logLoss": 0.6931471805599095,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 2177,
+            "accuracy": 0.2131373449701424,
+            "brier": 0.49553904638663804,
+            "logLoss": 0.6889575978072879,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 791,
+            "accuracy": 0.5865992414664981,
+            "brier": 0.4877225081968525,
+            "logLoss": 0.6816165590018086,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 1943,
+            "accuracy": 0.6062789500772002,
+            "brier": 0.4618167473695329,
+            "logLoss": 0.6537135969851114,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 108,
+            "accuracy": 0.6296296296296297,
+            "brier": 0.46029813287246185,
+            "logLoss": 0.6517264779268489,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 327,
+            "accuracy": 0.5504587155963303,
+            "brier": 0.4900163778504307,
+            "logLoss": 0.683212738589561,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 1742,
+            "accuracy": 0.6044776119402985,
+            "brier": 0.4575689664894835,
+            "logLoss": 0.6493041513519994,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 579,
+            "accuracy": 0.5924006908462867,
+            "brier": 0.46991221403272504,
+            "logLoss": 0.6620511867258269,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 791,
+            "accuracy": 0.5663716814159292,
+            "brier": 0.4831457052708188,
+            "logLoss": 0.6758599423009614,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 1386,
+            "accuracy": 0.6154401154401155,
+            "brier": 0.4508401447783406,
+            "logLoss": 0.6423374043506551,
+            "note": "No home side was identified."
+          }
+        ],
+        "contextFit": null,
+        "retune": {
+          "trainDates": 622,
+          "heldOutDates": 208,
+          "trainFrom": "2023-10-01",
+          "trainTo": "2026-01-25",
+          "heldOutFrom": "2026-01-26",
+          "heldOutTo": "2026-10-14",
+          "defaultHeldOut": {
+            "name": "Default held-out",
+            "counted": 601,
+            "accuracy": 0.5906821963394343,
+            "brier": 0.46534665269687264,
+            "logLoss": 0.6573604444502362,
+            "note": "Published K, half-life and recent-weight factor."
+          },
+          "contextFit": null
+        }
+      },
+      "v030": {
+        "methodology": "0.3.0-draft",
+        "sample": {
+          "records": 2233,
+          "scoreable": 2177,
+          "people": 106,
+          "from": "2023-10-01",
+          "to": "2026-10-14",
+          "excluded": {
+            "no result": 48,
+            "tie": 1,
+            "draw": 7
+          },
+          "checkedOn": "2026-10-25",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.3.0-draft",
+          "counted": 2184,
+          "accuracy": 0.6185897435897436,
+          "brier": 0.4692948832703751,
+          "logLoss": 0.6693225627679037,
+          "note": "Walk-forward 0.3.0-draft. Format ratings, the home offset and Test ν use only earlier dates. A neutral venue adds 0. Test draws are included here."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 2177,
+          "accuracy": 0.6205787781350482,
+          "brier": 0.46624161690427696,
+          "logLoss": 0.6608319687172391,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.8210840606338998,
+            "logLoss": 14.022758330487152,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.48249700252738015,
+            "logLoss": 0.6752216002816065,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 2177,
+            "accuracy": 0,
+            "brier": 0.5082682590721175,
+            "logLoss": 0.7132621239111673,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 2177,
+            "accuracy": 0.2131373449701424,
+            "brier": 0.5027890193515242,
+            "logLoss": 0.6891438472827625,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 791,
+            "accuracy": 0.5865992414664981,
+            "brier": 0.507465269862959,
+            "logLoss": 0.6816165590018086,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 1950,
+            "accuracy": 0.6287179487179487,
+            "brier": 0.4697789783298648,
+            "logLoss": 0.670620159285525,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 115,
+            "accuracy": 0.6086956521739131,
+            "brier": 0.5209659424063326,
+            "logLoss": 0.8527199622214753,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 327,
+            "accuracy": 0.6055045871559633,
+            "brier": 0.4775968816686907,
+            "logLoss": 0.6704407450446873,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 1742,
+            "accuracy": 0.621699196326062,
+            "brier": 0.4643253509644713,
+            "logLoss": 0.6570054866819864,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 586,
+            "accuracy": 0.6245733788395904,
+            "brier": 0.480897277515916,
+            "logLoss": 0.7011597815521471,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 798,
+            "accuracy": 0.6052631578947368,
+            "brier": 0.48175333100863194,
+            "logLoss": 0.694765080930566,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 1386,
+            "accuracy": 0.6262626262626263,
+            "brier": 0.4621218376028937,
+            "logLoss": 0.6546738401894008,
+            "note": "No home side was identified."
+          },
+          {
+            "name": "Format TEST, decisive",
+            "counted": 108,
+            "accuracy": 0.6481481481481481,
+            "brier": 0.46276905847074196,
+            "logLoss": 0.6934584672944287,
+            "note": "Test matches with a winner. The paired comparison with 0.2.0 uses this row."
+          }
+        ],
+        "contextFit": {
+          "mode": "expanding",
+          "matchesUsed": 2184,
+          "homeElo": 60,
+          "testNu": 0.15
+        },
+        "retune": {
+          "trainDates": 622,
+          "heldOutDates": 209,
+          "trainFrom": "2023-10-01",
+          "trainTo": "2026-01-25",
+          "heldOutFrom": "2026-01-26",
+          "heldOutTo": "2026-10-14",
+          "defaultHeldOut": {
+            "name": "Default held-out",
+            "counted": 603,
+            "accuracy": 0.6235489220563848,
+            "brier": 0.47294034648795324,
+            "logLoss": 0.6712305004291828,
+            "note": "Published K, half-life and recent-weight factor."
+          },
+          "contextFit": {
+            "current": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeElo": 60,
+              "testNu": 0.15
+            },
+            "best": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeElo": 60,
+              "testNu": 0.15
+            }
+          }
+        }
+      }
+    },
+    "chess": {
+      "heldOutGain": 0.37254098389034385,
+      "v020": {
+        "methodology": "0.2.0-draft",
+        "sample": {
+          "records": 2270,
+          "scoreable": 2270,
+          "people": 338,
+          "from": "2023-10-12",
+          "to": "2026-10-25",
+          "excluded": {},
+          "checkedOn": "2026-10-25",
+          "sourceIndexUrl": "https://lichess.org/api",
+          "licence": "Lichess data, CC0. https://lichess.org/ Broadcast PGN from https://lichess.org/api."
+        },
+        "engine": {
+          "name": "Engine 0.2.0-draft",
+          "counted": 2270,
+          "accuracy": 0.22951541850220264,
+          "brier": 0.770118817592005,
+          "logLoss": 1.2743830965367593,
+          "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 975,
+          "accuracy": 0.5343589743589744,
+          "brier": 0.5583190358522511,
+          "logLoss": 0.922488259101913,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 2270,
+            "accuracy": 0.2365638766519824,
+            "brier": 1.4616740088105726,
+            "logLoss": 25.309541770115395,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 2270,
+            "accuracy": 0.2365638766519824,
+            "brier": 0.7673233650964792,
+            "logLoss": 1.2710144426680525,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 2270,
+            "accuracy": 0,
+            "brier": 0.6666666666666808,
+            "logLoss": 1.098612288668112,
+            "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Higher FIDE rating",
+            "counted": 2270,
+            "accuracy": 0.28766519823788544,
+            "brier": 1.42136563876652,
+            "logLoss": 24.5584425299243,
+            "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+          },
+          {
+            "name": "FIDE logistic",
+            "counted": 2270,
+            "accuracy": 0.28766519823788544,
+            "brier": 0.7568762236165612,
+            "logLoss": 1.2533482864764574,
+            "note": "Davidson probabilities from those broadcast Elos and the draft classical draw ν. The ν was not fit on this sample."
+          },
+          {
+            "name": "Draw-rate",
+            "counted": 2270,
+            "accuracy": 0.5682819383259912,
+            "brier": 0.5787450464870163,
+            "logLoss": 0.970499275233957,
+            "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 4+ earlier results",
+            "counted": 1446,
+            "accuracy": 0.23651452282157676,
+            "brier": 0.7745340729060876,
+            "logLoss": 1.2823101315738548,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          }
+        ],
+        "contextFit": null,
+        "retune": {
+          "trainDates": 129,
+          "heldOutDates": 43,
+          "trainFrom": "2023-10-12",
+          "trainTo": "2025-10-27",
+          "heldOutFrom": "2025-10-31",
+          "heldOutTo": "2026-10-25",
+          "defaultHeldOut": {
+            "name": "Default held-out",
+            "counted": 611,
+            "accuracy": 0.2144026186579378,
+            "brier": 0.7836395292623485,
+            "logLoss": 1.2978354909343306,
+            "note": "Published K, half-life and recent-weight factor."
+          },
+          "contextFit": null
+        }
+      },
+      "v030": {
+        "methodology": "0.3.0-draft",
+        "sample": {
+          "records": 2270,
+          "scoreable": 2270,
+          "people": 338,
+          "from": "2023-10-12",
+          "to": "2026-10-25",
+          "excluded": {},
+          "checkedOn": "2026-10-25",
+          "sourceIndexUrl": "https://lichess.org/api",
+          "licence": "Lichess data, CC0. https://lichess.org/ Broadcast PGN from https://lichess.org/api."
+        },
+        "engine": {
+          "name": "Engine 0.3.0-draft",
+          "counted": 2270,
+          "accuracy": 0.56784140969163,
+          "brier": 0.5766367189776008,
+          "logLoss": 0.9662192768507714,
+          "note": "Walk-forward 0.3.0-draft. White’s offset and the draw curve use only earlier games. The cold start is the published classical ν."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 975,
+          "accuracy": 0.0020512820512820513,
+          "brier": 0.8970183286603716,
+          "logLoss": 1.4064878155262461,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 2270,
+            "accuracy": 0.2365638766519824,
+            "brier": 1.4616740088105726,
+            "logLoss": 25.309541770115395,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 2270,
+            "accuracy": 0.2365638766519824,
+            "brier": 0.7673233650964792,
+            "logLoss": 1.2710144426680525,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 2270,
+            "accuracy": 0,
+            "brier": 0.6666666666666808,
+            "logLoss": 1.098612288668112,
+            "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Higher FIDE rating",
+            "counted": 2270,
+            "accuracy": 0.28766519823788544,
+            "brier": 1.42136563876652,
+            "logLoss": 24.5584425299243,
+            "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+          },
+          {
+            "name": "FIDE logistic",
+            "counted": 2270,
+            "accuracy": 0.28766519823788544,
+            "brier": 0.7568762236165612,
+            "logLoss": 1.2533482864764574,
+            "note": "Davidson probabilities from those broadcast Elos and the draft classical draw ν. The ν was not fit on this sample."
+          },
+          {
+            "name": "Draw-rate",
+            "counted": 2270,
+            "accuracy": 0.5682819383259912,
+            "brier": 0.5787450464870163,
+            "logLoss": 0.970499275233957,
+            "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 4+ earlier results",
+            "counted": 1446,
+            "accuracy": 0.5850622406639004,
+            "brier": 0.5647358525694504,
+            "logLoss": 0.9477081649572294,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          }
+        ],
+        "contextFit": {
+          "mode": "expanding",
+          "matchesUsed": 2270,
+          "whiteElo": 80,
+          "nu0": 2.4,
+          "nuSlope": 1.5
+        },
+        "retune": {
+          "trainDates": 129,
+          "heldOutDates": 43,
+          "trainFrom": "2023-10-12",
+          "trainTo": "2025-10-27",
+          "heldOutFrom": "2025-10-31",
+          "heldOutTo": "2026-10-25",
+          "defaultHeldOut": {
+            "name": "Default held-out",
+            "counted": 611,
+            "accuracy": 0.613747954173486,
+            "brier": 0.5477545505914123,
+            "logLoss": 0.9252945070439867,
+            "note": "Published K, half-life and recent-weight factor."
+          },
+          "contextFit": {
+            "current": {
+              "mode": "frozen",
+              "matchesUsed": 1659,
+              "whiteElo": 80,
+              "nu0": 2.4,
+              "nuSlope": 1.5
+            },
+            "best": {
+              "mode": "frozen",
+              "matchesUsed": 1659,
+              "whiteElo": 80,
+              "nu0": 2.4,
+              "nuSlope": 1.5
+            }
+          }
+        }
+      }
+    }
+  },
+  "short": {
+    "cricket": {
+      "level": {
+        "methodology": "0.3.1-level-draft",
+        "sample": {
+          "records": 2233,
+          "scoreable": 2177,
+          "people": 106,
+          "from": "2023-10-01",
+          "to": "2026-10-14",
+          "excluded": {
+            "no result": 48,
+            "tie": 1,
+            "draw": 7
+          },
+          "checkedOn": "2026-10-25",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.3.1-level-draft",
+          "counted": 2184,
+          "accuracy": 0.6158424908424909,
+          "brier": 0.47038353124845317,
+          "logLoss": 0.6702427691246471,
+          "note": "Walk-forward 0.3.1-draft. Format ratings, a home offset per format and the Test draw curve use only earlier dates. A neutral venue adds 0. Test draws are included here."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 2177,
+          "accuracy": 0.6178226917776757,
+          "brier": 0.46745871246665177,
+          "logLoss": 0.6627653109110475,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.8210840606338998,
+            "logLoss": 14.022758330487152,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.48249700252738015,
+            "logLoss": 0.6752216002816065,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 2177,
+            "accuracy": 0,
+            "brier": 0.5082682590721175,
+            "logLoss": 0.7132621239111673,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 2177,
+            "accuracy": 0.2131373449701424,
+            "brier": 0.5027890193515242,
+            "logLoss": 0.6891438472827625,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 791,
+            "accuracy": 0.5865992414664981,
+            "brier": 0.507465269862959,
+            "logLoss": 0.6816165590018086,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 1950,
+            "accuracy": 0.6261538461538462,
+            "brier": 0.4708899460349423,
+            "logLoss": 0.6715304399418106,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 115,
+            "accuracy": 0.5739130434782609,
+            "brier": 0.5280245569683207,
+            "logLoss": 0.8543616382963949,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 327,
+            "accuracy": 0.599388379204893,
+            "brier": 0.482639876563781,
+            "logLoss": 0.6762300041433951,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 1742,
+            "accuracy": 0.621699196326062,
+            "brier": 0.46427759389145107,
+            "logLoss": 0.6569640688916497,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 586,
+            "accuracy": 0.621160409556314,
+            "brier": 0.4828001590216569,
+            "logLoss": 0.7023587961165055,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 798,
+            "accuracy": 0.5977443609022557,
+            "brier": 0.4847289028730561,
+            "logLoss": 0.6972502048430219,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 1386,
+            "accuracy": 0.6262626262626263,
+            "brier": 0.4621240748585306,
+            "logLoss": 0.6546930334080068,
+            "note": "No home side was identified."
+          },
+          {
+            "name": "Format TEST, decisive",
+            "counted": 108,
+            "accuracy": 0.6111111111111112,
+            "brier": 0.4728037855984815,
+            "logLoss": 0.7155690971222912,
+            "note": "Test matches with a winner. The paired comparison with 0.2.0 uses this row."
+          }
+        ],
+        "years": [
+          {
+            "name": "Year 2023",
+            "counted": 176,
+            "accuracy": 0.5568181818181818,
+            "brier": 0.46258258345867903,
+            "logLoss": 0.6575641249719899,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 737,
+            "accuracy": 0.5915875169606513,
+            "brier": 0.47742221424189735,
+            "logLoss": 0.6779977798516523,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 655,
+            "accuracy": 0.6564885496183206,
+            "brier": 0.45991027072526114,
+            "logLoss": 0.661181775198723,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 616,
+            "accuracy": 0.6185064935064936,
+            "brier": 0.47532743236456176,
+            "logLoss": 0.6742215832261831,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "yearsDecisive": [
+          {
+            "name": "Year 2023",
+            "counted": 176,
+            "accuracy": 0.5568181818181818,
+            "brier": 0.46258258345867903,
+            "logLoss": 0.6575641249719899,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 735,
+            "accuracy": 0.5931972789115646,
+            "brier": 0.47497832163293074,
+            "logLoss": 0.6716910193245712,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 652,
+            "accuracy": 0.6595092024539877,
+            "brier": 0.4556038928015456,
+            "logLoss": 0.6504399784271496,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 614,
+            "accuracy": 0.6205211726384365,
+            "brier": 0.47244344925791804,
+            "logLoss": 0.6666596591534542,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "testDraw": {
+          "matches": 115,
+          "draws": 7,
+          "meanPredicted": 0.05182608695652164,
+          "observed": 0.06086956521739131
+        },
+        "contextFit": {
+          "mode": "expanding",
+          "matchesUsed": 2184,
+          "homeByFormat": {
+            "test": 40,
+            "odi": 80,
+            "t20": 60
+          },
+          "testDrawP0": 0.07,
+          "testDrawGap": 0,
+          "testDrawEra": 0,
+          "testDrawVenue": 0
+        },
+        "retune": {
+          "trainDates": 622,
+          "heldOutDates": 209,
+          "trainFrom": "2023-10-01",
+          "trainTo": "2026-01-25",
+          "heldOutFrom": "2026-01-26",
+          "heldOutTo": "2026-10-14",
+          "defaultHeldOut": {
+            "name": "Default held-out",
+            "counted": 603,
+            "accuracy": 0.6185737976782753,
+            "brier": 0.47455575106060965,
+            "logLoss": 0.6734520683445804,
+            "note": "Published K, half-life and recent-weight factor."
+          },
+          "contextFit": {
+            "current": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeByFormat": {
+                "test": 40,
+                "odi": 100,
+                "t20": 40
+              },
+              "testDrawP0": 0.05,
+              "testDrawGap": 0,
+              "testDrawEra": 0,
+              "testDrawVenue": 0
+            },
+            "best": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeByFormat": {
+                "test": 40,
+                "odi": 100,
+                "t20": 40
+              },
+              "testDrawP0": 0.05,
+              "testDrawGap": 0,
+              "testDrawEra": 0,
+              "testDrawVenue": 0
+            }
+          }
+        }
+      },
+      "gap": {
+        "methodology": "0.3.1-gap-draft",
+        "sample": {
+          "records": 2233,
+          "scoreable": 2177,
+          "people": 106,
+          "from": "2023-10-01",
+          "to": "2026-10-14",
+          "excluded": {
+            "no result": 48,
+            "tie": 1,
+            "draw": 7
+          },
+          "checkedOn": "2026-10-25",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.3.1-gap-draft",
+          "counted": 2184,
+          "accuracy": 0.6158424908424909,
+          "brier": 0.4703141977015954,
+          "logLoss": 0.6704713807397236,
+          "note": "Walk-forward 0.3.1-draft. Format ratings, a home offset per format and the Test draw curve use only earlier dates. A neutral venue adds 0. Test draws are included here."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 2177,
+          "accuracy": 0.6178226917776757,
+          "brier": 0.4672705330517543,
+          "logLoss": 0.6620548377326989,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.8210840606338998,
+            "logLoss": 14.022758330487152,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.48249700252738015,
+            "logLoss": 0.6752216002816065,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 2177,
+            "accuracy": 0,
+            "brier": 0.5082682590721175,
+            "logLoss": 0.7132621239111673,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 2177,
+            "accuracy": 0.2131373449701424,
+            "brier": 0.5027890193515242,
+            "logLoss": 0.6891438472827625,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 791,
+            "accuracy": 0.5865992414664981,
+            "brier": 0.507465269862959,
+            "logLoss": 0.6816165590018086,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 1950,
+            "accuracy": 0.6261538461538462,
+            "brier": 0.4708122924624614,
+            "logLoss": 0.6717864849506964,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 115,
+            "accuracy": 0.5739130434782609,
+            "brier": 0.52670782247843,
+            "logLoss": 0.8587032710557652,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 327,
+            "accuracy": 0.599388379204893,
+            "brier": 0.482639876563781,
+            "logLoss": 0.6762300041433951,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 1742,
+            "accuracy": 0.621699196326062,
+            "brier": 0.46427759389145107,
+            "logLoss": 0.6569640688916497,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 586,
+            "accuracy": 0.621160409556314,
+            "brier": 0.48254175549548395,
+            "logLoss": 0.7032108230232083,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 798,
+            "accuracy": 0.5977443609022557,
+            "brier": 0.4845393115565975,
+            "logLoss": 0.6978769668088133,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 1386,
+            "accuracy": 0.6262626262626263,
+            "brier": 0.4621239806335642,
+            "logLoss": 0.6546924069423693,
+            "note": "No home side was identified."
+          },
+          {
+            "name": "Format TEST, decisive",
+            "counted": 108,
+            "accuracy": 0.6111111111111112,
+            "brier": 0.4690105764667076,
+            "logLoss": 0.7012477998142883,
+            "note": "Test matches with a winner. The paired comparison with 0.2.0 uses this row."
+          }
+        ],
+        "years": [
+          {
+            "name": "Year 2023",
+            "counted": 176,
+            "accuracy": 0.5568181818181818,
+            "brier": 0.46217994559568515,
+            "logLoss": 0.6566811013487629,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 737,
+            "accuracy": 0.5915875169606513,
+            "brier": 0.4773202627205547,
+            "logLoss": 0.6777588400206038,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 655,
+            "accuracy": 0.6564885496183206,
+            "brier": 0.4599019929676719,
+            "logLoss": 0.6624501699781099,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 616,
+            "accuracy": 0.6185064935064936,
+            "brier": 0.47532743236456176,
+            "logLoss": 0.6742215832261831,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "yearsDecisive": [
+          {
+            "name": "Year 2023",
+            "counted": 176,
+            "accuracy": 0.5568181818181818,
+            "brier": 0.46217994559568515,
+            "logLoss": 0.6566811013487629,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 735,
+            "accuracy": 0.5931972789115646,
+            "brier": 0.4747205743420705,
+            "logLoss": 0.670270354038223,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 652,
+            "accuracy": 0.6595092024539877,
+            "brier": 0.45537481601694074,
+            "logLoss": 0.6499076180496797,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 614,
+            "accuracy": 0.6205211726384365,
+            "brier": 0.47244344925791804,
+            "logLoss": 0.6666596591534542,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "testDraw": {
+          "matches": 115,
+          "draws": 7,
+          "meanPredicted": 0.041088425289710274,
+          "observed": 0.06086956521739131
+        },
+        "contextFit": {
+          "mode": "expanding",
+          "matchesUsed": 2184,
+          "homeByFormat": {
+            "test": 40,
+            "odi": 80,
+            "t20": 60
+          },
+          "testDrawP0": 0.07,
+          "testDrawGap": 0,
+          "testDrawEra": 0,
+          "testDrawVenue": 0
+        },
+        "retune": {
+          "trainDates": 622,
+          "heldOutDates": 209,
+          "trainFrom": "2023-10-01",
+          "trainTo": "2026-01-25",
+          "heldOutFrom": "2026-01-26",
+          "heldOutTo": "2026-10-14",
+          "defaultHeldOut": {
+            "name": "Default held-out",
+            "counted": 603,
+            "accuracy": 0.6185737976782753,
+            "brier": 0.47455575106060965,
+            "logLoss": 0.6734520683445804,
+            "note": "Published K, half-life and recent-weight factor."
+          },
+          "contextFit": {
+            "current": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeByFormat": {
+                "test": 40,
+                "odi": 100,
+                "t20": 40
+              },
+              "testDrawP0": 0.05,
+              "testDrawGap": 0,
+              "testDrawEra": 0,
+              "testDrawVenue": 0
+            },
+            "best": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeByFormat": {
+                "test": 40,
+                "odi": 100,
+                "t20": 40
+              },
+              "testDrawP0": 0.05,
+              "testDrawGap": 0,
+              "testDrawEra": 0,
+              "testDrawVenue": 0
+            }
+          }
+        }
+      },
+      "venue": {
+        "methodology": "0.3.1-venue-draft",
+        "sample": {
+          "records": 2233,
+          "scoreable": 2177,
+          "people": 106,
+          "from": "2023-10-01",
+          "to": "2026-10-14",
+          "excluded": {
+            "no result": 48,
+            "tie": 1,
+            "draw": 7
+          },
+          "checkedOn": "2026-10-25",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.3.1-venue-draft",
+          "counted": 2184,
+          "accuracy": 0.6158424908424909,
+          "brier": 0.4703927765635883,
+          "logLoss": 0.6709033536967828,
+          "note": "Walk-forward 0.3.1-draft. Format ratings, a home offset per format and the Test draw curve use only earlier dates. A neutral venue adds 0. Test draws are included here."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 2177,
+          "accuracy": 0.6178226917776757,
+          "brier": 0.4673029061132435,
+          "logLoss": 0.6619176039038337,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.8210840606338998,
+            "logLoss": 14.022758330487152,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 2177,
+            "accuracy": 0.5746440055121728,
+            "brier": 0.48249700252738015,
+            "logLoss": 0.6752216002816065,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 2177,
+            "accuracy": 0,
+            "brier": 0.5082682590721175,
+            "logLoss": 0.7132621239111673,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 2177,
+            "accuracy": 0.2131373449701424,
+            "brier": 0.5027890193515242,
+            "logLoss": 0.6891438472827625,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 791,
+            "accuracy": 0.5865992414664981,
+            "brier": 0.507465269862959,
+            "logLoss": 0.6816165590018086,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 1950,
+            "accuracy": 0.6261538461538462,
+            "brier": 0.47090030078789347,
+            "logLoss": 0.6722702946626028,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 115,
+            "accuracy": 0.5739130434782609,
+            "brier": 0.5282001375618454,
+            "logLoss": 0.8669070009533124,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 327,
+            "accuracy": 0.599388379204893,
+            "brier": 0.482639876563781,
+            "logLoss": 0.6762300041433951,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 1742,
+            "accuracy": 0.621699196326062,
+            "brier": 0.46427759389145107,
+            "logLoss": 0.6569640688916497,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 586,
+            "accuracy": 0.621160409556314,
+            "brier": 0.4828346159640722,
+            "logLoss": 0.7048207700167539,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 798,
+            "accuracy": 0.5977443609022557,
+            "brier": 0.48475628735826476,
+            "logLoss": 0.6990734630199811,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 1386,
+            "accuracy": 0.6262626262626263,
+            "brier": 0.4621228764090781,
+            "logLoss": 0.6546841998440328,
+            "note": "No home side was identified."
+          },
+          {
+            "name": "Format TEST, decisive",
+            "counted": 108,
+            "accuracy": 0.6111111111111112,
+            "brier": 0.469663133456174,
+            "logLoss": 0.6984815216157776,
+            "note": "Test matches with a winner. The paired comparison with 0.2.0 uses this row."
+          }
+        ],
+        "years": [
+          {
+            "name": "Year 2023",
+            "counted": 176,
+            "accuracy": 0.5568181818181818,
+            "brier": 0.4621571176067176,
+            "logLoss": 0.6564564081984341,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 737,
+            "accuracy": 0.5915875169606513,
+            "brier": 0.47749827978999626,
+            "logLoss": 0.6785798942356898,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 655,
+            "accuracy": 0.6564885496183206,
+            "brier": 0.45996124406961886,
+            "logLoss": 0.6629449658476235,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 616,
+            "accuracy": 0.6185064935064936,
+            "brier": 0.4753365653332261,
+            "logLoss": 0.6743088668002513,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "yearsDecisive": [
+          {
+            "name": "Year 2023",
+            "counted": 176,
+            "accuracy": 0.5568181818181818,
+            "brier": 0.4621571176067176,
+            "logLoss": 0.6564564081984341,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 735,
+            "accuracy": 0.5931972789115646,
+            "brier": 0.47480378657568784,
+            "logLoss": 0.6698691526185202,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 652,
+            "accuracy": 0.6595092024539877,
+            "brier": 0.4553866365392024,
+            "logLoss": 0.6498798639252539,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 614,
+            "accuracy": 0.6205211726384365,
+            "brier": 0.47245261197566607,
+            "logLoss": 0.6667472270388384,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "testDraw": {
+          "matches": 115,
+          "draws": 7,
+          "meanPredicted": 0.03758055896871114,
+          "observed": 0.06086956521739131
+        },
+        "contextFit": {
+          "mode": "expanding",
+          "matchesUsed": 2184,
+          "homeByFormat": {
+            "test": 40,
+            "odi": 80,
+            "t20": 60
+          },
+          "testDrawP0": 0.05,
+          "testDrawGap": 0,
+          "testDrawEra": 0.25,
+          "testDrawVenue": 0
+        },
+        "retune": {
+          "trainDates": 622,
+          "heldOutDates": 209,
+          "trainFrom": "2023-10-01",
+          "trainTo": "2026-01-25",
+          "heldOutFrom": "2026-01-26",
+          "heldOutTo": "2026-10-14",
+          "defaultHeldOut": {
+            "name": "Default held-out",
+            "counted": 603,
+            "accuracy": 0.6185737976782753,
+            "brier": 0.47455575106060965,
+            "logLoss": 0.6734520683445804,
+            "note": "Published K, half-life and recent-weight factor."
+          },
+          "contextFit": {
+            "current": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeByFormat": {
+                "test": 40,
+                "odi": 100,
+                "t20": 40
+              },
+              "testDrawP0": 0.05,
+              "testDrawGap": 0,
+              "testDrawEra": 0,
+              "testDrawVenue": 0
+            },
+            "best": {
+              "mode": "frozen",
+              "matchesUsed": 1581,
+              "homeByFormat": {
+                "test": 40,
+                "odi": 100,
+                "t20": 40
+              },
+              "testDrawP0": 0.05,
+              "testDrawGap": 0,
+              "testDrawEra": 0,
+              "testDrawVenue": 0
+            }
+          }
+        }
+      }
+    },
+    "chess": {
+      "methodology": "0.3.0-draft",
+      "sample": {
+        "records": 2270,
+        "scoreable": 2270,
+        "people": 338,
+        "from": "2023-10-12",
+        "to": "2026-10-25",
+        "excluded": {},
+        "checkedOn": "2026-10-25",
+        "sourceIndexUrl": "https://lichess.org/api",
+        "licence": "Lichess data, CC0. https://lichess.org/ Broadcast PGN from https://lichess.org/api."
+      },
+      "engine": {
+        "name": "Engine 0.3.0-draft",
+        "counted": 2270,
+        "accuracy": 0.5665198237885463,
+        "brier": 0.577325531716042,
+        "logLoss": 0.9665209679566736,
+        "note": "Walk-forward 0.3.0-draft. White’s offset and the draw curve use only earlier games. The cold start is the published classical ν. The White and slope grids are the widened November 2026 search."
+      },
+      "decisive": {
+        "name": "Decisive results",
+        "counted": 975,
+        "accuracy": 0.012307692307692308,
+        "brier": 0.8905949705652065,
+        "logLoss": 1.404078682528322,
+        "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+      },
+      "baselines": [
+        {
+          "name": "Higher engine rating",
+          "counted": 2270,
+          "accuracy": 0.2365638766519824,
+          "brier": 1.4616740088105726,
+          "logLoss": 25.309541770115395,
+          "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+        },
+        {
+          "name": "Rating-only logistic",
+          "counted": 2270,
+          "accuracy": 0.2365638766519824,
+          "brier": 0.7673233650964792,
+          "logLoss": 1.2710144426680525,
+          "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+        },
+        {
+          "name": "Coin flip",
+          "counted": 2270,
+          "accuracy": 0,
+          "brier": 0.6666666666666808,
+          "logLoss": 1.098612288668112,
+          "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        {
+          "name": "Higher FIDE rating",
+          "counted": 2270,
+          "accuracy": 0.28766519823788544,
+          "brier": 1.42136563876652,
+          "logLoss": 24.5584425299243,
+          "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+        },
+        {
+          "name": "FIDE logistic",
+          "counted": 2270,
+          "accuracy": 0.28766519823788544,
+          "brier": 0.7568762236165612,
+          "logLoss": 1.2533482864764574,
+          "note": "Davidson probabilities from those broadcast Elos and the draft classical draw ν. The ν was not fit on this sample."
+        },
+        {
+          "name": "Draw-rate",
+          "counted": 2270,
+          "accuracy": 0.5682819383259912,
+          "brier": 0.5787450464870163,
+          "logLoss": 0.970499275233957,
+          "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+        }
+      ],
+      "slices": [
+        {
+          "name": "Both sides have 4+ earlier results",
+          "counted": 1446,
+          "accuracy": 0.5836791147994468,
+          "brier": 0.564775120100806,
+          "logLoss": 0.9467166892081673,
+          "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+        }
+      ],
+      "years": [
+        {
+          "name": "Year 2023",
+          "counted": 133,
+          "accuracy": 0.43609022556390975,
+          "brier": 0.6462027960892058,
+          "logLoss": 1.070504806769726,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        },
+        {
+          "name": "Year 2024",
+          "counted": 735,
+          "accuracy": 0.5251700680272109,
+          "brier": 0.603719137861069,
+          "logLoss": 1.0034977751619258,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        },
+        {
+          "name": "Year 2025",
+          "counted": 1150,
+          "accuracy": 0.5982608695652174,
+          "brier": 0.5590957266111767,
+          "logLoss": 0.9412279036124803,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        },
+        {
+          "name": "Year 2026",
+          "counted": 252,
+          "accuracy": 0.6111111111111112,
+          "brier": 0.5471838618445048,
+          "logLoss": 0.9192162859639311,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        }
+      ],
+      "yearsDecisive": [
+        {
+          "name": "Year 2023",
+          "counted": 64,
+          "accuracy": 0.03125,
+          "brier": 0.8763886986302473,
+          "logLoss": 1.3866371035725418,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        },
+        {
+          "name": "Year 2024",
+          "counted": 351,
+          "accuracy": 0.02849002849002849,
+          "brier": 0.8725876991193665,
+          "logLoss": 1.381465187481224,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        },
+        {
+          "name": "Year 2025",
+          "counted": 462,
+          "accuracy": 0,
+          "brier": 0.9020823046848511,
+          "logLoss": 1.4205530283979826,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        },
+        {
+          "name": "Year 2026",
+          "counted": 98,
+          "accuracy": 0,
+          "brier": 0.9102133921779711,
+          "logLoss": 1.4187975603132144,
+          "note": "Walk-forward rows whose match date falls in this calendar year."
+        }
+      ],
+      "testDraw": null,
+      "contextFit": {
+        "mode": "expanding",
+        "matchesUsed": 2270,
+        "whiteElo": 120,
+        "nu0": 2.4,
+        "nuSlope": 3
+      },
+      "retune": {
+        "trainDates": 129,
+        "heldOutDates": 43,
+        "trainFrom": "2023-10-12",
+        "trainTo": "2025-10-27",
+        "heldOutFrom": "2025-10-31",
+        "heldOutTo": "2026-10-25",
+        "defaultHeldOut": {
+          "name": "Default held-out",
+          "counted": 611,
+          "accuracy": 0.613747954173486,
+          "brier": 0.5501821241864459,
+          "logLoss": 0.9272956467092189,
+          "note": "Published K, half-life and recent-weight factor."
+        },
+        "contextFit": {
+          "current": {
+            "mode": "frozen",
+            "matchesUsed": 1659,
+            "whiteElo": 120,
+            "nu0": 2.4,
+            "nuSlope": 1.5
+          },
+          "best": {
+            "mode": "frozen",
+            "matchesUsed": 1659,
+            "whiteElo": 120,
+            "nu0": 2.4,
+            "nuSlope": 1.5
+          }
+        }
+      }
+    }
+  },
+  "long": {
+    "cricket": {
+      "file": "/workspace/data/backtests/cricket-long.json",
+      "available": true,
+      "window": {
+        "from": "2000-01-01",
+        "to": "2026-10-25"
+      },
+      "checkedOn": "2026-11-01",
+      "records": 7150,
+      "v020": {
+        "methodology": "0.2.0-draft",
+        "sample": {
+          "records": 7150,
+          "scoreable": 6771,
+          "people": 111,
+          "from": "2001-12-19",
+          "to": "2026-10-25",
+          "excluded": {
+            "draw": 169,
+            "no result": 184,
+            "tie": 26
+          },
+          "checkedOn": "2026-11-01",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.2.0-draft",
+          "counted": 6771,
+          "accuracy": 0.6103972825284301,
+          "brier": 0.46007704965081153,
+          "logLoss": 0.6518087163218742,
+          "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+        },
+        "decisive": null,
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 6771,
+            "accuracy": 0.6016836508639787,
+            "brier": 0.7837837837837838,
+            "logLoss": 13.467439586862023,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 6771,
+            "accuracy": 0.6016836508639787,
+            "brier": 0.46915603588933574,
+            "logLoss": 0.6612741084855127,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 6771,
+            "accuracy": 0,
+            "brier": 0.5,
+            "logLoss": 0.6931471805600247,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 6771,
+            "accuracy": 0.32033673017279574,
+            "brier": 0.4926834646367902,
+            "logLoss": 0.685832557322502,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 3715,
+            "accuracy": 0.5838492597577389,
+            "brier": 0.4866648018992489,
+            "logLoss": 0.679815467520622,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 6507,
+            "accuracy": 0.6150299677270632,
+            "brier": 0.4589065158159972,
+            "logLoss": 0.6505693589569913,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 728,
+            "accuracy": 0.6332417582417582,
+            "brier": 0.45138206591670943,
+            "logLoss": 0.6425577027211248,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 2483,
+            "accuracy": 0.6129681836488119,
+            "brier": 0.45901941811611235,
+            "logLoss": 0.6505334627026287,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 3560,
+            "accuracy": 0.6039325842696629,
+            "brier": 0.46259279326291425,
+            "logLoss": 0.6545899502089318,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 3793,
+            "accuracy": 0.6187714210387556,
+            "brier": 0.4575350869914426,
+            "logLoss": 0.6490459333868412,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 3715,
+            "accuracy": 0.6078061911170929,
+            "brier": 0.461856631092911,
+            "logLoss": 0.6534737970808258,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 3056,
+            "accuracy": 0.6135471204188482,
+            "brier": 0.4579137168440698,
+            "logLoss": 0.6497845752814587,
+            "note": "No home side was identified."
+          }
+        ],
+        "years": [
+          {
+            "name": "Year 2002",
+            "counted": 5,
+            "accuracy": 0.2,
+            "brier": 0.5927931079370704,
+            "logLoss": 0.7874177207724014,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2003",
+            "counted": 129,
+            "accuracy": 0.6201550387596899,
+            "brier": 0.4414879924123172,
+            "logLoss": 0.6309779811056367,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2004",
+            "counted": 88,
+            "accuracy": 0.7159090909090909,
+            "brier": 0.3842079506329819,
+            "logLoss": 0.5691213911489764,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2005",
+            "counted": 83,
+            "accuracy": 0.6987951807228916,
+            "brier": 0.4093161542823398,
+            "logLoss": 0.5984067614038221,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2006",
+            "counted": 151,
+            "accuracy": 0.6423841059602649,
+            "brier": 0.4504147832587954,
+            "logLoss": 0.6414739294758085,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2007",
+            "counted": 200,
+            "accuracy": 0.675,
+            "brier": 0.4448530991533309,
+            "logLoss": 0.6369397472462393,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2008",
+            "counted": 139,
+            "accuracy": 0.6834532374100719,
+            "brier": 0.3934924848617262,
+            "logLoss": 0.5771541818510781,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2009",
+            "counted": 184,
+            "accuracy": 0.5380434782608695,
+            "brier": 0.49168435832833846,
+            "logLoss": 0.6850428151005634,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2010",
+            "counted": 190,
+            "accuracy": 0.6105263157894737,
+            "brier": 0.44241306618555504,
+            "logLoss": 0.632523753447514,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2011",
+            "counted": 179,
+            "accuracy": 0.6033519553072626,
+            "brier": 0.4514479476934044,
+            "logLoss": 0.6423322437831027,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2012",
+            "counted": 179,
+            "accuracy": 0.5418994413407822,
+            "brier": 0.48787565179233083,
+            "logLoss": 0.6803859731534984,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2013",
+            "counted": 187,
+            "accuracy": 0.5668449197860963,
+            "brier": 0.48315172115851107,
+            "logLoss": 0.6759270719860642,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2014",
+            "counted": 191,
+            "accuracy": 0.612565445026178,
+            "brier": 0.4677249318772527,
+            "logLoss": 0.6604061057766838,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2015",
+            "counted": 202,
+            "accuracy": 0.6732673267326733,
+            "brier": 0.43939102189477197,
+            "logLoss": 0.6306027475602551,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2016",
+            "counted": 198,
+            "accuracy": 0.6262626262626263,
+            "brier": 0.474739124225126,
+            "logLoss": 0.6679604888702133,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2017",
+            "counted": 194,
+            "accuracy": 0.6597938144329897,
+            "brier": 0.43812134300160427,
+            "logLoss": 0.6294531829542299,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2018",
+            "counted": 213,
+            "accuracy": 0.5915492957746479,
+            "brier": 0.46061650589637254,
+            "logLoss": 0.6521851674450385,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2019",
+            "counted": 356,
+            "accuracy": 0.6067415730337079,
+            "brier": 0.4677086383214445,
+            "logLoss": 0.660183372668871,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2020",
+            "counted": 131,
+            "accuracy": 0.5648854961832062,
+            "brier": 0.49016549449973607,
+            "logLoss": 0.6837836524015772,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2021",
+            "counted": 379,
+            "accuracy": 0.604221635883905,
+            "brier": 0.4687579939758242,
+            "logLoss": 0.6615324770340334,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2022",
+            "counted": 606,
+            "accuracy": 0.6188118811881188,
+            "brier": 0.4615146966227714,
+            "logLoss": 0.6537441728420574,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2023",
+            "counted": 556,
+            "accuracy": 0.591726618705036,
+            "brier": 0.4674144760456823,
+            "logLoss": 0.6593889604144944,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 735,
+            "accuracy": 0.5877551020408164,
+            "brier": 0.47066474670749603,
+            "logLoss": 0.6629760187730264,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 652,
+            "accuracy": 0.6349693251533742,
+            "brier": 0.4484260173317771,
+            "logLoss": 0.639840750633593,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 644,
+            "accuracy": 0.5869565217391305,
+            "brier": 0.46792118786161574,
+            "logLoss": 0.6600411333648137,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "yearsDecisive": null,
+        "testDraw": null,
+        "contextFit": null,
+        "retune": null
+      },
+      "v030": {
+        "methodology": "0.3.0-draft",
+        "sample": {
+          "records": 7150,
+          "scoreable": 6771,
+          "people": 111,
+          "from": "2001-12-19",
+          "to": "2026-10-25",
+          "excluded": {
+            "draw": 169,
+            "no result": 184,
+            "tie": 26
+          },
+          "checkedOn": "2026-11-01",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.3.0-draft",
+          "counted": 6940,
+          "accuracy": 0.6066282420749279,
+          "brier": 0.4802410892926269,
+          "logLoss": 0.6992078375197609,
+          "note": "Walk-forward 0.3.0-draft. Format ratings, the home offset and Test ν use only earlier dates. A neutral venue adds 0. Test draws are included here."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 6771,
+          "accuracy": 0.6217693102939005,
+          "brier": 0.4699109487371177,
+          "logLoss": 0.6801669565884668,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 6771,
+            "accuracy": 0.6021267168808152,
+            "brier": 0.7828976517501107,
+            "logLoss": 13.452136628778323,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 6771,
+            "accuracy": 0.6021267168808152,
+            "brier": 0.46891844044707637,
+            "logLoss": 0.6610228780369256,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 6771,
+            "accuracy": 0,
+            "brier": 0.5179195589031644,
+            "logLoss": 0.7367417158875609,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 6771,
+            "accuracy": 0.32033673017279574,
+            "brier": 0.5109629292965272,
+            "logLoss": 0.6877488006336031,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 3715,
+            "accuracy": 0.5838492597577389,
+            "brier": 0.5185455345715884,
+            "logLoss": 0.679815467520622,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 6675,
+            "accuracy": 0.6104868913857678,
+            "brier": 0.47986590514861455,
+            "logLoss": 0.6995610609403189,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 897,
+            "accuracy": 0.5418060200668896,
+            "brier": 0.5929377465641927,
+            "logLoss": 0.9927061276215914,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 2483,
+            "accuracy": 0.6343133306484092,
+            "brier": 0.45456338391476864,
+            "logLoss": 0.6460562184066604,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 3560,
+            "accuracy": 0.6036516853932584,
+            "brier": 0.4697548086411149,
+            "logLoss": 0.6623279229232691,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 3962,
+            "accuracy": 0.6027258960121151,
+            "brier": 0.4897092077334285,
+            "logLoss": 0.7284876255304685,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 3875,
+            "accuracy": 0.6007741935483871,
+            "brier": 0.4900738689371961,
+            "logLoss": 0.7275260492675172,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 3065,
+            "accuracy": 0.6140293637846655,
+            "brier": 0.46780976103072897,
+            "logLoss": 0.6634058569251243,
+            "note": "No home side was identified."
+          },
+          {
+            "name": "Format TEST, decisive",
+            "counted": 728,
+            "accuracy": 0.6675824175824175,
+            "brier": 0.5230206495553208,
+            "logLoss": 0.8837437735576252,
+            "note": "Test matches with a winner. The paired comparison with 0.2.0 uses this row."
+          }
+        ],
+        "years": [
+          {
+            "name": "Year 2001",
+            "counted": 1,
+            "accuracy": 0,
+            "brier": 0.9600000000000002,
+            "logLoss": 1.6094379124341003,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2002",
+            "counted": 5,
+            "accuracy": 0.2,
+            "brier": 0.7791053551571065,
+            "logLoss": 1.1324320630449072,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2003",
+            "counted": 133,
+            "accuracy": 0.6466165413533834,
+            "brier": 0.46851311664931566,
+            "logLoss": 0.6934501850350278,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2004",
+            "counted": 92,
+            "accuracy": 0.717391304347826,
+            "brier": 0.4353633137403275,
+            "logLoss": 0.6692546689923654,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2005",
+            "counted": 87,
+            "accuracy": 0.6206896551724138,
+            "brier": 0.46359248907454426,
+            "logLoss": 0.7035419196888538,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2006",
+            "counted": 160,
+            "accuracy": 0.5625,
+            "brier": 0.4974541246627447,
+            "logLoss": 0.7428728877741502,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2007",
+            "counted": 209,
+            "accuracy": 0.6220095693779905,
+            "brier": 0.4774009972549404,
+            "logLoss": 0.7042440441603597,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2008",
+            "counted": 148,
+            "accuracy": 0.6486486486486487,
+            "brier": 0.44636005224375364,
+            "logLoss": 0.693707988600351,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2009",
+            "counted": 199,
+            "accuracy": 0.5125628140703518,
+            "brier": 0.531499025500823,
+            "logLoss": 0.7736849935028779,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2010",
+            "counted": 201,
+            "accuracy": 0.582089552238806,
+            "brier": 0.49435811920974576,
+            "logLoss": 0.7319306784827695,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2011",
+            "counted": 191,
+            "accuracy": 0.612565445026178,
+            "brier": 0.4833827551169417,
+            "logLoss": 0.722482281461297,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2012",
+            "counted": 189,
+            "accuracy": 0.5238095238095238,
+            "brier": 0.5225122924488548,
+            "logLoss": 0.7634090506187864,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2013",
+            "counted": 198,
+            "accuracy": 0.5757575757575758,
+            "brier": 0.5165672547044834,
+            "logLoss": 0.7536560494976283,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2014",
+            "counted": 199,
+            "accuracy": 0.5979899497487438,
+            "brier": 0.5083427406858744,
+            "logLoss": 0.7476807591095673,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2015",
+            "counted": 211,
+            "accuracy": 0.6540284360189573,
+            "brier": 0.46375800047159393,
+            "logLoss": 0.6983783762327939,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2016",
+            "counted": 205,
+            "accuracy": 0.5560975609756098,
+            "brier": 0.5020633939588891,
+            "logLoss": 0.7428977353938011,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2017",
+            "counted": 201,
+            "accuracy": 0.6318407960199005,
+            "brier": 0.46555964489054086,
+            "logLoss": 0.7028625505527952,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2018",
+            "counted": 218,
+            "accuracy": 0.6146788990825688,
+            "brier": 0.4835581690770636,
+            "logLoss": 0.7162199311174748,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2019",
+            "counted": 360,
+            "accuracy": 0.6194444444444445,
+            "brier": 0.47129927335476485,
+            "logLoss": 0.6820342774876775,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2020",
+            "counted": 134,
+            "accuracy": 0.5970149253731343,
+            "brier": 0.4886353647646976,
+            "logLoss": 0.7131459347193477,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2021",
+            "counted": 386,
+            "accuracy": 0.6036269430051814,
+            "brier": 0.4824673386143033,
+            "logLoss": 0.6978788410066574,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2022",
+            "counted": 613,
+            "accuracy": 0.5938009787928222,
+            "brier": 0.47761952610408576,
+            "logLoss": 0.6842802389940177,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2023",
+            "counted": 562,
+            "accuracy": 0.6067615658362989,
+            "brier": 0.47340148974328405,
+            "logLoss": 0.6779905564314058,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 737,
+            "accuracy": 0.5861601085481682,
+            "brier": 0.4772842321176168,
+            "logLoss": 0.6818988798726213,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 655,
+            "accuracy": 0.6595419847328244,
+            "brier": 0.4617370645698782,
+            "logLoss": 0.664410485328103,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 646,
+            "accuracy": 0.6207430340557275,
+            "brier": 0.47377381591803597,
+            "logLoss": 0.6723739597460624,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "yearsDecisive": [
+          {
+            "name": "Year 2002",
+            "counted": 5,
+            "accuracy": 0.2,
+            "brier": 0.7791053551571065,
+            "logLoss": 1.1324320630449072,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2003",
+            "counted": 129,
+            "accuracy": 0.6666666666666666,
+            "brier": 0.450210182339463,
+            "logLoss": 0.6603357274832087,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2004",
+            "counted": 88,
+            "accuracy": 0.75,
+            "brier": 0.4095056143898301,
+            "logLoss": 0.6248834567173771,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2005",
+            "counted": 83,
+            "accuracy": 0.6506024096385542,
+            "brier": 0.43865692084140384,
+            "logLoss": 0.6590711994515798,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2006",
+            "counted": 151,
+            "accuracy": 0.5960264900662252,
+            "brier": 0.46896512714101724,
+            "logLoss": 0.690495104417583,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2007",
+            "counted": 200,
+            "accuracy": 0.65,
+            "brier": 0.45453985490614984,
+            "logLoss": 0.6625951725389321,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2008",
+            "counted": 139,
+            "accuracy": 0.6906474820143885,
+            "brier": 0.4119203228185102,
+            "logLoss": 0.6334680948642375,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2009",
+            "counted": 184,
+            "accuracy": 0.5543478260869565,
+            "brier": 0.5076211721202567,
+            "logLoss": 0.7275434412433025,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2010",
+            "counted": 190,
+            "accuracy": 0.6157894736842106,
+            "brier": 0.4763029035570737,
+            "logLoss": 0.6999415963225623,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2011",
+            "counted": 179,
+            "accuracy": 0.6536312849162011,
+            "brier": 0.4635801462269573,
+            "logLoss": 0.6862458212960467,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2012",
+            "counted": 179,
+            "accuracy": 0.553072625698324,
+            "brier": 0.5080585497953924,
+            "logLoss": 0.735379648518023,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2013",
+            "counted": 187,
+            "accuracy": 0.6096256684491979,
+            "brier": 0.5006492740279761,
+            "logLoss": 0.723297047660775,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2014",
+            "counted": 191,
+            "accuracy": 0.6230366492146597,
+            "brier": 0.496764309848657,
+            "logLoss": 0.7258950280856074,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2015",
+            "counted": 202,
+            "accuracy": 0.6831683168316832,
+            "brier": 0.44956818930003195,
+            "logLoss": 0.6731008190216721,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2016",
+            "counted": 198,
+            "accuracy": 0.5757575757575758,
+            "brier": 0.49105708102856865,
+            "logLoss": 0.7235230121100472,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2017",
+            "counted": 194,
+            "accuracy": 0.654639175257732,
+            "brier": 0.4463771932621656,
+            "logLoss": 0.6700016897576212,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2018",
+            "counted": 213,
+            "accuracy": 0.6291079812206573,
+            "brier": 0.4718383129629078,
+            "logLoss": 0.6948255256935794,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2019",
+            "counted": 356,
+            "accuracy": 0.6264044943820225,
+            "brier": 0.4656514060424131,
+            "logLoss": 0.6714895359995829,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2020",
+            "counted": 131,
+            "accuracy": 0.6106870229007634,
+            "brier": 0.4769848523557484,
+            "logLoss": 0.6919318849918216,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2021",
+            "counted": 379,
+            "accuracy": 0.6147757255936676,
+            "brier": 0.4731906891753497,
+            "logLoss": 0.680674353849258,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2022",
+            "counted": 606,
+            "accuracy": 0.6006600660066007,
+            "brier": 0.4718124098649256,
+            "logLoss": 0.6734054989993338,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2023",
+            "counted": 556,
+            "accuracy": 0.6133093525179856,
+            "brier": 0.46789130530488,
+            "logLoss": 0.6677310358996441,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 735,
+            "accuracy": 0.5877551020408164,
+            "brier": 0.47591684381289295,
+            "logLoss": 0.6793320872164843,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 652,
+            "accuracy": 0.6625766871165644,
+            "brier": 0.4590838889514664,
+            "logLoss": 0.6597598656253407,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 644,
+            "accuracy": 0.6226708074534162,
+            "brier": 0.4722355775245859,
+            "logLoss": 0.6694416187880974,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "testDraw": {
+          "matches": 897,
+          "draws": 169,
+          "meanPredicted": 0.2304391519783385,
+          "observed": 0.18840579710144928
+        },
+        "contextFit": {
+          "mode": "expanding",
+          "matchesUsed": 6940,
+          "homeElo": 60,
+          "testNu": 0.5
+        },
+        "retune": null
+      },
+      "gap": {
+        "methodology": "0.3.1-gap-draft",
+        "sample": {
+          "records": 7150,
+          "scoreable": 6771,
+          "people": 111,
+          "from": "2001-12-19",
+          "to": "2026-10-25",
+          "excluded": {
+            "draw": 169,
+            "no result": 184,
+            "tie": 26
+          },
+          "checkedOn": "2026-11-01",
+          "sourceIndexUrl": "https://cricsheet.org/downloads/",
+          "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+        },
+        "engine": {
+          "name": "Engine 0.3.1-gap-draft",
+          "counted": 6940,
+          "accuracy": 0.6067723342939482,
+          "brier": 0.48023341551048637,
+          "logLoss": 0.6994712847585266,
+          "note": "Walk-forward 0.3.1-draft. Format ratings, a home offset per format and the Test draw curve use only earlier dates. A neutral venue adds 0. Test draws are included here."
+        },
+        "decisive": {
+          "name": "Decisive results",
+          "counted": 6771,
+          "accuracy": 0.6216216216216216,
+          "brier": 0.46911834099503164,
+          "logLoss": 0.6796763106403328,
+          "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+        },
+        "baselines": [
+          {
+            "name": "Higher engine rating",
+            "counted": 6771,
+            "accuracy": 0.6021267168808152,
+            "brier": 0.7828976517501107,
+            "logLoss": 13.452136628778323,
+            "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+          },
+          {
+            "name": "Rating-only logistic",
+            "counted": 6771,
+            "accuracy": 0.6021267168808152,
+            "brier": 0.46891844044707637,
+            "logLoss": 0.6610228780369256,
+            "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+          },
+          {
+            "name": "Coin flip",
+            "counted": 6771,
+            "accuracy": 0,
+            "brier": 0.5179195589031644,
+            "logLoss": 0.7367417158875609,
+            "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+          },
+          {
+            "name": "Home advantage, all matches",
+            "counted": 6771,
+            "accuracy": 0.32033673017279574,
+            "brier": 0.5109629292965272,
+            "logLoss": 0.6877488006336031,
+            "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+          },
+          {
+            "name": "Home advantage, home matches only",
+            "counted": 3715,
+            "accuracy": 0.5838492597577389,
+            "brier": 0.5185455345715884,
+            "logLoss": 0.679815467520622,
+            "note": "The same home rate, scored only where a home side was identified."
+          }
+        ],
+        "slices": [
+          {
+            "name": "Both sides have 3+ earlier results",
+            "counted": 6675,
+            "accuracy": 0.6112359550561798,
+            "brier": 0.4797947280424464,
+            "logLoss": 0.6998210995462957,
+            "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+          },
+          {
+            "name": "Format TEST",
+            "counted": 897,
+            "accuracy": 0.5195094760312151,
+            "brier": 0.5924871803019895,
+            "logLoss": 0.9937180404981405,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format ODI",
+            "counted": 2483,
+            "accuracy": 0.6363270237615787,
+            "brier": 0.45471986340477616,
+            "logLoss": 0.6463124875580134,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Format T20",
+            "counted": 3560,
+            "accuracy": 0.6081460674157303,
+            "brier": 0.46974423653871444,
+            "logLoss": 0.6624077885648331,
+            "note": "Walk-forward rows of this format only."
+          },
+          {
+            "name": "Full-member v full-member",
+            "counted": 3962,
+            "accuracy": 0.6034830893488138,
+            "brier": 0.4889199078848473,
+            "logLoss": 0.7281550199576238,
+            "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+          },
+          {
+            "name": "Home venue",
+            "counted": 3875,
+            "accuracy": 0.6010322580645161,
+            "brier": 0.4900058635234913,
+            "logLoss": 0.7279128438454752,
+            "note": "A home side was identified. Same forecasts as the full run."
+          },
+          {
+            "name": "Neutral or unknown venue",
+            "counted": 3065,
+            "accuracy": 0.6140293637846655,
+            "brier": 0.4678783629654942,
+            "logLoss": 0.6635133593223349,
+            "note": "No home side was identified."
+          },
+          {
+            "name": "Format TEST, decisive",
+            "counted": 728,
+            "accuracy": 0.6373626373626373,
+            "brier": 0.5151667362162987,
+            "logLoss": 0.8779157492422596,
+            "note": "Test matches with a winner. The paired comparison with 0.2.0 uses this row."
+          }
+        ],
+        "years": [
+          {
+            "name": "Year 2001",
+            "counted": 1,
+            "accuracy": 0,
+            "brier": 0.9600000000000002,
+            "logLoss": 1.6094379124341003,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2002",
+            "counted": 5,
+            "accuracy": 0,
+            "brier": 0.7480122061346255,
+            "logLoss": 1.056964780820352,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2003",
+            "counted": 133,
+            "accuracy": 0.6240601503759399,
+            "brier": 0.4721129198378473,
+            "logLoss": 0.6981042301242384,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2004",
+            "counted": 92,
+            "accuracy": 0.717391304347826,
+            "brier": 0.4336300143889087,
+            "logLoss": 0.6639850120502604,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2005",
+            "counted": 87,
+            "accuracy": 0.6206896551724138,
+            "brier": 0.4647127330351011,
+            "logLoss": 0.7077680036114368,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2006",
+            "counted": 160,
+            "accuracy": 0.525,
+            "brier": 0.5007730687468444,
+            "logLoss": 0.7455735785333559,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2007",
+            "counted": 209,
+            "accuracy": 0.6411483253588517,
+            "brier": 0.47693563719835375,
+            "logLoss": 0.7016771491173224,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2008",
+            "counted": 148,
+            "accuracy": 0.6148648648648649,
+            "brier": 0.45090138771175337,
+            "logLoss": 0.700600053704977,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2009",
+            "counted": 199,
+            "accuracy": 0.5326633165829145,
+            "brier": 0.5304175803856686,
+            "logLoss": 0.774455016528833,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2010",
+            "counted": 201,
+            "accuracy": 0.5671641791044776,
+            "brier": 0.5026822292686036,
+            "logLoss": 0.7433508399634066,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2011",
+            "counted": 191,
+            "accuracy": 0.6020942408376964,
+            "brier": 0.4867734004085727,
+            "logLoss": 0.7270686918681434,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2012",
+            "counted": 189,
+            "accuracy": 0.5291005291005291,
+            "brier": 0.5213586882887511,
+            "logLoss": 0.7616594029385271,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2013",
+            "counted": 198,
+            "accuracy": 0.5808080808080808,
+            "brier": 0.5014624791701869,
+            "logLoss": 0.7358310221644407,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2014",
+            "counted": 199,
+            "accuracy": 0.5879396984924623,
+            "brier": 0.50594136023914,
+            "logLoss": 0.7446285425570544,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2015",
+            "counted": 211,
+            "accuracy": 0.6398104265402843,
+            "brier": 0.46437090291630473,
+            "logLoss": 0.6991022350269513,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2016",
+            "counted": 205,
+            "accuracy": 0.5707317073170731,
+            "brier": 0.4966557511601261,
+            "logLoss": 0.7359739126491663,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2017",
+            "counted": 201,
+            "accuracy": 0.6417910447761194,
+            "brier": 0.46538644962746406,
+            "logLoss": 0.7029147501595996,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2018",
+            "counted": 218,
+            "accuracy": 0.6376146788990825,
+            "brier": 0.4784999061334495,
+            "logLoss": 0.7143432721054614,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2019",
+            "counted": 360,
+            "accuracy": 0.6111111111111112,
+            "brier": 0.46898384381703023,
+            "logLoss": 0.6792518720993604,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2020",
+            "counted": 134,
+            "accuracy": 0.6119402985074627,
+            "brier": 0.48722923286840303,
+            "logLoss": 0.7130620624402026,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2021",
+            "counted": 386,
+            "accuracy": 0.5880829015544041,
+            "brier": 0.4857542275759572,
+            "logLoss": 0.7025111721042514,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2022",
+            "counted": 613,
+            "accuracy": 0.6150081566068516,
+            "brier": 0.47542048147969623,
+            "logLoss": 0.68192521019143,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2023",
+            "counted": 562,
+            "accuracy": 0.604982206405694,
+            "brier": 0.4755378589221159,
+            "logLoss": 0.679995588032735,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 737,
+            "accuracy": 0.5902306648575305,
+            "brier": 0.47881471270241494,
+            "logLoss": 0.6842090185640539,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 655,
+            "accuracy": 0.6580152671755726,
+            "brier": 0.4628222491892077,
+            "logLoss": 0.666014910588148,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 646,
+            "accuracy": 0.6191950464396285,
+            "brier": 0.47429898503531726,
+            "logLoss": 0.6729688869026238,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "yearsDecisive": [
+          {
+            "name": "Year 2002",
+            "counted": 5,
+            "accuracy": 0,
+            "brier": 0.7480122061346255,
+            "logLoss": 1.056964780820352,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2003",
+            "counted": 129,
+            "accuracy": 0.6434108527131783,
+            "brier": 0.45365335163514137,
+            "logLoss": 0.6647436654811363,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2004",
+            "counted": 88,
+            "accuracy": 0.75,
+            "brier": 0.4114458832032099,
+            "logLoss": 0.6263644445574019,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2005",
+            "counted": 83,
+            "accuracy": 0.6506024096385542,
+            "brier": 0.43887489760680076,
+            "logLoss": 0.6617921079654423,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2006",
+            "counted": 151,
+            "accuracy": 0.5562913907284768,
+            "brier": 0.47575353391776676,
+            "logLoss": 0.700486714478699,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2007",
+            "counted": 200,
+            "accuracy": 0.67,
+            "brier": 0.45380254168411677,
+            "logLoss": 0.6616876792062301,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2008",
+            "counted": 139,
+            "accuracy": 0.6546762589928058,
+            "brier": 0.42251611867739314,
+            "logLoss": 0.6518089811727072,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2009",
+            "counted": 184,
+            "accuracy": 0.5760869565217391,
+            "brier": 0.49952201294466986,
+            "logLoss": 0.7179753754489089,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2010",
+            "counted": 190,
+            "accuracy": 0.6,
+            "brier": 0.47709278224966056,
+            "logLoss": 0.6989916754733927,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2011",
+            "counted": 179,
+            "accuracy": 0.6424581005586593,
+            "brier": 0.463013814615035,
+            "logLoss": 0.6849410428518887,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2012",
+            "counted": 179,
+            "accuracy": 0.5586592178770949,
+            "brier": 0.5035037252165891,
+            "logLoss": 0.7286032817636141,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2013",
+            "counted": 187,
+            "accuracy": 0.6042780748663101,
+            "brier": 0.4813349340861245,
+            "logLoss": 0.6985797559610999,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2014",
+            "counted": 191,
+            "accuracy": 0.612565445026178,
+            "brier": 0.4913631127881979,
+            "logLoss": 0.7185429359635648,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2015",
+            "counted": 202,
+            "accuracy": 0.6683168316831684,
+            "brier": 0.4460740508614859,
+            "logLoss": 0.6679220346007824,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2016",
+            "counted": 198,
+            "accuracy": 0.5909090909090909,
+            "brier": 0.4821295985373378,
+            "logLoss": 0.7113965326168745,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2017",
+            "counted": 194,
+            "accuracy": 0.6649484536082474,
+            "brier": 0.4465945433589861,
+            "logLoss": 0.672303968731342,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2018",
+            "counted": 213,
+            "accuracy": 0.6525821596244131,
+            "brier": 0.46826394969166846,
+            "logLoss": 0.6968628004366576,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2019",
+            "counted": 356,
+            "accuracy": 0.6179775280898876,
+            "brier": 0.4639574703675164,
+            "logLoss": 0.6702577630418723,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2020",
+            "counted": 131,
+            "accuracy": 0.6259541984732825,
+            "brier": 0.475094597755675,
+            "logLoss": 0.6921320293702935,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2021",
+            "counted": 379,
+            "accuracy": 0.5989445910290238,
+            "brier": 0.476298312605024,
+            "logLoss": 0.6856835899681334,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2022",
+            "counted": 606,
+            "accuracy": 0.6221122112211221,
+            "brier": 0.4692685713584866,
+            "logLoss": 0.6709360722609536,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2023",
+            "counted": 556,
+            "accuracy": 0.6115107913669064,
+            "brier": 0.4698756989558172,
+            "logLoss": 0.6698412820680999,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2024",
+            "counted": 735,
+            "accuracy": 0.5918367346938775,
+            "brier": 0.47738096913181305,
+            "logLoss": 0.6816341091477839,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2025",
+            "counted": 652,
+            "accuracy": 0.661042944785276,
+            "brier": 0.4600207409289404,
+            "logLoss": 0.6613036786664267,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          },
+          {
+            "name": "Year 2026",
+            "counted": 644,
+            "accuracy": 0.6211180124223602,
+            "brier": 0.47273614748047,
+            "logLoss": 0.670020309693299,
+            "note": "Walk-forward rows whose match date falls in this calendar year."
+          }
+        ],
+        "testDraw": {
+          "matches": 897,
+          "draws": 169,
+          "meanPredicted": 0.2253296827003918,
+          "observed": 0.18840579710144928
+        },
+        "contextFit": {
+          "mode": "expanding",
+          "matchesUsed": 6940,
+          "homeByFormat": {
+            "test": 100,
+            "odi": 60,
+            "t20": 40
+          },
+          "testDrawP0": 0.22,
+          "testDrawGap": 0.8,
+          "testDrawEra": 0,
+          "testDrawVenue": 0
+        },
+        "retune": null
+      }
+    },
+    "chess": {
+      "file": "/workspace/data/backtests/chess-long.json",
+      "available": false
+    }
+  }
+}
