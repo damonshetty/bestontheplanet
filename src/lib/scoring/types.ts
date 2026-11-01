@@ -82,6 +82,12 @@ export type ForecastConfig = {
   cricketContext?: boolean
   /** 0.3.0 chess. Fit White’s Elo offset and a rating-dependent Davidson ν on earlier games. */
   chessContext?: boolean
+  /**
+   * 0.3.1 cricket study. Separate home Elo per format, plus a Test draw curve.
+   * `level` is a flat draw probability. `gap` lets it fall as the rating gap grows.
+   * `venue` adds an era slope and a shrunk venue draw rate. Absent keeps 0.3.0.
+   */
+  cricketStudy?: 'level' | 'gap' | 'venue'
 }
 
 export type ScoringConfig = {
