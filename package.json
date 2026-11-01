@@ -20,6 +20,7 @@
     "recompute": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/recompute.ts",
     "predict": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/predict.ts",
     "retune": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/retune.ts",
+    "promote:chess": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/promote-chess-030.ts",
     "backtest": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest.ts",
     "backtest:real": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-real.ts",
     "backtest:030": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-030.ts",
