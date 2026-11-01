@@ -126,8 +126,8 @@ export function RatingChart({
           </g>
         ))}
       </svg>
-      <table className="sr-only">
-        <caption>Site rating on each stored snapshot</caption>
+      <table className="components">
+        <caption>Score and site rating on each stored snapshot</caption>
         <thead>
           <tr>
             <th>Date</th>
@@ -148,7 +148,7 @@ export function RatingChart({
         </tbody>
       </table>
       <figcaption>
-        Site rating on each stored snapshot. This is the in-window Elo-style rating, not a career rating.
+        The line is the in-window site rating, not a career rating. The table lists the form score beside it.
       </figcaption>
     </figure>
   )

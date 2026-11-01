@@ -1,10 +1,3 @@
-import '@fontsource/barlow-condensed/500.css'
-import '@fontsource/barlow-condensed/600.css'
-import '@fontsource/fraunces/500.css'
-import '@fontsource/fraunces/600-italic.css'
-import '@fontsource/fraunces/600.css'
-import '@fontsource/source-sans-3/400.css'
-import '@fontsource/source-sans-3/600.css'
 import type { Metadata } from 'next'
 import React from 'react'
 
@@ -13,6 +6,7 @@ import { SearchProvider } from '@/components/search-provider'
 import { PreviewBanner, SiteFooter, SiteHeader } from '@/components/shell'
 import { ViewTransitionNavigation } from '@/components/view-transition'
 import { getCatalogue } from '@/lib/data'
+import { condensed, sans, serif } from '@/lib/fonts'
 import { absoluteUrl, isNoindex, SITE_NAME, siteUrl } from '@/lib/site'
 
 import './styles.css'
@@ -38,7 +32,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
     founder: { '@type': 'Person', name: 'Damon S' },
   }
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${sans.variable} ${serif.variable} ${condensed.variable}`}>
       <body>
         <a className="skip" href="#content">
           Skip to content

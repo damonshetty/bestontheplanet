@@ -8,6 +8,7 @@ import type { BoardRow } from '@/lib/data'
 import { applyRankingFilters, FORM_FILTERS, type FormFilterId, type RankingFilters } from '@/lib/filters'
 import { previousRankFromMovement } from '@/lib/scoring/movement'
 
+import { ConfidenceMeter } from './confidence-meter'
 import { MoveChip } from './move-chip'
 import { Sparkline } from './motion'
 
@@ -126,14 +127,16 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
             <span>Place</span>
             <span>Player</span>
             <span>Form</span>
-            <span>Score</span>
+            <span>
+              Score<span className="sr-only"> and confidence</span>
+            </span>
             <span>Week</span>
           </div>
           <ol className="ranking">
             {shown.map((row) => {
             const range =
                 row.rankLow != null && row.rankHigh != null && row.rankLow !== row.rankHigh
-                  ? `Rank range ${row.rankLow}–${row.rankHigh}`
+                  ? `Places ${row.rankLow}–${row.rankHigh} overlap`
                   : null
               const shift = shifts.get(row.personCode) ?? 0
               return (
@@ -162,7 +165,10 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
                     <span className="spark-slot">
                       <Sparkline values={row.form} />
                     </span>
-                    <span className="score">{row.score == null ? '–' : row.score.toFixed(2)}</span>
+                    <span className="score">
+                      <span>{row.score == null ? '–' : row.score.toFixed(2)}</span>
+                      <ConfidenceMeter deviation={row.ratingDeviation} compact />
+                    </span>
                     <MoveChip label={row.movementLabel} movement={row.movement} />
                   </Link>
                 </li>
