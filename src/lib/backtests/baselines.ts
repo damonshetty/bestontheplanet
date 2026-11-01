@@ -18,6 +18,7 @@ export type MatchContext = {
   blackElo?: number
   format?: string
   fullMember?: boolean
+  venue?: string | null
 }
 
 export function contextByMatch(records: BacktestRecord[]): Map<string, MatchContext> {
@@ -32,6 +33,7 @@ export function contextByMatch(records: BacktestRecord[]): Map<string, MatchCont
         blackElo: record.blackElo,
         format: record.cricketFormat,
         fullMember: record.fullMember,
+        venue: record.venue ?? null,
       },
     ]),
   )
