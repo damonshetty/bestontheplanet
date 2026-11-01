@@ -4,6 +4,7 @@ import { ageBandLabel } from '@/lib/age'
 import type { BoardRow } from '@/lib/data'
 import { sportTheme } from '@/lib/sports'
 
+import { ConfidenceMeter } from './confidence-meter'
 import { MoveChip } from './move-chip'
 import { CountUp, Sparkline } from './motion'
 import { Portrait } from './portrait'
@@ -44,6 +45,13 @@ export function HeroCard({
           <div className="stat">
             <MoveChip label={leader.movementLabel} movement={leader.movement} />
             <span>Since the last weekly snapshot</span>
+          </div>
+          <div className="stat confidence-stat">
+            <ConfidenceMeter
+              deviation={leader.ratingDeviation}
+              ratingLow={leader.ratingLow}
+              ratingHigh={leader.ratingHigh}
+            />
           </div>
           <Sparkline values={leader.form} />
         </div>

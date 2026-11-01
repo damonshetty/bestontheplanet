@@ -13,6 +13,23 @@ export function PreviewBanner() {
   )
 }
 
+const NAV = [
+  ['/', 'Rankings'],
+  ['/methodology', 'Method'],
+  ['/compare', 'Compare'],
+  ['/quizzes', 'Quizzes'],
+  ['/games', 'Games'],
+  ['/about', 'About'],
+] as const
+
+function NavLinks() {
+  return NAV.map(([href, label]) => (
+    <Link key={href} href={href}>
+      {label}
+    </Link>
+  ))
+}
+
 export function SiteHeader() {
   return (
     <header className="site-header">
@@ -21,15 +38,16 @@ export function SiteHeader() {
           <span className="wordmark-live" aria-hidden="true" />
           <span className="wordmark-name">{SITE_NAME}</span>
         </Link>
-        <nav aria-label="Primary">
-          <Link href="/">Rankings</Link>
-          <Link href="/methodology">Method</Link>
-          <Link href="/compare">Compare</Link>
-          <Link href="/quizzes">Quizzes</Link>
-          <Link href="/games">Games</Link>
-          <Link href="/about">About</Link>
+        <nav className="nav-bar" aria-label="Primary">
+          <NavLinks />
         </nav>
         <SearchButton />
+        <details className="nav-fold">
+          <summary>Menu</summary>
+          <nav aria-label="Primary">
+            <NavLinks />
+          </nav>
+        </details>
       </div>
     </header>
   )

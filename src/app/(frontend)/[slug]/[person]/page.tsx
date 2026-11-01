@@ -3,11 +3,13 @@ import { notFound } from 'next/navigation'
 
 import { ChartCard } from '@/components/chart-card'
 import { FormHeatmap } from '@/components/form-heatmap'
+import { ConfidenceMeter } from '@/components/confidence-meter'
 import { JsonLd } from '@/components/json-ld'
 import { MoveChip } from '@/components/move-chip'
 import { CountUp, RatingChart, Sparkline } from '@/components/motion'
 import { Portrait } from '@/components/portrait'
 import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
+import { WhyRanked } from '@/components/why-ranked'
 import { ageBandLabel } from '@/lib/age'
 import { getPerson } from '@/lib/data'
 import { formSeries } from '@/lib/form'
@@ -112,11 +114,20 @@ export default async function PersonPage({ params }: Args) {
                 <MoveChip label={row.movementLabel} movement={row.movement} />
                 <span>Since previous snapshot</span>
               </div>
-              <div className="stat">
-                <b>
-                  {row.rankLow != null && row.rankHigh != null ? `${row.rankLow}–${row.rankHigh}` : '–'}
-                </b>
-                <span>Draft rank range</span>
+              {row.rankLow != null && row.rankHigh != null && row.rankLow !== row.rankHigh ? (
+                <div className="stat">
+                  <b>
+                    {row.rankLow}–{row.rankHigh}
+                  </b>
+                  <span>Places that overlap</span>
+                </div>
+              ) : null}
+              <div className="stat confidence-stat">
+                <ConfidenceMeter
+                  deviation={row.ratingDeviation}
+                  ratingLow={row.ratingLow}
+                  ratingHigh={row.ratingHigh}
+                />
               </div>
             </div>
           ) : (
@@ -127,6 +138,25 @@ export default async function PersonPage({ params }: Args) {
               <Sparkline values={formSeries(results)} />
               <p className="meta">Recent verified results, oldest to newest. A rising line is a win or a better finish.</p>
             </div>
+          ) : null}
+          {row ? (
+            <WhyRanked
+              demo={person.isDemo}
+              input={{
+                movement: row.movement,
+                movementLabel: row.movementLabel,
+                coverage: row.coverage,
+                excludedInputs: row.excludedInputs,
+                resultCount: row.resultCount,
+                ratingDeviation: row.ratingDeviation,
+                ratingLow: row.ratingLow,
+                ratingHigh: row.ratingHigh,
+                rankLow: row.rankLow,
+                rankHigh: row.rankHigh,
+                components: row.components,
+                results: results.map((result) => ({ outcome: result.outcome })),
+              }}
+            />
           ) : null}
           <ChartCard
             title="Form calendar"
@@ -151,7 +181,7 @@ export default async function PersonPage({ params }: Args) {
           </ChartCard>
           {row && row.components.length > 0 ? (
             <table className="components">
-              <caption className="sr-only">Score components</caption>
+              <caption>Score components</caption>
               <thead>
                 <tr>
                   <th>Input</th>
@@ -165,7 +195,18 @@ export default async function PersonPage({ params }: Args) {
                       {component.label}
                       {component.normalised == null ? ' · excluded' : ''}
                     </td>
-                    <td>{component.normalised == null ? '–' : component.normalised.toFixed(1)}</td>
+                    <td>
+                      {component.normalised == null ? (
+                        '–'
+                      ) : (
+                        <span className="bar">
+                          <span className="bar-track" aria-hidden="true">
+                            <span className="bar-fill" style={{ width: `${Math.min(100, Math.max(0, component.normalised))}%` }} />
+                          </span>
+                          <span>{component.normalised.toFixed(1)}</span>
+                        </span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
