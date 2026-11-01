@@ -1,0 +1,13 @@
+{
+  "_note": "TEST DATA ONLY. These official ranks are invented to exercise the page. They are not real WST, PDC, FIDE, ICC or F1 positions. Replace with checked figures before launch.",
+  "snooker": { "body": "WST world rankings", "sourceUrl": "https://www.wst.tv/rankings", "asOf": "2026-10-24", "isTest": true,
+    "ranks": { "BOTP-DEMO-SNK-A": 3, "BOTP-DEMO-SNK-B": 1, "BOTP-DEMO-SNK-C": 6, "BOTP-DEMO-SNK-D": 2, "BOTP-DEMO-SNK-E": 4, "BOTP-DEMO-SNK-F": 5 } },
+  "darts": { "body": "PDC Order of Merit", "sourceUrl": "https://www.pdc.tv/order-of-merit", "asOf": "2026-10-24", "isTest": true,
+    "ranks": { "BOTP-DEMO-DRT-A": 2, "BOTP-DEMO-DRT-B": 1, "BOTP-DEMO-DRT-C": 4, "BOTP-DEMO-DRT-D": 3 } },
+  "chess": { "body": "FIDE standard ratings list", "sourceUrl": "https://ratings.fide.com/", "asOf": "2026-10-01", "isTest": true,
+    "ranks": { "BOTP-DEMO-CHS-A": 1, "BOTP-DEMO-CHS-B": 4, "BOTP-DEMO-CHS-C": 2, "BOTP-DEMO-CHS-D": 3, "BOTP-DEMO-CHS-E": 5 } },
+  "cricket": { "body": "ICC ODI batting rankings", "sourceUrl": "https://www.icc-cricket.com/rankings", "asOf": "2026-10-20", "isTest": true,
+    "ranks": { "BOTP-DEMO-CRI-A": 2, "BOTP-DEMO-CRI-B": 1, "BOTP-DEMO-CRI-C": 3 } },
+  "formula-1": { "body": "F1 drivers' championship", "sourceUrl": "https://www.formula1.com/en/results", "asOf": "2026-10-26", "isTest": true,
+    "ranks": { "BOTP-DEMO-F1-A": 1, "BOTP-DEMO-F1-B": 3, "BOTP-DEMO-F1-C": 2, "BOTP-DEMO-F1-D": 4 } }
+}
