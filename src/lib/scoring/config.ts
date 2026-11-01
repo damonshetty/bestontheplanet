@@ -208,11 +208,23 @@ function parseForecast(value: unknown): ForecastConfig | undefined {
   const separateFormatRatings = optionalBoolean(value, 'separateFormatRatings')
   const cricketContext = optionalBoolean(value, 'cricketContext')
   const chessContext = optionalBoolean(value, 'chessContext')
+  const cricketStudy = optionalStudy(value, 'cricketStudy')
   if (separateFormatRatings !== undefined) forecast.separateFormatRatings = separateFormatRatings
   if (value.formatPriorGames !== undefined) forecast.formatPriorGames = requiredNumber(value, 'formatPriorGames', 0)
   if (cricketContext !== undefined) forecast.cricketContext = cricketContext
   if (chessContext !== undefined) forecast.chessContext = chessContext
+  if (cricketStudy !== undefined) forecast.cricketStudy = cricketStudy
   return forecast
+}
+
+const CRICKET_STUDIES = ['level', 'gap', 'venue'] as const
+
+function optionalStudy(source: Record<string, unknown>, key: string): 'level' | 'gap' | 'venue' | undefined {
+  if (source[key] === undefined) return undefined
+  if (typeof source[key] !== 'string' || !CRICKET_STUDIES.includes(source[key] as 'level')) {
+    throw new Error(`Scoring config forecast.${key} must be level, gap, or venue.`)
+  }
+  return source[key] as 'level' | 'gap' | 'venue'
 }
 
 /** True when the 0.2.0 replay should replace the original Elo-only update. */

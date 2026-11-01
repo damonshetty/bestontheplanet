@@ -26,3 +26,15 @@ The headline walk-forward refits those structural parameters on earlier dates on
 Ties in the grid prefer the smaller absolute offset, then the Test ν closer to 0.5, or for chess the smaller slope and the ν0 closer to 0.55.
 
 The open-data comparison with 0.2.0-draft is in [docs/backtests/method-0.3.0-2026-10.md](../backtests/method-0.3.0-2026-10.md). Cricket’s held-out log loss did not improve. Chess’s did, by more than 0.01, and the live champion was left on 0.2.0-draft.
+
+On 2026-11-01 the chess search grid was widened because the October fit had stopped on the top edge (White 80, slope 1.5). White is now 0, 15, 30, 45, 60, 80, 100, 120, 160, 200. Slope is now 0, 0.25, 0.5, 1, 1.5, 2, 3, 4, 6. ν0 is unchanged. Re-running `npm run backtest:030` uses the wider grid. The October write-up is the narrow-grid result and was not replaced.
+
+## 0.3.1-draft (2026-11-01, study only)
+
+Not a live champion and not a promotion. Three cricket studies, selected with `forecast.cricketStudy`:
+
+- `level` (`0.3.1-level-draft`): a separate home Elo for Tests, ODIs and T20Is, and one Test draw probability.
+- `gap` (`0.3.1-gap-draft`): the same home offsets, and a Test draw probability that falls as the pre-match rating gap grows.
+- `venue` (`0.3.1-venue-draft`): the gap curve, plus a linear year term and a shrunk ground draw rate.
+
+The draw probability is clipped to 0.01–0.8. Limited-overs matches stay two-way. Parameters are fit on earlier dates only, in the same walk-forward as 0.3.0. The comparison is `npm run backtest:031`. The live champion stays 0.2.0-draft.
