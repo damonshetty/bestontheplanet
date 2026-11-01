@@ -1,0 +1,47 @@
+# Live forecast job
+
+Private track only. The public site keeps the fictional demonstration and `noindex`. Real forecasts live in `data/live/track.json` (`publication: "private"`, `publicSite: false`). Owner approval sets a flag in that file. It does not publish a page.
+
+## Schedule
+
+Run once a day, after midnight UTC, so a match dated today has already passed the lock deadline and yesterday’s results are in the open files.
+
+```cron
+20 6 * * * cd /path/to/bestontheplanet && /usr/bin/npm run live >> /var/log/bestontheplanet-live.log 2>&1
+```
+
+06:20 UTC is the example. The job is safe to run twice: an existing locked prediction is not replaced, an evaluation is written once, and a model version is promoted once.
+
+## What one run does
+
+1. Refresh the three Cricsheet men’s international zips (`--refresh`) and rebuild `data/backtests/cricket.json`. Each row keeps its source URL and checked-on date.
+2. Read [Lichess broadcast/top](https://lichess.org/api/broadcast/top) (CC0). Finished classical rounds from the last 14 days, with both players at or above 2500 Elo, are merged into `data/backtests/chess.json`. Future rounds become fixtures only when the PGN names White and Black. A chapter with no players is counted as awaiting pairings and is not locked.
+3. Read `data/live/admin-fixtures.json`. That file is how an admin enters a cricket international, or a chess game Lichess has not paired yet.
+4. Lock one prediction per open fixture and champion model, and only when `now` is strictly before `startsAt`. A start that has already passed is marked `lockMissed` and is not backfilled.
+5. When a scoreable result matches a fixture, write Brier, log loss, accuracy and the favourite’s calibration bin. The prediction row is not edited. The scoreboard groups those evaluations by model version.
+6. Retune K, half-life and recent weight on the held-out tail. Promote a new version only when held-out log loss improves by at least 0.01 on at least two rows. Locked predictions stay on the model that issued them. The new champion is locked against fixtures that have not started.
+
+The run log is `data/live/runs.jsonl`, one JSON object per run. Locks are written to the track before the retune grid starts, so a stopped retune does not drop them.
+
+## Commands
+
+```bash
+npm run live
+npm run live:report
+npm run live:fixture -- --sport cricket --id nz-ind-t20-2026-10-27 --name "New Zealand vs India, 3rd T20I" --starts 2026-10-27T00:00:00.000Z --a "New Zealand" --b India --home "New Zealand" --format t20 --event "India tour of New Zealand" --venue "Wellington Regional Stadium" --source "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327"
+npm run live:approve -- --note "Checked the private track."
+```
+
+`live:fixture` only edits the admin file. The next `npm run live` locks the row if the start is still ahead. `live:approve` sets `ownerApproved` and leaves `publicSite: false` and `noindex: true`.
+
+`--skip-import`, `--skip-discover` and `--skip-retune` replay one step. A normal cron run uses none of them.
+
+## Cricket fixtures in this file
+
+Checked on 2026-10-25 against the English Wikipedia article [International cricket in 2026–27](https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327), CC BY-SA 4.0. The article has dates and venues and no clock time. `startsAt` is 00:00 UTC on that date, which is before a morning start in New Zealand, Namibia, the UAE, Bangladesh and South Africa. Matches whose UTC day had already started on the check (25 October) were left out.
+
+Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/). Lichess broadcasts are CC0.
+
+## Honest limits
+
+The locked champion is still 0.2.0-draft. That cricket model has no home term and no draw. A Test draw is stored by Cricsheet and is not scored. Chess locks wait for Lichess pairings; on 25 October 2026 the classical rounds in the broadcast list had empty chapters, so the first locked rows are the cricket fixtures. Draw ν stays at the draft value. Study version 0.3.0-draft fits a home term, format ratings, Test draws, White’s first move and a rating-dependent ν, and it was not promoted onto these locked rows.

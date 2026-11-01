@@ -387,6 +387,32 @@ describe('scoreCategory', () => {
     expect(first.ranked[0].rankLow).toBeLessThanOrEqual(first.ranked[0].rank ?? 0)
     expect(first.ranked[0].rankHigh).toBeGreaterThanOrEqual(first.ranked[0].rank ?? 0)
   })
+
+  it('keeps Elo when rank bands are skipped', () => {
+    const input = {
+      config: recentOnly,
+      asOf: AS_OF,
+      people: people('newer', 'older'),
+      results: [
+        verified({
+          id: 'n',
+          personId: 'newer',
+          opponentId: 'older',
+          eventId: 'en',
+          eventDate: '2026-10-01',
+          eventTier: 5,
+          outcome: 'win',
+        }),
+      ],
+    }
+    const full = scoreCategory(input)
+    const fast = scoreCategory(input, { rankBands: false })
+    expect(fast.ranked.map((row) => [row.personId, row.elo, row.score])).toEqual(
+      full.ranked.map((row) => [row.personId, row.elo, row.score]),
+    )
+    expect(fast.ranked.every((row) => row.rankLow == null && row.rankHigh == null)).toBe(true)
+    expect(full.ranked[0].rankLow).not.toBeNull()
+  })
 })
 
 describe('scoring config and fingerprint', () => {

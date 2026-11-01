@@ -36,6 +36,9 @@ next-env.d.ts
 # planning attachment, not application source
 /uploads
 
+# raw downloads for the offline backtest; the compact dataset is committed
+/data/backtests/cache/
+
 # Playwright
 /test-results/
 /playwright-report/
