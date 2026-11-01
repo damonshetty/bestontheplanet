@@ -84,6 +84,12 @@ npm run retune
 
 `npm run seed` creates fictional fixtures, locks a replay forecast for each past demonstration event, locks a forecast for five upcoming fictional fixtures, evaluates the replays, and runs one retune pass. A new model version is stored only when held-out log loss falls by at least 0.01 on at least two held-out events. Locked probabilities are not edited. `npm run clear-demo` removes the fictional fixtures, predictions, evaluations and demo models with the other demonstration rows.
 
+## Quizzes and daily games
+
+`/quizzes` has easy, medium and hard sets. Questions are stored in the **Quiz questions** collection. Ranking questions are built from the latest snapshot and cite that ranking page. Method questions cite `/methodology` or `/methodology/forecasting`. Demonstration questions are labelled. An editor lock stops the next sync from overwriting a row. `npm run seed` and `npm run recompute` sync unlocked questions.
+
+`/games` serves one Higher or lower puzzle, one Order these 5 puzzle, and one Who's number 1 puzzle per UK date, from the same snapshots. Streaks, the sound switch and weekly calls live in the browser only. Sound is off until it is turned on. Weekly calls at `/games/picks` are scored against locked forecasts and results. There is no account and no leaderboard. `noindex` stays on.
+
 ## Recompute
 
 ```bash
@@ -101,7 +107,7 @@ The job writes a `ranking-snapshots` row (`recompute` or `weekly`) with the rank
 npm run clear-demo
 ```
 
-That deletes people, events, results and snapshots flagged as demonstration. Categories and draft methods stay. `npm run seed` puts the demonstration back.
+That deletes people, events, results, snapshots and demonstration quiz questions. Method questions, categories and draft methods stay. `npm run seed` puts the demonstration back.
 
 Do not invent real results to fill a page. If a figure was not published, leave it blank. Missing inputs are dropped and the other weights are rescaled.
 
