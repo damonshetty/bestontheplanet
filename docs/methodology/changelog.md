@@ -1,6 +1,6 @@
 # Methodology changelog
 
-The public demonstration stays on **0.2.0-draft**. Study version **0.3.0-draft** is cricket and chess only. It is not written into the live champion, and it does not rewrite a locked prediction. Real-data scores stay in `docs/backtests/`.
+The public demonstration stays on **0.2.0-draft**. Study version **0.3.0-draft** is cricket and chess only. From 1 Nov 2026 the private chess forecast champion is **0.3.0-draft**. Cricket’s private champion stays **0.2.0-draft**. A promotion does not rewrite a locked prediction. Real-data scores stay in `docs/backtests/`.
 
 ## 0.2.0-draft (2026-10-24)
 
@@ -38,3 +38,21 @@ Not a live champion and not a promotion. Three cricket studies, selected with `f
 - `venue` (`0.3.1-venue-draft`): the gap curve, plus a linear year term and a shrunk ground draw rate.
 
 The draw probability is clipped to 0.01–0.8. Limited-overs matches stay two-way. Parameters are fit on earlier dates only, in the same walk-forward as 0.3.0. The comparison is `npm run backtest:031`. The live champion stays 0.2.0-draft.
+The open-data comparison with 0.2.0-draft is in [docs/backtests/method-0.3.0-2026-10.md](../backtests/method-0.3.0-2026-10.md). Cricket’s held-out log loss did not improve. Chess’s did, by more than 0.01, and on 25 Oct 2026 the live champion was left on 0.2.0-draft.
+
+## Chess forecasts promoted to 0.3.0-draft (2026-11-01)
+
+Damon approved this for chess forecasts only. `npm run promote:chess` reran the held-out comparison on `data/backtests/chess.json` and wrote `data/live/track.json`. It did not open Payload, did not publish the site, and did not retune cricket.
+
+Same cut as the October study. Train: 129 dates, 2023-10-12 to 2025-10-27, 1,659 games in the frozen fit. Held out: 43 dates, 2025-10-31 to 2026-10-25, 611 games.
+
+| | Held-out log loss | Accuracy | Brier |
+| --- | ---: | ---: | ---: |
+| 0.2.0-draft | 1.2978354909343306 | 0.2144026186579378 | 0.7836395292623485 |
+| 0.3.0-draft | 0.9252945070439867 | 0.613747954173486 | 0.5477545505914123 |
+
+Gain **0.37254098389034385**, above the 0.01 bar, on 611 games. The narrow-grid fit, frozen on the training prefix and again on all 2,270 games, is White **+80**, ν0 **2.4**, slope **1.5**. A wider grid was not used: on the study branch it raised held-out log loss from 0.9253 to 0.9273.
+
+The K / half-life / recent-weight grid was searched on that 0.3.0 config. Its held-out gain was **0.001239572233688313**, under 0.01, so K stays 24, half-life stays 6 months, and recent-weight stays 1.
+
+`chess-0.2.0-draft` is retired. `chess-0.3.0-draft` is the chess champion, with `chessContext` on, so a new chess lock fits White’s offset and the draw curve on earlier games only. The 26 locked cricket predictions stay on `cricket-0.2.0-draft`. Their probabilities were not edited. `publicSite` stays false and `noindex` stays true.
