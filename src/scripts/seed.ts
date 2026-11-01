@@ -206,6 +206,10 @@ async function main() {
   const { ensureDemoForecasts } = await import('../lib/predictions/demo-seed')
   await ensureDemoForecasts(payload)
 
+  const { syncQuizQuestions } = await import('../lib/play/quiz-store')
+  const quiz = await syncQuizQuestions(payload)
+  console.log(`Synced ${quiz.written} quiz questions. ${quiz.skipped} editor-locked rows were left alone.`)
+
   process.exit(0)
 }
 
