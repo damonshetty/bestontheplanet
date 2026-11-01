@@ -5,7 +5,8 @@ import type { AggregateMetrics } from '../predictions/metrics'
 import { nextVersionLabel, type TuneResult } from '../predictions/tune'
 import { methods } from '../../seed/methods'
 import { adminFixturesToLive, type AdminFixtureFile } from './admin'
-import { runLiveCycle } from './cycle'
+import { applyChessPromotion, runLiveCycle } from './cycle'
+import { method030 } from '../predictions/method030'
 import { mergeResultRecords } from './discover'
 import { fixturesFromRound, tourIsClassical } from './lichess'
 import { approveTrack, emptyTrack } from './store'
@@ -64,6 +65,58 @@ function cricketFixture(overrides: Partial<LiveFixture> = {}): LiveFixture {
     resultId: null,
     lockMissed: false,
     ...overrides,
+  }
+}
+
+function chessFixture(): LiveFixture {
+  return {
+    id: 'chess-future',
+    sport: 'chess',
+    name: 'White vs Black',
+    eventName: 'Example Masters',
+    startsAt: START,
+    status: 'scheduled',
+    entrants: [
+      { personId: 'White', side: 'a' },
+      { personId: 'Black', side: 'b' },
+    ],
+    timeControl: 'classical',
+    eventTier: 4,
+    homeId: null,
+    sourceUrl: 'https://lichess.org/broadcast/example/round/future',
+    checkedOn: '2026-10-25',
+    credit: 'Lichess, CC0.',
+    enteredBy: 'lichess',
+    venue: null,
+    city: null,
+    externalId: 'future',
+    resultId: null,
+    lockMissed: false,
+  }
+}
+
+function chessGame(index: number): BacktestRecord {
+  const day = String(index + 1).padStart(2, '0')
+  return {
+    id: `lichess-g${index}`,
+    matchId: `g${index}`,
+    eventDate: `2026-09-${day}`,
+    eventName: 'Example Masters',
+    eventTier: 4,
+    personId: 'White',
+    opponentId: 'Black',
+    outcome: 'win',
+    scoreable: true,
+    resultLabel: '1-0',
+    timeControl: 'classical',
+    homeId: null,
+    whiteElo: 2700,
+    blackElo: 2700,
+    sourceUrl: `https://lichess.org/broadcast/example/round/g${index}`,
+    checkedOn: '2026-10-25',
+    credit: 'Lichess, CC0.',
+    secondSourceUrl: null,
+    venue: null,
   }
 }
 
@@ -215,6 +268,70 @@ describe('live prediction cycle', () => {
     expect(original?.probabilities).toEqual(locked?.probabilities)
     expect(challenger?.locked).toBe(true)
     expect(nextVersionLabel('0.2.0-draft')).toBe('0.2.1-draft')
+  })
+
+  it('installs chess 0.3.0 without editing a locked row or the cricket champion', () => {
+    const seeded = runLiveCycle({
+      track: emptyTrack(NOW),
+      now: NOW,
+      cricketResults: [],
+      chessResults: [],
+      incomingFixtures: [cricketFixture()],
+      cricketConfig: methods.cricket,
+      chessConfig: methods.chess,
+      retune: false,
+    })
+    const locked = seeded.track.predictions[0]
+    const games = Array.from({ length: 12 }, (_, index) => chessGame(index))
+    const promoted = applyChessPromotion(seeded.track, {
+      now: NOW,
+      parameters: method030(methods.chess, 'chess'),
+      versionLabel: '0.3.0-draft',
+      heldOut: {
+        counted: 611,
+        accuracy: null,
+        brier: null,
+        logLoss: null,
+        gain: 0.37,
+        candidate: { kFactor: 24, decayHalfLifeMonths: 6, recentWeightFactor: 1 },
+        comparedWith: { kFactor: 24, decayHalfLifeMonths: 6, recentWeightFactor: 1 },
+      },
+      notes: 'Test promotion.',
+    })
+    expect(promoted.predictions).toEqual(seeded.track.predictions)
+    expect(promoted.models.find((model) => model.sport === 'cricket' && model.role === 'champion')?.versionLabel).toBe('0.2.0-draft')
+    expect(promoted.models.find((model) => model.id === 'chess-0.2.0-draft')?.role).toBe('retired')
+    expect(promoted.models.find((model) => model.sport === 'chess' && model.role === 'champion')?.versionLabel).toBe('0.3.0-draft')
+    expect(promoted.publicSite).toBe(false)
+    const plain = runLiveCycle({
+      track: seeded.track,
+      now: NOW,
+      cricketResults: [],
+      chessResults: games,
+      incomingFixtures: [chessFixture()],
+      cricketConfig: methods.cricket,
+      chessConfig: methods.chess,
+      retune: false,
+    })
+    const next = runLiveCycle({
+      track: promoted,
+      now: NOW,
+      cricketResults: [],
+      chessResults: games,
+      incomingFixtures: [chessFixture()],
+      cricketConfig: methods.cricket,
+      chessConfig: methods.chess,
+      retune: false,
+    })
+    const cricketRow = next.track.predictions.find((prediction) => prediction.modelId === 'cricket-0.2.0-draft')
+    expect(cricketRow?.probabilities).toEqual(locked?.probabilities)
+    const previous = plain.track.predictions.find((prediction) => prediction.modelId === 'chess-0.2.0-draft')
+    const current = next.track.predictions.find((prediction) => prediction.modelId === 'chess-0.3.0-draft')
+    const whiteBefore = previous?.probabilities.find((outcome) => outcome.id === 'White')?.probability ?? 1
+    const whiteAfter = current?.probabilities.find((outcome) => outcome.id === 'White')?.probability ?? 0
+    expect(current?.probabilities.map((outcome) => outcome.id)).toContain('draw')
+    expect(whiteAfter).toBeGreaterThan(whiteBefore)
+    expect(next.track.predictions.find((prediction) => prediction.id === locked?.id)?.probabilities).toEqual(locked?.probabilities)
   })
 
   it('refuses to move a locked fixture and keeps approval off the public site', () => {
