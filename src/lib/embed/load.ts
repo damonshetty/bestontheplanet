@@ -1,5 +1,5 @@
 import { getCategory } from '@/lib/data'
-import { siteUrl } from '@/lib/site'
+import { isNoindex, siteUrl } from '@/lib/site'
 
 import { widgetData, type WidgetData } from './widget'
 
@@ -15,5 +15,6 @@ export async function loadWidget(slug: string): Promise<WidgetData | null> {
     asOf: loaded.snapshot?.asOf ?? null,
     baseUrl: siteUrl(),
     rows: loaded.snapshot?.ranked ?? [],
+    private: isNoindex(),
   })
 }
