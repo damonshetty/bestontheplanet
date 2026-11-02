@@ -1189,3 +1189,4 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
 .link-button { background: none; border: 0; padding: 0; color: var(--brass); text-decoration: underline; cursor: pointer; justify-self: start; font: inherit; }
 .button { justify-self: start; font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border: 0; border-radius: 4px; background: var(--brass); color: var(--brass-ink); cursor: pointer; margin-top: 0.5rem; }
 .button[disabled] { opacity: 0.6; }
+.intake-form .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
