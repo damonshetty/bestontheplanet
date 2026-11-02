@@ -1177,13 +1177,15 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
 /* Contributor forms */
 .intake-form { display: grid; gap: 0.5rem; max-width: 34rem; margin: 1.5rem 0; }
 .intake-form label { display: grid; gap: 0.25rem; font-weight: 600; }
-.intake-form input, .intake-form select, .intake-form textarea { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--ink); border-radius: 4px; width: 100%; box-sizing: border-box; background: #fff; }
+.intake-form input, .intake-form select, .intake-form textarea { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--muted); border-radius: 4px; width: 100%; box-sizing: border-box; background: var(--bg-raised); color: var(--ink); }
+.intake-form input:focus-visible, .intake-form select:focus-visible, .intake-form textarea:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.intake-form input[type='date'] { color-scheme: dark; }
 .intake-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
 .intake-form legend { font-weight: 600; margin-bottom: 0.25rem; }
 .intake-form .check { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; }
 .intake-form .check input { width: auto; }
-.intake-form .field-error { color: #a4161a; font-size: 0.9rem; margin-top: -0.25rem; }
+.intake-form .field-error { color: var(--down); font-size: 0.9rem; margin-top: -0.25rem; }
 .intake-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.link-button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; justify-self: start; font: inherit; }
-.button { justify-self: start; font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border: 0; border-radius: 4px; background: var(--ink); color: #fff; cursor: pointer; margin-top: 0.5rem; }
+.link-button { background: none; border: 0; padding: 0; color: var(--brass); text-decoration: underline; cursor: pointer; justify-self: start; font: inherit; }
+.button { justify-self: start; font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border: 0; border-radius: 4px; background: var(--brass); color: var(--brass-ink); cursor: pointer; margin-top: 0.5rem; }
 .button[disabled] { opacity: 0.6; }

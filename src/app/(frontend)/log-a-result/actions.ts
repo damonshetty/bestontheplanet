@@ -21,19 +21,20 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
   if (!publicResultsEnabled()) return { ok: false, errors: { form: 'Result logging is not open yet.' }, values }
   const now = Date.now()
   const secret = intakeSecret()
-  // Spam: answer like a success so bots learn nothing, but store nothing.
-  const spam = spamReason(form, secret, now)
-  if (spam) {
-    if (spam === 'too-fast' || spam === 'expired')
-      return { ok: false, errors: { form: 'Please check the details and send again.' }, values }
-    return { ok: true, errors: {}, values: {} }
-  }
   const payload = await db()
   const cats = await payload.find({ collection: 'categories', where: { kind: { equals: 'ranking' }, status: { not_equals: 'retired' } }, limit: 200, depth: 0, overrideAccess: true })
   const bySlug = new Map(cats.docs.map((c) => [c.slug as string, c.id]))
   const today = new Date(now).toISOString().slice(0, 10)
   const { input, errors } = parseSubmission(form, today, [...bySlug.keys()])
   if (!input) return { ok: false, errors, values }
+
+  // Spam checks run after field checks, so people see what to fix. Trap hits get a fake success and nothing is stored.
+  const spam = spamReason(form, secret, now)
+  if (spam) {
+    if (spam === 'too-fast') return { ok: false, errors: { form: 'That was very quick. Please check the details and send again.' }, values }
+    if (spam === 'expired') return { ok: false, errors: { form: 'This form was open for over two hours. Please reload the page and send again.' }, values }
+    return { ok: true, errors: {}, values: {} }
+  }
 
   const hash = ipHash(secret, await clientIp(), today)
   const recent = await payload.find({ collection: 'result-submissions', where: { ipHash: { equals: hash } }, limit: 50, depth: 0, overrideAccess: true, sort: '-createdAt' })
