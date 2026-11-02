@@ -3491,6 +3491,12 @@
           "notNull": false,
           "default": "'full-check'"
         },
+        "possible_duplicates": {
+          "name": "possible_duplicates",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "moderator_note": {
           "name": "moderator_note",
           "type": "varchar",

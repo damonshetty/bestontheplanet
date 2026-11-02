@@ -4,6 +4,7 @@ import path from 'node:path'
 import { adminFixturesToLive, type AdminFixture, type AdminFixtureFile } from '../lib/live/admin'
 
 import { flag } from './import-shared'
+import { ukToday } from '../lib/format'
 
 const FILE = path.resolve('data/live/admin-fixtures.json')
 
@@ -40,7 +41,7 @@ async function main() {
     timeControl: sport === 'chess' ? 'classical' : undefined,
     homeId: home ?? null,
     sourceUrl,
-    checkedOn: flag('--checked-on') ?? new Date().toISOString().slice(0, 10),
+    checkedOn: flag('--checked-on') ?? ukToday(),
     credit: flag('--credit') ?? file.credit,
     venue: flag('--venue') ?? null,
     city: flag('--city') ?? null,

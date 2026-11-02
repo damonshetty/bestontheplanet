@@ -1,6 +1,7 @@
 import { db } from '../data'
 import type { CalibrationBucket } from './metrics'
 import { calibrationBuckets } from './metrics'
+import { ukDay } from '../format'
 
 export type Band = { person: string; rating: number | null; deviation: number | null; low: number | null; high: number | null }
 
@@ -43,7 +44,7 @@ export type PredictionBoard = {
 }
 
 function dateOnly(value: unknown): string {
-  if (typeof value === 'string') return value.slice(0, 10)
+  if (typeof value === 'string') return ukDay(value) ?? ''
   return ''
 }
 

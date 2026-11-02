@@ -2,6 +2,7 @@ import { db, readRows } from '@/lib/data'
 import { pickFreshest } from '@/lib/snapshots'
 
 import { diffSnapshots, risersAndFallers, type Mover } from './diff'
+import { ukDay } from '../format'
 
 export const MOVER_SPORTS = ['snooker', 'darts', 'cricket', 'formula-1', 'chess'] as const
 
@@ -32,7 +33,7 @@ export async function loadMovers(): Promise<SportMovers[]> {
       depth: 0,
       overrideAccess: true,
     })
-    const stamped = found.docs.map((doc) => ({ doc, asOf: String(doc.asOf ?? '').slice(0, 10), computedAt: String(doc.computedAt ?? '') }))
+    const stamped = found.docs.map((doc) => ({ doc, asOf: ukDay(doc.asOf) ?? '', computedAt: String(doc.computedAt ?? '') }))
     const current = pickFreshest(stamped)
     const prior = current ? pickFreshest(stamped.filter((s) => s.asOf !== '' && s.asOf < current.asOf)) : undefined
     const lists =

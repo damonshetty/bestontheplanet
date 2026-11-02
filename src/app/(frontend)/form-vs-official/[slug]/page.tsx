@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { getCategory } from '@/lib/data'
 import { formatUkDate } from '@/lib/format'
-import { biggestGap, gapRows, type GapRow } from '@/lib/official/gap'
+import { biggestGap, datesMatch, gapRows, type GapRow } from '@/lib/official/gap'
 import { OFFICIAL_SPORTS, officialList } from '@/lib/official/load'
 import { pageMetadata } from '@/lib/seo'
 
@@ -41,7 +41,9 @@ export default async function FormVsOfficialPage({ params }: Args) {
   const { category, snapshot } = loaded
   const official = officialList(slug)
   const rows = gapRows(snapshot?.ranked ?? [], official)
-  const top = biggestGap(rows)
+  const check = datesMatch(snapshot?.asOf, official)
+  // No gap at all unless both lists are from the same day, the same rule as the weekly card.
+  const top = check.ok ? biggestGap(rows) : null
   const demo = Boolean(snapshot?.ranked.some((row) => row.isDemo))
 
   return (
@@ -59,7 +61,18 @@ export default async function FormVsOfficialPage({ params }: Args) {
           {official?.isTest ? ` The official ranks are invented to try out this page, not the real ${official.body}.` : ''}
         </p>
       ) : null}
-      {top ? (
+      {!check.ok ? (
+        <p className="gap-callout gap-refused" role="status">
+          <strong>No gap shown.</strong> {check.reason.replace(/ \(form (\S+), official (\S+)\)/, '')}
+          {check.formAsOf && check.officialAsOf ? (
+            <>
+              {' '}
+              {`Our form ranking is as of ${formatUkDate(check.formAsOf)} and the official list is as of ${formatUkDate(check.officialAsOf)}.`}
+            </>
+          ) : null}{' '}
+          We only compare the two when both are from the same day.
+        </p>
+      ) : top ? (
         <p className="gap-callout">
           <strong>Biggest gap:</strong> {top.name} is {gapText(top).replace(' on form', '')} on form than on the official list
           ({top.formRank} vs {top.officialRank}).
@@ -70,14 +83,16 @@ export default async function FormVsOfficialPage({ params }: Args) {
       <div className="scroll-x">
         <table className="stat-table gap-table">
           <caption className="sr-only">
-            {category.name} current-form rank next to the official rank, with the difference
+            {check.ok
+              ? `${category.name} current-form rank next to the official rank, with the difference`
+              : `${category.name} current-form rank and official rank, from different dates, with no difference worked out`}
           </caption>
           <thead>
             <tr>
               <th scope="col">Player</th>
               <th scope="col">Form</th>
               <th scope="col">Official</th>
-              <th scope="col">Gap</th>
+              {check.ok ? <th scope="col">Gap</th> : null}
             </tr>
           </thead>
           <tbody>
@@ -91,22 +106,24 @@ export default async function FormVsOfficialPage({ params }: Args) {
                   </th>
                   <td>{row.formRank}</td>
                   <td>{row.officialRank ?? '—'}</td>
+                  {check.ok ? (
                   <td className={`gap gap-${tone}`}>
                     <span aria-hidden="true">{shortGap(row)}</span>
                     <span className="sr-only">{gapText(row)}</span>
                     {isTop ? <span className="sr-only"> (biggest gap)</span> : null}
                   </td>
+                  ) : null}
                 </tr>
               )
             })}
           </tbody>
         </table>
       </div>
-      <p className="meta">▲ means higher on form than on the official list, ▼ lower. Only players with a full form rank are listed. Provisional players are left out.</p>
+      {check.ok ? <p className="meta">▲ means higher on form than on the official list, ▼ lower. Only players with a full form rank are listed. Provisional players are left out.</p> : <p className="meta">Each column is from its own date, so read them separately. Only players with a full form rank are listed.</p>}
       {official ? (
         <p className="meta source-line">
           Official source: <a href={official.sourceUrl} rel="noopener noreferrer">{official.body}</a>, as of{' '}
-          {formatUkDate(official.asOf)}. Our form ranking as of {snapshot ? formatUkDate(snapshot.asOf) : 'the latest snapshot'}.
+          {official.asOf ? formatUkDate(official.asOf) : 'an unknown date'}. Our form ranking as of {snapshot?.asOf ? formatUkDate(snapshot.asOf) : 'an unknown date'}.
         </p>
       ) : (
         <p className="meta">No official list is stored for this sport yet.</p>

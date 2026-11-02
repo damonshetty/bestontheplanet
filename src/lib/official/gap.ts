@@ -61,3 +61,18 @@ export function isValidOfficialList(value: unknown): value is OfficialList {
     typeof list.ranks === 'object'
   )
 }
+
+export type DateCheck = { ok: true; asOf: string } | { ok: false; reason: string; formAsOf: string | null; officialAsOf: string | null }
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/
+
+/** A gap is only fair when both lists are from the same day. Used by the weekly card and the form-vs-official pages. */
+export function datesMatch(formAsOf: string | null | undefined, official: OfficialList | null): DateCheck {
+  const form = formAsOf && DAY.test(formAsOf) ? formAsOf : null
+  const off = official && DAY.test(official.asOf) ? official.asOf : null
+  if (!official) return { ok: false, reason: 'No official list is on file.', formAsOf: form, officialAsOf: null }
+  if (!form) return { ok: false, reason: 'The form ranking has no as-of date.', formAsOf: null, officialAsOf: off }
+  if (!off) return { ok: false, reason: 'The official list has no as-of date.', formAsOf: form, officialAsOf: null }
+  if (form !== off) return { ok: false, reason: `The dates do not match (form ${form}, official ${off}).`, formAsOf: form, officialAsOf: off }
+  return { ok: true, asOf: form }
+}

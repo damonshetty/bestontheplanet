@@ -6,6 +6,7 @@ import { existingNear } from '@/lib/intake/duplicates-load'
 import { clientIp, contributorKey, intakeSecret } from '@/lib/intake/server'
 import { ipHash, parseSubmission, rateLimited, spamReason, type FieldErrors } from '@/lib/intake/validate'
 import { publicResultsEnabled } from '@/lib/settings'
+import { ukToday } from '@/lib/format'
 
 export type SendState = { ok: boolean; errors: FieldErrors; values: Record<string, string | string[]>; near?: string[] }
 
@@ -28,7 +29,7 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
   const payload = await db()
   const cats = await payload.find({ collection: 'categories', where: { kind: { equals: 'ranking' }, status: { not_equals: 'retired' } }, limit: 200, depth: 0, overrideAccess: true })
   const bySlug = new Map(cats.docs.map((c) => [c.slug as string, c.id]))
-  const today = new Date(now).toISOString().slice(0, 10)
+  const today = ukToday(now)
   const { input, errors } = parseSubmission(form, today, [...bySlug.keys()])
   if (!input) return { ok: false, errors, values }
 

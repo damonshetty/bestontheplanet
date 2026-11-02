@@ -1,6 +1,8 @@
 import Link from 'next/link'
 
+import { getCategory } from '@/lib/data'
 import { formatUkDate } from '@/lib/format'
+import { datesMatch } from '@/lib/official/gap'
 import { OFFICIAL_SPORTS, officialList } from '@/lib/official/load'
 import { pageMetadata } from '@/lib/seo'
 
@@ -18,7 +20,10 @@ const NAMES: Record<string, string> = {
   chess: 'Chess',
 }
 
-export default function FormVsOfficialIndex() {
+export default async function FormVsOfficialIndex() {
+  const formDates = Object.fromEntries(
+    await Promise.all(OFFICIAL_SPORTS.map(async (slug) => [slug, (await getCategory(slug))?.snapshot?.asOf ?? null] as const)),
+  )
   return (
     <article className="prose wide-prose">
       <h1 className="page-title">Form vs official ranking</h1>
@@ -31,6 +36,7 @@ export default function FormVsOfficialIndex() {
             <li key={slug}>
               <Link href={`/form-vs-official/${slug}`}>{NAMES[slug]}</Link>
               {list ? <span className="meta"> · against {list.body}, {formatUkDate(list.asOf)}</span> : null}
+              {datesMatch(formDates[slug], list).ok ? null : <span className="meta"> · no gap shown, the dates do not match</span>}
             </li>
           )
         })}

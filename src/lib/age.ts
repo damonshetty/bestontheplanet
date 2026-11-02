@@ -1,3 +1,5 @@
+import { ukDay } from './format'
+
 export const AGE_BANDS = [
   { id: 'u25', label: 'Under 25' },
   { id: '25-34', label: '25–34' },
@@ -8,8 +10,8 @@ export type AgeBandId = (typeof AGE_BANDS)[number]['id']
 
 export function ageOn(bornOn: string | null | undefined, asOf: string): number | null {
   if (!bornOn) return null
-  const born = bornOn.slice(0, 10)
-  const on = asOf.slice(0, 10)
+  const born = ukDay(bornOn) ?? bornOn.slice(0, 10)
+  const on = ukDay(asOf) ?? asOf.slice(0, 10)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(born) || !/^\d{4}-\d{2}-\d{2}$/.test(on)) return null
   const [by, bm, bd] = born.split('-').map(Number)
   const [ay, am, ad] = on.split('-').map(Number)

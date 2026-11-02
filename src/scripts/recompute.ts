@@ -2,6 +2,7 @@ import { recomputeCategory } from '../lib/recompute'
 import { categoryCopy } from '../seed/methods'
 
 import { scriptPayload } from './payload'
+import { ukToday } from '../lib/format'
 
 function arg(name: string): string | undefined {
   const index = process.argv.indexOf(name)
@@ -12,7 +13,7 @@ function arg(name: string): string | undefined {
 async function main() {
   const payload = await scriptPayload()
   const kind = process.argv.includes('--weekly') ? 'weekly' : 'recompute'
-  const asOf = arg('--as-of') ?? new Date().toISOString().slice(0, 10)
+  const asOf = arg('--as-of') ?? ukToday()
   const category = arg('--category')
   const all = process.argv.includes('--all')
   if (!category && !all) {

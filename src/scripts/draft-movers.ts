@@ -6,13 +6,14 @@ import path from 'node:path'
 import { draftPost } from '../lib/movers/diff'
 import { loadMovers } from '../lib/movers/load'
 import { siteUrl } from '../lib/site'
+import { ukToday } from '../lib/format'
 
 /** Writes draft social posts to data/drafts/. It never posts anything. Damon reads and decides. */
 async function main() {
   const sports = await loadMovers()
   const dir = path.resolve('data/drafts')
   await mkdir(dir, { recursive: true })
-  const stamp = new Date().toISOString().slice(0, 10)
+  const stamp = ukToday()
   const body = sports
     .filter((s) => s.priorAsOf)
     .map((s) => `${s.demo ? '[DEMO DATA, DO NOT POST]\n' : ''}${draftPost(s.name, s.asOf ?? stamp, s, `${siteUrl()}/${s.slug}`)}`)
