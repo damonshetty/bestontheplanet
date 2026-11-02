@@ -1,3 +1,4 @@
+import { embedAllowed } from '@/lib/embed/widget'
 import Link from 'next/link'
 
 import { isNoindex, SITE_NAME } from '@/lib/site'
@@ -66,7 +67,7 @@ export function SiteFooter() {
         <Link href="/compare">Head to head</Link>
         <Link href="/form-vs-official">Form vs official</Link>
         <Link href="/risers-and-fallers">Risers and fallers</Link>
-        <Link href="/widgets">Free widget</Link>
+        {embedAllowed(process.env) ? <Link href="/widgets">Free widget</Link> : null}
         <Link href="/quizzes">Quizzes</Link>
         <Link href="/games">Daily games</Link>
         <Link href="/about">About and corrections</Link>
