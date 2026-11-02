@@ -7,6 +7,8 @@ import * as migration_20261102_161150_contributors from './20261102_161150_contr
 import * as migration_20261102_161646_category_proposals from './20261102_161646_category_proposals';
 import * as migration_20261102_162152_config_reviews from './20261102_162152_config_reviews';
 import * as migration_20261102_162542_duplicate_check from './20261102_162542_duplicate_check';
+import * as migration_20261102_163417_contributor_spam from './20261102_163417_contributor_spam';
+import * as migration_20261102_163718_review_demo_flag from './20261102_163718_review_demo_flag';
 
 export const migrations = [
   {
@@ -52,6 +54,16 @@ export const migrations = [
   {
     up: migration_20261102_162542_duplicate_check.up,
     down: migration_20261102_162542_duplicate_check.down,
-    name: '20261102_162542_duplicate_check'
+    name: '20261102_162542_duplicate_check',
+  },
+  {
+    up: migration_20261102_163417_contributor_spam.up,
+    down: migration_20261102_163417_contributor_spam.down,
+    name: '20261102_163417_contributor_spam',
+  },
+  {
+    up: migration_20261102_163718_review_demo_flag.up,
+    down: migration_20261102_163718_review_demo_flag.down,
+    name: '20261102_163718_review_demo_flag'
   },
 ];

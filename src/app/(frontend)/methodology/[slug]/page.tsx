@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getMethod } from "@/lib/data";
 import { formatUkDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
+import { reviewerCreditEnabled } from "@/lib/settings";
 
 type Args = { params: Promise<{ slug: string }> };
 
@@ -85,33 +86,35 @@ export default async function MethodPage({ params }: Args) {
         and 1.5 times the base. Head-to-head pairs are applied once, in date
         order, so two rows for the same match do not move the rating twice.
       </p>
-      <section className="config-reviews" aria-labelledby="reviewed-by">
-        <h2 id="reviewed-by">Config reviewed by</h2>
-        {method.reviews.length ? (
-          <ul className="reviewers">
-            {method.reviews.map((r) => (
-              <li key={`${r.name}-${r.version}`}>
-                <strong>{r.name}</strong>
-                {r.role ? `, ${r.role}` : ""}. Reviewed{" "}
-                {r.current
-                  ? "this version"
-                  : `an earlier version (${r.version})`}
-                {r.date ? ` on ${formatUkDate(r.date)}` : ""}.
-                {r.note ? ` ${r.note}` : ""}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>
-            Not yet reviewed by an outside expert. If you know this sport well
-            and would check the config, get in touch through the About page.
+      {reviewerCreditEnabled() ? (
+        <section className="config-reviews" aria-labelledby="reviewed-by">
+          <h2 id="reviewed-by">Config reviewed by</h2>
+          {method.reviews.length ? (
+            <ul className="reviewers">
+              {method.reviews.map((r) => (
+                <li key={`${r.name}-${r.version}`}>
+                  <strong>{r.name}</strong>
+                  {r.role ? `, ${r.role}` : ""}. Reviewed{" "}
+                  {r.current
+                    ? "this version"
+                    : `an earlier version (${r.version})`}
+                  {r.date ? ` on ${formatUkDate(r.date)}` : ""}.
+                  {r.note ? ` ${r.note}` : ""}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              Not yet reviewed by an outside expert. If you know this sport well
+              and would check the config, get in touch through the About page.
+            </p>
+          )}
+          <p className="meta">
+            A review means someone who knows the sport checked the inputs and
+            weights. It is not an endorsement by any governing body.
           </p>
-        )}
-        <p className="meta">
-          A review means someone who knows the sport checked the inputs and
-          weights. It is not an endorsement by any governing body.
-        </p>
-      </section>
+        </section>
+      ) : null}
       <h2>Changelog</h2>
       <ul>
         {method.changelog.map((entry) => (

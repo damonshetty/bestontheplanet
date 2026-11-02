@@ -24,3 +24,21 @@ describe('contributor trust', () => {
     expect(countDelta('accepted', 'accepted')).toEqual({ accepted: 0, rejected: 0 })
   })
 })
+
+describe('spam drops trust', async () => {
+  const { trustLevel, spamDelta, PUBLIC_CONTRIBUTOR_FIELDS } = await import('./trust')
+  it('drops a trusted contributor to New after one spam rejection', () => {
+    expect(trustLevel(50, 0)).toBe('trusted')
+    expect(trustLevel(50, 1, 1)).toBe('new')
+  })
+  it('counts spam only while rejected and marked', () => {
+    expect(spamDelta({ status: 'queued' }, { status: 'rejected', rejectedAsSpam: true })).toBe(1)
+    expect(spamDelta({ status: 'queued' }, { status: 'rejected', rejectedAsSpam: false })).toBe(0)
+    expect(spamDelta({ status: 'rejected', rejectedAsSpam: true }, { status: 'accepted', rejectedAsSpam: true })).toBe(-1)
+    expect(spamDelta({ status: 'queued', rejectedAsSpam: true }, { status: 'queued', rejectedAsSpam: true })).toBe(0)
+  })
+  it('never exposes the trust level publicly', () => {
+    expect(Object.keys(PUBLIC_CONTRIBUTOR_FIELDS)).not.toContain('trustLevel')
+    expect(Object.keys(PUBLIC_CONTRIBUTOR_FIELDS)).not.toContain('spamCount')
+  })
+})

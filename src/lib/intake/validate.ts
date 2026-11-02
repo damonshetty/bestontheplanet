@@ -96,3 +96,14 @@ export function rateLimited(recent: { createdAt: string }[], now: number, limits
   const day = recent.filter((r) => now - Date.parse(r.createdAt) < 86_400_000).length
   return hour >= limits.perHour || day >= limits.perDay
 }
+
+/**
+ * How long a rejected submission is kept before it is deleted. PLACEHOLDER: [RETENTION TBC, Damon].
+ * Accepted ones stay, because they are the source of a published result.
+ */
+export const REJECTED_RETENTION = { days: 30, label: '[RETENTION TBC]' } as const
+
+/** Rejected submissions older than the retention period, by when they were last changed (when they were rejected). */
+export function dueForDeletion<T extends { status: string; updatedAt: string }>(rows: T[], now: number, days: number = REJECTED_RETENTION.days): T[] {
+  return rows.filter((r) => r.status === 'rejected' && now - Date.parse(r.updatedAt) > days * 86_400_000)
+}
