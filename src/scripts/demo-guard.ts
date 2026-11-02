@@ -1,4 +1,23 @@
-import { demoGuardProblems, isPublicBuild, type GuardRecord } from '../lib/guards/demo-guard'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+
+import { demoGuardProblems, isPublicBuild, testRankProblems, type GuardRecord, type RankFile } from '../lib/guards/demo-guard'
+
+function rankFiles(): RankFile[] {
+  const dir = path.join(process.cwd(), 'data', 'official-ranks')
+  if (!existsSync(dir)) return []
+  return readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => {
+      const rel = `data/official-ranks/${name}`
+      try {
+        return { path: rel, json: JSON.parse(readFileSync(path.join(dir, name), 'utf8')) as unknown }
+      } catch {
+        // Unreadable file on a public build: report it as a problem rather than skip it.
+        return { path: rel, json: { unreadable: { isTest: 'unreadable' } } }
+      }
+    })
+}
 
 /**
  * Runs before every build. If SITE_NOINDEX=false (a public build) and any demo
@@ -9,6 +28,12 @@ async function main() {
   if (!isPublicBuild(process.env)) {
     console.log('demo-guard: site is noindex, demo data allowed.')
     return
+  }
+  const fileProblems = testRankProblems(process.env, rankFiles())
+  if (fileProblems.length) {
+    console.error(`demo-guard: test official ranks on a public build. Remove or replace them first.`)
+    for (const line of fileProblems) console.error(`  ${line}`)
+    process.exit(1)
   }
   const { scriptPayload } = await import('./payload')
   const payload = await scriptPayload()
