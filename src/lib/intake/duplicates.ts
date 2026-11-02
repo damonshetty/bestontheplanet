@@ -1,3 +1,5 @@
+import { formatUkDate } from '../format'
+
 /** Duplicate check for logged results: same event, same date (±1 day), same players in any order. */
 export type Candidate = { eventName: string; date: string; players: string[] }
 /** `dateTo` covers events that run over several days: a logged event's start date to its last possible day. */
@@ -48,4 +50,21 @@ export function findDuplicates(candidate: Candidate, existing: Existing[]): Dupl
     if ((theirs === players && players.includes('|')) || (sameEvent && overlap >= 2)) report.possible.push(row)
   }
   return report
+}
+
+/**
+ * What the sender may see about near matches, before they send. Logged results are public, so they are
+ * shown. Queued ones are other people's unchecked sends, so they are never described: no event text,
+ * players, sender or source, only that something similar is waiting.
+ */
+export function nearMatchPrompt(possible: Existing[]): string[] {
+  // A head-to-head is stored once per player, so A v C and C v A are the same match: show it once.
+  const seen = new Map<string, string>()
+  for (const p of possible.filter((x) => x.kind === 'result')) {
+    const key = `${normalise(p.eventName, true)}|${p.date}|${playerKey(p.players)}`
+    if (!seen.has(key)) seen.set(key, `${p.eventName}, ${formatUkDate(p.date)}: ${[...p.players].sort((a, b) => a.localeCompare(b)).join(' v ')}`)
+  }
+  const lines = [...seen.values()]
+  if (possible.some((p) => p.kind === 'queued')) lines.push('A similar result for these players around this date that is already waiting for a check')
+  return lines
 }
