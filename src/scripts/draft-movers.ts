@@ -5,6 +5,7 @@ import path from 'node:path'
 
 import { draftPost } from '../lib/movers/diff'
 import { loadMovers } from '../lib/movers/load'
+import { siteUrl } from '../lib/site'
 
 /** Writes draft social posts to data/drafts/. It never posts anything. Damon reads and decides. */
 async function main() {
@@ -14,7 +15,7 @@ async function main() {
   const stamp = new Date().toISOString().slice(0, 10)
   const body = sports
     .filter((s) => s.priorAsOf)
-    .map((s) => `${s.demo ? '[DEMO DATA, DO NOT POST]\n' : ''}${draftPost(s.name, s.asOf ?? stamp, s)}`)
+    .map((s) => `${s.demo ? '[DEMO DATA, DO NOT POST]\n' : ''}${draftPost(s.name, s.asOf ?? stamp, s, `${siteUrl()}/${s.slug}`)}`)
     .join('\n\n---\n\n')
   const file = path.join(dir, `movers-${stamp}.md`)
   await writeFile(file, `# DRAFT ONLY. Not posted. Needs Damon's yes.\n\n${body}\n`)
