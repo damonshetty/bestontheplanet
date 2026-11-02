@@ -35,7 +35,7 @@ export function ProposalForm({ stamp, template }: { stamp: string; template: str
       {err('whyRankable')}
       <fieldset>
         <legend>Official sources (at least one, required)</legend>
-        <p className="meta">The governing body, tour or league pages that publish results or rankings. Wikis and social media do not count.</p>
+        <p className="meta">Pages from the governing body, federation, tour, league or record keeper that publish results or rankings, or the subjectThe governing body, tour or league pages that publish results or rankings. Wikis and social media do not count.apos;s own site. Wikis, social media, score aggregators and The governing body, tour or league pages that publish results or rankings. Wikis and social media do not count.quot;top 10The governing body, tour or league pages that publish results or rankings. Wikis and social media do not count.quot; list sites do not count.</p>
         {sources.map((s, i) => <input key={i} type="url" name="officialSource" defaultValue={s} aria-label={`Official source ${i + 1}`} placeholder="https://…" />)}
         {sources.length < 5 ? <button type="button" className="link-button" onClick={() => setAdded({ after: state, n: extra + 1 })}>Add another source</button> : null}
       </fieldset>

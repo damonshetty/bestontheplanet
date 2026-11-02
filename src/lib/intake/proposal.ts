@@ -16,13 +16,42 @@ export type ProposalErrors = Partial<Record<keyof ProposalInput | 'form', string
 const clean = (v: FormDataEntryValue | null | undefined, max: number) =>
   typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : ''
 
-/** Hosts that are never an official ranking or results source. */
-const NOT_OFFICIAL = /(^|\.)(wikipedia\.org|reddit\.com|facebook\.com|x\.com|twitter\.com|instagram\.com|tiktok\.com|youtube\.com|medium\.com|substack\.com)$/i
+/** Hosts that are never an official ranking or results source: encyclopaedias, wikis, social and blog platforms. */
+const NOT_OFFICIAL = /(^|\.)(wikipedia\.org|wikimedia\.org|fandom\.com|reddit\.com|quora\.com|facebook\.com|x\.com|twitter\.com|instagram\.com|tiktok\.com|youtube\.com|medium\.com|substack\.com|blogspot\.com|wordpress\.com)$/i
+
+/** Score and stats aggregators: they copy results from elsewhere, so link where they got them. */
+const AGGREGATORS = /(^|\.)(flashscore\.[a-z.]+|sofascore\.com|livescore\.com|besoccer\.com|soccerway\.com|oddschecker\.com|oddsportal\.com|transfermarkt\.[a-z.]+|sportsreference\.com|statmuse\.com|espncricinfo\.com)$/i
+
+/** List and SEO-farm sites: ranked opinion lists, not results. */
+const LIST_SITES = /(^|\.)(ranker\.com|thetoptens\.com|listverse\.com|watchmojo\.com|sportskeeda\.com|essentiallysports\.com|thesportster\.com|therichest\.com|bleacherreport\.com|thetopfives\.com|topendsports\.com)$/i
+
+/** A listicle path such as /top-10-best-players, on a host we do not already know to be official. */
+const LISTICLE_PATH = /\/(top-?\d+|\d+-best|best-[a-z-]+-(of-all-time|ever))(\b|\/|-)/i
+
+/**
+ * Official bodies and record keepers we recognise: governing bodies, federations, tours and leagues,
+ * Olympic bodies and record keepers. A host not on this list can still be used (for example the
+ * subject's own site, or a federation we have not listed); a moderator checks it.
+ */
+const KNOWN_OFFICIAL = /(^|\.)(olympics\.com|paralympic\.org|worldathletics\.org|fifa\.com|uefa\.com|icc-cricket\.com|fide\.com|wst\.tv|pdc\.tv|wdf\.one|formula1\.com|fia\.com|worldsquash\.org|psasquashtour\.com|itftennis\.com|atptour\.com|wtatennis\.com|bwfbadminton\.com|ittf\.com|worldrugby\.org|worldaquatics\.com|uci\.org|guinnessworldrecords\.com|ratingsbase\.com)$/i
+const OFFICIAL_SUFFIX = /\.(gov|gov\.uk|gouv\.fr|gc\.ca|gov\.au)$/i
+
+export type SourceKind = 'known-official' | 'other-check'
+
+/** How the moderator should treat a source that passed: known official body, or one to check (federation not yet listed, or the subject's own site). */
+export function sourceKind(url: string): SourceKind {
+  const host = new URL(url).hostname
+  return KNOWN_OFFICIAL.test(host) || OFFICIAL_SUFFIX.test(host) ? 'known-official' : 'other-check'
+}
 
 export function officialSourceProblem(url: string): string | null {
   if (!isHttpsUrl(url)) return 'must be a full https:// link'
-  const host = new URL(url).hostname
-  if (NOT_OFFICIAL.test(host)) return `${host} is not an official source; link the governing body, tour or league`
+  const { hostname: host, pathname } = new URL(url)
+  if (KNOWN_OFFICIAL.test(host) || OFFICIAL_SUFFIX.test(host)) return null
+  if (NOT_OFFICIAL.test(host)) return `${host} is not an official source; link the governing body, federation, tour, league or record keeper`
+  if (AGGREGATORS.test(host)) return `${host} collects results from elsewhere; link the official body that publishes them`
+  if (LIST_SITES.test(host)) return `${host} publishes opinion lists, not results; link the official body that publishes them`
+  if (LISTICLE_PATH.test(pathname)) return 'that looks like a "top N" list article, not an official results or rankings page'
   return null
 }
 
@@ -85,7 +114,7 @@ export function proposalRecord(input: ProposalInput, key: string, ipHash: string
     name: input.name,
     parentHint: input.parentHint || undefined,
     whyRankable: input.whyRankable,
-    officialSources: input.officialSources,
+    officialSources: input.officialSources.map((url) => ({ url, kind: sourceKind(url) })),
     exampleConfig: input.exampleConfig,
     status: 'queued' as const,
     contributorName: input.contributorName,
