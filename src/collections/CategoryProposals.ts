@@ -16,7 +16,7 @@ export const CategoryProposals: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     { name: 'parentHint', type: 'text', admin: { description: 'Where the proposer thinks it fits, e.g. Racket sports.' } },
     { name: 'whyRankable', type: 'textarea', required: true },
-    { name: 'officialSources', type: 'json', required: true, admin: { description: 'https links to the governing body, tour or league that publishes results or rankings.' } },
+    { name: 'officialSources', type: 'json', required: true, admin: { description: 'Each link with its kind: known-official (a recognised body or record keeper) or other-check (check it is official, or the subject\'s own site).' } },
     { name: 'exampleConfig', type: 'json', required: true, admin: { description: 'Parsed by the scoring engine when sent. Always stored as a draft.' } },
     {
       name: 'status',
