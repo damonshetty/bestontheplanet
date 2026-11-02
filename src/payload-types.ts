@@ -727,6 +727,10 @@ export interface ResultSubmission {
    * Set from the contributor trust level when sent. It is still queued either way.
    */
   reviewDepth?: ('full-check' | 'spot-check') | null;
+  /**
+   * Near matches found when sent (same players that day, or same event with shared players). Check before accepting.
+   */
+  possibleDuplicates?: string | null;
   moderatorNote?: string | null;
   contributorName: string;
   /**
@@ -1259,6 +1263,7 @@ export interface ResultSubmissionsSelect<T extends boolean = true> {
   sourceUrl?: T;
   status?: T;
   reviewDepth?: T;
+  possibleDuplicates?: T;
   moderatorNote?: T;
   contributorName?: T;
   contributorKey?: T;

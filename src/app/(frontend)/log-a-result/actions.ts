@@ -1,6 +1,8 @@
 'use server'
 
 import { db } from '@/lib/data'
+import { findDuplicates } from '@/lib/intake/duplicates'
+import { existingNear } from '@/lib/intake/duplicates-load'
 import { clientIp, contributorKey, intakeSecret } from '@/lib/intake/server'
 import { ipHash, parseSubmission, rateLimited, spamReason, type FieldErrors } from '@/lib/intake/validate'
 import { publicResultsEnabled } from '@/lib/settings'
@@ -43,11 +45,18 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
   if (rateLimited(recent.docs as { createdAt: string }[], now))
     return { ok: false, errors: { form: 'You have sent a lot of results today. Please try again tomorrow.' }, values }
 
+  const categoryId = bySlug.get(input.category)!
+  const dupes = findDuplicates({ eventName: input.eventName, date: input.eventDate, players: input.players }, await existingNear(payload, categoryId, input.eventDate))
+  if (dupes.exact.length) {
+    const where = dupes.exact[0].kind === 'queued' ? 'is already waiting in the queue' : 'is already logged'
+    return { ok: false, errors: { form: `Thanks, but this result ${where}: same event, date and players.` }, values }
+  }
+
   await payload.create({
     collection: 'result-submissions',
     overrideAccess: true,
     data: {
-      category: bySlug.get(input.category)!,
+      category: categoryId,
       eventName: input.eventName,
       eventDate: input.eventDate,
       players: input.players,
@@ -59,6 +68,7 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
       adultConfirmed: true,
       creditConsent: form.get('creditConsent') === 'yes',
       ipHash: hash,
+      possibleDuplicates: dupes.possible.length ? dupes.possible.map((d) => `${d.ref} (${d.eventName}, ${d.date})`).join('; ') : undefined,
     },
   })
   return { ok: true, errors: {}, values: {} }
