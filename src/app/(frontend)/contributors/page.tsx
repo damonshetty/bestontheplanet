@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 
+import { PUBLIC_CONTRIBUTOR_FIELDS } from '@/lib/contributors/trust'
 import { db } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
 import { publicResultsEnabled, SETTINGS } from '@/lib/settings'
@@ -22,7 +23,7 @@ export default async function ContributorsPage() {
     limit: 200,
     depth: 0,
     overrideAccess: true,
-    select: { displayName: true, acceptedCount: true },
+    select: PUBLIC_CONTRIBUTOR_FIELDS,
   })
   return (
     <article className="prose">

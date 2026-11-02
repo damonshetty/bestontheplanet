@@ -5,6 +5,7 @@ import * as migration_20261027_013500_quiz_questions from './20261027_013500_qui
 import * as migration_20261102_153225_result_submissions from './20261102_153225_result_submissions';
 import * as migration_20261102_161150_contributors from './20261102_161150_contributors';
 import * as migration_20261102_161646_category_proposals from './20261102_161646_category_proposals';
+import * as migration_20261102_163417_contributor_spam from './20261102_163417_contributor_spam';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261102_161646_category_proposals.up,
     down: migration_20261102_161646_category_proposals.down,
-    name: '20261102_161646_category_proposals'
+    name: '20261102_161646_category_proposals',
+  },
+  {
+    up: migration_20261102_163417_contributor_spam.up,
+    down: migration_20261102_163417_contributor_spam.down,
+    name: '20261102_163417_contributor_spam'
   },
 ];
