@@ -3,6 +3,7 @@ import { parseBroadcastGame, splitPgnGames } from '../backtests/chess'
 import type { BacktestRecord } from '../backtests/types'
 import { fixturesFromRound, tourIsClassical, type LichessRoundInfo, type LichessTourInfo } from './lichess'
 import type { LiveFixture } from './types'
+import { ukToday } from '../format'
 
 export type DiscoverResult = {
   fixtures: LiveFixture[]
@@ -28,7 +29,7 @@ export async function discoverLichessBroadcasts(input: {
   const nowMs = Date.parse(input.now)
   const recentMs = nowMs - 14 * 86_400_000
   const horizonMs = nowMs + 21 * 86_400_000
-  const from = new Date(recentMs).toISOString().slice(0, 10)
+  const from = ukToday(recentMs)
   const topUrl = 'https://lichess.org/api/broadcast/top'
   assertCollectionAllowed(topUrl)
   const top = JSON.parse(await input.getText(topUrl)) as {

@@ -7,6 +7,7 @@ import { dayBefore, forecastFixture } from './forecast'
 import { scoreOutcomes } from './metrics'
 import { shouldCreatePrediction } from './locking'
 import { DEFAULT_TUNE_GRID, nextVersionLabel, promotionAllowed, retuneParameters, withCandidate, type TuneCandidate } from './tune'
+import { ukDay } from '../format'
 
 type Id = number
 
@@ -21,8 +22,8 @@ function idOf(value: unknown): Id | null {
 }
 
 function dateOnly(value: unknown): string {
-  if (value instanceof Date) return value.toISOString().slice(0, 10)
-  if (typeof value === 'string' && value.length >= 10) return value.slice(0, 10)
+  const day = ukDay(value)
+  if (day) return day
   throw new Error('A forecast row is missing a date.')
 }
 

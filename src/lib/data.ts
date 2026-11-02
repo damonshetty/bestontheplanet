@@ -4,7 +4,7 @@ import { getPayload, type Payload } from 'payload'
 import { ageOn } from './age'
 import { collapseHistory, finiteNumber, type HistoryPoint } from './compare/history'
 import { formSeries } from './form'
-import { ukDay } from './format'
+import { ukDay, ukToday } from './format'
 import type { PublicRow } from './recompute'
 import { shownReviews } from './methods/reviews'
 import { reviewerCreditEnabled } from './settings'
@@ -193,7 +193,7 @@ async function categoryExtras(payload: Payload, categoryId: number) {
     const event = result.event && typeof result.event === 'object' ? result.event : null
     const series = grouped.get(person.personCode) ?? []
     series.push({
-      eventDate: text(event?.startDate)?.slice(0, 10) ?? '',
+      eventDate: ukDay(text(event?.startDate)) ?? '',
       outcome: result.outcome ?? null,
       position: result.position ?? null,
     })
@@ -207,7 +207,7 @@ async function categoryExtras(payload: Payload, categoryId: number) {
     events: events.docs.map((event) => ({
       name: event.name,
       slug: event.slug,
-      date: text(event.startDate)?.slice(0, 10) ?? '',
+      date: ukDay(text(event.startDate)) ?? '',
       tier: event.tier,
       isDemo: Boolean(event.isDemo),
     })),
@@ -234,7 +234,7 @@ async function latestSnapshot(payload: Payload, categoryId: number): Promise<Sna
   })
   const stamped = found.docs.map((doc) => ({
     doc,
-    asOf: text(doc.asOf)?.slice(0, 10) ?? '',
+    asOf: ukDay(text(doc.asOf)) ?? '',
     computedAt: text(doc.computedAt) ?? '',
   }))
   const current = pickFreshest(stamped)
@@ -246,7 +246,7 @@ async function latestSnapshot(payload: Payload, categoryId: number): Promise<Sna
   const methodRecord = method && typeof method === 'object' ? method : null
   const configStatus = text((doc.summary as { status?: unknown } | null)?.status)
   return {
-    asOf: text(doc.asOf)?.slice(0, 10) ?? '',
+    asOf: ukDay(text(doc.asOf)) ?? '',
     computedAt: text(doc.computedAt) ?? '',
     kind: text(doc.kind) ?? 'recompute',
     versionLabel: text(doc.versionLabel) ?? '',
@@ -257,7 +257,7 @@ async function latestSnapshot(payload: Payload, categoryId: number): Promise<Sna
     provisional: readRows(doc.provisional).map((row) => ({ ...row, nationality: null, age: null, form: [] })),
     inactive: readRows(doc.inactive).map((row) => ({ ...row, nationality: null, age: null, form: [] })),
     prior: priorDoc
-      ? { kind: text(priorDoc.kind) ?? 'recompute', asOf: text(priorDoc.asOf)?.slice(0, 10) ?? '' }
+      ? { kind: text(priorDoc.kind) ?? 'recompute', asOf: ukDay(text(priorDoc.asOf)) ?? '' }
       : null,
   }
 }
@@ -440,7 +440,7 @@ export async function getPerson(categorySlug: string, personSlug: string): Promi
       aliases: (person.aliases ?? []).map((alias) => alias.alias).filter((alias): alias is string => Boolean(alias)),
       wikidataQid: person.wikidataQid ?? null,
       bornOn: text(person.bornOn),
-      age: ageOn(text(person.bornOn), loaded.snapshot?.asOf || new Date().toISOString().slice(0, 10)),
+      age: ageOn(text(person.bornOn), loaded.snapshot?.asOf || ukToday()),
     },
     row,
     history: await personHistory(payload, loaded.category.id, person.personCode),
@@ -450,7 +450,7 @@ export async function getPerson(categorySlug: string, personSlug: string): Promi
       return {
         id: result.id,
         eventName: event?.name ?? 'Event',
-        eventDate: text(event?.startDate)?.slice(0, 10) ?? '',
+        eventDate: ukDay(text(event?.startDate)) ?? '',
         tier: event?.tier ?? null,
         outcome: result.outcome ?? null,
         position: result.position ?? null,
@@ -458,7 +458,7 @@ export async function getPerson(categorySlug: string, personSlug: string): Promi
         opponent: opponent?.name ?? null,
         sourceUrl: result.sourceUrl,
         secondSourceUrl: result.secondSourceUrl ?? null,
-        checkedOn: text(result.checkedOn)?.slice(0, 10) ?? '',
+        checkedOn: ukDay(text(result.checkedOn)) ?? '',
       }
     }).sort((a, b) => b.eventDate.localeCompare(a.eventDate) || b.id - a.id),
   }
@@ -479,7 +479,7 @@ async function personHistory(payload: Payload, categoryId: number, personCode: s
       const row = lists.find((entry) => entry.personCode === personCode)
       return {
         id: doc.id,
-        asOf: text(doc.asOf)?.slice(0, 10) ?? '',
+        asOf: ukDay(text(doc.asOf)) ?? '',
         computedAt: text(doc.computedAt) ?? '',
         row: row
           ? {
@@ -517,7 +517,7 @@ export async function searchPeople(query: string): Promise<SearchHit[]> {
     aliases: (person.aliases ?? []).map((alias) => alias.alias).filter((alias): alias is string => Boolean(alias)),
     wikidataQid: person.wikidataQid ?? null,
     bornOn: text(person.bornOn),
-    age: ageOn(text(person.bornOn), new Date().toISOString().slice(0, 10)),
+    age: ageOn(text(person.bornOn), ukToday()),
     categorySlug:
       Array.isArray(person.categories) && person.categories[0] && typeof person.categories[0] === 'object'
         ? person.categories[0].slug
@@ -662,7 +662,7 @@ export async function getCatalogue(): Promise<CatalogueEntry[]> {
       nationality: null,
       sport: category.name,
       isDemo: Boolean(event.isDemo),
-      detail: text(event.startDate)?.slice(0, 10) ?? '',
+      detail: ukDay(text(event.startDate)) ?? '',
     })
   }
   return entries
@@ -694,7 +694,7 @@ export async function getMethods() {
         )
       : [],
     changelog: (doc.changelog ?? []).map((entry) => ({
-      date: text(entry.date)?.slice(0, 10) ?? '',
+      date: ukDay(text(entry.date)) ?? '',
       note: entry.note,
     })),
   }))

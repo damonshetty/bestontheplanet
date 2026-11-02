@@ -1,5 +1,6 @@
 import { LICHESS_CREDIT } from './policy'
 import type { PendingResultDraft } from './types'
+import { ukDay } from '../lib/format'
 
 /**
  * Reads one Lichess game JSON object (CC0). Both players are drafted as pending.
@@ -28,9 +29,9 @@ export function parseLichessGame(document: unknown, sourceUrl: string): PendingR
 
   let eventDate = ''
   if (typeof document.createdAt === 'number') {
-    eventDate = new Date(document.createdAt).toISOString().slice(0, 10)
+    eventDate = ukDay(new Date(document.createdAt)) ?? ''
   } else if (typeof document.createdAt === 'string' && /^\d{4}-\d{2}-\d{2}/.test(document.createdAt)) {
-    eventDate = document.createdAt.slice(0, 10)
+    eventDate = ukDay(document.createdAt) ?? document.createdAt.slice(0, 10)
   }
   if (!eventDate) throw new Error('Lichess game is missing a date.')
 

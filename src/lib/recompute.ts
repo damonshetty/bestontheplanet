@@ -5,6 +5,7 @@ import { fingerprint } from './scoring/fingerprint'
 import { parseScoringConfig } from './scoring/config'
 import { scoreCategory } from './scoring/engine'
 import type { CricketFormat, CricketRole, ChessTimeControl, EnginePerson, EngineResult, EngineRow, PersonStatus, ResultStatus } from './scoring/types'
+import { ukDay } from './format'
 
 export type PublicRow = {
   personId: number
@@ -41,8 +42,8 @@ function asId(value: unknown): Id | null {
 }
 
 function dateOnly(value: unknown): string {
-  if (value instanceof Date) return value.toISOString().slice(0, 10)
-  if (typeof value === 'string' && value.length >= 10) return value.slice(0, 10)
+  const day = ukDay(value)
+  if (day) return day
   throw new Error('A result is missing an event date.')
 }
 
@@ -197,7 +198,7 @@ export async function recomputeCategory(
   const priorDoc = pickFreshest(
     prior.docs.map((doc) => ({
       doc,
-      asOf: typeof doc.asOf === 'string' ? doc.asOf.slice(0, 10) : '',
+      asOf: ukDay(doc.asOf) ?? '',
       computedAt: typeof doc.computedAt === 'string' ? doc.computedAt : '',
     })),
   )?.doc

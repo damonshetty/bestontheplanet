@@ -1,6 +1,7 @@
 import { db, readRows } from '../data'
 import type { LoggedFigure } from './sport'
 import { raceFrames, type RaceFrame, type RaceSnapshot } from './race'
+import { ukDay } from '../format'
 
 function idOf(value: unknown): number | null {
   if (typeof value === 'number') return value
@@ -11,8 +12,8 @@ function idOf(value: unknown): number | null {
 }
 
 function dateOnly(value: unknown): string {
-  if (value instanceof Date) return value.toISOString().slice(0, 10)
-  if (typeof value === 'string') return value.slice(0, 10)
+  if (value instanceof Date) return ukDay(value) ?? ''
+  if (typeof value === 'string') return ukDay(value) ?? ''
   return ''
 }
 

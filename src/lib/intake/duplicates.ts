@@ -1,4 +1,4 @@
-import { formatUkDate } from '../format'
+import { formatUkDate, ukDay } from '../format'
 
 /** Duplicate check for logged results: same event, same date (±1 day), same players in any order. */
 export type Candidate = { eventName: string; date: string; players: string[] }
@@ -24,7 +24,7 @@ export function playerKey(players: string[]): string {
   return [...new Set(players.map((p) => normalise(p)).filter(Boolean))].sort().join('|')
 }
 
-const day = (v: string) => Date.parse(v.slice(0, 10)) / 86_400_000
+const day = (v: string) => Date.parse(ukDay(v) ?? v.slice(0, 10)) / 86_400_000
 
 /** Days outside the row's date range, allowing one day either side for time zones. */
 function outside(date: string, row: Existing): boolean {

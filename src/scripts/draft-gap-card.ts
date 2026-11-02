@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { db, readRows } from '../lib/data'
-import { ukDay } from '../lib/format'
+import { ukDay, ukToday } from '../lib/format'
 import { gapCard, gapCardSvg } from '../lib/official/card'
 import { OFFICIAL_SPORTS, officialList } from '../lib/official/load'
 import { siteUrl } from '../lib/site'
@@ -13,7 +13,7 @@ import { pickFreshest } from '../lib/snapshots'
 /** Weekly "biggest gap" cards, written to data/drafts/ (git-ignored). It never posts anything. */
 async function main() {
   const payload = await db()
-  const stamp = new Date().toISOString().slice(0, 10)
+  const stamp = ukToday()
   const dir = path.resolve('data/drafts')
   await mkdir(dir, { recursive: true })
   const parts: string[] = []

@@ -5,6 +5,7 @@ import { parseProposal, proposalRecord, type ProposalErrors } from '@/lib/intake
 import { clientIp, contributorKey, intakeSecret } from '@/lib/intake/server'
 import { ipHash, PROPOSAL_RATE_LIMITS, rateLimited, spamReason } from '@/lib/intake/validate'
 import { publicResultsEnabled } from '@/lib/settings'
+import { ukToday } from '@/lib/format'
 
 export type ProposeState = { ok: boolean; errors: ProposalErrors; values: Record<string, string | string[]> }
 
@@ -29,7 +30,7 @@ export async function sendProposal(_prev: ProposeState, form: FormData): Promise
   if (spam === 'expired') return { ok: false, errors: { form: 'This form was open for over two hours. Please reload the page and send again.' }, values }
   if (spam) return { ok: true, errors: {}, values: {} }
   const payload = await db()
-  const hash = ipHash(secret, await clientIp(), new Date(now).toISOString().slice(0, 10))
+  const hash = ipHash(secret, await clientIp(), ukToday(now))
   const recent = await payload.find({ collection: 'category-proposals', where: { ipHash: { equals: hash } }, limit: 20, depth: 0, overrideAccess: true })
   if (rateLimited(recent.docs as { createdAt: string }[], now, PROPOSAL_RATE_LIMITS))
     return { ok: false, errors: { form: 'You have sent several proposals today. Please try again tomorrow.' }, values }

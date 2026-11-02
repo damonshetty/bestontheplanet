@@ -1,3 +1,5 @@
+import { ukDay } from '../format'
+
 /** PLACEHOLDER (FRESHNESS_DAYS): days after a scheduled event before a missing result is flagged. 14 is a guess; Damon to set it. */
 export const DEFAULT_STALE_DAYS = 14
 
@@ -36,7 +38,7 @@ export function freshnessIssues(input: {
   for (const event of input.events) {
     const daysSince = daysBetween(event.date, input.today)
     if (daysSince > input.staleDays && !logged.has(event.id)) {
-      issues.push({ kind: 'missed-event', category: event.category, event: event.name, date: event.date.slice(0, 10), daysSince })
+      issues.push({ kind: 'missed-event', category: event.category, event: event.name, date: ukDay(event.date) ?? event.date.slice(0, 10), daysSince })
     }
   }
   for (const link of input.links ?? []) {

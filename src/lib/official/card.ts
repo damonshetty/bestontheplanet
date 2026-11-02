@@ -1,4 +1,4 @@
-import { biggestGap, gapRows, type OfficialList } from './gap'
+import { biggestGap, datesMatch, gapRows, type OfficialList } from './gap'
 
 type FormRow = { personCode: string; name: string; slug: string; rank: number | null; isDemo?: boolean }
 
@@ -15,16 +15,15 @@ export type GapCard =
   | { ok: true; title: string; name: string; formRank: number; officialRank: number; asOf: string; officialBody: string; sourceUrl: string; pageUrl: string; test: boolean; label: string; text: string }
   | { ok: false; reason: string }
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/
-
 /** The weekly "biggest gap" card. It refuses rather than compare two lists from different dates. */
 export function gapCard(input: GapCardInput): GapCard {
   const { official, formAsOf } = input
-  if (!official) return { ok: false, reason: `${input.sport}: no official list on file.` }
-  if (!formAsOf || !DATE.test(formAsOf)) return { ok: false, reason: `${input.sport}: the form ranking has no as-of date.` }
-  if (!DATE.test(official.asOf)) return { ok: false, reason: `${input.sport}: the official list has no as-of date.` }
-  if (formAsOf !== official.asOf)
-    return { ok: false, reason: `${input.sport}: dates do not match (form ${formAsOf}, official ${official.asOf}). No gap computed.` }
+  const check = datesMatch(formAsOf, official)
+  if (!check.ok) {
+    const mismatch = check.formAsOf && check.officialAsOf
+    return { ok: false, reason: `${input.sport}: ${check.reason}${mismatch ? ' No gap computed.' : ''}` }
+  }
+  if (!official) return { ok: false, reason: `${input.sport}: No official list is on file.` }
   const top = biggestGap(gapRows(input.rows, official))
   if (!top || top.officialRank == null || top.gap == null) return { ok: false, reason: `${input.sport}: both lists agree, no gap to show.` }
   const demoNames = input.rows.some((r) => r.isDemo)
