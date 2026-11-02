@@ -17,7 +17,7 @@ export function ResultForm({ sports, stamp, today }: Props) {
   if (state.ok)
     return (
       <div className="flag" role="status">
-        <p><strong>Thanks, it is in the queue.</strong> A moderator checks the source before anything appears on the site. Nothing is published automatically.</p>
+        <p><strong>Thanks. Your result is waiting for a check.</strong> It is not published. A moderator checks it against the source first, and nothing goes on the site automatically. [REVIEW TIME TBC]</p>
         {/* A full reload on purpose, so the new form gets a fresh signed stamp. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <p><a href="/log-a-result">Log another result</a></p>
@@ -60,6 +60,7 @@ export function ResultForm({ sports, stamp, today }: Props) {
       {err('contributorEmail')}
       <label className="check"><input type="checkbox" name="adultConfirmed" value="yes" required /> I am 18 or over</label>
       {err('adultConfirmed')}
+      <p className="meta">[PRIVACY WORDING TBC, Damon]</p>
       <button type="submit" className="button" disabled={pending}>{pending ? 'Sending…' : 'Send for checking'}</button>
     </form>
   )
