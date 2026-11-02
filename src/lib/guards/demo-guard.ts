@@ -1,6 +1,6 @@
 export type GuardRecord = { collection: string; name: string; isDemo?: boolean | null }
 
-const DEMO_NAME = /\bdemo\b|\bfictional\b|\bplaceholder\b/i
+const DEMO_NAME = /\bdemo\b|\bfictional\b|\bplaceholder\b|\btest data\b/i
 
 /** Public means SITE_NOINDEX is exactly 'false'. Anything else keeps the site hidden. */
 export function isPublicBuild(env: Record<string, string | undefined>): boolean {

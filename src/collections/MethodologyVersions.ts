@@ -63,6 +63,7 @@ export const MethodologyVersions: CollectionConfig = {
         { name: 'reviewedVersion', type: 'text', required: true, admin: { description: 'The version label they reviewed, e.g. 0.2.0-draft.' } },
         { name: 'note', type: 'textarea' },
         { name: 'creditPublicly', type: 'checkbox', defaultValue: false, admin: { description: 'They agreed to be named publicly.' } },
+        { name: 'isDemo', type: 'checkbox', defaultValue: false, admin: { description: 'Demonstration row. A public build refuses to run while any is present.' } },
       ],
     },
     {
