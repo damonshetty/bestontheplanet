@@ -82,6 +82,7 @@ export interface Config {
     'quiz-questions': QuizQuestion;
     'result-submissions': ResultSubmission;
     contributors: Contributor;
+    'category-proposals': CategoryProposal;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -104,6 +105,7 @@ export interface Config {
     'quiz-questions': QuizQuestionsSelect<false> | QuizQuestionsSelect<true>;
     'result-submissions': ResultSubmissionsSelect<false> | ResultSubmissionsSelect<true>;
     contributors: ContributorsSelect<false> | ContributorsSelect<true>;
+    'category-proposals': CategoryProposalsSelect<false> | CategoryProposalsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -744,6 +746,53 @@ export interface Contributor {
   createdAt: string;
 }
 /**
+ * Proposed categories. Accepting one does not create it: a person sets it up as a draft category and reviews the config.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "category-proposals".
+ */
+export interface CategoryProposal {
+  id: number;
+  name: string;
+  /**
+   * Where the proposer thinks it fits, e.g. Racket sports.
+   */
+  parentHint?: string | null;
+  whyRankable: string;
+  /**
+   * https links to the governing body, tour or league that publishes results or rankings.
+   */
+  officialSources:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Parsed by the scoring engine when sent. Always stored as a draft.
+   */
+  exampleConfig:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  status: 'queued' | 'accepted' | 'rejected';
+  moderatorNote?: string | null;
+  contributorName: string;
+  contributorKey: string;
+  adultConfirmed: boolean;
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -826,6 +875,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'contributors';
         value: number | Contributor;
+      } | null)
+    | ({
+        relationTo: 'category-proposals';
+        value: number | CategoryProposal;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1192,6 +1245,25 @@ export interface ContributorsSelect<T extends boolean = true> {
   rejectedCount?: T;
   trustLevel?: T;
   creditPublicly?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "category-proposals_select".
+ */
+export interface CategoryProposalsSelect<T extends boolean = true> {
+  name?: T;
+  parentHint?: T;
+  whyRankable?: T;
+  officialSources?: T;
+  exampleConfig?: T;
+  status?: T;
+  moderatorNote?: T;
+  contributorName?: T;
+  contributorKey?: T;
+  adultConfirmed?: T;
+  ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }

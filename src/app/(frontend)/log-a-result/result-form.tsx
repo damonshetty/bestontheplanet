@@ -11,8 +11,12 @@ const initial: SendState = { ok: false, errors: {}, values: {} }
 export function ResultForm({ sports, stamp, today }: Props) {
   const [state, action, pending] = useActionState(sendResult, initial)
   const v = state.values
-  const startPlayers = Array.isArray(v.player) && v.player.length >= 2 ? v.player : ['', '']
-  const [players, setPlayers] = useState<string[]>(startPlayers)
+  // Extra empty rows belong to one render of the result; a new send starts from the sent rows.
+  const [added, setAdded] = useState({ after: state, n: 0 })
+  const extra = added.after === state ? added.n : 0
+  // React resets the form after each send, so the rows come from the last sent values.
+  const sent = Array.isArray(v.player) && v.player.length >= 2 ? v.player : ['', '']
+  const players = [...sent, ...Array<string>(extra).fill('')]
   const e = state.errors
   if (state.ok)
     return (
@@ -47,7 +51,7 @@ export function ResultForm({ sports, stamp, today }: Props) {
         {players.map((p, i) => (
           <input key={i} name="player" defaultValue={p} maxLength={80} aria-label={`Player ${i + 1}`} placeholder={`Player ${i + 1}`} />
         ))}
-        {players.length < 12 ? <button type="button" className="link-button" onClick={() => setPlayers([...players, ''])}>Add another player</button> : null}
+        {players.length < 12 ? <button type="button" className="link-button" onClick={() => setAdded({ after: state, n: extra + 1 })}>Add another player</button> : null}
       </fieldset>
       {err('players')}
       <label>Score or finishing order<input name="score" defaultValue={String(v.score ?? '')} maxLength={60} required placeholder="e.g. 10–7" /></label>
@@ -58,8 +62,8 @@ export function ResultForm({ sports, stamp, today }: Props) {
       {err('contributorName')}
       <label>Your email (never shown)<input type="email" name="contributorEmail" defaultValue={String(v.contributorEmail ?? '')} maxLength={120} required /></label>
       {err('contributorEmail')}
-      <label className="check"><input type="checkbox" name="creditConsent" value="yes" /> Credit me by this name on the contributors page (optional)</label>
-      <label className="check"><input type="checkbox" name="adultConfirmed" value="yes" required /> I am 18 or over</label>
+      <label className="check"><input type="checkbox" name="creditConsent" value="yes" defaultChecked={v.creditConsent === 'yes'} /> Credit me by this name on the contributors page (optional)</label>
+      <label className="check"><input type="checkbox" name="adultConfirmed" value="yes" defaultChecked={v.adultConfirmed === 'yes'} required /> I am 18 or over</label>
       {err('adultConfirmed')}
       <button type="submit" className="button" disabled={pending}>{pending ? 'Sending…' : 'Send for checking'}</button>
     </form>

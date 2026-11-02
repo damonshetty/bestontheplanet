@@ -86,10 +86,13 @@ export function ipHash(secret: string, ip: string, day: string): string {
   return createHash('sha256').update(`${secret}|${day}|${ip}`).digest('hex').slice(0, 24)
 }
 
+/** PLACEHOLDER limits per hashed IP. */
 export const RATE_LIMITS = { perHour: 5, perDay: 20 }
+/** PLACEHOLDER: category proposals are rarer, so the limit is lower. */
+export const PROPOSAL_RATE_LIMITS = { perHour: 2, perDay: 5 }
 
-export function rateLimited(recent: { createdAt: string }[], now: number): boolean {
+export function rateLimited(recent: { createdAt: string }[], now: number, limits: { perHour: number; perDay: number } = RATE_LIMITS): boolean {
   const hour = recent.filter((r) => now - Date.parse(r.createdAt) < 3_600_000).length
   const day = recent.filter((r) => now - Date.parse(r.createdAt) < 86_400_000).length
-  return hour >= RATE_LIMITS.perHour || day >= RATE_LIMITS.perDay
+  return hour >= limits.perHour || day >= limits.perDay
 }
