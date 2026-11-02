@@ -45,5 +45,7 @@ describe('weekly risers and fallers', () => {
     expect(text).toContain('Up: Delta ▲3 (now 1)')
     expect(text).toContain('New: Echo (3)')
     expect(text).not.toContain('Bravo')
+    expect(text).toContain('As of 2026-10-24.')
+    expect(draftPost('Snooker', '2026-10-24', risersAndFallers(diffSnapshots(before, after)), 'https://bestontheplanet.org/snooker')).toContain('Source: https://bestontheplanet.org/snooker')
   })
 })
