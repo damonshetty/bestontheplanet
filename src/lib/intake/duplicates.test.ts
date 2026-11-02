@@ -43,3 +43,17 @@ describe('duplicate result check', () => {
     expect(findDuplicates({ eventName: 'World Championship', date: '2026-05-07', players: ['Y', 'X'] }, rows).exact).toHaveLength(0)
   })
 })
+
+describe('near match prompt', async () => {
+  const { nearMatchPrompt } = await import('./duplicates')
+  it('shows logged results but never describes a queued one', () => {
+    const lines = nearMatchPrompt([
+      { kind: 'result', ref: 'result:1', eventName: 'Demo Invitational', date: '2025-11-20', players: ['Demo Player A', 'Demo Player C'] },
+      { kind: 'result', ref: 'result:2', eventName: 'Demo Invitational', date: '2025-11-20', players: ['Demo Player C', 'Demo Player A'] },
+      { kind: 'queued', ref: 'submission:9', eventName: 'Secret queued text', date: '2025-11-20', players: ['Private Name'] },
+    ])
+    expect(lines[0]).toMatch(/^Demo Invitational, .*20.*2025: Demo Player A v Demo Player C$/)
+    expect(lines.join(' ')).not.toMatch(/Secret|Private|submission:9/)
+    expect(lines).toHaveLength(2)
+  })
+})
