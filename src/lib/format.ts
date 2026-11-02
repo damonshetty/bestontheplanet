@@ -45,3 +45,12 @@ export function movementText(label: string, movement: number | null): string {
   if (label === 'down' && movement) return `Down ${Math.abs(movement)}`
   return 'Unranked'
 }
+
+/** The UK calendar day of a stored timestamp. Payload saves date-only values as UK midnight, which is 23:00 UTC the day before in summer, so slicing the ISO string is a day out. */
+export function ukDay(value: unknown): string | null {
+  if (typeof value !== 'string' || !value) return null
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value
+  const at = new Date(value)
+  if (Number.isNaN(at.getTime())) return null
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(at)
+}
