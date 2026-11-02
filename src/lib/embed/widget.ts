@@ -4,6 +4,8 @@ export type WidgetData = {
   sportUrl: string
   asOf: string | null
   demo: boolean
+  /** True while the site is noindex: the widget says so and asks not to be indexed. */
+  private: boolean
   entries: WidgetEntry[]
   credit: { text: string; url: string }
 }
@@ -14,6 +16,7 @@ export function widgetData(input: {
   asOf: string | null
   baseUrl: string
   rows: { rank: number | null; name: string; slug: string; score: number | null; isDemo?: boolean }[]
+  private?: boolean
 }): WidgetData {
   const entries = input.rows
     .filter((row): row is typeof row & { rank: number } => row.rank != null)
@@ -24,8 +27,9 @@ export function widgetData(input: {
     sportUrl: `${input.baseUrl}/${input.slug}`,
     asOf: input.asOf,
     demo: input.rows.some((row) => row.isDemo),
+    private: input.private ?? true,
     entries: entries.map((row) => ({ rank: row.rank, name: row.name, score: row.score, url: `${input.baseUrl}/${input.slug}/${row.slug}` })),
-    credit: { text: 'Current form by Best on the Planet', url: `${input.baseUrl}/${input.slug}` },
+    credit: { text: 'See the full list on Best on the Planet', url: `${input.baseUrl}/${input.slug}` },
   }
 }
 
@@ -56,16 +60,16 @@ li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid 
 li a{color:inherit;text-decoration:none;flex:1}
 li a:hover,li a:focus{text-decoration:underline}
 .s{font-variant-numeric:tabular-nums;color:#cfc4b4}
-.c{display:block;margin-top:8px;font-size:12px;color:#f0c14d}
-@media (prefers-color-scheme:light){body{background:#fff;color:#1b1814}.m,.s{color:#5c554c}li{border-color:#e7e1d8}.r,.c{color:#8a6100}.d{background:#fff3cf;color:#6b4b00}}
+.f{margin:8px 0 0;font-size:12px;color:#cfc4b4}.c{color:#f0c14d}
+@media (prefers-color-scheme:light){body{background:#fff;color:#1b1814}.m,.s{color:#5c554c}li{border-color:#e7e1d8}.f{color:#5c554c}.r,.c{color:#8a6100}.d{background:#fff3cf;color:#6b4b00}}
 </style></head><body><div class="w"><h1>${escape(data.sport)}: best right now</h1><p class="m">Current-form top 10${data.entries.length < 10 ? ` (${data.entries.length} ranked so far)` : ''}${date ? ` · ${date}` : ''}</p>${
-    data.demo ? '<p class="d">Demonstration data. Names are fictional.</p>' : ''
-  }<ol>${rows}</ol><a class="c" href="${escape(data.credit.url)}" target="_blank" rel="noopener">${escape(data.credit.text)}</a></div></body></html>`
+    data.demo ? '<p class="d">Demonstration test data. Names are fictional.</p>' : ''
+  }${data.private ? '<p class="d">Private preview. Not indexed.</p>' : ''}<ol>${rows}</ol><p class="f">${date ? `Updated ${date} · ` : ''}<a class="c" href="${escape(data.credit.url)}" target="_blank" rel="noopener">${escape(data.credit.text)}</a></p></div></body></html>`
 }
 
 /** Suggested iframe height so the frame fits the list without blank space. */
 export function widgetHeight(data: WidgetData): number {
-  return 112 + (data.demo ? 30 : 0) + data.entries.length * 31
+  return 112 + (data.demo ? 30 : 0) + (data.private ? 30 : 0) + data.entries.length * 31
 }
 
 export const EMBED_HEADERS: Record<string, string> = {
@@ -73,3 +77,13 @@ export const EMBED_HEADERS: Record<string, string> = {
   'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors *",
   'Referrer-Policy': 'no-referrer',
 }
+
+type Env = Record<string, string | undefined>
+
+/** While the site is private (noindex), the widget only exists if BOTP_PUBLIC_WIDGET is exactly 'on'. */
+export function embedAllowed(env: Env): boolean {
+  const privateSite = env.SITE_NOINDEX !== 'false'
+  return privateSite ? env.BOTP_PUBLIC_WIDGET === 'on' : true
+}
+
+export const NOINDEX_HEADER = { 'X-Robots-Tag': 'noindex, nofollow' }
