@@ -73,6 +73,13 @@ export function ResultForm({ sports, stamp, today }: Props) {
       <label className="check"><input type="checkbox" name="creditConsent" value="yes" defaultChecked={v.creditConsent === 'yes'} /> Credit me by this name on the contributors page (optional)</label>
       <label className="check"><input type="checkbox" name="adultConfirmed" value="yes" defaultChecked={v.adultConfirmed === 'yes'} required /> I am 18 or over</label>
       {err('adultConfirmed')}
+      {state.near?.length ? (
+        <div className="flag" role="alert">
+          <p><strong>Is this the same as {state.near.length === 1 ? 'this' : 'one of these'}?</strong></p>
+          <ul>{state.near.map((n) => <li key={n}>{n}</li>)}</ul>
+          <label className="check"><input type="checkbox" name="notDuplicate" value="yes" /> No, mine is a different result. Send it for checking.</label>
+        </div>
+      ) : null}
       <p className="meta">[PRIVACY WORDING TBC, Damon]</p>
       <button type="submit" className="button" disabled={pending}>{pending ? 'Sending…' : 'Send for checking'}</button>
     </form>

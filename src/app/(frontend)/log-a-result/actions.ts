@@ -1,13 +1,13 @@
 'use server'
 
 import { db } from '@/lib/data'
-import { findDuplicates } from '@/lib/intake/duplicates'
+import { findDuplicates, nearMatchPrompt } from '@/lib/intake/duplicates'
 import { existingNear } from '@/lib/intake/duplicates-load'
 import { clientIp, contributorKey, intakeSecret } from '@/lib/intake/server'
 import { ipHash, parseSubmission, rateLimited, spamReason, type FieldErrors } from '@/lib/intake/validate'
 import { publicResultsEnabled } from '@/lib/settings'
 
-export type SendState = { ok: boolean; errors: FieldErrors; values: Record<string, string | string[]> }
+export type SendState = { ok: boolean; errors: FieldErrors; values: Record<string, string | string[]>; near?: string[] }
 
 export async function sendResult(_prev: SendState, form: FormData): Promise<SendState> {
   const values = {
@@ -48,9 +48,13 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
   const categoryId = bySlug.get(input.category)!
   const dupes = findDuplicates({ eventName: input.eventName, date: input.eventDate, players: input.players }, await existingNear(payload, categoryId, input.eventDate))
   if (dupes.exact.length) {
-    const where = dupes.exact[0].kind === 'queued' ? 'is already waiting in the queue' : 'is already logged'
+    // Never say who sent a queued one or what it said: only that the same result is already in.
+    const where = dupes.exact[0].kind === 'queued' ? 'is already waiting for a check' : 'is already logged'
     return { ok: false, errors: { form: `Thanks, but this result ${where}: same event, date and players.` }, values }
   }
+  // A near match asks the sender first. Sending again with the box ticked queues it, still flagged for the moderator.
+  if (dupes.possible.length && form.get('notDuplicate') !== 'yes')
+    return { ok: false, errors: {}, values, near: nearMatchPrompt(dupes.possible) }
 
   await payload.create({
     collection: 'result-submissions',
