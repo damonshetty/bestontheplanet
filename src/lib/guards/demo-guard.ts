@@ -14,3 +14,22 @@ export function demoGuardProblems(env: Record<string, string | undefined>, recor
     .filter((record) => record.isDemo === true || DEMO_NAME.test(record.name))
     .map((record) => `${record.collection}: ${record.name}`)
 }
+
+export type RankFile = { path: string; json: unknown }
+
+/** Any official-ranks file named test-data.json, or holding a rank set with isTest, blocks a public build. */
+export function testRankProblems(env: Record<string, string | undefined>, files: RankFile[]): string[] {
+  if (!isPublicBuild(env)) return []
+  const problems: string[] = []
+  for (const file of files) {
+    if (/(^|\/)test-data\.json$/.test(file.path)) problems.push(`${file.path}: test data file present`)
+    const json = file.json
+    if (json && typeof json === 'object') {
+      for (const [key, value] of Object.entries(json as Record<string, unknown>)) {
+        if (value && typeof value === 'object' && (value as { isTest?: unknown }).isTest !== undefined && (value as { isTest?: unknown }).isTest !== false)
+          problems.push(`${file.path}: ${key} is marked isTest`)
+      }
+    }
+  }
+  return problems
+}
