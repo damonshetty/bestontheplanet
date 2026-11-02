@@ -71,12 +71,13 @@ export function risersAndFallers(movers: Mover[], limit = 5): MoverLists {
 }
 
 /** Plain-text draft for a social post. It is only ever written to a file for Damon to read. */
-export function draftPost(sport: string, asOf: string, lists: MoverLists): string {
+export function draftPost(sport: string, asOf: string, lists: MoverLists, sourceUrl?: string): string {
   const line = (m: Mover) => `${m.name} ${m.change > 0 ? '▲' : '▼'}${Math.abs(m.change)} (now ${m.to})`
   const parts = [`${sport} form movers to ${asOf}`]
   if (lists.risers.length) parts.push(`Up: ${lists.risers.slice(0, 3).map(line).join(', ')}`)
   if (lists.fallers.length) parts.push(`Down: ${lists.fallers.slice(0, 3).map(line).join(', ')}`)
   if (lists.entered.length) parts.push(`New: ${lists.entered.slice(0, 3).map((m) => `${m.name} (${m.to})`).join(', ')}`)
   if (!lists.risers.length && !lists.fallers.length && !lists.entered.length) parts.push('No change in the top places.')
+  parts.push(`As of ${asOf}.${sourceUrl ? ` Source: ${sourceUrl}` : ''}`)
   return parts.join('\n')
 }
