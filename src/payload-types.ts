@@ -244,6 +244,29 @@ export interface MethodologyVersion {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Outside experts who checked this config. Shown on the method page only if they agree to be named.
+   */
+  configReviews?:
+    | {
+        reviewerName: string;
+        /**
+         * e.g. County coach, tournament referee.
+         */
+        role?: string | null;
+        reviewedOn?: string | null;
+        /**
+         * The version label they reviewed, e.g. 0.2.0-draft.
+         */
+        reviewedVersion: string;
+        note?: string | null;
+        /**
+         * They agreed to be named publicly.
+         */
+        creditPublicly?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   config:
     | {
         [k: string]: unknown;
@@ -1066,6 +1089,17 @@ export interface MethodologyVersionsSelect<T extends boolean = true> {
     | {
         date?: T;
         note?: T;
+        id?: T;
+      };
+  configReviews?:
+    | T
+    | {
+        reviewerName?: T;
+        role?: T;
+        reviewedOn?: T;
+        reviewedVersion?: T;
+        note?: T;
+        creditPublicly?: T;
         id?: T;
       };
   config?: T;
