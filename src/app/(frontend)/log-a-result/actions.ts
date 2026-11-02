@@ -55,6 +55,7 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
       contributorName: input.contributorName,
       contributorKey: contributorKey(input.contributorEmail),
       adultConfirmed: true,
+      creditConsent: form.get('creditConsent') === 'yes',
       ipHash: hash,
     },
   })

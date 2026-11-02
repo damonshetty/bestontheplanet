@@ -58,6 +58,7 @@ export function ResultForm({ sports, stamp, today }: Props) {
       {err('contributorName')}
       <label>Your email (never shown)<input type="email" name="contributorEmail" defaultValue={String(v.contributorEmail ?? '')} maxLength={120} required /></label>
       {err('contributorEmail')}
+      <label className="check"><input type="checkbox" name="creditConsent" value="yes" /> Credit me by this name on the contributors page (optional)</label>
       <label className="check"><input type="checkbox" name="adultConfirmed" value="yes" required /> I am 18 or over</label>
       {err('adultConfirmed')}
       <button type="submit" className="button" disabled={pending}>{pending ? 'Sending…' : 'Send for checking'}</button>
