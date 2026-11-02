@@ -13,7 +13,7 @@ export const Contributors: CollectionConfig = {
   admin: {
     useAsTitle: 'displayName',
     group: 'Contributors',
-    defaultColumns: ['displayName', 'trustLevel', 'acceptedCount', 'rejectedCount', 'creditPublicly'],
+    defaultColumns: ['displayName', 'trustLevel', 'acceptedCount', 'rejectedCount', 'spamCount', 'creditPublicly'],
     description: 'Trust sets the check depth only (full check or spot check). Nothing auto-publishes at any level.',
   },
   access: { read: authenticated, create: authenticated, update: authenticated, delete: authenticated },
@@ -22,6 +22,14 @@ export const Contributors: CollectionConfig = {
     { name: 'displayName', type: 'text', required: true },
     { name: 'acceptedCount', type: 'number', defaultValue: 0, required: true, admin: { readOnly: true } },
     { name: 'rejectedCount', type: 'number', defaultValue: 0, required: true, admin: { readOnly: true } },
+    {
+      name: 'spamCount',
+      type: 'number',
+      defaultValue: 0,
+      required: true,
+      min: 0,
+      admin: { description: 'Rejected submissions marked as spam. Any spam keeps this contributor at New until an admin sets it back to 0.' },
+    },
     {
       name: 'trustLevel',
       type: 'select',
@@ -43,7 +51,7 @@ export const Contributors: CollectionConfig = {
   hooks: {
     beforeChange: [
       ({ data }) => {
-        data.trustLevel = trustLevel(Number(data.acceptedCount ?? 0), Number(data.rejectedCount ?? 0))
+        data.trustLevel = trustLevel(Number(data.acceptedCount ?? 0), Number(data.rejectedCount ?? 0), Number(data.spamCount ?? 0))
         return data
       },
     ],

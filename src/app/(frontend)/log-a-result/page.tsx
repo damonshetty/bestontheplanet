@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 
 import { db } from '@/lib/data'
 import { formClock } from '@/lib/intake/server'
-import { signStamp } from '@/lib/intake/validate'
+import { REJECTED_RETENTION, signStamp } from '@/lib/intake/validate'
 import { pageMetadata } from '@/lib/seo'
 import { publicResultsEnabled, SETTINGS } from '@/lib/settings'
 
@@ -30,7 +30,7 @@ export default async function LogAResultPage() {
       <p className="flag">Every result is checked by a moderator against its source before it counts. Nothing you send is published automatically.</p>
       <p className="flag demo">Preview only, behind {SETTINGS.publicResults.label}. Rankings on this preview use demonstration data.</p>
       <ResultForm sports={sports} stamp={clock.stamp} today={clock.today} />
-      <p className="meta">You must be 18 or over. We keep your name for credit and a one-way code made from your email; the email itself is not stored. Limit: 5 an hour, 20 a day.</p>
+      <p className="meta">You must be 18 or over. We keep your name for credit and a one-way code made from your email; the email itself is not stored. Limit: 5 an hour, 20 a day. Rejected results are deleted after {REJECTED_RETENTION.days} days {REJECTED_RETENTION.label}.</p>
     </article>
   )
 }
