@@ -52,6 +52,20 @@ export const MethodologyVersions: CollectionConfig = {
       ],
     },
     {
+      name: 'configReviews',
+      label: 'Config reviewed by',
+      type: 'array',
+      admin: { description: 'Outside experts who checked this config. Shown on the method page only if they agree to be named.' },
+      fields: [
+        { name: 'reviewerName', type: 'text', required: true },
+        { name: 'role', type: 'text', admin: { description: 'e.g. County coach, tournament referee.' } },
+        { name: 'reviewedOn', type: 'date', admin: { date: { pickerAppearance: 'dayOnly' } } },
+        { name: 'reviewedVersion', type: 'text', required: true, admin: { description: 'The version label they reviewed, e.g. 0.2.0-draft.' } },
+        { name: 'note', type: 'textarea' },
+        { name: 'creditPublicly', type: 'checkbox', defaultValue: false, admin: { description: 'They agreed to be named publicly.' } },
+      ],
+    },
+    {
       name: 'config',
       type: 'json',
       required: true,
