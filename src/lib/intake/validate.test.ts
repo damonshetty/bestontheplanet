@@ -67,3 +67,21 @@ describe('log a result: spam and rate limits', () => {
     expect(ipHash('s', '203.0.113.9', '2026-11-03')).not.toBe(h)
   })
 })
+
+describe('rejected submission retention', async () => {
+  const { dueForDeletion, REJECTED_RETENTION } = await import('./validate')
+  const now = Date.parse('2026-11-02T12:00:00Z')
+  const old = '2026-09-01T12:00:00Z'
+  it('is a labelled placeholder', () => {
+    expect(REJECTED_RETENTION.label).toContain('TBC')
+  })
+  it('only picks rejected rows older than the period', () => {
+    const rows = [
+      { id: 1, status: 'rejected', updatedAt: old },
+      { id: 2, status: 'rejected', updatedAt: '2026-10-30T12:00:00Z' },
+      { id: 3, status: 'queued', updatedAt: old },
+      { id: 4, status: 'accepted', updatedAt: old },
+    ]
+    expect(dueForDeletion(rows, now).map((r) => r.id)).toEqual([1])
+  })
+})
