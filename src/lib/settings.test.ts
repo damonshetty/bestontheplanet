@@ -15,3 +15,13 @@ describe('settings', () => {
     expect(AUTO_PUBLISH_SUBMISSIONS).toBe(false)
   })
 })
+
+describe('reviewer credit switch', async () => {
+  const { reviewerCreditEnabled, SETTINGS } = await import('./settings')
+  it('is off unless exactly on', () => {
+    expect(reviewerCreditEnabled({})).toBe(false)
+    expect(reviewerCreditEnabled({ BOTP_REVIEWER_CREDIT: 'true' })).toBe(false)
+    expect(reviewerCreditEnabled({ BOTP_REVIEWER_CREDIT: 'on' })).toBe(true)
+    expect(SETTINGS.reviewerCredit.label).toContain('TBC')
+  })
+})

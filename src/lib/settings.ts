@@ -15,6 +15,11 @@ export const SETTINGS = {
     label: '[BOTP PUBLIC WIDGET TBC]',
     help: 'The embeddable top 10 widget and the /widgets page. Off by default.',
   },
+  reviewerCredit: {
+    env: 'BOTP_REVIEWER_CREDIT',
+    label: '[BOTP REVIEWER CREDIT TBC]',
+    help: 'The "Config reviewed by" section on method pages, naming outside reviewers. Off by default.',
+  },
 } as const
 
 function on(env: Env, key: string): boolean {
@@ -23,6 +28,10 @@ function on(env: Env, key: string): boolean {
 
 export function publicResultsEnabled(env: Env = process.env): boolean {
   return on(env, SETTINGS.publicResults.env)
+}
+
+export function reviewerCreditEnabled(env: Env = process.env): boolean {
+  return on(env, SETTINGS.reviewerCredit.env)
 }
 
 export function publicWidgetEnabled(env: Env = process.env): boolean {
