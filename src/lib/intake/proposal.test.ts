@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { EXAMPLE_CONFIG_TEMPLATE, officialSourceProblem, parseProposal } from './proposal'
+import { EXAMPLE_CONFIG_TEMPLATE, officialSourceProblem, parseProposal, sourceKind } from './proposal'
 
 function form(over: Record<string, string | string[]> = {}): FormData {
   const f = new FormData()
@@ -41,5 +41,27 @@ describe('propose a category', () => {
   })
   it('requires 18+', () => {
     expect(parseProposal(form({ adultConfirmed: '' })).errors.adultConfirmed).toBeTruthy()
+  })
+})
+
+describe('source rules (review round 2)', () => {
+  it('blocks aggregators, list sites and SEO farms', () => {
+    expect(officialSourceProblem('https://www.flashscore.co.uk/squash/')).toMatch(/collects results/)
+    expect(officialSourceProblem('https://www.sofascore.com/x')).toMatch(/collects results/)
+    expect(officialSourceProblem('https://www.ranker.com/list/best-squash-players')).toMatch(/opinion lists/)
+    expect(officialSourceProblem('https://www.sportskeeda.com/squash')).toMatch(/opinion lists/)
+    expect(officialSourceProblem('https://someblog.example/top-10-squash-players-ever')).toMatch(/top N/)
+    expect(officialSourceProblem('https://squash.fandom.com/wiki/PSA')).toMatch(/not an official/)
+  })
+  it('allows official bodies, federations and record keepers, even on list-like paths', () => {
+    expect(officialSourceProblem('https://www.worldsquash.org/rankings/')).toBeNull()
+    expect(officialSourceProblem('https://worldathletics.org/records/toplists/sprints/100-metres')).toBeNull()
+    expect(officialSourceProblem('https://www.guinnessworldrecords.com/world-records/top-10-fastest')).toBeNull()
+    expect(officialSourceProblem('https://www.sport.gov.uk/results')).toBeNull()
+    expect(sourceKind('https://www.fide.com/ratings')).toBe('known-official')
+  })
+  it("allows the subject's own site, marked for a moderator check", () => {
+    expect(officialSourceProblem('https://www.examplechampion.com/results')).toBeNull()
+    expect(sourceKind('https://www.examplechampion.com/results')).toBe('other-check')
   })
 })
