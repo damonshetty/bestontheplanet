@@ -714,6 +714,10 @@ export interface ResultSubmission {
   creditConsent?: boolean | null;
   adultConfirmed: boolean;
   /**
+   * Tick with status Rejected when this was spam. It drops the sender to New at once.
+   */
+  rejectedAsSpam?: boolean | null;
+  /**
    * Daily-salted hash, for rate limiting only.
    */
   ipHash?: string | null;
@@ -732,6 +736,10 @@ export interface Contributor {
   displayName: string;
   acceptedCount: number;
   rejectedCount: number;
+  /**
+   * Rejected submissions marked as spam. Any spam keeps this contributor at New until an admin sets it back to 0.
+   */
+  spamCount: number;
   /**
    * Worked out from the counts. Thresholds are placeholders.
    */
@@ -1177,6 +1185,7 @@ export interface ResultSubmissionsSelect<T extends boolean = true> {
   contributorKey?: T;
   creditConsent?: T;
   adultConfirmed?: T;
+  rejectedAsSpam?: T;
   ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1190,6 +1199,7 @@ export interface ContributorsSelect<T extends boolean = true> {
   displayName?: T;
   acceptedCount?: T;
   rejectedCount?: T;
+  spamCount?: T;
   trustLevel?: T;
   creditPublicly?: T;
   updatedAt?: T;

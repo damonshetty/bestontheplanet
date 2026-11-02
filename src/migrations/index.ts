@@ -4,6 +4,7 @@ import * as migration_20261024_194840_forecast_models from './20261024_194840_fo
 import * as migration_20261027_013500_quiz_questions from './20261027_013500_quiz_questions';
 import * as migration_20261102_153225_result_submissions from './20261102_153225_result_submissions';
 import * as migration_20261102_161150_contributors from './20261102_161150_contributors';
+import * as migration_20261102_163417_contributor_spam from './20261102_163417_contributor_spam';
 
 export const migrations = [
   {
@@ -29,11 +30,16 @@ export const migrations = [
   {
     up: migration_20261102_153225_result_submissions.up,
     down: migration_20261102_153225_result_submissions.down,
-    name: '20261102_153225_result_submissions'
+    name: '20261102_153225_result_submissions',
   },
   {
     up: migration_20261102_161150_contributors.up,
     down: migration_20261102_161150_contributors.down,
     name: '20261102_161150_contributors',
+  },
+  {
+    up: migration_20261102_163417_contributor_spam.up,
+    down: migration_20261102_163417_contributor_spam.down,
+    name: '20261102_163417_contributor_spam'
   },
 ];
