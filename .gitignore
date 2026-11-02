@@ -45,3 +45,7 @@ next-env.d.ts
 /blob-report/
 /playwright/.cache/
 data/drafts/
+
+# Local-only generated drafts and reports
+data/drafts/
+data/reports/
