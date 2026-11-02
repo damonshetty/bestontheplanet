@@ -6,6 +6,14 @@ import { sendResult, type SendState } from './actions'
 
 type Props = { sports: { slug: string; name: string }[]; stamp: string; today: string }
 
+// A fresh select per send: a newly mounted select marks its default option, so the form reset keeps the sent sport.
+const sendIds = new WeakMap<SendState, number>()
+let sendCount = 0
+const sendKey = (s: SendState) => {
+  if (!sendIds.has(s)) sendIds.set(s, ++sendCount)
+  return sendIds.get(s)
+}
+
 const initial: SendState = { ok: false, errors: {}, values: {} }
 
 export function ResultForm({ sports, stamp, today }: Props) {
@@ -36,7 +44,7 @@ export function ResultForm({ sports, stamp, today }: Props) {
         <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <label>Sport
-        <select name="category" defaultValue={String(v.category ?? '')} required aria-describedby="category-err">
+        <select key={sendKey(state)} name="category" defaultValue={String(v.category ?? '')} required aria-describedby="category-err">
           <option value="">Choose…</option>
           {sports.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
         </select>
