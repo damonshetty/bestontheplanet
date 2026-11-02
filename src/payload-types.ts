@@ -264,6 +264,10 @@ export interface MethodologyVersion {
          * They agreed to be named publicly.
          */
         creditPublicly?: boolean | null;
+        /**
+         * Demonstration row. A public build refuses to run while any is present.
+         */
+        isDemo?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -791,7 +795,7 @@ export interface CategoryProposal {
   parentHint?: string | null;
   whyRankable: string;
   /**
-   * https links to the governing body, tour or league that publishes results or rankings.
+   * Each link with its kind: known-official (a recognised body or record keeper) or other-check (check it is official, or the subject's own site).
    */
   officialSources:
     | {
@@ -1108,6 +1112,7 @@ export interface MethodologyVersionsSelect<T extends boolean = true> {
         reviewedVersion?: T;
         note?: T;
         creditPublicly?: T;
+        isDemo?: T;
         id?: T;
       };
   config?: T;
