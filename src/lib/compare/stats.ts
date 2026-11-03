@@ -32,7 +32,10 @@ export function bestKeys(cells: { key: string; value: number | null }[], directi
     direction === 'higher'
       ? Math.max(...present.map((cell) => cell.value as number))
       : Math.min(...present.map((cell) => cell.value as number))
-  return present.filter((cell) => cell.value === target).map((cell) => cell.key)
+  const winners = present.filter((cell) => cell.value === target)
+  // When everyone ties there is no leader, so mark nothing rather than every cell.
+  if (present.length > 1 && winners.length === present.length) return []
+  return winners.map((cell) => cell.key)
 }
 
 function cell(key: string, value: number | null, text: string): StatCell {

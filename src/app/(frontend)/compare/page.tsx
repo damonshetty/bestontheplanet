@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { ConfidenceMeter } from '@/components/confidence-meter'
+
 import { CompareChart } from '@/components/compare-chart'
 import { CompareCopy } from '@/components/compare-copy'
 import { CompareFinder } from '@/components/compare-finder'
@@ -152,6 +154,17 @@ export default async function ComparePage({ searchParams }: Args) {
                       })}
                     </tr>
                   ))}
+                  <tr className="confidence-row">
+                    <th scope="row">
+                      How sure we are
+                      <span className="stat-note">Fewer recent results, less certainty</span>
+                    </th>
+                    {players.map((player) => (
+                      <td key={player.ref.key}>
+                        <ConfidenceMeter deviation={player.deviation} ratingLow={player.ratingLow} ratingHigh={player.ratingHigh} />
+                      </td>
+                    ))}
+                  </tr>
                 </tbody>
               </table>
             </div>

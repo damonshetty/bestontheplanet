@@ -9,13 +9,14 @@ const players: CompareStatInput[] = [
 ]
 
 describe('compare stats', () => {
-  it('highlights every tied best value and ignores blanks', () => {
-    expect(bestKeys([{ key: 'a', value: 3 }, { key: 'b', value: 3 }, { key: 'c', value: null }], 'higher')).toEqual(['a', 'b'])
+  it('highlights tied leaders, but nothing when everyone ties', () => {
+    expect(bestKeys([{ key: 'a', value: 3 }, { key: 'b', value: 3 }, { key: 'c', value: 1 }], 'higher')).toEqual(['a', 'b'])
+    expect(bestKeys([{ key: 'a', value: 3 }, { key: 'b', value: 3 }, { key: 'c', value: null }], 'higher')).toEqual([])
     expect(bestKeys([{ key: 'a', value: null }], 'lower')).toEqual([])
     const rows = compareStatRows(players)
     const byId = Object.fromEntries(rows.map((row) => [row.id, row]))
     expect(byId.rank.best).toEqual(['b'])
-    expect(byId.score.best).toEqual(['a', 'b'])
+    expect(byId.score.best).toEqual([]) // a and b tie, c is blank: no leader
     expect(byId.elo.best).toEqual(['a'])
     expect(byId.deviation.best).toEqual(['b'])
     expect(byId.movement.best).toEqual(['a'])
