@@ -1,11 +1,15 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ChartCard } from '@/components/chart-card'
 import { HeroCard } from '@/components/hero-card'
 import { JsonLd } from '@/components/json-ld'
 import { PlainList } from '@/components/ranking-list'
 import { RankingBoard } from '@/components/ranking-board'
+import { RankRace } from '@/components/rank-race'
+import { SportCharts } from '@/components/sport-charts'
 import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
+import { loadRankRace, loadSportFigures } from '@/lib/charts/load'
 import { getCategory } from '@/lib/data'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
@@ -151,6 +155,9 @@ export default async function CategoryPage({ params }: Args) {
           {formatUkDate(snapshot.prior.asOf)}.
         </p>
       ) : null}
+      {snapshot ? (
+        <SportSheet categoryId={category.id} slug={category.slug} demo={demo} />
+      ) : null}
       <div className={`layout sport-page ${sportTheme(category.slug).texture}`}>
         <div>
           {!snapshot ? (
@@ -211,6 +218,23 @@ export default async function CategoryPage({ params }: Args) {
         </div>
         <PeoplesRank subject={category.name} />
       </div>
+    </>
+  )
+}
+
+async function SportSheet({ categoryId, slug, demo }: { categoryId: number; slug: string; demo: boolean }) {
+  const [race, figures] = await Promise.all([loadRankRace(categoryId), loadSportFigures(categoryId)])
+  const raceDemo = demo || race.some((frame) => frame.entries.some((entry) => entry.isDemo))
+  return (
+    <>
+      <ChartCard
+        title="Top 10 rank race"
+        description="Each frame is a stored snapshot for this sport. Play, pause, or scrub. The rank number and the name travel with the bar."
+        demo={raceDemo}
+      >
+        <RankRace frames={race} />
+      </ChartCard>
+      <SportCharts slug={slug} rows={figures} demo={demo} />
     </>
   )
 }

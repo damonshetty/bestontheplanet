@@ -72,41 +72,46 @@ export function Sparkline({ values }: { values: number[] }) {
   )
 }
 
-export function RatingChart({
-  points,
-}: {
-  points: { asOf: string; elo: number | null; score: number | null; rank: number | null }[]
-}) {
-  const series = points.filter((point): point is { asOf: string; elo: number; score: number | null; rank: number | null } => point.elo != null)
+type RatingPoint = {
+  asOf: string
+  elo: number | null
+  score: number | null
+  rank: number | null
+  ratingLow?: number | null
+  ratingHigh?: number | null
+}
+
+export function RatingChart({ points }: { points: RatingPoint[] }) {
+  const series = points.filter((point): point is RatingPoint & { elo: number } => point.elo != null)
   if (series.length === 0) {
     return <p className="empty">No stored rating on a snapshot yet.</p>
   }
-  const values = series.map((point) => point.elo)
+  const values = series.flatMap((point) => [point.elo, point.ratingLow ?? point.elo, point.ratingHigh ?? point.elo])
   const min = Math.min(...values)
   const max = Math.max(...values)
   const span = max - min || 40
-  const low = min - span * 0.15
-  const high = max + span * 0.15
+  const low = min - span * 0.12
+  const high = max + span * 0.12
   const width = 640
-  const height = 188
-  const padL = 46
-  const padR = 12
+  const height = 220
+  const padL = 52
+  const padR = 16
   const padT = 16
   const padB = 32
-  const coords = series.map((point, index) => {
-    const x =
-      series.length === 1
-        ? padL + (width - padL - padR) / 2
-        : padL + (index / (series.length - 1)) * (width - padL - padR)
-    const y = padT + (1 - (point.elo - low) / (high - low)) * (height - padT - padB)
-    return { x, y, point }
-  })
+  const xOf = (index: number) =>
+    series.length === 1 ? padL + (width - padL - padR) / 2 : padL + (index / (series.length - 1)) * (width - padL - padR)
+  const yOf = (value: number) => padT + (1 - (value - low) / (high - low)) * (height - padT - padB)
+  const coords = series.map((point, index) => ({ x: xOf(index), y: yOf(point.elo), point }))
   const d = coords.map((coord, index) => `${index === 0 ? 'M' : 'L'} ${coord.x.toFixed(1)} ${coord.y.toFixed(1)}`).join(' ')
+  const banded = series.every((point) => point.ratingLow != null && point.ratingHigh != null) && series.length >= 2
+  const band = banded
+    ? `M ${series.map((point, index) => `${xOf(index).toFixed(1)} ${yOf(point.ratingHigh ?? point.elo).toFixed(1)}`).join(' L ')} L ${[...series].reverse().map((point, index) => `${xOf(series.length - 1 - index).toFixed(1)} ${yOf(point.ratingLow ?? point.elo).toFixed(1)}`).join(' L ')} Z`
+    : null
   const floor = height - padB
   const area = `${d} L ${coords[coords.length - 1].x.toFixed(1)} ${floor} L ${coords[0].x.toFixed(1)} ${floor} Z`
   return (
     <figure className="chart">
-      <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label="Rating with a 95 percent band where one is stored">
         <line x1={padL} y1={padT} x2={padL} y2={height - padB} className="chart-axis" />
         <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} className="chart-axis" />
         <text x={padL - 8} y={padT + 4} className="chart-label" textAnchor="end">
@@ -115,11 +120,11 @@ export function RatingChart({
         <text x={padL - 8} y={height - padB} className="chart-label" textAnchor="end">
           {Math.round(low)}
         </text>
-        <path d={area} className="chart-fill" />
-        <path d={d} className="chart-line" pathLength={1} />
+        {band ? <path d={band} fill="#f0c14d" fillOpacity={0.22} stroke="none" /> : <path d={area} className="chart-fill" />}
+        <path d={d} fill="none" stroke="#f0c14d" strokeWidth={3} />
         {coords.map((coord) => (
           <g key={coord.point.asOf}>
-            <circle cx={coord.x} cy={coord.y} r="4" className="chart-dot" />
+            <circle cx={coord.x} cy={coord.y} r="4" fill="#f0c14d" />
             <text x={coord.x} y={height - 10} className="chart-label" textAnchor="middle">
               {formatShortUk(coord.point.asOf)}
             </text>
@@ -127,11 +132,13 @@ export function RatingChart({
         ))}
       </svg>
       <table className="sr-only">
-        <caption>Site rating on each stored snapshot</caption>
+        <caption>Site rating and 95% band on each stored snapshot</caption>
         <thead>
           <tr>
             <th>Date</th>
             <th>Site rating</th>
+            <th>Low</th>
+            <th>High</th>
             <th>Form score</th>
             <th>Rank</th>
           </tr>
@@ -141,6 +148,8 @@ export function RatingChart({
             <tr key={point.asOf}>
               <td>{point.asOf}</td>
               <td>{point.elo}</td>
+              <td>{point.ratingLow == null ? 'Not stored' : Math.round(point.ratingLow)}</td>
+              <td>{point.ratingHigh == null ? 'Not stored' : Math.round(point.ratingHigh)}</td>
               <td>{point.score == null ? '–' : point.score.toFixed(2)}</td>
               <td>{point.rank ?? '–'}</td>
             </tr>
@@ -148,7 +157,7 @@ export function RatingChart({
         </tbody>
       </table>
       <figcaption>
-        Site rating on each stored snapshot. This is the in-window Elo-style rating, not a career rating.
+        Site rating on each stored snapshot. The shade is the 95% band, rating ± 1.96 deviations, when the snapshot stored one. This is the in-window rating, not a career rating.
       </figcaption>
     </figure>
   )
