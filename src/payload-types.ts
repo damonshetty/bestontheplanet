@@ -244,6 +244,33 @@ export interface MethodologyVersion {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Outside experts who checked this config. Shown on the method page only if they agree to be named.
+   */
+  configReviews?:
+    | {
+        reviewerName: string;
+        /**
+         * e.g. County coach, tournament referee.
+         */
+        role?: string | null;
+        reviewedOn?: string | null;
+        /**
+         * The version label they reviewed, e.g. 0.2.0-draft.
+         */
+        reviewedVersion: string;
+        note?: string | null;
+        /**
+         * They agreed to be named publicly.
+         */
+        creditPublicly?: boolean | null;
+        /**
+         * Demonstration row. A public build refuses to run while any is present.
+         */
+        isDemo?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   config:
     | {
         [k: string]: unknown;
@@ -768,7 +795,7 @@ export interface CategoryProposal {
   parentHint?: string | null;
   whyRankable: string;
   /**
-   * https links to the governing body, tour or league that publishes results or rankings.
+   * Each link with its kind: known-official (a recognised body or record keeper) or other-check (check it is official, or the subject's own site).
    */
   officialSources:
     | {
@@ -1074,6 +1101,18 @@ export interface MethodologyVersionsSelect<T extends boolean = true> {
     | {
         date?: T;
         note?: T;
+        id?: T;
+      };
+  configReviews?:
+    | T
+    | {
+        reviewerName?: T;
+        role?: T;
+        reviewedOn?: T;
+        reviewedVersion?: T;
+        note?: T;
+        creditPublicly?: T;
+        isDemo?: T;
         id?: T;
       };
   config?: T;

@@ -42,3 +42,19 @@ describe('testRankProblems', () => {
     expect(testRankProblems(pub, [{ path: 'data/official-ranks/real.json', json: { chess: { asOf: '2026-10-01' } } }])).toEqual([])
   })
 })
+
+describe('demo reviewers never ship', () => {
+  const pub = { SITE_NOINDEX: 'false' }
+  it('blocks a public build with a reviewer labelled test data', () => {
+    const records = [{ collection: 'methodology-versions snooker configReviews', name: 'A. Reviewer (test data) · County coach' }]
+    expect(demoGuardProblems(pub, records)).toHaveLength(1)
+    expect(demoGuardProblems({ SITE_NOINDEX: 'true' }, records)).toHaveLength(0)
+  })
+  it('blocks a reviewer row flagged as demo even with a real-looking name', () => {
+    expect(demoGuardProblems(pub, [{ collection: 'methodology-versions snooker configReviews', name: 'Jane Smith', isDemo: true }])).toHaveLength(1)
+  })
+  it('lets a real reviewer through', () => {
+    expect(demoGuardProblems(pub, [{ collection: 'methodology-versions snooker configReviews', name: 'Jane Smith · Referee' }])).toHaveLength(0)
+  })
+})
+

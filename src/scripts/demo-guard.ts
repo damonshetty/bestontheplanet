@@ -49,9 +49,17 @@ async function main() {
       })
     }
   }
+  // Outside reviewers named on method pages: a demo reviewer must never ship.
+  const methods = await payload.find({ collection: 'methodology-versions', limit: 1000, depth: 0, overrideAccess: true, pagination: false })
+  for (const doc of methods.docs)
+    for (const review of doc.configReviews ?? [])
+      records.push({ collection: `methodology-versions ${doc.slug} configReviews`, name: [review.reviewerName, review.role, review.note].filter(Boolean).join(' · '), isDemo: review.isDemo === true })
   const problems = demoGuardProblems(process.env, records)
   if (problems.length) {
     console.error(`demo-guard: ${problems.length} demo record(s) on a public build. Run npm run clear-demo first.`)
+    const byCollection = new Map<string, number>()
+    for (const line of problems) byCollection.set(line.split(': ')[0], (byCollection.get(line.split(': ')[0]) ?? 0) + 1)
+    for (const [collection, count] of byCollection) console.error(`  ${collection}: ${count}`)
     for (const line of problems.slice(0, 20)) console.error(`  ${line}`)
     process.exit(1)
   }
