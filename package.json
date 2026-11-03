@@ -36,6 +36,7 @@
     "import:cricsheet": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-cricsheet.ts",
     "import:lichess": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-lichess.ts",
     "import:wikidata": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-wikidata.ts",
+    "draft:gap": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/draft-gap-card.ts",
     "purge:rejected": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/purge-rejected.ts",
     "draft:movers": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/draft-movers.ts",
     "freshness": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/freshness.ts"
