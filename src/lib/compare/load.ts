@@ -27,6 +27,8 @@ export type LoadedPlayer = {
   score: number | null
   elo: number | null
   deviation: number | null
+  ratingLow: number | null
+  ratingHigh: number | null
   movement: number | null
   movementLabel: string | null
   resultsCounted: number | null
@@ -132,6 +134,8 @@ async function load(key: string): Promise<Comparison> {
       score: finiteNumber(loaded.row?.score),
       elo: finiteNumber(loaded.row?.elo),
       deviation: finiteNumber(loaded.row?.ratingDeviation),
+      ratingLow: finiteNumber(loaded.row?.ratingLow),
+      ratingHigh: finiteNumber(loaded.row?.ratingHigh),
       movement: finiteNumber(loaded.row?.movement),
       movementLabel: loaded.row?.movementLabel ?? null,
       resultsCounted: loaded.row ? loaded.row.resultCount : null,
