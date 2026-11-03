@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { slugify } from '../lib/text'
 import { anyone, authenticated } from './access'
+import { ukDay } from '../lib/format'
 
 export const Events: CollectionConfig = {
   slug: 'events',
@@ -46,7 +47,7 @@ export const Events: CollectionConfig = {
       ({ data }) => {
         if (!data) return data
         if (!data.slug && typeof data.name === 'string') {
-          const date = typeof data.startDate === 'string' ? data.startDate.slice(0, 10) : ''
+          const date = typeof data.startDate === 'string' ? (ukDay(data.startDate) ?? '') : ''
           data.slug = slugify(`${data.name} ${date}`)
         }
         return data

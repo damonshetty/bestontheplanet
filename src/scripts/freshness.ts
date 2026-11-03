@@ -6,6 +6,7 @@ import path from 'node:path'
 import { freshnessIssues, freshnessReport, staleDaysFrom, type LinkCheck, type ScheduledEvent } from '../lib/freshness/check'
 
 import { scriptPayload } from './payload'
+import { ukToday } from '../lib/format'
 
 /**
  * Writes data/reports/freshness-YYYY-MM-DD.md and exits 2 when something needs attention.
@@ -32,7 +33,7 @@ async function checkLink(url: string): Promise<LinkCheck> {
 
 async function main() {
   const payload = await scriptPayload()
-  const today = new Date().toISOString().slice(0, 10)
+  const today = ukToday()
   const staleDays = staleDaysFrom(process.env)
   const [eventDocs, resultDocs, fixtureDocs] = await Promise.all([
     payload.find({ collection: 'events', limit: 5000, depth: 1, overrideAccess: true, pagination: false }),
