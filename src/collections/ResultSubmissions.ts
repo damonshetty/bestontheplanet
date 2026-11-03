@@ -52,6 +52,7 @@ export const ResultSubmissions: CollectionConfig = {
       ],
       admin: { readOnly: true, description: 'Set from the contributor trust level when sent. It is still queued either way.' },
     },
+    { name: 'possibleDuplicates', type: 'text', admin: { readOnly: true, description: 'Near matches found when sent (same players that day, or same event with shared players). Check before accepting.' } },
     { name: 'moderatorNote', type: 'textarea' },
     { name: 'contributorName', type: 'text', required: true },
     { name: 'contributorKey', type: 'text', required: true, index: true, admin: { readOnly: true, description: 'Hash of the email. The email itself is not stored.' } },

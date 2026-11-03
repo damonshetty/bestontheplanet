@@ -6,6 +6,14 @@ import { sendResult, type SendState } from './actions'
 
 type Props = { sports: { slug: string; name: string }[]; stamp: string; today: string }
 
+// A fresh select per send: a newly mounted select marks its default option, so the form reset keeps the sent sport.
+const sendIds = new WeakMap<SendState, number>()
+let sendCount = 0
+const sendKey = (s: SendState) => {
+  if (!sendIds.has(s)) sendIds.set(s, ++sendCount)
+  return sendIds.get(s)
+}
+
 const initial: SendState = { ok: false, errors: {}, values: {} }
 
 export function ResultForm({ sports, stamp, today }: Props) {
@@ -36,7 +44,7 @@ export function ResultForm({ sports, stamp, today }: Props) {
         <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <label>Sport
-        <select name="category" defaultValue={String(v.category ?? '')} required aria-describedby="category-err">
+        <select key={sendKey(state)} name="category" defaultValue={String(v.category ?? '')} required aria-describedby="category-err">
           <option value="">Choose…</option>
           {sports.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
         </select>
@@ -65,6 +73,13 @@ export function ResultForm({ sports, stamp, today }: Props) {
       <label className="check"><input type="checkbox" name="creditConsent" value="yes" defaultChecked={v.creditConsent === 'yes'} /> Credit me by this name on the contributors page (optional)</label>
       <label className="check"><input type="checkbox" name="adultConfirmed" value="yes" defaultChecked={v.adultConfirmed === 'yes'} required /> I am 18 or over</label>
       {err('adultConfirmed')}
+      {state.near?.length ? (
+        <div className="flag" role="alert">
+          <p><strong>Is this the same as {state.near.length === 1 ? 'this' : 'one of these'}?</strong></p>
+          <ul>{state.near.map((n) => <li key={n}>{n}</li>)}</ul>
+          <label className="check"><input type="checkbox" name="notDuplicate" value="yes" /> No, mine is a different result. Send it for checking.</label>
+        </div>
+      ) : null}
       <p className="meta">[PRIVACY WORDING TBC, Damon]</p>
       <button type="submit" className="button" disabled={pending}>{pending ? 'Sending…' : 'Send for checking'}</button>
     </form>
