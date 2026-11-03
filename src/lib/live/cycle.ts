@@ -1,6 +1,8 @@
 import { studyPeople, toStudyResults } from '../backtests/dataset'
 import type { BacktestRecord } from '../backtests/types'
+import { method030ForecastContext } from '../predictions/backtest'
 import { forecastFixture } from '../predictions/forecast'
+import type { WalkMatchContext } from '../predictions/method030'
 import { aggregateMetrics, scoreOutcomes } from '../predictions/metrics'
 import {
   DEFAULT_TUNE_GRID,
@@ -193,14 +195,38 @@ function lockOpenFixtures(
 function buildPrediction(fixture: LiveFixture, model: LiveModel, records: BacktestRecord[], now: string): LivePrediction {
   const engineResults = toStudyResults(records)
   const people = peopleFor(engineResults, fixture)
+  const sideA = fixture.entrants.find((entrant) => entrant.side === 'a') ?? fixture.entrants[0]
+  const sideB = fixture.entrants.find((entrant) => entrant.side === 'b') ?? fixture.entrants[1]
+  const startsOn = fixture.startsAt.slice(0, 10)
+  const matchContext = new Map<string, WalkMatchContext>()
+  if (sideA && sideB) {
+    matchContext.set(fixture.id, {
+      homeId: fixture.homeId,
+      whiteId: fixture.sport === 'chess' ? sideA.personId : null,
+    })
+  }
+  const context =
+    sideA && sideB
+      ? method030ForecastContext({
+          config: model.parameters,
+          people,
+          results: engineResults,
+          startsOn,
+          eventId: fixture.id,
+          sideA: sideA.personId,
+          sideB: sideB.personId,
+          matchContext,
+        })
+      : undefined
   const forecast = forecastFixture({
     config: model.parameters,
     people,
     results: engineResults,
-    startsOn: fixture.startsAt.slice(0, 10),
+    startsOn,
     shape: 'head-to-head',
     entrants: fixture.entrants,
     timeControl: fixture.timeControl ?? null,
+    context,
   })
   return {
     id: `pred-${fixture.id}-${model.id}`,
@@ -415,6 +441,56 @@ function heldOutSnapshot(
     candidate,
     comparedWith,
   }
+}
+
+/**
+ * Retire the chess champion and install the approved challenger.
+ * Prediction rows are not edited. Cricket models are not edited.
+ * The caller decides promotion with `promotionAllowed` on a held-out log-loss gain.
+ */
+export function applyChessPromotion(
+  track: LiveTrack,
+  input: {
+    now: string
+    parameters: ScoringConfig
+    heldOut: LiveModel['heldOut']
+    notes: string
+    versionLabel?: string
+  },
+): LiveTrack {
+  const next = structuredClone(track)
+  assertPrivateTrack(next)
+  const champion = next.models.find((model) => model.sport === 'chess' && model.role === 'champion')
+  if (!champion) throw new Error('Chess has no champion to retire.')
+  const label = input.versionLabel ?? input.parameters.version
+  const id = `chess-${label}`
+  if (next.models.some((model) => model.id === id)) throw new Error(`${id} already exists.`)
+  const cricket = next.models.find((model) => model.sport === 'cricket' && model.role === 'champion')
+  const cricketId = cricket?.id
+  const cricketLabel = cricket?.versionLabel
+  champion.role = 'retired'
+  next.models.push({
+    id,
+    sport: 'chess',
+    versionLabel: label,
+    role: 'champion',
+    parameters: input.parameters,
+    promotedAt: input.now,
+    heldOut: input.heldOut,
+    notes: input.notes,
+  })
+  if (cricketId) {
+    const still = next.models.find((model) => model.id === cricketId)
+    if (!still || still.role !== 'champion' || still.versionLabel !== cricketLabel) {
+      throw new Error('Chess promotion changed the cricket champion.')
+    }
+  }
+  next.scoreboard = scoreboard(next)
+  next.updatedAt = input.now
+  next.publicSite = false
+  next.noindex = true
+  assertPrivateTrack(next)
+  return next
 }
 
 function scoreboard(track: LiveTrack): ModelScore[] {

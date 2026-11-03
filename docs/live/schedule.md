@@ -44,4 +44,4 @@ Contains information from Cricsheet (https://cricsheet.org/) which is made avail
 
 ## Honest limits
 
-The locked champion is still 0.2.0-draft. That cricket model has no home term and no draw. A Test draw is stored by Cricsheet and is not scored. Chess locks wait for Lichess pairings; on 25 October 2026 the classical rounds in the broadcast list had empty chapters, so the first locked rows are the cricket fixtures. Draw ν stays at the draft value. Study version 0.3.0-draft fits a home term, format ratings, Test draws, White’s first move and a rating-dependent ν, and it was not promoted onto these locked rows.
+The cricket champion is still 0.2.0-draft. That model has no home term and no draw. A Test draw is stored by Cricsheet and is not scored. The 26 cricket predictions locked before 1 Nov 2026 stay on 0.2.0-draft. Chess’s champion is 0.3.0-draft from that date: White +80, ν0 2.4, slope 1.5, fit on earlier games, narrow grid. A new chess lock uses that model. An existing lock is not rewritten. On 25 October 2026 the classical rounds in the broadcast list had empty chapters, so those first locked rows are the cricket fixtures.
