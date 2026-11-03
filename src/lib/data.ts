@@ -5,6 +5,8 @@ import { ageOn } from './age'
 import { collapseHistory, finiteNumber, type HistoryPoint } from './compare/history'
 import { formSeries } from './form'
 import type { PublicRow } from './recompute'
+import { shownReviews } from './methods/reviews'
+import { reviewerCreditEnabled } from './settings'
 import { pickFreshest } from './snapshots'
 import type { CatalogueEntry } from './search/rank'
 import { parseScoringConfig } from './scoring/config'
@@ -683,6 +685,13 @@ export async function getMethods() {
     categorySlug: doc.category && typeof doc.category === 'object' ? doc.category.slug : null,
     categoryName: doc.category && typeof doc.category === 'object' ? doc.category.name : null,
     config: safeConfig(doc.config),
+    // Reviewer names are only read at all when the reviewer credit switch is on.
+    reviews: reviewerCreditEnabled()
+      ? shownReviews(
+          (doc.configReviews ?? []).map((r) => ({ ...r, reviewedOn: text(r.reviewedOn) })),
+          doc.versionLabel,
+        )
+      : [],
     changelog: (doc.changelog ?? []).map((entry) => ({
       date: text(entry.date)?.slice(0, 10) ?? '',
       note: entry.note,
