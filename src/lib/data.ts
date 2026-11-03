@@ -4,6 +4,7 @@ import { getPayload, type Payload } from 'payload'
 import { ageOn } from './age'
 import { collapseHistory, finiteNumber, type HistoryPoint } from './compare/history'
 import { formSeries } from './form'
+import { ukDay } from './format'
 import type { PublicRow } from './recompute'
 import { shownReviews } from './methods/reviews'
 import { reviewerCreditEnabled } from './settings'
@@ -710,4 +711,32 @@ function safeConfig(value: unknown): ScoringConfig | null {
   } catch {
     return null
   }
+}
+
+/** Every verified result for one person, oldest first, for the form history page. Only logged results; nothing is estimated. */
+export async function getPersonFormResults(categorySlug: string, personSlug: string) {
+  const loaded = await getPerson(categorySlug, personSlug)
+  if (!loaded) return null
+  const payload = await db()
+  const found = await payload.find({
+    collection: 'results',
+    where: { and: [{ person: { equals: loaded.person.id } }, { status: { equals: 'verified' } }] },
+    limit: 2000,
+    depth: 1,
+    overrideAccess: true,
+  })
+  const results = found.docs.map((result) => {
+    const event = result.event && typeof result.event === 'object' ? result.event : null
+    const opponent = result.opponent && typeof result.opponent === 'object' ? result.opponent : null
+    return {
+      id: result.id,
+      eventName: event?.name ?? 'Event',
+      eventDate: ukDay(event?.startDate) ?? '',
+      outcome: result.outcome ?? null,
+      position: result.position ?? null,
+      opponent: opponent?.name ?? null,
+      sourceUrl: text(result.sourceUrl),
+    }
+  })
+  return { category: loaded.category, person: loaded.person, results }
 }

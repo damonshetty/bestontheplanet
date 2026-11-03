@@ -91,7 +91,7 @@ export default async function PersonPage({ params }: Args) {
             {snapshot?.computedAt ? ` Ranking last updated ${formatUkDateTime(snapshot.computedAt)}.` : null}
           </p>
           <p>
-            <Link href={`/compare?a=${category.slug}/${person.slug}`}>Compare with another player</Link>
+            <Link href={`/compare?a=${category.slug}/${person.slug}`}>Compare with another player</Link> · <Link href={`/${category.slug}/${person.slug}/form`}>Form history</Link>
           </p>
         </div>
       </div>
