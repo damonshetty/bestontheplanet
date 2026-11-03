@@ -1148,3 +1148,15 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Form vs official ranking */
+.gap-callout { margin: 1rem 0; padding: .75rem 1rem; border-left: 3px solid var(--brass); background: color-mix(in srgb, var(--brass) 8%, transparent); }
+.gap-table tr.is-top-gap th, .gap-table tr.is-top-gap td { background: color-mix(in srgb, var(--brass) 10%, transparent); }
+.gap-table tr.is-top-gap th { box-shadow: inset 3px 0 0 var(--brass); }
+.gap-table .gap-up { color: #7fd49a; }
+.gap-table .gap-down { color: #f2a08a; }
+.gap-table .gap-even { color: var(--muted); }
+.source-line a { text-decoration: underline; }
+.plain-links { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.stat-table.gap-table { min-width: 0; }
+.gap-table td { white-space: nowrap; }

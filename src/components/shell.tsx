@@ -64,6 +64,7 @@ export function SiteFooter() {
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
         <Link href="/compare">Head to head</Link>
+        <Link href="/form-vs-official">Form vs official</Link>
         <Link href="/quizzes">Quizzes</Link>
         <Link href="/games">Daily games</Link>
         <Link href="/about">About and corrections</Link>
