@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 
+import { pickFreshest } from './snapshots'
 import { fingerprint } from './scoring/fingerprint'
 import { parseScoringConfig } from './scoring/config'
 import { scoreCategory } from './scoring/engine'
@@ -189,17 +190,24 @@ export async function recomputeCategory(
       and: [{ category: { equals: category.id } }, { asOf: { less_than: options.asOf } }],
     },
     sort: '-asOf',
-    limit: 1,
+    limit: 12,
     depth: 0,
     overrideAccess: true,
   })
+  const priorDoc = pickFreshest(
+    prior.docs.map((doc) => ({
+      doc,
+      asOf: typeof doc.asOf === 'string' ? doc.asOf.slice(0, 10) : '',
+      computedAt: typeof doc.computedAt === 'string' ? doc.computedAt : '',
+    })),
+  )?.doc
 
   const output = scoreCategory({
     config,
     people: enginePeople,
     results: engineResults,
     asOf: options.asOf,
-    previousRanks: previousRanks(prior.docs[0]?.ranked),
+    previousRanks: previousRanks(priorDoc?.ranked),
   })
 
   const publicOf = (rows: EngineRow[]) =>
