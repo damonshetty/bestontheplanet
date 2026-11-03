@@ -17,6 +17,8 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
     sourceUrl: String(form.get('sourceUrl') ?? ''),
     contributorName: String(form.get('contributorName') ?? ''),
     contributorEmail: String(form.get('contributorEmail') ?? ''),
+    adultConfirmed: String(form.get('adultConfirmed') ?? ''),
+    creditConsent: String(form.get('creditConsent') ?? ''),
   }
   if (!publicResultsEnabled()) return { ok: false, errors: { form: 'Result logging is not open yet.' }, values }
   const now = Date.now()
