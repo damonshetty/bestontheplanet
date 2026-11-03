@@ -1,4 +1,4 @@
-/** Days after a scheduled event before a missing result is flagged. An estimate: Damon to set it. */
+/** PLACEHOLDER (FRESHNESS_DAYS): days after a scheduled event before a missing result is flagged. 14 is a guess; Damon to set it. */
 export const DEFAULT_STALE_DAYS = 14
 
 export type ScheduledEvent = { id: string; name: string; category: string; date: string; isDemo?: boolean }
@@ -46,7 +46,7 @@ export function freshnessIssues(input: {
 }
 
 export function freshnessReport(today: string, staleDays: number, issues: FreshnessIssue[]): string {
-  const lines = [`# Results freshness check, ${today}`, '', `Flag after ${staleDays} ${staleDays === 1 ? "day" : "days"} with no logged result (FRESHNESS_DAYS).`, '']
+  const lines = [`# Results freshness check, ${today}`, '', `Flag after ${staleDays} ${staleDays === 1 ? "day" : "days"} with no logged result (FRESHNESS_DAYS${staleDays === DEFAULT_STALE_DAYS ? ", placeholder default" : ""}).`, '']
   if (!issues.length) return [...lines, 'All clear.'].join('\n')
   const missed = issues.filter((i) => i.kind === 'missed-event')
   const dead = issues.filter((i) => i.kind === 'dead-link')
