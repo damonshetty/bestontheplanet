@@ -1,3 +1,5 @@
+import { ukDay } from '../format'
+
 export type ConfigReview = {
   reviewerName: string
   role?: string | null
@@ -16,7 +18,7 @@ export function shownReviews(reviews: ConfigReview[] | null | undefined, current
     .map((r) => ({
       name: r.reviewerName.trim(),
       role: r.role?.trim() || null,
-      date: r.reviewedOn ? r.reviewedOn.slice(0, 10) : null,
+      date: ukDay(r.reviewedOn),
       version: r.reviewedVersion.trim(),
       current: r.reviewedVersion.trim() === currentVersion.trim(),
       note: r.note?.trim() || null,

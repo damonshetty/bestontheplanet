@@ -1,3 +1,5 @@
+import { ukDay } from '../format'
+
 export type HeatOutcome = 'win' | 'loss' | 'draw' | 'other'
 
 export type HeatMatch = {
@@ -53,7 +55,7 @@ function glyphFor(outcome: HeatOutcome, position: number | null): string {
 export function formCalendar(matches: HeatMatch[], weeks = 26): HeatWeek[] {
   const dated = matches
     .filter((match) => /^\d{4}-\d{2}-\d{2}/.test(match.date))
-    .map((match) => ({ ...match, date: match.date.slice(0, 10) }))
+    .map((match) => ({ ...match, date: ukDay(match.date) ?? match.date.slice(0, 10) }))
     .sort((a, b) => a.date.localeCompare(b.date) || a.eventName.localeCompare(b.eventName))
   if (dated.length === 0) return []
   const byDate = new Map<string, HeatMatch[]>()

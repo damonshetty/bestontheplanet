@@ -1,11 +1,12 @@
 import type { Payload } from 'payload'
 
 import type { Existing } from './duplicates'
+import { ukDay } from '../format'
 
 /** Events store a start date only. Treat a logged event as covering this many days (placeholder). */
 export const EVENT_SPAN_DAYS = 14
 
-const iso = (d: Date) => d.toISOString().slice(0, 10)
+const iso = (d: Date) => ukDay(d) ?? ''
 const nameOf = (v: unknown) => (v && typeof v === 'object' && 'name' in v ? String((v as { name: unknown }).name) : null)
 
 /** Logged results and live submissions (queued or accepted) near a date, in one category. */
@@ -23,7 +24,7 @@ export async function existingNear(payload: Payload, categoryId: number, date: s
     overrideAccess: true,
   })
   for (const ev of events.docs) {
-    const start = String(ev.startDate).slice(0, 10)
+    const start = (ukDay(ev.startDate) ?? '')
     const end = iso(new Date(Date.parse(`${start}T00:00:00Z`) + EVENT_SPAN_DAYS * 86_400_000))
     const results = await payload.find({ collection: 'results', where: { event: { equals: ev.id } }, limit: 500, depth: 1, overrideAccess: true })
     const field = new Set<string>()
@@ -51,6 +52,6 @@ export async function existingNear(payload: Payload, categoryId: number, date: s
     overrideAccess: true,
   })
   for (const s of subs.docs)
-    out.push({ kind: 'queued', ref: `submission:${s.id}`, eventName: s.eventName, date: String(s.eventDate).slice(0, 10), players: (s.players as string[]) ?? [] })
+    out.push({ kind: 'queued', ref: `submission:${s.id}`, eventName: s.eventName, date: ukDay(s.eventDate) ?? '', players: (s.players as string[]) ?? [] })
   return out
 }

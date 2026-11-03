@@ -1,5 +1,6 @@
 import { pickFreshest } from '../snapshots'
 import { COMPARE_BACKGROUND, contrastRatio } from '../compare/colours'
+import { ukDay } from '../format'
 
 /** Ten strokes that clear WCAG AA as text on the page background. */
 export const RACE_COLOURS = [
@@ -59,7 +60,7 @@ export function raceColoursPassContrast(): boolean {
 export function raceFrames(snapshots: RaceSnapshot[], limit = 10): RaceFrame[] {
   const stamped = snapshots
     .filter((snapshot) => snapshot.asOf)
-    .map((snapshot) => ({ ...snapshot, asOf: snapshot.asOf.slice(0, 10) }))
+    .map((snapshot) => ({ ...snapshot, asOf: ukDay(snapshot.asOf) ?? snapshot.asOf.slice(0, 10) }))
   const byDate = new Map<string, RaceSnapshot>()
   for (const snapshot of stamped) {
     const existing = byDate.get(snapshot.asOf)

@@ -16,6 +16,7 @@ import {
 import type { EnginePerson, EngineResult, ScoringConfig } from '../scoring/types'
 import { assertPrivateTrack } from './store'
 import type { CycleReport, LiveEvaluation, LiveFixture, LiveModel, LivePrediction, LiveTrack, LockedRow, ModelScore } from './types'
+import { ukDay } from '../format'
 
 type Sport = 'cricket' | 'chess'
 
@@ -197,7 +198,7 @@ function buildPrediction(fixture: LiveFixture, model: LiveModel, records: Backte
   const people = peopleFor(engineResults, fixture)
   const sideA = fixture.entrants.find((entrant) => entrant.side === 'a') ?? fixture.entrants[0]
   const sideB = fixture.entrants.find((entrant) => entrant.side === 'b') ?? fixture.entrants[1]
-  const startsOn = fixture.startsAt.slice(0, 10)
+  const startsOn = (ukDay(fixture.startsAt) ?? fixture.startsAt.slice(0, 10))
   const matchContext = new Map<string, WalkMatchContext>()
   if (sideA && sideB) {
     matchContext.set(fixture.id, {
@@ -312,7 +313,7 @@ function findResult(
     const byId = records.find((record) => record.scoreable && (record.matchId === externalId || record.id === `lichess-${externalId}`))
     if (byId) return { kind: 'one', record: byId }
   }
-  const date = fixture.startsAt.slice(0, 10)
+  const date = (ukDay(fixture.startsAt) ?? fixture.startsAt.slice(0, 10))
   const teams = new Set(fixture.entrants.map((entrant) => entrant.personId))
   const hits = records.filter((record) => {
     if (!record.scoreable || !record.outcome) return false

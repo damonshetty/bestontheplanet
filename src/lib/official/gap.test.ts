@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import testData from '../../../data/official-ranks/test-data.json'
 
-import { biggestGap, gapRows, isValidOfficialList } from './gap'
+import { biggestGap, gapRows, isValidOfficialList, datesMatch } from './gap'
 import { OFFICIAL_SPORTS, officialList } from './load'
 
 const rows = [
@@ -36,5 +36,24 @@ describe('form vs official', () => {
     }
     expect(isValidOfficialList({ ...list, sourceUrl: 'http://x' })).toBe(false)
     expect(Object.keys(testData)).toContain('_note')
+  })
+})
+
+describe('datesMatch (shared by the card and the form-vs-official pages)', () => {
+  const list = { body: 'Test body', sourceUrl: 'https://example.org', asOf: '2026-10-26', isTest: true, ranks: {} }
+  it('allows a gap only when both dates are the same day', () => {
+    expect(datesMatch('2026-10-26', list)).toEqual({ ok: true, asOf: '2026-10-26' })
+  })
+  it('refuses when the dates differ', () => {
+    const r = datesMatch('2026-11-01', list)
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.reason).toMatch(/do not match/)
+  })
+  it('refuses when either date is missing or malformed', () => {
+    expect(datesMatch(null, list).ok).toBe(false)
+    expect(datesMatch('', list).ok).toBe(false)
+    expect(datesMatch('2026-10-26T23:00:00Z', list).ok).toBe(false)
+    expect(datesMatch('2026-10-26', { ...list, asOf: '' }).ok).toBe(false)
+    expect(datesMatch('2026-10-26', null).ok).toBe(false)
   })
 })
