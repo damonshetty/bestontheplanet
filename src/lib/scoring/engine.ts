@@ -506,22 +506,32 @@ function applyMovement(rows: EngineRow[], previous: Record<string, number>): voi
   }
 }
 
-export function scoreCategory(input: ScoreInput): ScoreOutput {
+export type ScoreOptions = {
+  /**
+   * Rank bands re-score the table at two half-lives and a skewed weight set.
+   * They do not move Elo or rating deviation. Forecasts skip them.
+   */
+  rankBands?: boolean
+}
+
+export function scoreCategory(input: ScoreInput, options?: ScoreOptions): ScoreOutput {
   const rows = scoreOnce(input)
-  const variants = [
-    scoreOnce({ ...input, config: scaleHalfLife(input.config, 0.8), previousRanks: undefined }),
-    scoreOnce({ ...input, config: scaleHalfLife(input.config, 1.2), previousRanks: undefined }),
-    scoreOnce({ ...input, config: skewWeights(input.config), previousRanks: undefined }),
-  ]
-  for (const row of rows) {
-    if (row.rank == null) continue
-    const ranks = [row.rank]
-    for (const variant of variants) {
-      const match = variant.find((candidate) => candidate.personId === row.personId && candidate.rank != null)
-      if (match?.rank != null) ranks.push(match.rank)
+  if (options?.rankBands !== false) {
+    const variants = [
+      scoreOnce({ ...input, config: scaleHalfLife(input.config, 0.8), previousRanks: undefined }),
+      scoreOnce({ ...input, config: scaleHalfLife(input.config, 1.2), previousRanks: undefined }),
+      scoreOnce({ ...input, config: skewWeights(input.config), previousRanks: undefined }),
+    ]
+    for (const row of rows) {
+      if (row.rank == null) continue
+      const ranks = [row.rank]
+      for (const variant of variants) {
+        const match = variant.find((candidate) => candidate.personId === row.personId && candidate.rank != null)
+        if (match?.rank != null) ranks.push(match.rank)
+      }
+      row.rankLow = Math.min(...ranks)
+      row.rankHigh = Math.max(...ranks)
     }
-    row.rankLow = Math.min(...ranks)
-    row.rankHigh = Math.max(...ranks)
   }
   applyMovement(rows, input.previousRanks ?? {})
   const take = (list: EngineRow['list']) => rows.filter((row) => row.list === list)

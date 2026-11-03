@@ -1,0 +1,1068 @@
+{
+  "cricket": {
+    "v020": {
+      "sport": "cricket",
+      "methodology": "0.2.0-draft",
+      "publication": "backtest-only",
+      "sample": {
+        "records": 2233,
+        "scoreable": 2177,
+        "people": 106,
+        "from": "2023-10-01",
+        "to": "2026-10-14",
+        "excluded": {
+          "no result": 48,
+          "tie": 1,
+          "draw": 7
+        },
+        "checkedOn": "2026-10-25",
+        "sourceIndexUrl": "https://cricsheet.org/downloads/",
+        "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+      },
+      "engine": {
+        "name": "Engine 0.2.0-draft",
+        "counted": 2177,
+        "accuracy": 0.5976113918236104,
+        "brier": 0.4625781780119415,
+        "logLoss": 0.6545176191043033,
+        "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+      },
+      "decisive": null,
+      "baselines": [
+        {
+          "name": "Higher engine rating",
+          "counted": 2177,
+          "accuracy": 0.5755627009646302,
+          "brier": 0.8192466697289849,
+          "logLoss": 13.9910277136797,
+          "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+        },
+        {
+          "name": "Rating-only logistic",
+          "counted": 2177,
+          "accuracy": 0.5755627009646302,
+          "brier": 0.4825485892086356,
+          "logLoss": 0.6752677139515053,
+          "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+        },
+        {
+          "name": "Coin flip",
+          "counted": 2177,
+          "accuracy": 0,
+          "brier": 0.5,
+          "logLoss": 0.6931471805599095,
+          "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        {
+          "name": "Home advantage, all matches",
+          "counted": 2177,
+          "accuracy": 0.2131373449701424,
+          "brier": 0.49553904638663804,
+          "logLoss": 0.6889575978072879,
+          "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+        },
+        {
+          "name": "Home advantage, home matches only",
+          "counted": 791,
+          "accuracy": 0.5865992414664981,
+          "brier": 0.4877225081968525,
+          "logLoss": 0.6816165590018086,
+          "note": "The same home rate, scored only where a home side was identified."
+        }
+      ],
+      "slices": [
+        {
+          "name": "Both sides have 3+ earlier results",
+          "counted": 1943,
+          "accuracy": 0.6062789500772002,
+          "brier": 0.4618167473695329,
+          "logLoss": 0.6537135969851114,
+          "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+        },
+        {
+          "name": "Format TEST",
+          "counted": 108,
+          "accuracy": 0.6296296296296297,
+          "brier": 0.46029813287246185,
+          "logLoss": 0.6517264779268489,
+          "note": "Walk-forward rows of this format only."
+        },
+        {
+          "name": "Format ODI",
+          "counted": 327,
+          "accuracy": 0.5504587155963303,
+          "brier": 0.4900163778504307,
+          "logLoss": 0.683212738589561,
+          "note": "Walk-forward rows of this format only."
+        },
+        {
+          "name": "Format T20",
+          "counted": 1742,
+          "accuracy": 0.6044776119402985,
+          "brier": 0.4575689664894835,
+          "logLoss": 0.6493041513519994,
+          "note": "Walk-forward rows of this format only."
+        },
+        {
+          "name": "Full-member v full-member",
+          "counted": 579,
+          "accuracy": 0.5924006908462867,
+          "brier": 0.46991221403272504,
+          "logLoss": 0.6620511867258269,
+          "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+        },
+        {
+          "name": "Home venue",
+          "counted": 791,
+          "accuracy": 0.5663716814159292,
+          "brier": 0.4831457052708188,
+          "logLoss": 0.6758599423009614,
+          "note": "A home side was identified. Same forecasts as the full run."
+        },
+        {
+          "name": "Neutral or unknown venue",
+          "counted": 1386,
+          "accuracy": 0.6154401154401155,
+          "brier": 0.4508401447783406,
+          "logLoss": 0.6423374043506551,
+          "note": "No home side was identified."
+        }
+      ],
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 1395,
+          "meanPredicted": 0.545578806708389,
+          "observed": 0.5433691756272402
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 656,
+          "meanPredicted": 0.6395273618837525,
+          "observed": 0.698170731707317
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 126,
+          "meanPredicted": 0.7244772209287701,
+          "observed": 0.8174603174603174
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "contextFit": null,
+      "retune": {
+        "grid": {
+          "kFactor": [
+            16,
+            24,
+            32
+          ],
+          "decayHalfLifeMonths": [
+            4,
+            6,
+            9
+          ],
+          "recentWeightFactor": [
+            0.8,
+            1,
+            1.25
+          ]
+        },
+        "trainDates": 622,
+        "heldOutDates": 208,
+        "trainFrom": "2023-10-01",
+        "trainTo": "2026-01-25",
+        "heldOutFrom": "2026-01-26",
+        "heldOutTo": "2026-10-14",
+        "defaultHeldOut": {
+          "name": "Default held-out",
+          "counted": 601,
+          "accuracy": 0.5906821963394343,
+          "brier": 0.46534665269687264,
+          "logLoss": 0.6573604444502362,
+          "note": "Published K, half-life and recent-weight factor."
+        },
+        "tunedHeldOut": {
+          "name": "Tuned held-out",
+          "counted": 601,
+          "accuracy": 0.6006655574043261,
+          "brier": 0.46010055743798484,
+          "logLoss": 0.6516993158915388,
+          "note": "Train-set winner, scored on the held-out dates."
+        },
+        "tunedTrain": {
+          "name": "Tuned train",
+          "counted": 1576,
+          "accuracy": 0.6053299492385786,
+          "brier": 0.45912699488369313,
+          "logLoss": 0.650780764523385,
+          "note": "The grid point with the lowest training log loss."
+        },
+        "candidate": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 4,
+          "recentWeightFactor": 1.25
+        },
+        "improved": true,
+        "gain": 0.005661128558697381,
+        "promotionAllowed": false,
+        "contextFit": null
+      }
+    },
+    "v030": {
+      "sport": "cricket",
+      "methodology": "0.3.0-draft",
+      "publication": "backtest-only",
+      "sample": {
+        "records": 2233,
+        "scoreable": 2177,
+        "people": 106,
+        "from": "2023-10-01",
+        "to": "2026-10-14",
+        "excluded": {
+          "no result": 48,
+          "tie": 1,
+          "draw": 7
+        },
+        "checkedOn": "2026-10-25",
+        "sourceIndexUrl": "https://cricsheet.org/downloads/",
+        "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+      },
+      "engine": {
+        "name": "Engine 0.3.0-draft",
+        "counted": 2184,
+        "accuracy": 0.6185897435897436,
+        "brier": 0.4692948832703751,
+        "logLoss": 0.6693225627679037,
+        "note": "Walk-forward 0.3.0-draft. Format ratings, the home offset and Test ν use only earlier dates. A neutral venue adds 0. Test draws are included here."
+      },
+      "decisive": {
+        "name": "Decisive results",
+        "counted": 2177,
+        "accuracy": 0.6205787781350482,
+        "brier": 0.46624161690427696,
+        "logLoss": 0.6608319687172391,
+        "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+      },
+      "baselines": [
+        {
+          "name": "Higher engine rating",
+          "counted": 2177,
+          "accuracy": 0.5746440055121728,
+          "brier": 0.8210840606338998,
+          "logLoss": 14.022758330487152,
+          "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+        },
+        {
+          "name": "Rating-only logistic",
+          "counted": 2177,
+          "accuracy": 0.5746440055121728,
+          "brier": 0.48249700252738015,
+          "logLoss": 0.6752216002816065,
+          "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+        },
+        {
+          "name": "Coin flip",
+          "counted": 2177,
+          "accuracy": 0,
+          "brier": 0.5082682590721175,
+          "logLoss": 0.7132621239111673,
+          "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        {
+          "name": "Home advantage, all matches",
+          "counted": 2177,
+          "accuracy": 0.2131373449701424,
+          "brier": 0.5027890193515242,
+          "logLoss": 0.6891438472827625,
+          "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+        },
+        {
+          "name": "Home advantage, home matches only",
+          "counted": 791,
+          "accuracy": 0.5865992414664981,
+          "brier": 0.507465269862959,
+          "logLoss": 0.6816165590018086,
+          "note": "The same home rate, scored only where a home side was identified."
+        }
+      ],
+      "slices": [
+        {
+          "name": "Both sides have 3+ earlier results",
+          "counted": 1950,
+          "accuracy": 0.6287179487179487,
+          "brier": 0.4697789783298648,
+          "logLoss": 0.670620159285525,
+          "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+        },
+        {
+          "name": "Format TEST",
+          "counted": 115,
+          "accuracy": 0.6086956521739131,
+          "brier": 0.5209659424063326,
+          "logLoss": 0.8527199622214753,
+          "note": "Walk-forward rows of this format only."
+        },
+        {
+          "name": "Format ODI",
+          "counted": 327,
+          "accuracy": 0.6055045871559633,
+          "brier": 0.4775968816686907,
+          "logLoss": 0.6704407450446873,
+          "note": "Walk-forward rows of this format only."
+        },
+        {
+          "name": "Format T20",
+          "counted": 1742,
+          "accuracy": 0.621699196326062,
+          "brier": 0.4643253509644713,
+          "logLoss": 0.6570054866819864,
+          "note": "Walk-forward rows of this format only."
+        },
+        {
+          "name": "Full-member v full-member",
+          "counted": 586,
+          "accuracy": 0.6245733788395904,
+          "brier": 0.480897277515916,
+          "logLoss": 0.7011597815521471,
+          "note": "Both sides are ICC full members. Afghanistan matches are absent from the Cricsheet downloads used here."
+        },
+        {
+          "name": "Home venue",
+          "counted": 798,
+          "accuracy": 0.6052631578947368,
+          "brier": 0.48175333100863194,
+          "logLoss": 0.694765080930566,
+          "note": "A home side was identified. Same forecasts as the full run."
+        },
+        {
+          "name": "Neutral or unknown venue",
+          "counted": 1386,
+          "accuracy": 0.6262626262626263,
+          "brier": 0.4621218376028937,
+          "logLoss": 0.6546738401894008,
+          "note": "No home side was identified."
+        },
+        {
+          "name": "Format TEST, decisive",
+          "counted": 108,
+          "accuracy": 0.6481481481481481,
+          "brier": 0.46276905847074196,
+          "logLoss": 0.6934584672944287,
+          "note": "Test matches with a winner. The paired comparison with 0.2.0 uses this row."
+        }
+      ],
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 17,
+          "meanPredicted": 0.4866727901860795,
+          "observed": 0.7647058823529411
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 1508,
+          "meanPredicted": 0.5446657776709961,
+          "observed": 0.5941644562334217
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 544,
+          "meanPredicted": 0.6383205013849821,
+          "observed": 0.6966911764705882
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 113,
+          "meanPredicted": 0.7389803993386809,
+          "observed": 0.6902654867256637
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 2,
+          "meanPredicted": 0.8135320545695933,
+          "observed": 1
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "contextFit": {
+        "mode": "expanding",
+        "matchesUsed": 2184,
+        "homeElo": 60,
+        "testNu": 0.15
+      },
+      "retune": {
+        "grid": {
+          "kFactor": [
+            16,
+            24,
+            32
+          ],
+          "decayHalfLifeMonths": [
+            4,
+            6,
+            9
+          ],
+          "recentWeightFactor": [
+            0.8,
+            1,
+            1.25
+          ]
+        },
+        "trainDates": 622,
+        "heldOutDates": 209,
+        "trainFrom": "2023-10-01",
+        "trainTo": "2026-01-25",
+        "heldOutFrom": "2026-01-26",
+        "heldOutTo": "2026-10-14",
+        "defaultHeldOut": {
+          "name": "Default held-out",
+          "counted": 603,
+          "accuracy": 0.6235489220563848,
+          "brier": 0.47294034648795324,
+          "logLoss": 0.6712305004291828,
+          "note": "Published K, half-life and recent-weight factor."
+        },
+        "tunedHeldOut": {
+          "name": "Tuned held-out",
+          "counted": 603,
+          "accuracy": 0.6268656716417911,
+          "brier": 0.4697282010113614,
+          "logLoss": 0.6678966532071551,
+          "note": "Train-set winner, scored on the held-out dates."
+        },
+        "tunedTrain": {
+          "name": "Tuned train",
+          "counted": 1581,
+          "accuracy": 0.6192283364958887,
+          "brier": 0.46457428149911123,
+          "logLoss": 0.6651592669556977,
+          "note": "The grid point with the lowest training log loss."
+        },
+        "candidate": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 4,
+          "recentWeightFactor": 1.25
+        },
+        "improved": true,
+        "gain": 0.003333847222027675,
+        "promotionAllowed": false,
+        "contextFit": {
+          "current": {
+            "mode": "frozen",
+            "matchesUsed": 1581,
+            "homeElo": 60,
+            "testNu": 0.15
+          },
+          "best": {
+            "mode": "frozen",
+            "matchesUsed": 1581,
+            "homeElo": 60,
+            "testNu": 0.15
+          }
+        }
+      }
+    },
+    "heldOutGain": -0.013870055978946527
+  },
+  "chess": {
+    "v020": {
+      "sport": "chess",
+      "methodology": "0.2.0-draft",
+      "publication": "backtest-only",
+      "sample": {
+        "records": 2270,
+        "scoreable": 2270,
+        "people": 338,
+        "from": "2023-10-12",
+        "to": "2026-10-25",
+        "excluded": {},
+        "checkedOn": "2026-10-25",
+        "sourceIndexUrl": "https://lichess.org/api",
+        "licence": "Lichess data, CC0. https://lichess.org/ Broadcast PGN from https://lichess.org/api."
+      },
+      "engine": {
+        "name": "Engine 0.2.0-draft",
+        "counted": 2270,
+        "accuracy": 0.22951541850220264,
+        "brier": 0.770118817592005,
+        "logLoss": 1.2743830965367593,
+        "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+      },
+      "decisive": {
+        "name": "Decisive results",
+        "counted": 975,
+        "accuracy": 0.5343589743589744,
+        "brier": 0.5583190358522511,
+        "logLoss": 0.922488259101913,
+        "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+      },
+      "baselines": [
+        {
+          "name": "Higher engine rating",
+          "counted": 2270,
+          "accuracy": 0.2365638766519824,
+          "brier": 1.4616740088105726,
+          "logLoss": 25.309541770115395,
+          "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+        },
+        {
+          "name": "Rating-only logistic",
+          "counted": 2270,
+          "accuracy": 0.2365638766519824,
+          "brier": 0.7673233650964792,
+          "logLoss": 1.2710144426680525,
+          "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+        },
+        {
+          "name": "Coin flip",
+          "counted": 2270,
+          "accuracy": 0,
+          "brier": 0.6666666666666808,
+          "logLoss": 1.098612288668112,
+          "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        {
+          "name": "Higher FIDE rating",
+          "counted": 2270,
+          "accuracy": 0.28766519823788544,
+          "brier": 1.42136563876652,
+          "logLoss": 24.5584425299243,
+          "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+        },
+        {
+          "name": "FIDE logistic",
+          "counted": 2270,
+          "accuracy": 0.28766519823788544,
+          "brier": 0.7568762236165612,
+          "logLoss": 1.2533482864764574,
+          "note": "Davidson probabilities from those broadcast Elos and the draft classical draw ν. The ν was not fit on this sample."
+        },
+        {
+          "name": "Draw-rate",
+          "counted": 2270,
+          "accuracy": 0.5682819383259912,
+          "brier": 0.5787450464870163,
+          "logLoss": 0.970499275233957,
+          "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+        }
+      ],
+      "slices": [
+        {
+          "name": "Both sides have 4+ earlier results",
+          "counted": 1446,
+          "accuracy": 0.23651452282157676,
+          "brier": 0.7745340729060876,
+          "logLoss": 1.2823101315738548,
+          "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+        }
+      ],
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 559,
+          "meanPredicted": 0.39393318734101684,
+          "observed": 0.23434704830053668
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1626,
+          "meanPredicted": 0.4329867261100497,
+          "observed": 0.23739237392373924
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 85,
+          "meanPredicted": 0.528610938308445,
+          "observed": 0.3764705882352941
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "contextFit": null,
+      "retune": {
+        "grid": {
+          "kFactor": [
+            16,
+            24,
+            32
+          ],
+          "decayHalfLifeMonths": [
+            4,
+            6,
+            9
+          ],
+          "recentWeightFactor": [
+            0.8,
+            1,
+            1.25
+          ]
+        },
+        "trainDates": 129,
+        "heldOutDates": 43,
+        "trainFrom": "2023-10-12",
+        "trainTo": "2025-10-27",
+        "heldOutFrom": "2025-10-31",
+        "heldOutTo": "2026-10-25",
+        "defaultHeldOut": {
+          "name": "Default held-out",
+          "counted": 611,
+          "accuracy": 0.2144026186579378,
+          "brier": 0.7836395292623485,
+          "logLoss": 1.2978354909343306,
+          "note": "Published K, half-life and recent-weight factor."
+        },
+        "tunedHeldOut": {
+          "name": "Tuned held-out",
+          "counted": 611,
+          "accuracy": 0.21112929623567922,
+          "brier": 0.783507158669756,
+          "logLoss": 1.2973827349938971,
+          "note": "Train-set winner, scored on the held-out dates."
+        },
+        "tunedTrain": {
+          "name": "Tuned train",
+          "counted": 1659,
+          "accuracy": 0.23688969258589512,
+          "brier": 0.7646719259283157,
+          "logLoss": 1.2650452372150869,
+          "note": "The grid point with the lowest training log loss."
+        },
+        "candidate": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 9,
+          "recentWeightFactor": 0.8
+        },
+        "improved": true,
+        "gain": 0.0004527559404334802,
+        "promotionAllowed": false,
+        "contextFit": null
+      }
+    },
+    "v030": {
+      "sport": "chess",
+      "methodology": "0.3.0-draft",
+      "publication": "backtest-only",
+      "sample": {
+        "records": 2270,
+        "scoreable": 2270,
+        "people": 338,
+        "from": "2023-10-12",
+        "to": "2026-10-25",
+        "excluded": {},
+        "checkedOn": "2026-10-25",
+        "sourceIndexUrl": "https://lichess.org/api",
+        "licence": "Lichess data, CC0. https://lichess.org/ Broadcast PGN from https://lichess.org/api."
+      },
+      "engine": {
+        "name": "Engine 0.3.0-draft",
+        "counted": 2270,
+        "accuracy": 0.56784140969163,
+        "brier": 0.5766367189776008,
+        "logLoss": 0.9662192768507714,
+        "note": "Walk-forward 0.3.0-draft. White’s offset and the draw curve use only earlier games. The cold start is the published classical ν."
+      },
+      "decisive": {
+        "name": "Decisive results",
+        "counted": 975,
+        "accuracy": 0.0020512820512820513,
+        "brier": 0.8970183286603716,
+        "logLoss": 1.4064878155262461,
+        "note": "Winners only. Test draws stay in the 0.3.0 headline and out of this row, so it lines up with the 0.2.0 match list."
+      },
+      "baselines": [
+        {
+          "name": "Higher engine rating",
+          "counted": 2270,
+          "accuracy": 0.2365638766519824,
+          "brier": 1.4616740088105726,
+          "logLoss": 25.309541770115395,
+          "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+        },
+        {
+          "name": "Rating-only logistic",
+          "counted": 2270,
+          "accuracy": 0.2365638766519824,
+          "brier": 0.7673233650964792,
+          "logLoss": 1.2710144426680525,
+          "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+        },
+        {
+          "name": "Coin flip",
+          "counted": 2270,
+          "accuracy": 0,
+          "brier": 0.6666666666666808,
+          "logLoss": 1.098612288668112,
+          "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        {
+          "name": "Higher FIDE rating",
+          "counted": 2270,
+          "accuracy": 0.28766519823788544,
+          "brier": 1.42136563876652,
+          "logLoss": 24.5584425299243,
+          "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+        },
+        {
+          "name": "FIDE logistic",
+          "counted": 2270,
+          "accuracy": 0.28766519823788544,
+          "brier": 0.7568762236165612,
+          "logLoss": 1.2533482864764574,
+          "note": "Davidson probabilities from those broadcast Elos and the draft classical draw ν. The ν was not fit on this sample."
+        },
+        {
+          "name": "Draw-rate",
+          "counted": 2270,
+          "accuracy": 0.5682819383259912,
+          "brier": 0.5787450464870163,
+          "logLoss": 0.970499275233957,
+          "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+        }
+      ],
+      "slices": [
+        {
+          "name": "Both sides have 4+ earlier results",
+          "counted": 1446,
+          "accuracy": 0.5850622406639004,
+          "brier": 0.5647358525694504,
+          "logLoss": 0.9477081649572294,
+          "note": "Same forecasts as the full walk-forward. The slice drops cold-start matches."
+        }
+      ],
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 3,
+          "meanPredicted": 0.39215686274509803,
+          "observed": 0
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 308,
+          "meanPredicted": 0.4670526737089244,
+          "observed": 0.5357142857142857
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 1948,
+          "meanPredicted": 0.5429941271672174,
+          "observed": 0.5749486652977412
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 11,
+          "meanPredicted": 0.6117480561882123,
+          "observed": 0.36363636363636365
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "contextFit": {
+        "mode": "expanding",
+        "matchesUsed": 2270,
+        "whiteElo": 80,
+        "nu0": 2.4,
+        "nuSlope": 1.5
+      },
+      "retune": {
+        "grid": {
+          "kFactor": [
+            16,
+            24,
+            32
+          ],
+          "decayHalfLifeMonths": [
+            4,
+            6,
+            9
+          ],
+          "recentWeightFactor": [
+            0.8,
+            1,
+            1.25
+          ]
+        },
+        "trainDates": 129,
+        "heldOutDates": 43,
+        "trainFrom": "2023-10-12",
+        "trainTo": "2025-10-27",
+        "heldOutFrom": "2025-10-31",
+        "heldOutTo": "2026-10-25",
+        "defaultHeldOut": {
+          "name": "Default held-out",
+          "counted": 611,
+          "accuracy": 0.613747954173486,
+          "brier": 0.5477545505914123,
+          "logLoss": 0.9252945070439867,
+          "note": "Published K, half-life and recent-weight factor."
+        },
+        "tunedHeldOut": {
+          "name": "Tuned held-out",
+          "counted": 611,
+          "accuracy": 0.613747954173486,
+          "brier": 0.5471289890419575,
+          "logLoss": 0.9240549348102984,
+          "note": "Train-set winner, scored on the held-out dates."
+        },
+        "tunedTrain": {
+          "name": "Tuned train",
+          "counted": 1659,
+          "accuracy": 0.5509342977697408,
+          "brier": 0.5868850805386601,
+          "logLoss": 0.9805300562446116,
+          "note": "The grid point with the lowest training log loss."
+        },
+        "candidate": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 9,
+          "recentWeightFactor": 0.8
+        },
+        "improved": true,
+        "gain": 0.001239572233688313,
+        "promotionAllowed": false,
+        "contextFit": {
+          "current": {
+            "mode": "frozen",
+            "matchesUsed": 1659,
+            "whiteElo": 80,
+            "nu0": 2.4,
+            "nuSlope": 1.5
+          },
+          "best": {
+            "mode": "frozen",
+            "matchesUsed": 1659,
+            "whiteElo": 80,
+            "nu0": 2.4,
+            "nuSlope": 1.5
+          }
+        }
+      }
+    },
+    "heldOutGain": 0.37254098389034385
+  }
+}

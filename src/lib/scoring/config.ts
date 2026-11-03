@@ -193,10 +193,26 @@ function parseAdapter(value: unknown): SportAdapter | undefined {
   return adapter
 }
 
+function optionalBoolean(source: Record<string, unknown>, key: string): boolean | undefined {
+  if (source[key] === undefined) return undefined
+  if (typeof source[key] !== 'boolean') {
+    throw new Error(`Scoring config forecast.${key} must be true or false.`)
+  }
+  return source[key]
+}
+
 function parseForecast(value: unknown): ForecastConfig | undefined {
   if (value == null) return undefined
   if (!isRecord(value)) throw new Error('Scoring config "forecast" must be an object.')
-  return { recentWeightFactor: requiredNumber(value, 'recentWeightFactor', 0.01) }
+  const forecast: ForecastConfig = { recentWeightFactor: requiredNumber(value, 'recentWeightFactor', 0.01) }
+  const separateFormatRatings = optionalBoolean(value, 'separateFormatRatings')
+  const cricketContext = optionalBoolean(value, 'cricketContext')
+  const chessContext = optionalBoolean(value, 'chessContext')
+  if (separateFormatRatings !== undefined) forecast.separateFormatRatings = separateFormatRatings
+  if (value.formatPriorGames !== undefined) forecast.formatPriorGames = requiredNumber(value, 'formatPriorGames', 0)
+  if (cricketContext !== undefined) forecast.cricketContext = cricketContext
+  if (chessContext !== undefined) forecast.chessContext = chessContext
+  return forecast
 }
 
 /** True when the 0.2.0 replay should replace the original Elo-only update. */

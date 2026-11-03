@@ -112,6 +112,17 @@ async function main() {
           date: '2026-10-24',
           note: 'Draft 0.2.0 adds Glicko-2 rating deviation and 95% bands, margin of victory for snooker frames and darts legs, Plackett-Luce for Formula 1, cricket format and role weights, and chess time-control weights with a Davidson draw term. Starting parameters are published here. The forecast retune job may register a later model only when held-out log loss falls by at least 0.01 on at least two events. It does not rewrite this methodology version.',
         },
+        ...(slug === 'cricket' || slug === 'chess'
+          ? [
+              {
+                date: '2026-10-25',
+                note:
+                  slug === 'cricket'
+                    ? 'Study version 0.3.0-draft fits a home-advantage offset on earlier matches (a neutral venue stays at 0), keeps a separate Elo track per format shrunk toward the pooled rating, and adds a Davidson draw term for Tests. This published page stays 0.2.0-draft. The study numbers stay off the public site.'
+                    : 'Study version 0.3.0-draft fits White’s first-move offset and a Davidson draw parameter that can rise with the rating level, using earlier games only. This published page stays 0.2.0-draft. The study numbers stay off the public site.',
+              },
+            ]
+          : []),
       ],
       config,
     }

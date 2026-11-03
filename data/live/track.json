@@ -1,0 +1,2344 @@
+{
+  "schema": "live-track/1",
+  "publication": "private",
+  "publicSite": false,
+  "noindex": true,
+  "ownerApproved": false,
+  "approvedAt": null,
+  "approvalNote": null,
+  "updatedAt": "2026-10-25T11:25:36.734Z",
+  "fixtures": [
+    {
+      "id": "sa-aus-test-2026-10-27",
+      "sport": "cricket",
+      "name": "South Africa vs Australia, 3rd Test",
+      "eventName": "World Test Championship, Australia tour of South Africa",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Australia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Newlands Cricket Ground",
+      "city": "Cape Town",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-t20-2026-10-27",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 3rd T20I",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Wellington Regional Stadium",
+      "city": "Wellington",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nam-ire-odi-2026-10-27",
+      "sport": "cricket",
+      "name": "Namibia vs Ireland, 3rd ODI",
+      "eventName": "Ireland tour of Namibia",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 3,
+      "homeId": "Namibia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "High Performance Oval",
+      "city": "Windhoek",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ned-oma-odi-2026-10-27",
+      "sport": "cricket",
+      "name": "Netherlands vs Oman, ODI",
+      "eventName": "2026 United Arab Emirates Tri-Nation Series",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Netherlands",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "ICC Academy Ground",
+      "city": "Dubai",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "afg-zim-t20-2026-10-27",
+      "sport": "cricket",
+      "name": "Zimbabwe vs Afghanistan, 1st T20I",
+      "eventName": "Zimbabwe against Afghanistan in the United Arab Emirates",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Zimbabwe",
+          "side": "a"
+        },
+        {
+          "personId": "Afghanistan",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sharjah Cricket Stadium",
+      "city": "Sharjah",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ban-wi-test-2026-10-28",
+      "sport": "cricket",
+      "name": "Bangladesh vs West Indies, 1st Test",
+      "eventName": "World Test Championship, West Indies tour of Bangladesh",
+      "startsAt": "2026-10-28T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Bangladesh",
+          "side": "a"
+        },
+        {
+          "personId": "West Indies",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "Bangladesh",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sher-e-Bangla National Cricket Stadium",
+      "city": "Dhaka",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "uae-oma-odi-2026-10-29",
+      "sport": "cricket",
+      "name": "United Arab Emirates vs Oman, ODI",
+      "eventName": "2026 United Arab Emirates Tri-Nation Series",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "United Arab Emirates",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "ICC Academy Ground",
+      "city": "Dubai",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "afg-zim-t20-2026-10-29",
+      "sport": "cricket",
+      "name": "Zimbabwe vs Afghanistan, 2nd T20I",
+      "eventName": "Zimbabwe against Afghanistan in the United Arab Emirates",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Zimbabwe",
+          "side": "a"
+        },
+        {
+          "personId": "Afghanistan",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sharjah Cricket Stadium",
+      "city": "Sharjah",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-t20-2026-10-30",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 4th T20I",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Eden Park",
+      "city": "Auckland",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nam-ire-odi-2026-10-30",
+      "sport": "cricket",
+      "name": "Namibia vs Ireland, 4th ODI",
+      "eventName": "Ireland tour of Namibia",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 3,
+      "homeId": "Namibia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "High Performance Oval",
+      "city": "Windhoek",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "uae-ned-odi-2026-10-31",
+      "sport": "cricket",
+      "name": "United Arab Emirates vs Netherlands, ODI",
+      "eventName": "2026 United Arab Emirates Tri-Nation Series",
+      "startsAt": "2026-10-31T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "United Arab Emirates",
+          "side": "a"
+        },
+        {
+          "personId": "Netherlands",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "ICC Academy Ground",
+      "city": "Dubai",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-t20-2026-11-01",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 5th T20I",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Seddon Park",
+      "city": "Hamilton",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nam-ire-odi-2026-11-01",
+      "sport": "cricket",
+      "name": "Namibia vs Ireland, 5th ODI",
+      "eventName": "Ireland tour of Namibia",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 3,
+      "homeId": "Namibia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "High Performance Oval",
+      "city": "Windhoek",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "afg-zim-t20-2026-11-01",
+      "sport": "cricket",
+      "name": "Zimbabwe vs Afghanistan, 3rd T20I",
+      "eventName": "Zimbabwe against Afghanistan in the United Arab Emirates",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Zimbabwe",
+          "side": "a"
+        },
+        {
+          "personId": "Afghanistan",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sharjah Cricket Stadium",
+      "city": "Sharjah",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ned-oma-odi-2026-11-02",
+      "sport": "cricket",
+      "name": "Netherlands vs Oman, ODI",
+      "eventName": "2026 United Arab Emirates Tri-Nation Series",
+      "startsAt": "2026-11-02T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Netherlands",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "ICC Academy Ground",
+      "city": "Dubai",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-odi-2026-11-04",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 1st ODI",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Eden Park",
+      "city": "Auckland",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "uae-oma-odi-2026-11-04",
+      "sport": "cricket",
+      "name": "United Arab Emirates vs Oman, ODI",
+      "eventName": "2026 United Arab Emirates Tri-Nation Series",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "United Arab Emirates",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "ICC Academy Ground",
+      "city": "Dubai",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "afg-zim-test-2026-11-05",
+      "sport": "cricket",
+      "name": "Afghanistan vs Zimbabwe, 1st Test",
+      "eventName": "Afghanistan tour of United Arab Emirates",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Afghanistan",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sharjah Cricket Stadium",
+      "city": "Sharjah",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ban-wi-test-2026-11-05",
+      "sport": "cricket",
+      "name": "Bangladesh vs West Indies, 2nd Test",
+      "eventName": "World Test Championship, West Indies tour of Bangladesh",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Bangladesh",
+          "side": "a"
+        },
+        {
+          "personId": "West Indies",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "Bangladesh",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sylhet International Cricket Stadium",
+      "city": "Sylhet",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-odi-2026-11-07",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 2nd ODI",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-11-07T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Wellington Regional Stadium",
+      "city": "Wellington",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-odi-2026-11-10",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 3rd ODI",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-11-10T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Seddon Park",
+      "city": "Hamilton",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-odi-2026-11-13",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 4th ODI",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Bay Oval",
+      "city": "Tauranga",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "afg-zim-test-2026-11-13",
+      "sport": "cricket",
+      "name": "Afghanistan vs Zimbabwe, 2nd Test",
+      "eventName": "Afghanistan tour of United Arab Emirates",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Afghanistan",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sharjah Cricket Stadium",
+      "city": "Sharjah",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-odi-2026-11-15",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 5th ODI",
+      "eventName": "India tour of New Zealand",
+      "startsAt": "2026-11-15T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Bay Oval",
+      "city": "Tauranga",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-test-2026-11-19",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 1st Test",
+      "eventName": "World Test Championship, India tour of New Zealand",
+      "startsAt": "2026-11-19T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Basin Reserve",
+      "city": "Wellington",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-ind-test-2026-11-27",
+      "sport": "cricket",
+      "name": "New Zealand vs India, 2nd Test",
+      "eventName": "World Test Championship, India tour of New Zealand",
+      "startsAt": "2026-11-27T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-10-25",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Hagley Oval",
+      "city": "Christchurch",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    }
+  ],
+  "predictions": [
+    {
+      "id": "pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "sa-aus-test-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.535199
+        },
+        {
+          "id": "Australia",
+          "probability": 0.464801
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1576.91,
+          "deviation": 89.19,
+          "low": 1402.09,
+          "high": 1751.72
+        },
+        {
+          "personId": "Australia",
+          "rating": 1564.53,
+          "deviation": 88.53,
+          "low": 1391.02,
+          "high": 1738.04
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.47863
+        },
+        {
+          "id": "India",
+          "probability": 0.52137
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1566.96,
+          "deviation": 88.85,
+          "low": 1392.81,
+          "high": 1741.1
+        },
+        {
+          "personId": "India",
+          "rating": 1581.77,
+          "deviation": 84.38,
+          "low": 1416.38,
+          "high": 1747.17
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.46205
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.53795
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Ireland",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1468.68,
+          "deviation": 96.53,
+          "low": 1279.49,
+          "high": 1657.87
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1483.76,
+          "deviation": 136.25,
+          "low": 1216.72,
+          "high": 1750.81
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Netherlands",
+          "probability": 0.60295
+        },
+        {
+          "id": "Oman",
+          "probability": 0.39705
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Netherlands",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Netherlands",
+          "rating": 1496.63,
+          "deviation": 145.07,
+          "low": 1212.29,
+          "high": 1780.97
+        },
+        {
+          "personId": "Oman",
+          "rating": 1445.44,
+          "deviation": 108.12,
+          "low": 1233.53,
+          "high": 1657.34
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-t20-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.442875
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.557125
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Zimbabwe",
+          "rating": 1447.41,
+          "deviation": 98.05,
+          "low": 1255.24,
+          "high": 1639.59
+        },
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "fixtureId": "ban-wi-test-2026-10-28",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-28T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Bangladesh",
+          "probability": 0.51092
+        },
+        {
+          "id": "West Indies",
+          "probability": 0.48908
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Bangladesh",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Bangladesh",
+          "rating": 1504.32,
+          "deviation": 89.97,
+          "low": 1327.99,
+          "high": 1680.66
+        },
+        {
+          "personId": "West Indies",
+          "rating": 1490.46,
+          "deviation": 87.83,
+          "low": 1318.32,
+          "high": 1662.6
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-10-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.558297
+        },
+        {
+          "id": "Oman",
+          "probability": 0.441703
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1468.53,
+          "deviation": 102.3,
+          "low": 1268.02,
+          "high": 1669.04
+        },
+        {
+          "personId": "Oman",
+          "rating": 1445.82,
+          "deviation": 108.39,
+          "low": 1233.36,
+          "high": 1658.27
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-29-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-t20-2026-10-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.44304
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.55696
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Zimbabwe",
+          "rating": 1447.89,
+          "deviation": 98.24,
+          "low": 1255.33,
+          "high": 1640.45
+        },
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-30",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.475768
+        },
+        {
+          "id": "India",
+          "probability": 0.524232
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1563.37,
+          "deviation": 89.52,
+          "low": 1387.91,
+          "high": 1738.82
+        },
+        {
+          "personId": "India",
+          "rating": 1580.29,
+          "deviation": 84.77,
+          "low": 1414.14,
+          "high": 1746.44
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-30",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.461395
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.538605
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Ireland",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1467.97,
+          "deviation": 96.84,
+          "low": 1278.17,
+          "high": 1657.78
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1484.61,
+          "deviation": 137.38,
+          "low": 1215.35,
+          "high": 1753.86
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "fixtureId": "uae-ned-odi-2026-10-31",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-31T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.456007
+        },
+        {
+          "id": "Netherlands",
+          "probability": 0.543993
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Netherlands",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1471.86,
+          "deviation": 103.4,
+          "low": 1269.19,
+          "high": 1674.52
+        },
+        {
+          "personId": "Netherlands",
+          "rating": 1496.32,
+          "deviation": 145.74,
+          "low": 1210.67,
+          "high": 1781.98
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-11-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.472653
+        },
+        {
+          "id": "India",
+          "probability": 0.527347
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1559.89,
+          "deviation": 90.1,
+          "low": 1383.29,
+          "high": 1736.49
+        },
+        {
+          "personId": "India",
+          "rating": 1579.3,
+          "deviation": 85.01,
+          "low": 1412.68,
+          "high": 1745.92
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-11-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.461124
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.538876
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Ireland",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1467.83,
+          "deviation": 97.03,
+          "low": 1277.66,
+          "high": 1658
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1485.17,
+          "deviation": 138.53,
+          "low": 1213.65,
+          "high": 1756.69
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-t20-2026-11-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443205
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.556795
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Zimbabwe",
+          "rating": 1448.35,
+          "deviation": 98.58,
+          "low": 1255.14,
+          "high": 1641.56
+        },
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-11-02",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-02T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Netherlands",
+          "probability": 0.602409
+        },
+        {
+          "id": "Oman",
+          "probability": 0.397591
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Netherlands",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Netherlands",
+          "rating": 1496.46,
+          "deviation": 146.01,
+          "low": 1210.28,
+          "high": 1782.64
+        },
+        {
+          "personId": "Oman",
+          "rating": 1446.09,
+          "deviation": 109.09,
+          "low": 1232.27,
+          "high": 1659.92
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.468755
+        },
+        {
+          "id": "India",
+          "probability": 0.531245
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1557.28,
+          "deviation": 90.87,
+          "low": 1379.17,
+          "high": 1735.39
+        },
+        {
+          "personId": "India",
+          "rating": 1578.95,
+          "deviation": 85.89,
+          "low": 1410.61,
+          "high": 1747.29
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-11-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.557104
+        },
+        {
+          "id": "Oman",
+          "probability": 0.442896
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1468.57,
+          "deviation": 105.27,
+          "low": 1262.23,
+          "high": 1674.91
+        },
+        {
+          "personId": "Oman",
+          "rating": 1446.59,
+          "deviation": 109.41,
+          "low": 1232.15,
+          "high": 1661.03
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-05-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-test-2026-11-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Afghanistan",
+          "probability": 0.556572
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443428
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1448.97,
+          "deviation": 99.12,
+          "low": 1254.69,
+          "high": 1643.25
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ban-wi-test-2026-11-05-cricket-0.2.0-draft",
+      "fixtureId": "ban-wi-test-2026-11-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Bangladesh",
+          "probability": 0.534144
+        },
+        {
+          "id": "West Indies",
+          "probability": 0.465856
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Bangladesh",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Bangladesh",
+          "rating": 1512.89,
+          "deviation": 91.91,
+          "low": 1332.75,
+          "high": 1693.03
+        },
+        {
+          "personId": "West Indies",
+          "rating": 1479.56,
+          "deviation": 90.18,
+          "low": 1302.82,
+          "high": 1656.3
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.472267
+        },
+        {
+          "id": "India",
+          "probability": 0.527733
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1559.49,
+          "deviation": 91.64,
+          "low": 1379.89,
+          "high": 1739.1
+        },
+        {
+          "personId": "India",
+          "rating": 1579.68,
+          "deviation": 86.42,
+          "low": 1410.28,
+          "high": 1749.07
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-10-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.471615
+        },
+        {
+          "id": "India",
+          "probability": 0.528385
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1557.39,
+          "deviation": 92.28,
+          "low": 1376.52,
+          "high": 1738.25
+        },
+        {
+          "personId": "India",
+          "rating": 1577.28,
+          "deviation": 87.13,
+          "low": 1406.51,
+          "high": 1748.05
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.468403
+        },
+        {
+          "id": "India",
+          "probability": 0.531597
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1555.39,
+          "deviation": 92.9,
+          "low": 1373.31,
+          "high": 1737.47
+        },
+        {
+          "personId": "India",
+          "rating": 1577.49,
+          "deviation": 87.4,
+          "low": 1406.18,
+          "high": 1748.79
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-13-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-test-2026-11-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Afghanistan",
+          "probability": 0.556917
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443083
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1447.86,
+          "deviation": 100.34,
+          "low": 1251.2,
+          "high": 1644.53
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.465446
+        },
+        {
+          "id": "India",
+          "probability": 0.534554
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1553.8,
+          "deviation": 93.37,
+          "low": 1370.78,
+          "high": 1736.81
+        },
+        {
+          "personId": "India",
+          "rating": 1577.37,
+          "deviation": 87.58,
+          "low": 1405.71,
+          "high": 1749.04
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-19-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-test-2026-11-19",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-19T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.458517
+        },
+        {
+          "id": "India",
+          "probability": 0.541483
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1552.3,
+          "deviation": 94.28,
+          "low": 1367.51,
+          "high": 1737.09
+        },
+        {
+          "personId": "India",
+          "rating": 1580.9,
+          "deviation": 88.57,
+          "low": 1407.31,
+          "high": 1754.49
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-27-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-test-2026-11-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.446819
+        },
+        {
+          "id": "India",
+          "probability": 0.553181
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1547.65,
+          "deviation": 96.26,
+          "low": 1358.98,
+          "high": 1736.33
+        },
+        {
+          "personId": "India",
+          "rating": 1585.69,
+          "deviation": 90.2,
+          "low": 1408.89,
+          "high": 1762.48
+        }
+      ],
+      "replay": false
+    }
+  ],
+  "evaluations": [],
+  "models": [
+    {
+      "id": "cricket-0.2.0-draft",
+      "sport": "cricket",
+      "versionLabel": "0.2.0-draft",
+      "role": "champion",
+      "parameters": {
+        "version": "0.2.0-draft",
+        "status": "draft",
+        "windowMonths": 12,
+        "decayHalfLifeMonths": 6,
+        "minActivity": 3,
+        "minRecentActivity": 1,
+        "recentActivityMonths": 6,
+        "inactiveMonths": 12,
+        "minCoverage": 0.4,
+        "elo": {
+          "initial": 1500,
+          "kFactor": 24,
+          "scale": 400
+        },
+        "uncertainty": {
+          "initialDeviation": 350,
+          "minDeviation": 40,
+          "maxDeviation": 350,
+          "volatility": 0.06,
+          "tau": 0.5,
+          "ratingPeriodDays": 7
+        },
+        "marginOfVictory": {
+          "enabled": true,
+          "alpha": 0.05,
+          "cap": 1.4
+        },
+        "forecast": {
+          "recentWeightFactor": 1
+        },
+        "inputs": [
+          {
+            "key": "recent",
+            "label": "Runs or wickets in the window, relative to peers",
+            "block": "recent_results",
+            "weight": 35
+          },
+          {
+            "key": "opposition",
+            "label": "Opponent strength and conditions",
+            "block": "strength_of_opposition",
+            "weight": 20
+          },
+          {
+            "key": "official",
+            "label": "Official ICC player rating",
+            "block": "official_ranking",
+            "weight": 20
+          },
+          {
+            "key": "big",
+            "label": "ICC events and deciding matches",
+            "block": "big_event",
+            "weight": 15,
+            "minTier": 4
+          },
+          {
+            "key": "consistency",
+            "label": "Spread of scores across innings",
+            "block": "consistency",
+            "weight": 10
+          }
+        ],
+        "eventTiers": [
+          {
+            "tier": 5,
+            "label": "Top tier (majors, world championships, Triple Crown, grands prix)"
+          },
+          {
+            "tier": 4,
+            "label": "Ranking or elite event"
+          },
+          {
+            "tier": 3,
+            "label": "Secondary event"
+          },
+          {
+            "tier": 2,
+            "label": "Minor event"
+          },
+          {
+            "tier": 1,
+            "label": "Other"
+          }
+        ],
+        "notes": [
+          "0.2.0-draft keeps an Elo point rating so K stays a parameter, and adds a Glicko-2 rating deviation. The 95% band is the rating ± 1.96 deviations. Deviation starts at 350, falls when results arrive, and widens by one rating period every 7 days without a result, capped at 350. A wide deviation pulls a forecast toward even. It does not invent a result.",
+          "DRAFT. These weights are not approved. They are copied from the project plan so the framework can be tried. They are not a published ranking.",
+          "This draft is one combined list. Format and role change the size of the rating step. They do not open separate published tables. A longer Test window is not applied.",
+          "Cricsheet may be imported only as a pending lead, with the ODC-By credit, and still needs a second source.",
+          "Format weights, draft: Test 1, ODI 0.75, T20 0.55. Role weights, draft: batting 1, bowling 1, keeping 0.8, all-round 1. A blank format or role stays at 1.",
+          "A cricket match updates ratings pairwise from the stored scores, with each pair divided by the number of opponents so one innings is not several matches. The score gap is the margin when both figures exist."
+        ],
+        "adapter": {
+          "kind": "cricket",
+          "formatWeights": {
+            "test": 1,
+            "odi": 0.75,
+            "t20": 0.55
+          },
+          "roleWeights": {
+            "batting": 1,
+            "bowling": 1,
+            "keeping": 0.8,
+            "all-round": 1
+          }
+        }
+      },
+      "promotedAt": "2026-10-25T10:49:46.159Z",
+      "heldOut": {
+        "counted": 601,
+        "accuracy": 0.5906821963394343,
+        "brier": 0.46534665269687264,
+        "logLoss": 0.6573604444502362,
+        "gain": 0.005661128558697381,
+        "candidate": {
+          "kFactor": 24,
+          "decayHalfLifeMonths": 6,
+          "recentWeightFactor": 1
+        },
+        "comparedWith": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 4,
+          "recentWeightFactor": 1.25
+        }
+      },
+      "notes": "Starting forecast. Parameters are the published draft. A later version is added only if held-out log loss improves by at least 0.01."
+    },
+    {
+      "id": "chess-0.2.0-draft",
+      "sport": "chess",
+      "versionLabel": "0.2.0-draft",
+      "role": "champion",
+      "parameters": {
+        "version": "0.2.0-draft",
+        "status": "draft",
+        "windowMonths": 12,
+        "decayHalfLifeMonths": 6,
+        "minActivity": 4,
+        "minRecentActivity": 1,
+        "recentActivityMonths": 6,
+        "inactiveMonths": 12,
+        "minCoverage": 0.4,
+        "elo": {
+          "initial": 1500,
+          "kFactor": 24,
+          "scale": 400
+        },
+        "uncertainty": {
+          "initialDeviation": 350,
+          "minDeviation": 40,
+          "maxDeviation": 350,
+          "volatility": 0.06,
+          "tau": 0.5,
+          "ratingPeriodDays": 7
+        },
+        "marginOfVictory": {
+          "enabled": false,
+          "alpha": 0,
+          "cap": 1
+        },
+        "forecast": {
+          "recentWeightFactor": 1
+        },
+        "inputs": [
+          {
+            "key": "official",
+            "label": "Current official classical rating",
+            "block": "official_ranking",
+            "weight": 30
+          },
+          {
+            "key": "recent",
+            "label": "Results in elite events in the window",
+            "block": "recent_results",
+            "weight": 25
+          },
+          {
+            "key": "big",
+            "label": "Results in top-tier events",
+            "block": "big_event",
+            "weight": 20,
+            "minTier": 4
+          },
+          {
+            "key": "opposition",
+            "label": "Results against the strongest opponents",
+            "block": "strength_of_opposition",
+            "weight": 15
+          },
+          {
+            "key": "consistency",
+            "label": "Games played in the window",
+            "block": "consistency",
+            "weight": 10
+          }
+        ],
+        "eventTiers": [
+          {
+            "tier": 5,
+            "label": "Top tier (majors, world championships, Triple Crown, grands prix)"
+          },
+          {
+            "tier": 4,
+            "label": "Ranking or elite event"
+          },
+          {
+            "tier": 3,
+            "label": "Secondary event"
+          },
+          {
+            "tier": 2,
+            "label": "Minor event"
+          },
+          {
+            "tier": 1,
+            "label": "Other"
+          }
+        ],
+        "notes": [
+          "0.2.0-draft keeps an Elo point rating so K stays a parameter, and adds a Glicko-2 rating deviation. The 95% band is the rating ± 1.96 deviations. Deviation starts at 350, falls when results arrive, and widens by one rating period every 7 days without a result, capped at 350. A wide deviation pulls a forecast toward even. It does not invent a result.",
+          "DRAFT. These weights are not approved. They are copied from the project plan so the framework can be tried. They are not a published ranking.",
+          "Open and women’s lists are not split in this draft.",
+          "An official rating percentile is excluded until it is logged. Lichess and Wikidata are CC0 leads only.",
+          "Time-control weights, draft: classical 1, rapid 0.55, blitz 0.3, bullet 0.15. A blank control stays at 1. Chess has no margin of victory.",
+          "Forecasts use a Davidson draw term. Draft ν: classical 0.55, rapid 0.35, blitz 0.22, bullet 0.12. Snooker and darts do not use a draw."
+        ],
+        "adapter": {
+          "kind": "chess",
+          "timeControlWeights": {
+            "classical": 1,
+            "rapid": 0.55,
+            "blitz": 0.3,
+            "bullet": 0.15
+          },
+          "drawNu": {
+            "classical": 0.55,
+            "rapid": 0.35,
+            "blitz": 0.22,
+            "bullet": 0.12
+          }
+        }
+      },
+      "promotedAt": "2026-10-25T10:49:46.159Z",
+      "heldOut": {
+        "counted": 611,
+        "accuracy": 0.2144026186579378,
+        "brier": 0.7836395292623485,
+        "logLoss": 1.2978354909343306,
+        "gain": 0.0004527559404334802,
+        "candidate": {
+          "kFactor": 24,
+          "decayHalfLifeMonths": 6,
+          "recentWeightFactor": 1
+        },
+        "comparedWith": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 9,
+          "recentWeightFactor": 0.8
+        }
+      },
+      "notes": "Starting forecast. Parameters are the published draft. A later version is added only if held-out log loss improves by at least 0.01."
+    }
+  ],
+  "scoreboard": [
+    {
+      "modelId": "cricket-0.2.0-draft",
+      "versionLabel": "0.2.0-draft",
+      "sport": "cricket",
+      "role": "champion",
+      "n": 0,
+      "accuracy": null,
+      "brier": null,
+      "logLoss": null,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ]
+    },
+    {
+      "modelId": "chess-0.2.0-draft",
+      "versionLabel": "0.2.0-draft",
+      "sport": "chess",
+      "role": "champion",
+      "n": 0,
+      "accuracy": null,
+      "brier": null,
+      "logLoss": null,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ]
+    }
+  ]
+}
