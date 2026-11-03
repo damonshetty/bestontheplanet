@@ -4,7 +4,7 @@ import { getMethods } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'How the live ranking is scored',
+  title: 'How the score works',
   description: 'The draft current-form method: rolling window, recency decay, opposition and activity rules.',
   path: '/methodology',
 })
@@ -14,7 +14,7 @@ export default async function MethodologyIndexPage() {
   return (
     <article className="prose">
       <p className="kicker">Method</p>
-      <h1 className="page-title">How the live ranking is scored</h1>
+      <h1 className="page-title">How the score works</h1>
       <p>
         The ranking measures current form. It is not a career total and it is not an official points table. Every
         launch category below is a draft. Weights are not approved.
