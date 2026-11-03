@@ -71,26 +71,28 @@ export function PredictionsBoard({ board }: { board: PredictionBoard }) {
             forecasts whose single most likely outcome happened. A tie for most likely is not counted as a hit. This sample is the
             fictional demonstration, and a percentage on a short list is not a stable estimate.
           </p>
-          <table className="weights">
-            <thead>
-              <tr>
-                <th>Bin</th>
-                <th>Forecasts</th>
-                <th>Mean probability</th>
-                <th>Hit rate</th>
-              </tr>
-            </thead>
-            <tbody>
-              {board.calibration.map((bucket) => (
-                <tr key={bucket.label}>
-                  <td>{bucket.label}</td>
-                  <td>{bucket.count}</td>
-                  <td>{bucket.meanPredicted == null ? '—' : percent(bucket.meanPredicted)}</td>
-                  <td>{bucket.observed == null ? '—' : percent(bucket.observed)}</td>
+          <div className="scroll-x">
+            <table className="weights">
+              <thead>
+                <tr>
+                  <th>Bin</th>
+                  <th>Forecasts</th>
+                  <th>Mean probability</th>
+                  <th>Hit rate</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {board.calibration.map((bucket) => (
+                  <tr key={bucket.label}>
+                    <td>{bucket.label}</td>
+                    <td>{bucket.count}</td>
+                    <td>{bucket.meanPredicted == null ? '—' : percent(bucket.meanPredicted)}</td>
+                    <td>{bucket.observed == null ? '—' : percent(bucket.observed)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="meta">Bins are the favourite’s probability. Empty bins are omitted. A calibrated model has a hit rate near the bin’s probability. This table will not look calibrated on a handful of fictional events.</p>
         </>
       )}
@@ -99,35 +101,37 @@ export function PredictionsBoard({ board }: { board: PredictionBoard }) {
       {board.models.length === 0 ? (
         <p className="empty">No forecast models yet.</p>
       ) : (
-        <table className="weights">
-          <thead>
-            <tr>
-              <th>Sport</th>
-              <th>Version</th>
-              <th>Role</th>
-              <th>N</th>
-              <th>Accuracy</th>
-              <th>Brier</th>
-              <th>Log loss</th>
-            </tr>
-          </thead>
-          <tbody>
-            {board.models.map((model) => (
-              <tr key={`${model.category}-${model.version}`}>
-                <td>
-                  {model.category}
-                  <div className="meta">{model.heldOut ?? 'No held-out figure stored.'}</div>
-                </td>
-                <td>{model.version}</td>
-                <td>{model.role}</td>
-                <td>{model.n}</td>
-                <td>{percentOrDash(model.accuracy)}</td>
-                <td>{metric(model.brier)}</td>
-                <td>{metric(model.logLoss)}</td>
+        <div className="scroll-x">
+          <table className="weights">
+            <thead>
+              <tr>
+                <th>Sport</th>
+                <th>Version</th>
+                <th>Role</th>
+                <th>N</th>
+                <th>Accuracy</th>
+                <th>Brier</th>
+                <th>Log loss</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {board.models.map((model) => (
+                <tr key={`${model.category}-${model.version}`}>
+                  <td>
+                    {model.category}
+                    <div className="meta">{model.heldOut ?? 'No held-out figure stored.'}</div>
+                  </td>
+                  <td>{model.version}</td>
+                  <td>{model.role}</td>
+                  <td>{model.n}</td>
+                  <td>{percentOrDash(model.accuracy)}</td>
+                  <td>{metric(model.brier)}</td>
+                  <td>{metric(model.logLoss)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       <h2>Upcoming</h2>

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ChartCard } from '@/components/chart-card'
+import { FormHeatmap } from '@/components/form-heatmap'
 import { JsonLd } from '@/components/json-ld'
 import { MoveChip } from '@/components/move-chip'
 import { CountUp, RatingChart, Sparkline } from '@/components/motion'
@@ -126,10 +128,27 @@ export default async function PersonPage({ params }: Args) {
               <p className="meta">Recent verified results, oldest to newest. A rising line is a win or a better finish.</p>
             </div>
           ) : null}
-          <section className="section">
-            <h2>Rating history</h2>
+          <ChartCard
+            title="Form calendar"
+            description="Verified results by day. W is a win, L a loss, D a draw. A number is a finishing place, or how many results share the day when they disagree."
+            demo={person.isDemo}
+          >
+            <FormHeatmap
+              matches={results.map((result) => ({
+                date: result.eventDate,
+                eventName: result.eventName,
+                outcome: result.outcome,
+                position: result.position,
+              }))}
+            />
+          </ChartCard>
+          <ChartCard
+            title="Rating"
+            description="The line is the stored rating. The shade is the 95% band when that snapshot kept a deviation."
+            demo={person.isDemo}
+          >
             <RatingChart points={loaded.history} />
-          </section>
+          </ChartCard>
           {row && row.components.length > 0 ? (
             <table className="components">
               <caption className="sr-only">Score components</caption>
