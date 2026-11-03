@@ -81,6 +81,7 @@ export interface Config {
     'prediction-evaluations': PredictionEvaluation;
     'quiz-questions': QuizQuestion;
     'result-submissions': ResultSubmission;
+    contributors: Contributor;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -102,6 +103,7 @@ export interface Config {
     'prediction-evaluations': PredictionEvaluationsSelect<false> | PredictionEvaluationsSelect<true>;
     'quiz-questions': QuizQuestionsSelect<false> | QuizQuestionsSelect<true>;
     'result-submissions': ResultSubmissionsSelect<false> | ResultSubmissionsSelect<true>;
+    contributors: ContributorsSelect<false> | ContributorsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -696,17 +698,56 @@ export interface ResultSubmission {
   score: string;
   sourceUrl: string;
   status: 'queued' | 'accepted' | 'rejected';
+  /**
+   * Set from the contributor trust level when sent. It is still queued either way.
+   */
+  reviewDepth?: ('full-check' | 'spot-check') | null;
   moderatorNote?: string | null;
   contributorName: string;
   /**
    * Hash of the email. The email itself is not stored.
    */
   contributorKey: string;
+  /**
+   * The contributor agreed to be credited by name.
+   */
+  creditConsent?: boolean | null;
   adultConfirmed: boolean;
+  /**
+   * Tick with status Rejected when this was spam. It drops the sender to New at once.
+   */
+  rejectedAsSpam?: boolean | null;
   /**
    * Daily-salted hash, for rate limiting only.
    */
   ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Trust sets the check depth only (full check or spot check). Nothing auto-publishes at any level.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contributors".
+ */
+export interface Contributor {
+  id: number;
+  contributorKey: string;
+  displayName: string;
+  acceptedCount: number;
+  rejectedCount: number;
+  /**
+   * Rejected submissions marked as spam. Any spam keeps this contributor at New until an admin sets it back to 0.
+   */
+  spamCount: number;
+  /**
+   * Worked out from the counts. Thresholds are placeholders.
+   */
+  trustLevel: 'new' | 'trusted';
+  /**
+   * Show this display name on /contributors. Off by default; the page itself is behind [BOTP PUBLIC RESULTS TBC].
+   */
+  creditPublicly?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -789,6 +830,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'result-submissions';
         value: number | ResultSubmission;
+      } | null)
+    | ({
+        relationTo: 'contributors';
+        value: number | Contributor;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1134,11 +1179,29 @@ export interface ResultSubmissionsSelect<T extends boolean = true> {
   score?: T;
   sourceUrl?: T;
   status?: T;
+  reviewDepth?: T;
   moderatorNote?: T;
   contributorName?: T;
   contributorKey?: T;
+  creditConsent?: T;
   adultConfirmed?: T;
+  rejectedAsSpam?: T;
   ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contributors_select".
+ */
+export interface ContributorsSelect<T extends boolean = true> {
+  contributorKey?: T;
+  displayName?: T;
+  acceptedCount?: T;
+  rejectedCount?: T;
+  spamCount?: T;
+  trustLevel?: T;
+  creditPublicly?: T;
   updatedAt?: T;
   createdAt?: T;
 }
