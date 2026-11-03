@@ -1160,3 +1160,10 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
 .plain-links { list-style: none; padding: 0; display: grid; gap: .6rem; }
 .stat-table.gap-table { min-width: 0; }
 .gap-table td { white-space: nowrap; }
+
+/* Risers and fallers */
+.movers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 2rem; }
+.movers-col h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+.movers-list { margin: 0; padding-left: 1.25rem; display: grid; gap: .35rem; }
+.movers .gap-up { color: #7fd49a; font-weight: 700; }
+.movers .gap-down { color: #f2a08a; font-weight: 700; }

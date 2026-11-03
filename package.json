@@ -35,7 +35,8 @@
     "live:report": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/live-report.ts",
     "import:cricsheet": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-cricsheet.ts",
     "import:lichess": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-lichess.ts",
-    "import:wikidata": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-wikidata.ts"
+    "import:wikidata": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-wikidata.ts",
+    "draft:movers": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/draft-movers.ts"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",
