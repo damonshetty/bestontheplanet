@@ -31,6 +31,12 @@ export default function AboutPage() {
         inactive or retired. Rankings use measured wording: a place is a place in a named method, not a comment on
         character.
       </p>
+      <h2>Quizzes and games</h2>
+      <p>
+        Quizzes and the daily puzzles are open to anyone. They do not ask for an account. A streak, a weekly call and the sound
+        switch are stored on your device only. There is no leaderboard. A weekly call is compared with the locked forecast and
+        with the result once that result is in. Nothing is won or lost.
+      </p>
       <h2>Corrections</h2>
       <p>
         A postal address, a privacy contact and an ICO registration number are still to be supplied by Damon before

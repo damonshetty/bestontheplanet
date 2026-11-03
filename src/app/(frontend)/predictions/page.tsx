@@ -34,8 +34,11 @@ export default async function PredictionsPage() {
           <Link href="/methodology/forecasting">forecasting note</Link>.
         </p>
         <p>
-          Search engines are asked not to index this site. Nothing here is a real fixture, a real result, or a betting
-          price.
+          Search engines are asked not to index this site. Nothing here is a real fixture or a real result.
+        </p>
+        <p>
+          <Link href="/games/picks">Make a weekly call</Link> on this device. It is compared with the locked forecast and with
+          the result once that result is in. Nothing is won or lost.
         </p>
       </div>
       <ChartCard

@@ -89,6 +89,13 @@ export default async function HomePage() {
           </>
         )}
       </section>
+      <section>
+        <h2 className="section-label">Quizzes and daily games</h2>
+        <p>
+          <Link href="/quizzes">Quizzes</Link> mark each answer straight away. <Link href="/games">Daily games</Link> use the UK
+          date, so everyone gets the same puzzle. Streaks stay on this device.
+        </p>
+      </section>
       <section className="section">
         <h2>Hubs</h2>
         <ul className="hub-list">
