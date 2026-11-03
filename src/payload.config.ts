@@ -13,6 +13,7 @@ import { People } from './collections/People'
 import { PredictionEvaluations } from './collections/PredictionEvaluations'
 import { PredictionModels } from './collections/PredictionModels'
 import { Predictions } from './collections/Predictions'
+import { QuizQuestions } from './collections/QuizQuestions'
 import { RankingSnapshots } from './collections/RankingSnapshots'
 import { Results } from './collections/Results'
 import { Sources } from './collections/Sources'
@@ -54,6 +55,7 @@ export default buildConfig({
     PredictionModels,
     Predictions,
     PredictionEvaluations,
+    QuizQuestions,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,

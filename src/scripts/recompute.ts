@@ -25,6 +25,9 @@ async function main() {
       `${slug}: wrote ${kind} snapshot ${result.id} as of ${asOf}. ${result.ranked} ranked, ${result.provisional} provisional. Fingerprint ${result.fingerprint.slice(0, 12)}.`,
     )
   }
+  const { syncQuizQuestions } = await import('../lib/play/quiz-store')
+  const quiz = await syncQuizQuestions(payload)
+  console.log(`Synced ${quiz.written} quiz questions. ${quiz.skipped} editor-locked rows were left alone.`)
   process.exit(0)
 }
 
