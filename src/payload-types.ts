@@ -80,6 +80,7 @@ export interface Config {
     predictions: Prediction;
     'prediction-evaluations': PredictionEvaluation;
     'quiz-questions': QuizQuestion;
+    'result-submissions': ResultSubmission;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -100,6 +101,7 @@ export interface Config {
     predictions: PredictionsSelect<false> | PredictionsSelect<true>;
     'prediction-evaluations': PredictionEvaluationsSelect<false> | PredictionEvaluationsSelect<true>;
     'quiz-questions': QuizQuestionsSelect<false> | QuizQuestionsSelect<true>;
+    'result-submissions': ResultSubmissionsSelect<false> | ResultSubmissionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -669,6 +671,46 @@ export interface QuizQuestion {
   createdAt: string;
 }
 /**
+ * Results sent by the public. All are moderated. Accepting one here does not publish it: add it as a Result (pending) and verify it there.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "result-submissions".
+ */
+export interface ResultSubmission {
+  id: number;
+  category: number | Category;
+  eventName: string;
+  eventDate: string;
+  /**
+   * Names as typed by the contributor.
+   */
+  players:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  score: string;
+  sourceUrl: string;
+  status: 'queued' | 'accepted' | 'rejected';
+  moderatorNote?: string | null;
+  contributorName: string;
+  /**
+   * Hash of the email. The email itself is not stored.
+   */
+  contributorKey: string;
+  adultConfirmed: boolean;
+  /**
+   * Daily-salted hash, for rate limiting only.
+   */
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -743,6 +785,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'quiz-questions';
         value: number | QuizQuestion;
+      } | null)
+    | ({
+        relationTo: 'result-submissions';
+        value: number | ResultSubmission;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1073,6 +1119,26 @@ export interface QuizQuestionsSelect<T extends boolean = true> {
   isDemo?: T;
   published?: T;
   editorLocked?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "result-submissions_select".
+ */
+export interface ResultSubmissionsSelect<T extends boolean = true> {
+  category?: T;
+  eventName?: T;
+  eventDate?: T;
+  players?: T;
+  score?: T;
+  sourceUrl?: T;
+  status?: T;
+  moderatorNote?: T;
+  contributorName?: T;
+  contributorKey?: T;
+  adultConfirmed?: T;
+  ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }
