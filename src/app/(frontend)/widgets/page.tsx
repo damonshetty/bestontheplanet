@@ -1,6 +1,8 @@
 import { EMBED_SPORTS, loadWidget } from '@/lib/embed/load'
-import { embedAllowed, widgetHeight } from '@/lib/embed/widget'
+import { widgetHeight } from '@/lib/embed/widget'
 import { notFound } from 'next/navigation'
+
+import { publicWidgetEnabled } from '@/lib/settings'
 import { pageMetadata } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 
@@ -13,7 +15,7 @@ export const metadata = pageMetadata({
 export const dynamic = 'force-dynamic'
 
 export default async function WidgetsPage() {
-  if (!embedAllowed(process.env)) notFound()
+  if (!publicWidgetEnabled()) notFound()
   const base = siteUrl()
   const shown = await Promise.all(EMBED_SPORTS.slice(0, 2).map(async (slug) => ({ slug, data: await loadWidget(slug) })))
   return (
