@@ -3,6 +3,7 @@ import type { EnginePerson, EngineResult, ScoreOutput, ScoringConfig } from '../
 import { aggregateMetrics, type AggregateMetrics } from './metrics'
 import { dayBefore, forecastFixture, type Forecast } from './forecast'
 import { openMethod030, type ContextFit, type WalkMatchContext } from './method030'
+import type { ForecastContext } from './forecast'
 
 export type ScoredEvent = {
   eventId: string
@@ -198,4 +199,66 @@ export function backtestHistory(input: {
   }
   const contextFit = session?.finish()
   return { ...aggregateMetrics(scored), events: scored, skipped, ...(contextFit ? { contextFit } : {}) }
+}
+
+/**
+ * Method 0.3.0 context for one fixture. Earlier games train the fit.
+ * Games on the fixture date do not. A 0.2.0 config returns undefined.
+ */
+export function method030ForecastContext(input: {
+  config: ScoringConfig
+  people: EnginePerson[]
+  results: EngineResult[]
+  startsOn: string
+  eventId: string
+  sideA: string
+  sideB: string
+  matchContext?: ReadonlyMap<string, WalkMatchContext>
+}): ForecastContext | undefined {
+  const session = openMethod030({
+    config: input.config,
+    results: input.results,
+    matchContext: input.matchContext,
+  })
+  if (!session) return undefined
+  const preparedByAsOf = new Map<string, ScoreOutput>()
+  const prepare = (asOf: string) => {
+    const cached = preparedByAsOf.get(asOf)
+    if (cached) return cached
+    const prepared = scoreCategory(
+      { config: input.config, people: input.people, results: input.results, asOf },
+      { rankBands: false },
+    )
+    preparedByAsOf.set(asOf, prepared)
+    return prepared
+  }
+  for (const event of groupEvents(input.results)) {
+    if (event.date >= input.startsOn) break
+    if (event.shape !== 'head-to-head') continue
+    const sides = entrants(event)
+    const sideA = sides[0]?.personId
+    const sideB = sides[1]?.personId
+    if (!sideA || !sideB) continue
+    const asOf = dayBefore(event.date)
+    session.forecastContext({
+      date: event.date,
+      eventId: event.results[0]?.eventId ?? event.id,
+      results: event.results,
+      sideA,
+      sideB,
+      asOf,
+      prepared: prepare(asOf),
+    })
+    session.note(resolveEventActual(event.results), sideA, sideB)
+  }
+  const asOf = dayBefore(input.startsOn)
+  return session.forecastContext({
+    date: input.startsOn,
+    eventId: input.eventId,
+    results: [],
+    sideA: input.sideA,
+    sideB: input.sideB,
+    asOf,
+    prepared: prepare(asOf),
+  })
 }
