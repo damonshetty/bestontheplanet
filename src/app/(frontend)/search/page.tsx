@@ -6,8 +6,8 @@ import { pageMetadata } from '@/lib/seo'
 import { rankSearch } from '@/lib/search/rank'
 
 export const metadata = pageMetadata({
-  title: 'Search people',
-  description: 'Search players, sports and events by name, nickname, nationality or sport. Typos and accents still match.',
+  title: 'Search',
+  description: 'Search players, sports, events and pages by name, nickname, nationality or sport. Typos and accents still match.',
   path: '/search',
   indexable: false,
 })
@@ -19,6 +19,7 @@ function subtitle(kind: string, sport: string | null, nationality: string | null
     return [sport, nationality, isDemo ? 'fictional demonstration' : null].filter(Boolean).join(' · ')
   }
   if (kind === 'event') return [sport, detail, isDemo ? 'fictional event' : null].filter(Boolean).join(' · ')
+  if (kind === 'page') return detail
   return detail === 'Hub' ? 'Hub' : 'Ranking'
 }
 
@@ -29,7 +30,7 @@ export default async function SearchPage({ searchParams }: Args) {
   return (
     <article>
       <p className="kicker">Search</p>
-      <h1 className="page-title">Find a player, sport or event</h1>
+      <h1 className="page-title">Find a player, sport, event or page</h1>
       <form action="/search" role="search" className="search-page">
         <label htmlFor="search-q">Name, nickname, country or sport</label>
         <input id="search-q" name="q" type="search" defaultValue={query} placeholder="Try Demmo Plyer or Wales" />

@@ -114,6 +114,21 @@ describe('rankSearch', () => {
     expect(bySport[0]?.entry.title).toBe('Demo Chess Player A')
   })
 
+  it('finds a site page by its name and an alias', () => {
+    const quizzes = entry({
+      id: 'page:quizzes',
+      kind: 'page',
+      title: 'Quizzes',
+      href: '/quizzes',
+      sport: null,
+      nationality: null,
+      aliases: ['quiz'],
+      detail: 'Easy, medium and hard',
+    })
+    expect(rankSearch('quizzes', [playerA, quizzes])[0]?.entry.href).toBe('/quizzes')
+    expect(rankSearch('quiz', [playerA, quizzes])[0]?.entry.kind).toBe('page')
+  })
+
   it('returns nothing for a blank or unrelated query', () => {
     expect(rankSearch('', [playerA])).toEqual([])
     expect(rankSearch('a', [playerA])).toEqual([])
