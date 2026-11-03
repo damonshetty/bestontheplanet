@@ -15,6 +15,7 @@ import { PredictionModels } from './collections/PredictionModels'
 import { Predictions } from './collections/Predictions'
 import { QuizQuestions } from './collections/QuizQuestions'
 import { RankingSnapshots } from './collections/RankingSnapshots'
+import { ResultSubmissions } from './collections/ResultSubmissions'
 import { Results } from './collections/Results'
 import { Sources } from './collections/Sources'
 import { Users } from './collections/Users'
@@ -56,6 +57,7 @@ export default buildConfig({
     Predictions,
     PredictionEvaluations,
     QuizQuestions,
+    ResultSubmissions,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
