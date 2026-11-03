@@ -3,13 +3,20 @@ import { describe, expect, it } from 'vitest'
 import { parseScoringConfig } from '../scoring/config'
 import type { EngineResult, ScoringConfig } from '../scoring/types'
 import { backtestHistory } from './backtest'
+import { davidsonProbabilities } from './forecast'
 import {
+  CHESS_NU_SLOPE_GRID,
+  CHESS_WHITE_GRID,
   chessDrawNu,
   contextProbabilities,
   fitChess,
   fitCricket,
+  fitCricket031,
   method030,
+  method031,
   mixFormatRating,
+  nuForDrawProbability,
+  testDrawProbability,
   type ContextFitRow,
 } from './method030'
 import { retuneParameters, withCandidate } from './tune'
@@ -272,5 +279,89 @@ describe('method 0.3.0', () => {
     expect(tuned.current.heldOut.counted).toBeGreaterThan(0)
     expect(tuned.contextFit?.current?.mode).toBe('frozen')
     expect(tuned.contextFit?.current?.matchesUsed).toBeLessThan(results.length)
+  })
+
+  it('widens the chess search past the October 2026 edges', () => {
+    expect(Math.max(...CHESS_WHITE_GRID)).toBeGreaterThan(80)
+    expect(Math.max(...CHESS_NU_SLOPE_GRID)).toBeGreaterThan(1.5)
+  })
+
+  it('turns a target draw probability into the Davidson ν that hits it', () => {
+    const nu = nuForDrawProbability(1620, 1480, 400, 0.3)
+    expect(davidsonProbabilities(1620, 1480, nu, 400).draw).toBeCloseTo(0.3, 8)
+  })
+
+  it('fits a separate home offset per format and a higher flat draw probability when Tests are drawn', () => {
+    const fit = fitCricket031(
+      [
+        ...Array.from({ length: 8 }, () => row({ actual: 'a', home: 'a', format: 't20' })),
+        ...Array.from({ length: 8 }, () => row({ actual: 'draw', format: 'test', year: 2024, venueRate: 0.2 })),
+      ],
+      'level',
+    )
+    expect(fit.home.t20).toBeGreaterThan(0)
+    expect(fit.home.test).toBe(0)
+    expect(fit.home.odi).toBe(0)
+    expect(fit.p0).toBeGreaterThanOrEqual(0.3)
+    expect(fit.gapSlope).toBe(0)
+    expect(fit.eraSlope).toBe(0)
+    expect(fit.venueWeight).toBe(0)
+  })
+
+  it('puts more Test draw probability on a close rating than on a mismatch', () => {
+    const close = Array.from({ length: 12 }, () =>
+      row({ actual: 'draw', format: 'test', ratingA: 1500, ratingB: 1500, year: 2024, venueRate: 0.2 }),
+    )
+    const mismatch = Array.from({ length: 12 }, () =>
+      row({ actual: 'a', format: 'test', ratingA: 1900, ratingB: 1500, year: 2024, venueRate: 0.2 }),
+    )
+    const fit = fitCricket031([...close, ...mismatch], 'gap')
+    expect(fit.gapSlope).toBeGreaterThan(0)
+    const shared = { p0: fit.p0, gapSlope: fit.gapSlope, eraSlope: 0, venueWeight: 0, scale: 400, year: 2024, venueRate: 0.2 }
+    const closeP = testDrawProbability({ ...shared, ratingA: 1500, ratingB: 1500 })
+    const farP = testDrawProbability({ ...shared, ratingA: 1900, ratingB: 1500 })
+    expect(closeP).toBeGreaterThan(farP)
+  })
+
+  it('keeps 0.3.1 flags through a parsed retune candidate and does not let a later sweep change an earlier Test', () => {
+    const study = method031(config(), 'gap')
+    const parsed = parseScoringConfig({ ...study, notes: [], eventTiers: [] })
+    expect(parsed.version).toBe('0.3.1-gap-draft')
+    expect(parsed.forecast?.cricketStudy).toBe('gap')
+    expect(parsed.forecast?.cricketContext).toBe(true)
+    const people = [
+      { id: 'Away', status: 'active' as const },
+      { id: 'Home', status: 'active' as const },
+    ]
+    const probe = verified({
+      id: 'probe',
+      personId: 'Home',
+      opponentId: 'Away',
+      eventId: 'probe',
+      eventDate: '2024-02-01',
+      eventTier: 3,
+      outcome: 'draw',
+      cricketFormat: 'test',
+    })
+    const later = Array.from({ length: 6 }, (_, index) =>
+      verified({
+        id: `later-${index}`,
+        personId: 'Home',
+        opponentId: 'Away',
+        eventId: `later-${index}`,
+        eventDate: `2024-04-${String(index + 1).padStart(2, '0')}`,
+        eventTier: 3,
+        outcome: 'win',
+        cricketFormat: 't20',
+      }),
+    )
+    const matchContext = new Map(
+      [probe, ...later].map((result) => [result.eventId, { homeId: 'Home', venue: result.cricketFormat === 'test' ? 'Lords' : 'The Oval' }]),
+    )
+    const early = backtestHistory({ config: study, people, results: [probe], matchContext })
+    const full = backtestHistory({ config: study, people, results: [probe, ...later], matchContext })
+    expect(full.events[0]?.probabilities).toEqual(early.events[0]?.probabilities)
+    expect(full.contextFit?.homeByFormat?.t20).toBeGreaterThan(0)
+    expect(full.events[0]?.forecast.outcomes.map((outcome) => outcome.id)).toContain('draw')
   })
 })

@@ -34,6 +34,17 @@ export type StudyReport = {
   contextFit: ContextFit | null
   /** Cricket 0.3.0 rows with a winner. Same matches the 0.2.0 walk-forward scores. */
   decisive: MetricRow | null
+  /** Walk-forward rows grouped by the calendar year of the match date. */
+  years: MetricRow[]
+  /** Winner-only year rows. Present when the headline includes draws. */
+  yearsDecisive: MetricRow[] | null
+  /** Mean Test draw probability against the observed draw rate. Null when the forecast has no draw. */
+  testDraw: null | {
+    matches: number
+    draws: number
+    meanPredicted: number | null
+    observed: number | null
+  }
   retune: null | {
     grid: typeof DEFAULT_TUNE_GRID
     trainDates: number
@@ -56,7 +67,12 @@ export type StudyReport = {
 export function evaluateDataset(
   dataset: BacktestDataset,
   config: ScoringConfig,
-  options?: { retune?: boolean; onProgress?: (message: string) => void },
+  options?: {
+    retune?: boolean
+    /** Replaces the K / half-life / recent-weight grid. A one-point grid scores the published parameters on the held-out dates. */
+    grid?: typeof DEFAULT_TUNE_GRID
+    onProgress?: (message: string) => void
+  },
 ): StudyReport {
   const onProgress = options?.onProgress
   const { results, people } = engineResults(dataset, config)
@@ -91,7 +107,7 @@ export function evaluateDataset(
           config,
           people,
           results,
-          grid: DEFAULT_TUNE_GRID,
+          grid: options?.grid ?? DEFAULT_TUNE_GRID,
           holdoutFraction: 0.25,
           onProgress: ({ index, total, candidate }) => {
             onProgress?.(
@@ -115,11 +131,14 @@ export function evaluateDataset(
     },
     engine: metric(`Engine ${config.version}`, report, engineNote(config)),
     decisive,
+    years: yearRows(report.events),
+    yearsDecisive: decisive ? yearRows(decisiveEvents) : null,
+    testDraw: config.forecast?.cricketContext ? testDrawSummary(report.events, context) : null,
     baselines: baselines.map((row) => metric(row.name, row, row.note)),
     slices: slices(dataset, report.events, context, config),
     calibration: report.calibration,
     contextFit: report.contextFit ?? null,
-    retune: tuned ? retuneBlock(tuned) : null,
+    retune: tuned ? retuneBlock(tuned, options?.grid ?? DEFAULT_TUNE_GRID) : null,
   }
 }
 
@@ -156,13 +175,54 @@ function engineResults(
 }
 
 function engineNote(config: ScoringConfig): string {
+  if (config.forecast?.cricketStudy) {
+    return 'Walk-forward 0.3.1-draft. Format ratings, a home offset per format and the Test draw curve use only earlier dates. A neutral venue adds 0. Test draws are included here.'
+  }
   if (config.forecast?.cricketContext) {
     return 'Walk-forward 0.3.0-draft. Format ratings, the home offset and Test ν use only earlier dates. A neutral venue adds 0. Test draws are included here.'
   }
   if (config.forecast?.chessContext) {
-    return 'Walk-forward 0.3.0-draft. White’s offset and the draw curve use only earlier games. The cold start is the published classical ν.'
+    return 'Walk-forward 0.3.0-draft. White’s offset and the draw curve use only earlier games. The cold start is the published classical ν. The White and slope grids are the widened November 2026 search.'
   }
   return 'Walk-forward. Ratings use only earlier dates, inside the published 12-month window.'
+}
+
+function yearRows(events: ScoredEvent[]): MetricRow[] {
+  const groups = new Map<string, ScoredEvent[]>()
+  for (const event of events) {
+    const year = event.date.slice(0, 4)
+    const list = groups.get(year) ?? []
+    list.push(event)
+    groups.set(year, list)
+  }
+  return [...groups.keys()].sort().map((year) =>
+    metric(`Year ${year}`, aggregateMetrics(groups.get(year) ?? []), 'Walk-forward rows whose match date falls in this calendar year.'),
+  )
+}
+
+function testDrawSummary(
+  events: ScoredEvent[],
+  context: Map<string, MatchContext>,
+): StudyReport['testDraw'] {
+  const tests = events.filter((event) => context.get(event.sourceEventId)?.format === 'test')
+  if (tests.length === 0) return { matches: 0, draws: 0, meanPredicted: null, observed: null }
+  let predicted = 0
+  let withDraw = 0
+  let draws = 0
+  for (const event of tests) {
+    const index = event.forecast.outcomes.findIndex((outcome) => outcome.id === 'draw')
+    if (index >= 0) {
+      predicted += event.probabilities[index] ?? 0
+      withDraw += 1
+    }
+    if (event.actualId === 'draw') draws += 1
+  }
+  return {
+    matches: tests.length,
+    draws,
+    meanPredicted: withDraw > 0 ? predicted / withDraw : null,
+    observed: draws / tests.length,
+  }
 }
 
 function slices(
@@ -240,13 +300,13 @@ function experiencedEvents(events: ScoredEvent[], minimum: number): ScoredEvent[
   return kept
 }
 
-function retuneBlock(tuned: TuneResult): StudyReport['retune'] {
+function retuneBlock(tuned: TuneResult, grid: typeof DEFAULT_TUNE_GRID): StudyReport['retune'] {
   const gain =
     tuned.current.heldOut.logLoss == null || tuned.best.heldOut.logLoss == null
       ? null
       : tuned.current.heldOut.logLoss - tuned.best.heldOut.logLoss
   return {
-    grid: DEFAULT_TUNE_GRID,
+    grid,
     trainDates: tuned.trainDates.length,
     heldOutDates: tuned.heldOutDates.length,
     trainFrom: tuned.trainDates[0] ?? null,
