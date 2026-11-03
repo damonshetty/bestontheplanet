@@ -60,7 +60,9 @@ async function main() {
   const maxGames = Number(flag('--max-games') ?? '2500')
   const out = flag('--out') ?? OUT
   if (!Number.isFinite(minElo) || !Number.isFinite(maxGames)) throw new Error('min-elo and max-games must be numbers.')
-  const tours = await discoverTours(from, to)
+  const pages = Number(flag('--pages') ?? '3')
+  if (!Number.isFinite(pages) || pages < 1) throw new Error('pages must be a number of at least 1.')
+  const tours = await discoverTours(from, to, pages)
   console.error(`${tours.length} broadcasts inside the window`)
   const records = new Map<string, BacktestRecord>()
   const reasons = new Map<string, number>()
@@ -167,11 +169,11 @@ async function main() {
   )
 }
 
-async function discoverTours(from: string, to: string): Promise<Tour[]> {
+async function discoverTours(from: string, to: string, pages: number): Promise<Tour[]> {
   const seen = new Map<string, Tour>()
   for (const query of QUERIES) {
     let url: string | null = `https://lichess.org/api/broadcast/search?q=${encodeURIComponent(query)}&nb=20`
-    for (let page = 0; url && page < 3; page += 1) {
+    for (let page = 0; url && page < pages; page += 1) {
       assertCollectionAllowed(url)
       const body = await getJson(url)
       const results = Array.isArray(body.currentPageResults) ? body.currentPageResults : []
