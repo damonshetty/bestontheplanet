@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useId, useRef, useState, type RefObject } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react'
 
 import { matchReason } from '@/components/move-chip'
 import { rankSearch, suggestRankings, type CatalogueEntry, type RankedMatch } from '@/lib/search/rank'
@@ -13,6 +13,7 @@ function subtitle(entry: CatalogueEntry): string {
   if (entry.kind === 'event') {
     return [entry.sport, entry.detail, entry.isDemo ? 'fictional event' : null].filter(Boolean).join(' · ')
   }
+  if (entry.kind === 'page') return entry.detail
   return entry.detail === 'Hub' ? 'Hub' : 'Ranking'
 }
 
@@ -32,10 +33,18 @@ export function CommandPalette({
   const listId = useId()
   const titleId = useId()
   const trimmed = query.trim()
-  const matches = trimmed ? rankSearch(trimmed, catalogue, 8) : []
-  const shown: RankedMatch[] = trimmed
-    ? matches
-    : suggestRankings(catalogue).map((entry) => ({ entry, score: 0, matchedOn: 'name' }))
+  const shown = useMemo<RankedMatch[]>(() => {
+    if (!trimmed) {
+      return [
+        ...suggestRankings(catalogue).map((entry) => ({ entry, score: 0, matchedOn: 'name' as const })),
+        ...catalogue
+          .filter((entry) => entry.kind === 'page')
+          .map((entry) => ({ entry, score: 0, matchedOn: 'name' as const })),
+      ]
+    }
+    return rankSearch(trimmed, catalogue, 8)
+  }, [catalogue, trimmed])
+  const matches = trimmed ? shown : []
   const index = shown.length === 0 ? 0 : Math.min(active, shown.length - 1)
   const activeId = shown[index] ? `${listId}-opt-${index}` : undefined
 
@@ -115,8 +124,8 @@ export function CommandPalette({
           aria-controls={listId}
           aria-activedescendant={activeId}
           aria-autocomplete="list"
-          aria-label="Search players, sports and events"
-          placeholder="Try a name, nickname, country or sport"
+          aria-label="Search players, sports, events and pages"
+          placeholder="Try a name, nickname, country, sport or page"
           value={query}
           autoComplete="off"
           autoCorrect="off"
@@ -127,9 +136,9 @@ export function CommandPalette({
           }}
         />
         <p className="sr-only" aria-live="polite">
-          {trimmed ? `${matches.length} matches` : `${shown.length} rankings`}
+          {trimmed ? `${matches.length} matches` : `${shown.length} suggestions`}
         </p>
-        <ul id={listId} className="palette-list" role="listbox" aria-label={trimmed ? 'Matches' : 'Rankings'}>
+        <ul id={listId} className="palette-list" role="listbox" aria-label={trimmed ? 'Matches' : 'Rankings and pages'}>
           {shown.length === 0 ? (
             <li className="palette-empty">No matches for “{query}”.</li>
           ) : (
