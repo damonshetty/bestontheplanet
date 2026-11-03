@@ -71,6 +71,17 @@ export type SportAdapter = {
 export type ForecastConfig = {
   /** Multiplies the recent-results weight inside the pre-match blend. 1 leaves the published weight. */
   recentWeightFactor: number
+  /**
+   * 0.3.0 cricket. A separate Elo track per format, shrunk toward the pooled rating.
+   * Absent means the published single rating.
+   */
+  separateFormatRatings?: boolean
+  /** Pseudo-count of the pooled rating in that shrink. Used with separateFormatRatings. */
+  formatPriorGames?: number
+  /** 0.3.0 cricket. Fit a home Elo offset and a Test Davidson ν on earlier matches. */
+  cricketContext?: boolean
+  /** 0.3.0 chess. Fit White’s Elo offset and a rating-dependent Davidson ν on earlier games. */
+  chessContext?: boolean
 }
 
 export type ScoringConfig = {
