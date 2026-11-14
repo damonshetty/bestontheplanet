@@ -9,6 +9,7 @@ export const metadata = pageMetadata({
   title: 'Quizzes',
   description: 'Easy, medium and hard quizzes from our rankings and our published method. Each answer cites a source.',
   path: '/quizzes',
+  indexable: false,
 })
 
 const SETS = [

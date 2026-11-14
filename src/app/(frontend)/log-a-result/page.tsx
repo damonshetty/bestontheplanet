@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   title: 'Log a result',
   description: 'Send a result with a source link. A moderator checks every one before it counts.',
   path: '/log-a-result',
+  indexable: false,
 })
 
 export const dynamic = 'force-dynamic'

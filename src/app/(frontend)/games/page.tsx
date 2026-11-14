@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   title: 'Daily games',
   description: 'Higher or lower, order these five, and who is number 1. The same puzzle for everyone on the UK date.',
   path: '/games',
+  indexable: false,
 })
 
 export default async function GamesPage() {

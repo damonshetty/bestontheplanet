@@ -12,6 +12,7 @@ import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
 import { loadRankRace, loadSportFigures } from '@/lib/charts/load'
 import { getCategory } from '@/lib/data'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
+import { categoryPageIsIndexable } from '@/lib/indexing-pages'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { sportTheme } from '@/lib/sports'
@@ -26,10 +27,17 @@ export async function generateMetadata({ params }: Args) {
   const title =
     category.kind === 'hub' ? `${category.name} rankings` : `Best ${category.name.toLowerCase()} player right now`
   const fixed = category.slug === 'formula-1' ? 'Best Formula 1 driver right now' : title
+  const indexable = await categoryPageIsIndexable({
+    kind: category.kind,
+    id: category.id,
+    snapshot: loaded.snapshot,
+    children: category.children,
+  })
   return pageMetadata({
     title: fixed,
     description: category.summary,
     path: `/${category.slug}`,
+    indexable,
   })
 }
 

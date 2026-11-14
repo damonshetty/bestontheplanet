@@ -6,7 +6,6 @@ import { getPersonFormResults } from '@/lib/data'
 import { chartGeometry, FORM_HISTORY, formHistory } from '@/lib/form-history'
 import { formatShortUk, formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
-import { isNoindex } from '@/lib/site'
 
 const monthYear = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'Europe/London' })
 
@@ -20,8 +19,8 @@ export async function generateMetadata({ params }: Args) {
     title: `${loaded.person.name}: form history`,
     description: `${loaded.person.name}'s ${loaded.category.name.toLowerCase()} form over time, from sourced results only.`,
     path: `/${slug}/${person}/form`,
-    // Never indexed while the site is private (pageMetadata also does this; stated here on purpose).
-    indexable: !isNoindex(),
+    // Form-history is a variant of the person page and stays noindex.
+    indexable: false,
   })
 }
 

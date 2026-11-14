@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Args) {
     title: `${loaded.category.name}: form vs official ranking`,
     description: `Who is best on current form in ${loaded.category.name.toLowerCase()}, next to the official ranking, with the biggest gap picked out.`,
     path: `/form-vs-official/${slug}`,
+    indexable: false,
   })
 }
 

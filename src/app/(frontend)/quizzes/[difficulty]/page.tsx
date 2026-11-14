@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Args) {
     title,
     description: 'A short quiz with instant feedback, a source for every answer, and a score at the end.',
     path: `/quizzes/${difficulty}`,
+    indexable: false,
   })
 }
 
