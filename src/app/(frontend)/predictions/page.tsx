@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
   title: 'Predictions',
   description: 'Locked forecasts from the live ratings, with Brier score, log loss and a short fictional track record.',
   path: '/predictions',
+  indexable: false,
 })
 
 export default async function PredictionsPage() {

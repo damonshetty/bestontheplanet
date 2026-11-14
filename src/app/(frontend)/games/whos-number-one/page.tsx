@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   title: "Who's number 1?",
   description: 'Three clues about the current number 1. The same puzzle for everyone on the UK date.',
   path: '/games/whos-number-one',
+  indexable: false,
 })
 
 export default async function WhosNumberOnePage() {

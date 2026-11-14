@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   title: 'Order these 5',
   description: 'Put five names in order. The score is how far each pick is from the right place.',
   path: '/games/order-five',
+  indexable: false,
 })
 
 export default async function OrderFivePage() {

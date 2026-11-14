@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
   title: 'Weekly calls',
   description: 'Device-only calls, scored against locked forecasts and results once those results are in.',
   path: '/games/picks',
+  indexable: false,
 })
 
 export default async function PicksPage() {
