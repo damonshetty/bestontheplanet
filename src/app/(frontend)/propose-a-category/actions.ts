@@ -4,6 +4,7 @@ import { db } from '@/lib/data'
 import { parseProposal, proposalRecord, type ProposalErrors } from '@/lib/intake/proposal'
 import { clientIp, contributorKey, intakeSecret } from '@/lib/intake/server'
 import { ipHash, PROPOSAL_RATE_LIMITS, rateLimited, spamReason } from '@/lib/intake/validate'
+import { refusePublicWrite } from '@/lib/readonly'
 import { publicResultsEnabled } from '@/lib/settings'
 import { ukToday } from '@/lib/format'
 
@@ -20,6 +21,8 @@ export async function sendProposal(_prev: ProposeState, form: FormData): Promise
     contributorEmail: String(form.get('contributorEmail') ?? ''),
     adultConfirmed: String(form.get('adultConfirmed') ?? ''),
   }
+  const blocked = refusePublicWrite()
+  if (blocked) throw blocked
   if (!publicResultsEnabled()) return { ok: false, errors: { form: 'Proposals are not open yet.' }, values }
   const { input, errors } = parseProposal(form)
   if (!input) return { ok: false, errors, values }

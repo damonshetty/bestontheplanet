@@ -4,7 +4,10 @@ import { EXAMPLE_CONFIG_TEMPLATE } from '@/lib/intake/proposal'
 import { formClock } from '@/lib/intake/server'
 import { signStamp } from '@/lib/intake/validate'
 import { pageMetadata } from '@/lib/seo'
+import { isReadonly } from '@/lib/readonly'
 import { publicResultsEnabled, SETTINGS } from '@/lib/settings'
+
+import { ReadonlyNotice } from '@/components/readonly-notice'
 
 import { ProposalForm } from './proposal-form'
 
@@ -18,6 +21,15 @@ export const dynamic = 'force-dynamic'
 
 export default function ProposeCategoryPage() {
   if (!publicResultsEnabled()) notFound()
+  if (isReadonly()) {
+    return (
+      <article className="prose">
+        <p className="kicker">Contribute</p>
+        <h1 className="page-title">Propose a category</h1>
+        <ReadonlyNotice />
+      </article>
+    )
+  }
   const clock = formClock(signStamp)
   return (
     <article className="prose">
