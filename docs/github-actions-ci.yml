@@ -1,0 +1,43 @@
+# Intended path: .github/workflows/ci.yml
+# Copied here so the branch can be pushed with a repo-scoped token.
+# Move this file to .github/workflows/ci.yml to enable Actions.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Unit tests, lint and typecheck do not need a database. Values below are
+# dummies so no repository secret is required and none is exposed.
+env:
+  DATABASE_URL: postgres://ci:ci@127.0.0.1:5432/ci
+  DATABASE_SSL: 'false'
+  PAYLOAD_SECRET: ci-dummy-payload-secret-not-a-real-key
+  PAYLOAD_DB_PUSH: 'false'
+  SITE_URL: http://127.0.0.1:4317
+  SITE_NOINDEX: 'true'
+  BOTP_PUBLIC_RESULTS: 'off'
+  BOTP_PUBLIC_WIDGET: 'off'
+  BOTP_REVIEWER_CREDIT: 'off'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
