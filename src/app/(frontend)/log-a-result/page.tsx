@@ -4,7 +4,10 @@ import { db } from '@/lib/data'
 import { formClock } from '@/lib/intake/server'
 import { REJECTED_RETENTION, signStamp } from '@/lib/intake/validate'
 import { pageMetadata } from '@/lib/seo'
+import { isReadonly } from '@/lib/readonly'
 import { publicResultsEnabled, SETTINGS } from '@/lib/settings'
+
+import { ReadonlyNotice } from '@/components/readonly-notice'
 
 import { ResultForm } from './result-form'
 
@@ -18,6 +21,15 @@ export const dynamic = 'force-dynamic'
 
 export default async function LogAResultPage() {
   if (!publicResultsEnabled()) notFound()
+  if (isReadonly()) {
+    return (
+      <article className="prose">
+        <p className="kicker">Contribute</p>
+        <h1 className="page-title">Log a result</h1>
+        <ReadonlyNotice />
+      </article>
+    )
+  }
   const payload = await db()
   const cats = await payload.find({ collection: 'categories', where: { kind: { equals: 'ranking' }, status: { not_equals: 'retired' } }, limit: 200, depth: 0, sort: 'name' })
   const sports = cats.docs.map((c) => ({ slug: c.slug as string, name: c.name }))

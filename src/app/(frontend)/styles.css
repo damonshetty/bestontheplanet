@@ -241,6 +241,32 @@ h2 { font-size: 1.7rem; margin: 0 0 0.4rem; }
   background: var(--bg-raised);
 }
 .flag.demo { border-left-color: var(--ink); }
+.readonly-title { margin: 0 0 0.4rem; font-size: 1.05rem; }
+
+.provenance {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+}
+.provenance h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+.provenance dl { margin: 0; }
+.provenance dt {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.provenance dt:first-child { margin-top: 0; }
+.provenance dd { margin: 0.2rem 0 0; }
+.provenance ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.provenance .meta { margin: 0.85rem 0 0; }
+
+.changelog-list { list-style: none; padding: 0; }
+.changelog-list li { margin: 0 0 1.5rem; padding: 0 0 1.5rem; border-bottom: 1px solid var(--line); }
+.changelog-list time { color: var(--muted); font-size: 0.9rem; }
+.changelog-list h2 { margin: 0.25rem 0 0.4rem; font-size: 1.15rem; }
 
 .layout { display: grid; gap: 1.5rem; }
 .layout > * { min-width: 0; }

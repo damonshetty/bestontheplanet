@@ -10,6 +10,7 @@ import { shownReviews } from './methods/reviews'
 import { reviewerCreditEnabled } from './settings'
 import { pickFreshest } from './snapshots'
 import type { CatalogueEntry } from './search/rank'
+import { readSources, type ProvenanceSource } from './provenance'
 import { parseScoringConfig } from './scoring/config'
 import type { ScoringConfig } from './scoring/types'
 import type { Category } from '../payload-types'
@@ -52,6 +53,7 @@ export type CategoryDetail = CategoryCard & {
   ancestors: ParentLink[]
   method: MethodLink | null
   config: ScoringConfig | null
+  sources: ProvenanceSource[]
   children: CategoryCard[]
 }
 
@@ -380,6 +382,7 @@ export async function getCategory(slug: string): Promise<{
           }
         : null,
       config,
+      sources: readSources(doc.approvedSources),
       children,
     },
     snapshot,
