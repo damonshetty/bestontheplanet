@@ -10,6 +10,7 @@ export const metadata = pageMetadata({
   title: 'Free current-form top 10 widget',
   description: 'Put a live current-form top 10 on your blog or podcast page. No cookies, no tracking, one line of HTML.',
   path: '/widgets',
+  indexable: false,
 })
 
 export const dynamic = 'force-dynamic'

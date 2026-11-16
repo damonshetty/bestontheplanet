@@ -31,7 +31,7 @@ export async function generateMetadata({ searchParams }: Args): Promise<Metadata
     names.length >= 2
       ? `Current form, rating bands and a draft forecast for ${names.join(', ')}.`
       : 'Compare two to four players on current form, rating bands and head-to-head records.'
-  const meta = pageMetadata({ title, description, path: loaded.sharePath })
+  const meta = pageMetadata({ title, description, path: loaded.sharePath, indexable: false })
   const image = absoluteUrl(loaded.ogPath)
   return {
     ...meta,

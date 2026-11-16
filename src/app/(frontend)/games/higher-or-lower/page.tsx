@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   title: 'Higher or lower',
   description: 'A daily higher or lower puzzle on rating or place on the list. Same puzzle on the UK date.',
   path: '/games/higher-or-lower',
+  indexable: false,
 })
 
 export default async function HigherOrLowerPage() {
