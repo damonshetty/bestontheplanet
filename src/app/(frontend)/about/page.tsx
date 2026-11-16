@@ -1,3 +1,6 @@
+import Link from 'next/link'
+
+import { operatorEmail, operatorName } from '@/lib/operator'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -7,45 +10,62 @@ export const metadata = pageMetadata({
 })
 
 export default function AboutPage() {
+  const name = operatorName()
+  const email = operatorEmail()
   return (
     <article className="prose">
       <p className="kicker">About</p>
       <h1 className="page-title">About this ranking</h1>
       <p>
-        Best on the Planet is a personal project operated by Damon S in the United Kingdom. It answers one question per
-        field: who is best right now, on verified results, with the method written down.
+        Best on the Planet is a personal, non-commercial project
+        {name ? <> operated by {name}</> : null} in the United Kingdom. It answers one question per
+        sport: who is best right now, on verified results, with the method written down.
       </p>
       <p>
-        The site is unofficial. It is not affiliated with or endorsed by any governing body, tour, league, club, prize
-        committee or person featured. It does not use official logos.
+        The site is unofficial. It is not affiliated with or endorsed by any governing body, tour, league,
+        club, prize committee or person featured. It does not use official logos.
       </p>
       <h2>What is live in this version</h2>
       <p>
-        Categories, people, events and results can be added in the admin. A result needs a source link and stays pending
-        until a second source is recorded. The scoring code recomputes a snapshot from a named methodology version.
-        The public pages show that algorithm rank. The People&apos;s rank is a labelled empty panel.
+        The public rankings cover chess and cricket only. Snooker, darts and Formula 1 stay in the codebase
+        but are not shown. Chess results come from Lichess broadcast games, published under CC0. Cricket
+        batting figures come from Cricsheet, used under the Open Data Commons Attribution Licence (ODC-By).
+        Each listed result has a source link. The second URL on a licensed open-data row points at the same
+        collection, not at an independent check.
+      </p>
+      <p>
+        The public pages show the algorithm rank from a named method. Forecasts stay private. The
+        People&apos;s rank is a labelled empty panel. The site is read-only: public forms for logging a
+        result or proposing a category are switched off.
       </p>
       <h2>What the pages will not say</h2>
       <p>
-        The site does not guess why someone is absent, and it does not publish health information. Status is active,
-        inactive or retired. Rankings use measured wording: a place is a place in a named method, not a comment on
-        character.
+        The site does not guess why someone is absent, and it does not publish health information. Status is
+        active, inactive or retired. Rankings use measured wording: a place is a place in a named method, not
+        a comment on character.
       </p>
       <h2>Quizzes and games</h2>
       <p>
-        Quizzes and the daily puzzles are open to anyone. They do not ask for an account. A streak, a weekly call and the sound
-        switch are stored on your device only. There is no leaderboard. A weekly call is compared with the locked forecast and
-        with the result once that result is in. Nothing is won or lost.
+        Quizzes and the daily puzzles are open to anyone. They do not ask for an account. A streak, a weekly
+        call and the sound switch are stored on your device only. There is no leaderboard. Nothing is won or
+        lost.
       </p>
       <h2>Corrections</h2>
+      {email ? (
+        <p>
+          If something looks wrong, email <a href={`mailto:${email}`}>{email}</a>
+          {name ? <> and address it to {name}</> : null}. There is no advertising and no analytics.
+        </p>
+      ) : (
+        <p>
+          A public contact email will appear here before the site is opened to search engines. Until then
+          this preview stays hidden from Google. There is no advertising and no analytics.
+        </p>
+      )}
       <p>
-        A postal address, a privacy contact and an ICO registration number are still to be supplied by Damon before
-        a public launch. Until then the site stays noindex. There is no analytics and no advertising.
-      </p>
-      <h2>Demonstration data</h2>
-      <p>
-        The seeded names, including Demo Player A, are fictional. They exist so the ranking can be seen working. Remove
-        them with <code>npm run clear-demo</code>. Do not treat a demonstration score as a fact about a real person.
+        The scoring method is explained on the <Link href="/methodology">methodology</Link> page. How the
+        site handles information is on the <Link href="/privacy">privacy notice</Link>. The{' '}
+        <Link href="/terms">terms of use</Link> set out what the rankings are, and are not.
       </p>
     </article>
   )

@@ -10,6 +10,7 @@ import { publicResultsEnabled, SETTINGS } from '@/lib/settings'
 import { ReadonlyNotice } from '@/components/readonly-notice'
 
 import { ResultForm } from './result-form'
+import { isSportEnabled } from '@/lib/sports'
 
 export const metadata = pageMetadata({
   title: 'Log a result',
@@ -33,7 +34,7 @@ export default async function LogAResultPage() {
   }
   const payload = await db()
   const cats = await payload.find({ collection: 'categories', where: { kind: { equals: 'ranking' }, status: { not_equals: 'retired' } }, limit: 200, depth: 0, sort: 'name' })
-  const sports = cats.docs.map((c) => ({ slug: c.slug as string, name: c.name }))
+  const sports = cats.docs.filter((c) => isSportEnabled(String(c.slug))).map((c) => ({ slug: c.slug as string, name: c.name }))
   const clock = formClock(signStamp)
   return (
     <article className="prose">

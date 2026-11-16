@@ -8,6 +8,7 @@ import { ukDay, ukToday } from './format'
 import type { PublicRow } from './recompute'
 import { shownReviews } from './methods/reviews'
 import { reviewerCreditEnabled } from './settings'
+import { isSportEnabled, visibleHubSlugs } from './sports'
 import { pickFreshest } from './snapshots'
 import type { CatalogueEntry } from './search/rank'
 import { readSources, type ProvenanceSource } from './provenance'
@@ -306,9 +307,11 @@ export async function getHome(): Promise<{ rankings: CategoryCard[]; hubs: Categ
   const cards = await Promise.all(
     found.docs.map(async (doc) => cardFrom(doc, doc.kind === 'ranking' ? await latestSnapshot(payload, doc.id) : null)),
   )
+  const rankings = cards.filter((card) => card.kind === 'ranking' && isSportEnabled(card.slug))
+  const hubsAllowed = visibleHubSlugs(rankings)
   return {
-    rankings: cards.filter((card) => card.kind === 'ranking'),
-    hubs: cards.filter((card) => card.kind === 'hub'),
+    rankings,
+    hubs: cards.filter((card) => card.kind === 'hub' && hubsAllowed.has(card.slug)),
   }
 }
 
@@ -327,6 +330,7 @@ export async function getCategory(slug: string): Promise<{
   })
   const doc = found.docs[0]
   if (!doc) return null
+  if (doc.kind === 'ranking' && !isSportEnabled(doc.slug)) return null
   const childrenResult = await payload.find({
     collection: 'categories',
     where: { parent: { equals: doc.id } },
@@ -366,6 +370,12 @@ export async function getCategory(slug: string): Promise<{
       cardFrom(child, child.kind === 'ranking' ? await latestSnapshot(payload, child.id) : null),
     ),
   )
+  const { rankings: homeRankings } = await getHome()
+  const hubsAllowed = visibleHubSlugs(homeRankings)
+  if (doc.kind === 'hub' && !hubsAllowed.has(doc.slug)) return null
+  const publicChildren = children.filter((child) =>
+    child.kind === 'ranking' ? isSportEnabled(child.slug) : hubsAllowed.has(child.slug),
+  )
   return {
     category: {
       ...cardFrom(doc, snapshot),
@@ -383,7 +393,7 @@ export async function getCategory(slug: string): Promise<{
         : null,
       config,
       sources: readSources(doc.approvedSources),
-      children,
+      children: publicChildren,
     },
     snapshot,
     events: extras?.events ?? [],
@@ -621,8 +631,33 @@ export async function getCatalogue(): Promise<CatalogueEntry[]> {
       isDemo: false,
       detail: 'About and corrections',
     },
+    {
+      id: 'page:privacy',
+      kind: 'page',
+      title: 'Privacy',
+      href: '/privacy',
+      aliases: ['privacy policy', 'data'],
+      nationality: null,
+      sport: null,
+      isDemo: false,
+      detail: 'Privacy notice',
+    },
+    {
+      id: 'page:terms',
+      kind: 'page',
+      title: 'Terms',
+      href: '/terms',
+      aliases: ['terms of use', 'legal'],
+      nationality: null,
+      sport: null,
+      isDemo: false,
+      detail: 'Terms of use',
+    },
   ]
+  const { rankings, hubs } = await getHome()
+  const publicCategorySlugs = new Set([...rankings, ...hubs].map((card) => card.slug))
   for (const category of categories.docs) {
+    if (!publicCategorySlugs.has(category.slug)) continue
     entries.push({
       id: `${category.kind}:${category.slug}`,
       kind: 'sport',
@@ -638,7 +673,8 @@ export async function getCatalogue(): Promise<CatalogueEntry[]> {
   for (const person of people.docs) {
     const aliases = (person.aliases ?? []).map((alias) => alias.alias).filter((alias): alias is string => Boolean(alias))
     const cats = (person.categories ?? []).filter((category): category is Category => typeof category === 'object' && category !== null)
-    const targets = cats.length > 0 ? cats : [null]
+    const targets = cats.filter((category) => publicCategorySlugs.has(category.slug))
+    if (targets.length === 0) continue
     for (const category of targets) {
       entries.push({
         id: `player:${person.personCode}:${category?.slug ?? 'none'}`,
@@ -655,7 +691,7 @@ export async function getCatalogue(): Promise<CatalogueEntry[]> {
   }
   for (const event of events.docs) {
     const category = event.category && typeof event.category === 'object' ? event.category : null
-    if (!category) continue
+    if (!category || !publicCategorySlugs.has(category.slug)) continue
     entries.push({
       id: `event:${event.slug}`,
       kind: 'event',
@@ -680,7 +716,10 @@ export async function getMethods() {
     depth: 1,
     overrideAccess: true,
   })
-  return found.docs.map((doc) => ({
+  return found.docs.filter((doc) => {
+    const categorySlug = doc.category && typeof doc.category === 'object' ? doc.category.slug : null
+    return !categorySlug || isSportEnabled(categorySlug)
+  }).map((doc) => ({
     name: doc.name,
     slug: doc.slug,
     versionLabel: doc.versionLabel,
