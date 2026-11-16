@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-11-15",
+    "title": "Read-only portfolio mode, ranking provenance, and this changelog",
+    "note": "BOTP_READONLY is on unless set to exactly off. Public submission forms are hidden and their server actions return 403; the Payload admin is unchanged. Each ranking page shows the method and version, licensed sources, and a last-updated date taken from the stored snapshot. This public changelog is built from dated git history."
+  },
+  {
+    "date": "2026-11-03",
+    "title": "Launch switches recorded as off",
+    "note": "Public results logging, the embeddable widget and reviewer credit stay off unless set to exactly on. Production schema changes go through reviewed migrations (PAYLOAD_DB_PUSH=false)."
+  },
+  {
+    "date": "2026-11-02",
+    "title": "Moderated public intake, behind a switch",
+    "note": "Log-a-result and propose-a-category forms land in a moderator queue, with spam traps, rate limits and a duplicate check. Contributor trust changes how closely a submission is checked, not whether it is published. Reviewer credit is opt-in and also behind a switch."
+  },
+  {
+    "date": "2026-11-01",
+    "title": "Demo guard, form vs official, and chess 0.3.0-draft",
+    "note": "A public build (SITE_NOINDEX=false) now fails if demonstration records or test official-rank files are still present. Weekly risers and fallers, form-versus-official pages, a no-cookie embeddable top 10 widget, and a results freshness check were added. The chess forecast champion was promoted to 0.3.0-draft."
+  },
+  {
+    "date": "2026-10-27",
+    "title": "Quizzes, daily puzzles, and weekly calls",
+    "note": "Quizzes and daily games were added. They do not require an account. Streaks and the sound switch stay on the device; there is no leaderboard."
+  },
+  {
+    "date": "2026-10-25",
+    "title": "Methodology 0.3.0-draft and open-data backtests",
+    "note": "Method 0.3.0-draft was added and compared with 0.2.0. An offline accuracy study on Cricsheet and Lichess, a private daily loop that locks open-data forecasts, and charts drawn from stored snapshots were added."
+  },
+  {
+    "date": "2026-10-24",
+    "title": "Locked forecasts and Glicko-2 uncertainty",
+    "note": "Sport adapters, a Glicko-2 rating deviation, and forecasts that lock before a fixture starts were added. Locked probabilities cannot be edited after the lock."
+  },
+  {
+    "date": "2026-10-24",
+    "title": "Milestone 1: live form rankings and admin",
+    "note": "The first version of the site shipped: Next.js and Payload CMS 3 with Postgres, rolling-window current-form rankings, verified results that need a second source, methodology versions, and a public noindex default."
+  }
+]

@@ -1,6 +1,15 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-export function proxy(_request: NextRequest) {
+import { readonlyBlocks, readonlyRefusal } from './lib/readonly'
+
+export function proxy(request: NextRequest) {
+  if (readonlyBlocks(request.method, request.nextUrl.pathname)) {
+    const accept = request.headers.get('accept') || ''
+    const contentType = request.headers.get('content-type') || ''
+    const wantsJson =
+      accept.includes('application/json') || contentType.includes('application/json') || request.headers.has('next-action')
+    return readonlyRefusal(wantsJson)
+  }
   const response = NextResponse.next()
   if (process.env.SITE_NOINDEX !== 'false') {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')

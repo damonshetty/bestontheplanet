@@ -8,6 +8,7 @@ import { PlainList } from '@/components/ranking-list'
 import { RankingBoard } from '@/components/ranking-board'
 import { RankRace } from '@/components/rank-race'
 import { SportCharts } from '@/components/sport-charts'
+import { ProvenanceBox } from '@/components/provenance-box'
 import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
 import { loadRankRace, loadSportFigures } from '@/lib/charts/load'
 import { getCategory } from '@/lib/data'
@@ -163,6 +164,7 @@ export default async function CategoryPage({ params }: Args) {
           {formatUkDate(snapshot.prior.asOf)}.
         </p>
       ) : null}
+      <ProvenanceBox method={category.method} sources={category.sources} snapshot={snapshot} />
       {snapshot ? (
         <SportSheet categoryId={category.id} slug={category.slug} demo={demo} />
       ) : null}

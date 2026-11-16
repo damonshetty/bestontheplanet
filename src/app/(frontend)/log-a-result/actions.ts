@@ -5,6 +5,7 @@ import { findDuplicates, nearMatchPrompt } from '@/lib/intake/duplicates'
 import { existingNear } from '@/lib/intake/duplicates-load'
 import { clientIp, contributorKey, intakeSecret } from '@/lib/intake/server'
 import { ipHash, parseSubmission, rateLimited, spamReason, type FieldErrors } from '@/lib/intake/validate'
+import { refusePublicWrite } from '@/lib/readonly'
 import { publicResultsEnabled } from '@/lib/settings'
 import { ukToday } from '@/lib/format'
 
@@ -23,6 +24,8 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
     adultConfirmed: String(form.get('adultConfirmed') ?? ''),
     creditConsent: String(form.get('creditConsent') ?? ''),
   }
+  const blocked = refusePublicWrite()
+  if (blocked) throw blocked
   if (!publicResultsEnabled()) return { ok: false, errors: { form: 'Result logging is not open yet.' }, values }
   const now = Date.now()
   const secret = intakeSecret()
