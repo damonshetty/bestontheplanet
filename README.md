@@ -1,22 +1,92 @@
 # Best on the Planet
 
-Live rankings of who is the best on the planet **right now**. Each sport is a category. The score is current form: verified results inside a rolling window, with recency decay and strength of opposition. The all-time GOAT tab is not in this version.
+Live, current-form rankings of who is the best in a field **right now**. Each sport is a category. The public score is built from verified results inside a rolling window, with recency decay and strength of opposition.
 
-This is milestone 1 of a personal project operated by Damon S in the United Kingdom. The source repository is [github.com/damonshetty/bestontheplanet](https://github.com/damonshetty/bestontheplanet). The launch categories are snooker, darts, cricket, Formula 1 and chess. Their scoring configs are **drafts**. The seeded names (Demo Player A and the rest) are fictional and can be removed with one command.
+This is a personal, pre-launch project by Damon Shetty, operated in the United Kingdom. The repository is private: [github.com/damonshetty/bestontheplanet](https://github.com/damonshetty/bestontheplanet). It is intended as a portfolio piece as well as a product. The planned launch categories are snooker, darts, cricket, Formula 1 and chess. Their scoring configs are still **drafts**. The seeded names (Demo Player A and the rest) are fictional and can be removed with one command.
 
-The public site asks search engines not to index it until `SITE_NOINDEX=false`.
+The public site asks search engines not to index it until `SITE_NOINDEX` is set to exactly `false`.
 
-## Stack
+## Architecture
 
-- Next.js (App Router) and TypeScript
-- Payload CMS 3, inside this app, at `/admin`
-- Postgres, via `DATABASE_URL`
-- Local development: Postgres from `docker-compose.yml`
-- Production: Supabase Postgres, same `DATABASE_URL`
+The app is a Next.js App Router project with Payload CMS 3 running in-process at `/admin`. Production is started with a custom Node server (`server.mjs`), not `next start`, so the process can record the real socket address for rate limiting and ignore a client-supplied `x-forwarded-for`. Postgres is the only database: Docker Compose locally, or Supabase in production, both through `DATABASE_URL`.
 
-There is no WordPress, no analytics and no third-party font host. Fraunces and Source Sans 3 are bundled.
+```mermaid
+flowchart LR
+  Browser --> Server["server.mjs"]
+  Server --> Next["Next.js App Router"]
+  Next --> Payload["Payload CMS 3 /admin"]
+  Payload --> Postgres["Postgres"]
+  Jobs["CLI jobs: seed, recompute, predict, backtest, import"] --> Payload
+  Postgres --- Local["Local: Docker Compose"]
+  Postgres --- Remote["Production: Supabase"]
+```
 
-## Setup
+There is no WordPress, no analytics, and no third-party font host. Fraunces, Source Sans 3 and Barlow Condensed are bundled.
+
+`npm start` runs `server.mjs`, so a host must support a custom Node server. Vercel will not run this entry point as-is.
+
+## Ratings
+
+A published point rating is maintained with an Elo update so the K factor stays a parameter that backtests can tune. Alongside that, a Glicko-2 rating deviation (RD) and volatility (σ) track **uncertainty**. Forecasts shrink a rating gap with that deviation, so a long layoff pulls a probability toward even rather than leaving a stale rating fully confident. The one-period Glicko-2 update matches Glickman's worked example (τ = 0.5).
+
+The ranking itself is current form, not an all-time list. A recompute writes a `ranking-snapshots` row (`recompute` or `weekly`) with the ranks, a provisional list, the methodology version and a fingerprint of the inputs. The same version and the same verified results produce the same order and scores. Movement is against the previous snapshot with an earlier `as of` date. The all-time GOAT tab is not in this version.
+
+## Prediction engine
+
+Forecasts are a separate pipeline from the public ranking, with pages at `/predictions` and `/methodology/forecasting`.
+
+- A forecast is locked before the fixture starts. Locked probabilities, ratings used and the model version cannot be edited.
+- Replay forecasts, used in backtests, see only results dated before the fixture, then lock. They are labelled as replays, not live tips.
+- Once a result is in, the locked forecast is scored with multiclass Brier score and log loss (and a sole-pick accuracy that ignores ties for the favourite).
+- `npm run predict`, `npm run backtest` and `npm run retune` run this loop. A new model version is stored only when held-out log loss falls by at least 0.01 on at least two held-out events. Promotion of a model to the public forecast page is a separate decision; some later study versions remain unpromoted.
+
+While `SITE_NOINDEX` is on, prediction pages stay hidden from search engines with the rest of the site.
+
+## Data sources and licensing
+
+Only free, licensed sources are imported, and only when you pass `--enable`. Importers never set a result to verified. A row counts in a ranking only after a second source URL is present and a moderator sets the status to **verified**.
+
+```bash
+npm run import:cricsheet -- --enable --file match.json --source https://cricsheet.org/...
+npm run import:lichess -- --enable --file games.ndjson
+npm run import:wikidata -- --enable --file sparql.json --category chess
+```
+
+Add `--commit` to store rows. Without it, the script prints a dry run.
+
+- **Cricsheet** is ODC-By. Credit Cricsheet when a row from it is kept.
+- **Lichess** and **Wikidata** are CC0. Wikidata is an identifier lead, not a result. Wikipedia text is not copied.
+- formula1.com, the ATP site, PDC and CueTracker are refused. Those sports have to be logged by hand from a page you are allowed to use, or from a licence.
+
+Do not invent real results to fill a page. If a figure was not published, leave it blank. Missing inputs are dropped and the other weights are rescaled.
+
+## Search indexing and demonstration data
+
+`SITE_NOINDEX` defaults to on. Anything other than exactly `false` sends `noindex` (meta robots and an `X-Robots-Tag` header) and an empty sitemap. Leave it on until launch is approved.
+
+People, results, quiz questions, prediction models and several related collections carry an `isDemo` flag. `npm run seed` creates a fictional demonstration, including locked replay forecasts, so the UI can be reviewed without real results.
+
+```bash
+npm run clear-demo
+```
+
+That deletes demonstration people, events, results, snapshots, fixtures, predictions, evaluations, demo models and demonstration quiz questions. Method questions, categories and draft methods stay. `npm run seed` puts the demonstration back.
+
+A public build (`SITE_NOINDEX=false`) runs the `prebuild` script (`src/scripts/demo-guard.ts`). If any demo record is still in the database, or a test official-ranks file is present, the build fails. The site is therefore not supposed to ship fictional rows to a public, indexable deployment.
+
+## Tests and checks
+
+There is no GitHub Actions workflow in this repository yet. Locally:
+
+```bash
+npm test          # Vitest
+npm run lint      # ESLint
+npm run typecheck # tsc --noEmit
+```
+
+The suite covers the rating and forecast maths (including Glicko-2, Brier and log loss), locking, retune promotion rules, importers, search, the demo guard, and the sitemap's noindex behaviour.
+
+## Local setup
 
 Requirements: Node.js 22, npm, and Docker (or any Postgres 16 you point `DATABASE_URL` at).
 
@@ -34,7 +104,7 @@ The app is at [http://127.0.0.1:4317](http://127.0.0.1:4317). The admin is at [h
 
 `npm run seed` creates the admin user, the launch categories, draft methods, and the fictional demonstration. It then recomputes each launch category twice (1 September 2026, then 24 October 2026) so the latest page has movement against the earlier snapshot.
 
-## Environment
+### Environment
 
 | Variable | Purpose |
 | --- | --- |
@@ -43,54 +113,15 @@ The app is at [http://127.0.0.1:4317](http://127.0.0.1:4317). The admin is at [h
 | `PAYLOAD_DB_PUSH` | `true` applies schema changes on boot. Use that locally. Set `false` in production and run migrations. |
 | `PAYLOAD_SECRET` | Payload signing secret. Long and random. |
 | `SITE_URL` | Public origin, no trailing slash. Used for canonicals and structured data. |
-| `SITE_NOINDEX` | Anything other than exactly `false` sends `noindex` (meta and `X-Robots-Tag`) and an empty sitemap. Default on. |
+| `SITE_NOINDEX` | Anything other than exactly `false` sends `noindex` and an empty sitemap. Default on. |
 | `ADMIN_EMAIL` | First admin user, created by `npm run seed` if none exists. |
 | `ADMIN_PASSWORD` | At least 12 characters. |
 
 Supabase: use the **direct** connection or the **session** pooler (port 5432). Do not use the transaction pooler (port 6543). Payload uses prepared statements and migrations, which that pooler rejects. Set `DATABASE_SSL=true`.
 
-## Add a category
+Public results logging, contributor credit, reviewer credit and the embeddable widget are off unless their `BOTP_*` variables are set to exactly `on`.
 
-1. In the admin, open **Categories** and create a hub or a ranking.
-2. Set the name, slug, parent hub and objectivity.
-3. For a ranking, set the window, half-life and minimum activity, and paste a scoring config JSON. The shape is checked on save. Mark it `draft` until the weights are approved.
-4. Create a **Methodology version**, link it to the category, and put the same config on the version. The recompute job runs the **version**, so later edits to the category do not silently change history.
-5. Write a changelog line.
-6. Add people and results, then recompute.
-
-A new building block needs code and a test. A new category, input or weight does not.
-
-## Log a result
-
-Open **Results → Create**. The source URL is required. Status starts at **pending**. Pending, rejected, and verified-but-single-source rows do not affect a ranking.
-
-To make a result count:
-
-1. Check it against a second source and paste that URL.
-2. Set the status to **verified**. The admin refuses to save a verified row with no second source.
-3. Recompute the category.
-
-The public person page lists verified results only, each with its source and the date it was checked.
-
-## Forecasts
-
-Draft 0.2.0 adds a Glicko-2 rating deviation, margin of victory, and sport adapters. The write-up is at `/methodology/forecasting` and on each methodology version. Predictions are a separate page at `/predictions`. `noindex` stays on.
-
-```bash
-npm run predict
-npm run backtest
-npm run retune
-```
-
-`npm run seed` creates fictional fixtures, locks a replay forecast for each past demonstration event, locks a forecast for five upcoming fictional fixtures, evaluates the replays, and runs one retune pass. A new model version is stored only when held-out log loss falls by at least 0.01 on at least two held-out events. Locked probabilities are not edited. `npm run clear-demo` removes the fictional fixtures, predictions, evaluations and demo models with the other demonstration rows.
-
-## Quizzes and daily games
-
-`/quizzes` has easy, medium and hard sets. Questions are stored in the **Quiz questions** collection. Ranking questions are built from the latest snapshot and cite that ranking page. Method questions cite `/methodology` or `/methodology/forecasting`. Demonstration questions are labelled. An editor lock stops the next sync from overwriting a row. `npm run seed` and `npm run recompute` sync unlocked questions.
-
-`/games` serves one Higher or lower puzzle, one Order these 5 puzzle, and one Who's number 1 puzzle per UK date, from the same snapshots. Streaks, the sound switch and weekly calls live in the browser only. Sound is off until it is turned on. Weekly calls at `/games/picks` are scored against locked forecasts and results. There is no account and no leaderboard. `noindex` stays on.
-
-## Recompute
+### Recompute and rebuild
 
 ```bash
 npm run recompute -- --category snooker
@@ -98,44 +129,6 @@ npm run recompute -- --all
 npm run recompute -- --category snooker --weekly
 npm run recompute -- --category snooker --as-of 2026-10-24
 ```
-
-The job writes a `ranking-snapshots` row (`recompute` or `weekly`) with the ranks, the provisional list, the methodology version and a fingerprint of the inputs. The same version and the same verified results produce the same order and scores. Movement is against the previous snapshot with an earlier `as of` date.
-
-## Demonstration data
-
-```bash
-npm run clear-demo
-```
-
-That deletes people, events, results, snapshots and demonstration quiz questions. Method questions, categories and draft methods stay. `npm run seed` puts the demonstration back.
-
-Do not invent real results to fill a page. If a figure was not published, leave it blank. Missing inputs are dropped and the other weights are rescaled.
-
-## Optional importers
-
-These do nothing unless you pass `--enable`. They never set a result to verified.
-
-```bash
-npm run import:cricsheet -- --enable --file match.json --source https://cricsheet.org/...
-npm run import:lichess -- --enable --file games.ndjson
-npm run import:wikidata -- --enable --file sparql.json --category chess
-```
-
-Add `--commit` to store rows. Without it, the script prints a dry run.
-
-- Cricsheet is ODC-By. Credit Cricsheet when a row from it is kept.
-- Lichess and Wikidata are CC0. Wikidata is an identifier lead, not a result. Wikipedia text is not copied.
-- formula1.com, the ATP site, PDC and CueTracker are refused. Log those by hand from a page you are allowed to use, or from a licence.
-
-## Checks
-
-```bash
-npm test
-npm run lint
-npm run typecheck
-```
-
-## Rebuild
 
 From a new machine, with this repository and a Postgres backup (or an empty database plus `npm run seed`):
 
@@ -148,21 +141,12 @@ From a new machine, with this repository and a Postgres backup (or an empty data
 7. `npm run dev`, or `npm run build && npm run start`.
 8. Sign in at `/admin` and confirm a ranking page renders.
 
-Back up Postgres off the server. A local dump:
+Back up Postgres off the server. Do not commit `.env`, dumps, or media uploads.
 
-```bash
-pg_dump "$DATABASE_URL" --format=custom --file=bestontheplanet.dump
-pg_restore --clean --if-exists --dbname="$DATABASE_URL" bestontheplanet.dump
-```
+## Project status
 
-Do not commit `.env`, dumps, or media uploads.
+This is milestone 1 and is **not launched**. The launch category pages, including predictions, are still a demonstration until real, sourced results are loaded and `clear-demo` has been run. Hosting, DNS, a production database, legal pages with a postal address and ICO number, and lifting `noindex` are not in the repo yet and need a separate, explicit decision.
 
-## Not in this milestone
+Also not in this milestone: People’s rank voting, reader accounts, comments, and the all-time GOAT tab.
 
-- People’s rank voting, weighting sliders, and accounts for readers
-- Discourse comments, or any comments
-- Sign-in beyond the Payload admin
-- Hosting, Cloudflare, email, backups as a running job, and lifting `noindex`
-- Legal pages with a postal address and ICO number (the about page says they are still to be supplied)
-- Real results. The launch pages, including predictions, are a demonstration.
-- The all-time GOAT tab
+Adding a category, input or weight is an editorial change in the admin (a methodology version holds the config so later edits do not silently rewrite history). A new building block still needs code and a test.
