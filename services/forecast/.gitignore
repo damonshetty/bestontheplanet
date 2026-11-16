@@ -1,0 +1,8 @@
+bin/
+obj/
+artifacts/*.zip
+artifacts/*.labels.json
+.env
+TestResults/
+*.user
+.vs/

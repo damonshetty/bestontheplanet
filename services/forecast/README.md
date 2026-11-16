@@ -1,0 +1,189 @@
+# Forecast service
+
+A local .NET 8 prototype of a private forecast service for Best on the Planet. It locks a chess or cricket forecast before the match starts, and a worker scores that lock after the result arrives. It is a portfolio piece for .NET, messaging and ML.NET. It is not part of the public site.
+
+The Next.js app, the Railway notes in `docs/deploy.md`, and the flags `SITE_NOINDEX`, `BOTP_READONLY` and `BOTP_ENABLED_SPORTS` are unchanged. This service has no page on the site. The API binds to localhost when you run the compose file. The Terraform in `infra/terraform` is a sketch and has not been applied.
+
+## What it does
+
+Chess forecasts are win, draw and loss. Cricket forecasts are win and loss. Both use the same pre-match features: Glicko-2 rating, rating deviation, a form rate in `[0, 1]`, and either piece colour (chess) or home advantage (cricket).
+
+Two models score every locked match:
+
+- **baseline-glicko2** is the champion at startup. Its only signal is the symmetric Glicko-2 expected score. The update itself is a port of `src/lib/scoring/glicko.ts` and matches Mark Glickman's worked example. Chess turns that score into three outcomes with a fixed draw mass of 0.32 that shrinks as the rating gap grows. The draw mass is not fitted. Form, colour and home are ignored, on purpose.
+- **mlnet-sdca** is the challenger. It is an ML.NET maximum-entropy classifier trained in-process on the synthetic fixture. It sees the rating gap, both deviations, form, home or colour, and the baseline expected score.
+
+A challenger is promoted only when, on the **same locked forecasts**, its Brier score and its log loss both beat the champion by at least a configured margin, and the sample is at least the configured minimum. The defaults are a Brier margin of 0.005, a log-loss margin of 0.01 (the same log-loss bar the site's retune uses) and 30 matches. Every decision is stored, including a refusal. Lower is better for both scores.
+
+Brier and log loss match `src/lib/predictions/metrics.ts`. Brier is the multiclass sum of squared errors. Log loss is the natural log of the probability on the outcome that happened, floored at `1e-15`. A tie for the favourite is not counted as a correct pick. Calibration bins are on the favourite's probability.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  caller["Local caller"]
+  api["Forecast API :5080"]
+  worker["Worker :5081"]
+  pg[("Postgres schema forecast_svc")]
+  site[("Site Postgres, optional read only")]
+  bus["Service Bus emulator queue match-results"]
+  dlq["Dead-letter sub-queue"]
+
+  caller -->|"POST /forecasts before the start"| api
+  api --> pg
+  site -.->|"ratings only, if RATINGS_DATABASE_URL is set"| api
+  bus --> worker
+  worker -->|"score each model once"| pg
+  worker -->|"abandon until max delivery"| dlq
+  worker -->|"dlq replay"| bus
+```
+
+| Project | Role |
+| --- | --- |
+| `src/BestOnThePlanet.Forecast.Core` | Glicko-2, baseline, locking, Brier and log loss, promotion rule, backtest split. No Azure and no database types. |
+| `src/BestOnThePlanet.Forecast.Infrastructure` | EF Core schema `forecast_svc`, ML.NET trainer, JSON and CSV history, optional read-only Payload query, OpenTelemetry. |
+| `src/BestOnThePlanet.Forecast.Api` | Minimal API. |
+| `src/BestOnThePlanet.Forecast.Worker` | Service Bus consumer, dead-letter commands, fixture generator, backtest command. |
+| `tests/BestOnThePlanet.Forecast.Tests` | xUnit. The suite uses synthetic rows and an in-memory store. It does not need Postgres, Docker or a real dump. |
+
+## Run it locally
+
+You need the .NET 8 SDK and Docker. From this directory:
+
+```bash
+docker compose up --build
+```
+
+Compose starts:
+
+- Postgres 16 on host port **5433**, database `forecast`, user `forecast`, password `forecast`. Port 5433 leaves the site's Postgres on 5432 alone.
+- Azure SQL Edge and the Azure Service Bus emulator. The emulator password `ForecastLocal1!` is a local-only SQL password, the same kind of value as the site's compose file. It is not a cloud key. The well-known emulator shared access key is the literal `SAS_KEY_VALUE` from Microsoft's emulator docs.
+- The API on `http://127.0.0.1:5080`.
+- The worker on `http://127.0.0.1:5081`.
+
+The API migrates `forecast_svc` on startup and seeds a champion and a challenger per sport. The first boot trains the ML.NET model from `fixtures/history.json` into the `forecast-models` volume. A Postgres advisory lock stops the API and the worker seeding two champions.
+
+SQL Edge and the emulator take a minute. `GET /health/ready` is 200 when Postgres answers.
+
+```bash
+curl -s http://127.0.0.1:5080/health/live
+curl -s http://127.0.0.1:5080/models
+
+curl -s -X POST http://127.0.0.1:5080/forecasts \
+  -H 'content-type: application/json' \
+  -d '{
+    "matchId": "demo-chess-1",
+    "sport": "chess",
+    "startsAt": "2026-12-01T15:00:00Z",
+    "sideA": { "id": "white", "rating": 1660, "rd": 50, "sigma": 0.06, "form": 0.62 },
+    "sideB": { "id": "black", "rating": 1480, "rd": 80, "sigma": 0.06, "form": 0.41 },
+    "white": "side_a"
+  }'
+```
+
+A cricket body uses `"home": "side_a"` and no colour. A second POST for the same match returns the original probabilities and `"alreadyLocked": true`. A start time that is already past returns **409**. `PUT`, `PATCH` and `DELETE` on a forecast return **405**.
+
+Ids can be used instead of ratings. `fixtures/ratings.json` is a fictional lookup. If `RATINGS_DATABASE_URL` is set, the service first tries a single `SELECT` against the site's `ranking_snapshots` table, with `default_transaction_read_only=on` on the connection. Form is not on that snapshot, so a looked-up side gets form 0.5. The site database is never written.
+
+### Score a result
+
+Publish onto the emulator, then read the forecast again. The worker has to be running.
+
+```bash
+export FORECAST_BUS_CONNECTION_STRING='Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;'
+export FORECAST_BUS_QUEUE=match-results
+
+dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- \
+  publish-result --match-id demo-chess-1 --sport chess --outcome side_a
+```
+
+`GET /forecasts/{id}` gains a `score` with Brier, log loss and whether the sole favourite happened. `GET /evaluation?sport=chess` aggregates every scored model, with calibration bins.
+
+The result body is `{ "matchId", "sport", "outcome" }`. `outcome` is `side_a`, `draw` or `side_b`. A cricket draw is rejected.
+
+### Dead letter
+
+`config/servicebus.json` sets `MaxDeliveryCount` to 3. An invalid body is abandoned, not dead-lettered by the worker. The broker moves it to the dead-letter sub-queue after the third delivery. That is the same count the Terraform sketch sets.
+
+```bash
+dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- \
+  publish-raw --body 'not-json'
+
+dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- dlq peek
+dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- dlq replay --count 5
+```
+
+`dlq replay` reads the dead-letter sub-queue, sends a copy to `match-results`, and completes the dead-lettered copy.
+
+Scoring is idempotent. The score table has a unique key on `(forecast, model)`. A duplicate delivery inserts nothing and the message is completed. The champion's score uses the probabilities that were locked, not a fresh prediction. A challenger is scored from the feature snapshot taken at lock time.
+
+### One script
+
+With compose up and the worker project already built:
+
+```bash
+bash scripts/e2e.sh
+```
+
+The script rejects a late forecast, locks one, publishes a result, waits until that forecast is scored, publishes `not-json`, and waits until `dlq peek` shows it.
+
+### Tests and the backtest
+
+```bash
+dotnet test
+```
+
+The tests do not need Docker. They cover Glickman's example, Brier and log loss, the baseline, immutability, rejection after the start, promotion including a recorded refusal, duplicate scoring, dead-letter after max delivery on an in-memory broker, the read-only SQL guard, ML.NET probabilities, and the backtest split.
+
+Regenerate the synthetic fixture and the report:
+
+```bash
+dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- generate-fixtures --output fixtures
+dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- backtest --history fixtures/history.json --output reports
+```
+
+`fixtures/history.json` is fictional. `publication` is `synthetic-fixture` and `publicSite` is false. It is not a Lichess or Cricsheet dump. Names are `chess-p01` and `cricket-p01`. The backtest sorts each sport by start time, trains on a prefix, and tests the next window. The latest training start is strictly before the earliest test start, and no match id is in both. The ML.NET model is fit again on each prefix. Metrics in `reports/backtest.md` use the test windows only.
+
+On this fixture the cricket challenger has a lower Brier and a lower log loss than the baseline. The chess challenger does not. That is a property of these made-up rows, not a claim about either sport. Promotion still requires the margin on locked forecasts, which the backtest does not invent. A locked forecast whose match id is in the fixture is refused, so a challenger is not scored on a row it trained on.
+
+`dotnet ef` is a local tool (`.config/dotnet-tools.json`). `dotnet tool restore` installs it. The migration is `Persistence/Migrations`.
+
+## HTTP surface
+
+| Method | Path | |
+| --- | --- | --- |
+| `GET` | `/health/live`, `/health/ready` | Live is process up. Ready checks Postgres. |
+| `POST` | `/forecasts` | Lock the champion forecast. |
+| `GET` | `/forecasts/{id}` | The lock, plus the champion score once a result has been applied. |
+| `GET` | `/models` | Versions, roles, and every promotion decision. |
+| `POST` | `/models/promotions?sport=chess` | Compare the challenger with the champion and record the decision. |
+| `GET` | `/evaluation?sport=chess` | Brier, log loss, accuracy and calibration per model. |
+
+There is no authentication. Do not expose these ports. The sketch's Container Apps ingress is internal for the same reason.
+
+## Observability
+
+OpenTelemetry traces and metrics are registered on the API and the worker (`forecasts.locked`, `forecasts.rejected`, `results.scored`, `results.duplicate`, `messages.abandoned`, `promotions.decided`, plus an activity source).
+
+- If `APPLICATIONINSIGHTS_CONNECTION_STRING` is set in the environment, the Azure Monitor exporter is switched on. No connection string is committed. `.env.example` leaves it empty.
+- Otherwise, if `OTEL_EXPORTER_OTLP_ENDPOINT` is set, traces and metrics go to that collector.
+- With neither set, the meters stay in-process. The service still starts.
+
+## Why ML.NET, not Azure Machine Learning
+
+Azure Machine Learning charges for a workspace and for the compute that trains and hosts a model. This prototype has to train on a laptop, with no subscription and no cluster. ML.NET fits the SDCA maximum-entropy model inside the API process, saves a zip on a local volume, and loads it with a prediction engine. The same OpenTelemetry pipeline can send traces to Application Insights later by configuration only, which is the part of Azure that is worth adding once there is a reason to pay for it. A hosted online endpoint would not change the locking rule or the score definitions, and it is not required to show the champion/challenger loop.
+
+## Design choices
+
+- **A separate database.** Schema `forecast_svc` in its own Postgres. The site keeps its own database and its own migrations. Partial unique indexes allow one champion and one challenger per sport, and any number of retired versions.
+- **The lock is the forecast.** There is no update method. A repeat request returns the stored probabilities. The worker does not recompute the champion when the result arrives.
+- **Challengers share the snapshot.** They are scored on the features frozen at lock time, on the matches the champion was scored on. Promotion refuses to mix different samples.
+- **The broker owns the dead-letter policy.** The worker abandons poison messages. `MaxDeliveryCount` is 3 in the emulator config and in the Terraform queue. A replay command is the way back onto the queue.
+- **The backtest is the leakage check.** The live challenger is fit on the synthetic fixture so the demo can score a second model. The report is the honest comparison, with a fresh fit per fold. Do not read it as a result on real games.
+- **Startup migration is for this compose file.** A real deploy should migrate once per release. That is called out in `infra/terraform/README.md`.
+
+## What is left for a real Azure deploy
+
+Do not run `terraform plan` or `terraform apply`. The steps, once Damon has agreed a subscription and a budget, are in `infra/terraform/README.md`. In short: a registry for the two images, Key Vault for the database URL and the Service Bus connection string, a Basic queue, internal Container Apps, one migration job, and `APPLICATIONINSIGHTS_CONNECTION_STRING` from Key Vault. The public site stays on its own host. Forecasts stay off it until a separate decision.
+
+A proposed .NET test workflow is `ci/dotnet.yml.example`. It is not under `.github/workflows`.

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>BestOnThePlanet.Forecast.Api</RootNamespace>
+    <AssemblyName>BestOnThePlanet.Forecast.Api</AssemblyName>
+    <Description>Private local API that locks a forecast before a match starts.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BestOnThePlanet.Forecast.Infrastructure\BestOnThePlanet.Forecast.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\fixtures\**\*" CopyToOutputDirectory="PreserveNewest" Link="fixtures\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

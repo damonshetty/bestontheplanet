@@ -1,0 +1,193 @@
+using Azure.Messaging.ServiceBus;
+using BestOnThePlanet.Forecast.Core;
+using BestOnThePlanet.Forecast.Infrastructure;
+
+namespace BestOnThePlanet.Forecast.Worker;
+
+public static class WorkerCommands
+{
+    public static async Task<int> RunAsync(string[] args)
+    {
+        try
+        {
+            return args[0] switch
+            {
+                "generate-fixtures" => await GenerateAsync(Value(args, "--output") ?? "fixtures"),
+                "backtest" => await BacktestAsync(Value(args, "--history") ?? "fixtures/history.json", Value(args, "--output") ?? "reports"),
+                "publish-result" => await PublishResultAsync(args),
+                "publish-raw" => await PublishRawAsync(Value(args, "--body") ?? ""),
+                "dlq" => await DeadLetterAsync(args),
+                _ => Unknown(),
+            };
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine(exception.Message);
+            return 1;
+        }
+    }
+
+    private static async Task<int> GenerateAsync(string output)
+    {
+        await SyntheticHistory.WriteFixturesAsync(output, CancellationToken.None);
+        Console.WriteLine($"Wrote synthetic fixtures to {output}.");
+        return 0;
+    }
+
+    private static async Task<int> BacktestAsync(string history, string output)
+    {
+        var matches = JsonMatchCatalog.Load(history);
+        if (matches.Count == 0)
+        {
+            Console.Error.WriteLine($"No matches in {history}. Run generate-fixtures first.");
+            return 1;
+        }
+
+        var report = new BacktestRunner(new MlNetTrainer(), new SystemClock()).Run(matches, BacktestOptions.Default, history);
+        await BacktestReportWriter.WriteAsync(report, output, CancellationToken.None);
+        Console.WriteLine(BacktestReportWriter.ToMarkdown(report));
+        return 0;
+    }
+
+    private static async Task<int> PublishResultAsync(string[] args)
+    {
+        var matchId = Value(args, "--match-id");
+        var sport = Value(args, "--sport");
+        var outcome = Value(args, "--outcome");
+        if (string.IsNullOrWhiteSpace(matchId) || string.IsNullOrWhiteSpace(sport) || string.IsNullOrWhiteSpace(outcome))
+        {
+            Console.Error.WriteLine("publish-result needs --match-id, --sport and --outcome.");
+            return 1;
+        }
+
+        var body = ResultMessageParser.Serialise(ParseMessage(matchId, sport, outcome));
+        return await SendAsync(body, Guid.NewGuid().ToString("n"));
+    }
+
+    private static Task<int> PublishRawAsync(string body)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+        {
+            Console.Error.WriteLine("publish-raw needs --body.");
+            return Task.FromResult(1);
+        }
+
+        return SendAsync(body, "poison-" + Guid.NewGuid().ToString("n"));
+    }
+
+    private static async Task<int> DeadLetterAsync(string[] args)
+    {
+        if (args.Length < 2 || args[1] is not ("peek" or "replay"))
+        {
+            Console.Error.WriteLine("dlq needs peek or replay.");
+            return 1;
+        }
+
+        var (client, queue) = Bus();
+        await using var owned = client;
+        await using var receiver = client.CreateReceiver(queue, new ServiceBusReceiverOptions
+        {
+            SubQueue = SubQueue.DeadLetter,
+            ReceiveMode = ServiceBusReceiveMode.PeekLock,
+        });
+        if (args[1] == "peek")
+        {
+            var peeked = await receiver.PeekMessagesAsync(20);
+            if (peeked.Count == 0)
+            {
+                Console.WriteLine("Dead-letter queue is empty.");
+                return 0;
+            }
+
+            foreach (var message in peeked)
+            {
+                Console.WriteLine($"id={message.MessageId} deliveries={message.DeliveryCount} enqueued={message.EnqueuedTime:O}");
+                Console.WriteLine(message.Body.ToString());
+                Console.WriteLine("---");
+            }
+
+            return 0;
+        }
+
+        var count = int.TryParse(Value(args, "--count"), out var parsed) ? parsed : 10;
+        var received = await receiver.ReceiveMessagesAsync(count, TimeSpan.FromSeconds(5));
+        await using var sender = client.CreateSender(queue);
+        foreach (var message in received)
+        {
+            var replay = new ServiceBusMessage(message.Body)
+            {
+                ContentType = message.ContentType ?? "application/json",
+                MessageId = "replay-" + (message.MessageId ?? Guid.NewGuid().ToString("n")),
+                ApplicationProperties = { ["replayedFrom"] = message.MessageId ?? "" },
+            };
+            await sender.SendMessageAsync(replay);
+            await receiver.CompleteMessageAsync(message);
+            Console.WriteLine($"Replayed {message.MessageId} as {replay.MessageId}.");
+        }
+
+        Console.WriteLine($"Replayed {received.Count} message(s).");
+        return 0;
+    }
+
+    private static async Task<int> SendAsync(string body, string messageId)
+    {
+        var (client, queue) = Bus();
+        await using var owned = client;
+        await using var sender = client.CreateSender(queue);
+        var message = new ServiceBusMessage(body)
+        {
+            ContentType = "application/json",
+            MessageId = messageId,
+        };
+        await sender.SendMessageAsync(message);
+        Console.WriteLine($"Sent {messageId} to {queue}.");
+        return 0;
+    }
+
+    private static (ServiceBusClient Client, string Queue) Bus()
+    {
+        var connection = Environment.GetEnvironmentVariable("FORECAST_BUS_CONNECTION_STRING");
+        if (string.IsNullOrWhiteSpace(connection))
+        {
+            throw new InvalidOperationException("Set FORECAST_BUS_CONNECTION_STRING. The emulator value is in the forecast README.");
+        }
+
+        var queue = Environment.GetEnvironmentVariable("FORECAST_BUS_QUEUE");
+        if (string.IsNullOrWhiteSpace(queue))
+        {
+            queue = "match-results";
+        }
+
+        return (new ServiceBusClient(connection), queue);
+    }
+
+    private static MatchResultMessage ParseMessage(string matchId, string sport, string outcome)
+    {
+        var body = $"{{\"matchId\":\"{matchId}\",\"sport\":\"{sport}\",\"outcome\":\"{outcome}\"}}";
+        if (!ResultMessageParser.TryParse(body, out var message, out var error))
+        {
+            throw new InvalidOperationException(error);
+        }
+
+        return message;
+    }
+
+    private static string? Value(string[] args, string name)
+    {
+        for (var index = 0; index < args.Length - 1; index += 1)
+        {
+            if (args[index] == name)
+            {
+                return args[index + 1];
+            }
+        }
+
+        return null;
+    }
+
+    private static int Unknown()
+    {
+        Console.Error.WriteLine("Commands: generate-fixtures, backtest, publish-result, publish-raw, dlq peek, dlq replay.");
+        return 1;
+    }
+}
