@@ -11,7 +11,7 @@ public static class Endpoints
             try
             {
                 var result = await forecasts.LockAsync(body.ToRequest(), cancellationToken);
-                return Results.Json(ToResponse(result.Forecast, result.AlreadyLocked, null), statusCode: result.AlreadyLocked ? StatusCodes.Status200OK : StatusCodes.Status201Created);
+                return Results.Json(ToResponse(result.Forecast, result.AlreadyLocked, null, null), statusCode: result.AlreadyLocked ? StatusCodes.Status200OK : StatusCodes.Status201Created);
             }
             catch (ForecastRejectedException exception)
             {
@@ -20,7 +20,7 @@ public static class Endpoints
             }
         });
 
-        app.MapGet("/forecasts/{id:guid}", async (Guid id, IForecastStore store, IScoreStore scores, IModelRegistry registry, CancellationToken cancellationToken) =>
+        app.MapGet("/forecasts/{id:guid}", async (Guid id, IForecastStore store, IScoreStore scores, IOddsStore odds, CancellationToken cancellationToken) =>
         {
             var forecast = await store.GetAsync(id, cancellationToken);
             if (forecast is null)
@@ -30,7 +30,11 @@ public static class Endpoints
 
             var score = (await scores.ListForForecastAsync(id, cancellationToken))
                 .FirstOrDefault(row => row.ModelVersionId == forecast.ModelVersionId);
-            return Results.Ok(ToResponse(forecast, alreadyLocked: true, score));
+            var market = (await odds.ListScoresAsync(forecast.Sport, cancellationToken))
+                .Where(row => row.MatchId == forecast.MatchId)
+                .OrderBy(row => row.Bookmaker, StringComparer.Ordinal)
+                .FirstOrDefault();
+            return Results.Ok(ToResponse(forecast, alreadyLocked: true, score, market));
         });
 
         app.MapGet("/models", async (IModelRegistry registry, CancellationToken cancellationToken) =>
@@ -90,17 +94,44 @@ public static class Endpoints
                     accuracy = model.Metrics.Accuracy,
                     brier = model.Metrics.Brier,
                     logLoss = model.Metrics.LogLoss,
-                    calibration = model.Metrics.Calibration.Select(bucket => new
-                    {
-                        bucket.Label,
-                        bucket.Lower,
-                        bucket.Upper,
-                        bucket.Count,
-                        bucket.MeanPredicted,
-                        bucket.Observed,
-                    }),
+                    calibration = Calibration(model.Metrics),
                 }),
+                markets = report.Markets.Select(Market),
             });
+        });
+
+        app.MapPost("/odds", async (OddsBody body, OddsService odds, CancellationToken cancellationToken) =>
+        {
+            try
+            {
+                var result = await odds.LockAsync(body.ToQuote(), cancellationToken);
+                return Results.Json(OddsResponse(result.Odds, result.AlreadyLocked), statusCode: result.AlreadyLocked ? StatusCodes.Status200OK : StatusCodes.Status201Created);
+            }
+            catch (ForecastRejectedException exception)
+            {
+                var status = exception.Reason == ForecastRejection.AfterStart ? StatusCodes.Status409Conflict : StatusCodes.Status400BadRequest;
+                return Results.Json(new { error = exception.Message, reason = exception.Reason.ToString() }, statusCode: status);
+            }
+        });
+
+        app.MapPost("/odds/import", async (OddsImportBody body, OddsService odds, CancellationToken cancellationToken) =>
+        {
+            try
+            {
+                var quotes = body.Rows?.Select(row => row.ToQuote()).ToList() ?? [];
+                var result = await odds.ImportAsync(quotes, cancellationToken);
+                return Results.Ok(new { locked = result.Locked, alreadyLocked = result.AlreadyLocked, rejected = result.Rejected });
+            }
+            catch (ForecastRejectedException exception)
+            {
+                return Results.BadRequest(new { error = exception.Message });
+            }
+        });
+
+        app.MapGet("/odds", async (string matchId, IOddsStore store, CancellationToken cancellationToken) =>
+        {
+            var rows = await store.ListByMatchAsync(matchId, cancellationToken);
+            return Results.Ok(rows.Select(row => OddsResponse(row, alreadyLocked: true)));
         });
 
         app.MapMethods("/forecasts/{id:guid}", ["PUT", "PATCH", "DELETE"], () =>
@@ -109,7 +140,7 @@ public static class Endpoints
                 statusCode: StatusCodes.Status405MethodNotAllowed));
     }
 
-    private static object ToResponse(LockedForecast forecast, bool alreadyLocked, ForecastScore? score) => new
+    private static object ToResponse(LockedForecast forecast, bool alreadyLocked, ForecastScore? score, MarketScore? market) => new
     {
         id = forecast.Id,
         matchId = forecast.MatchId,
@@ -129,7 +160,70 @@ public static class Endpoints
         score = score is null
             ? null
             : new { score.Brier, score.LogLoss, score.Correct, actual = score.Actual.ToString(), scoredAt = score.ScoredAt },
+        marketScore = market is null
+            ? null
+            : new { market.Bookmaker, market.Brier, market.LogLoss, market.Correct, actual = market.Actual.ToString(), scoredAt = market.ScoredAt },
     };
+
+    private static object OddsResponse(LockedOdds odds, bool alreadyLocked) => new
+    {
+        id = odds.Id,
+        matchId = odds.MatchId,
+        sport = odds.Sport.ToString().ToLowerInvariant(),
+        bookmaker = odds.Bookmaker,
+        source = odds.Source,
+        capturedAt = odds.CapturedAt,
+        startsAt = odds.StartsAt,
+        lockedAt = odds.LockedAt,
+        method = odds.Method.ToString().ToLowerInvariant(),
+        overround = odds.Overround,
+        alreadyLocked,
+        prices = odds.Prices.Select(price => new { id = price.OutcomeId, decimalOdds = price.DecimalOdds }),
+        implied = odds.Implied.Outcomes.Select(outcome => new { id = outcome.Id, probability = outcome.Probability }),
+    };
+
+    private static object Market(MarketComparison comparison) => new
+    {
+        sport = comparison.Sport.ToString().ToLowerInvariant(),
+        modelName = comparison.ModelName,
+        bookmaker = comparison.Bookmaker,
+        sampleSize = comparison.SampleSize,
+        modelBrier = comparison.ModelBrier,
+        marketBrier = comparison.MarketBrier,
+        brierDifference = comparison.BrierDifference.Mean,
+        brierLow = comparison.BrierDifference.Low,
+        brierHigh = comparison.BrierDifference.High,
+        modelLogLoss = comparison.ModelLogLoss,
+        marketLogLoss = comparison.MarketLogLoss,
+        logLossDifference = comparison.LogLossDifference.Mean,
+        logLossLow = comparison.LogLossDifference.Low,
+        logLossHigh = comparison.LogLossDifference.High,
+        note = comparison.Note,
+        calibration = new
+        {
+            model = Calibration(comparison.ModelCalibration),
+            market = Calibration(comparison.MarketCalibration),
+        },
+        rolling = comparison.Rolling.Select(point => new
+        {
+            through = point.Through,
+            count = point.Count,
+            modelBrier = point.ModelBrier,
+            marketBrier = point.MarketBrier,
+            brierDifference = point.BrierDifference,
+            logLossDifference = point.LogLossDifference,
+        }),
+    };
+
+    private static object Calibration(AggregateMetrics metrics) => metrics.Calibration.Select(bucket => new
+    {
+        bucket.Label,
+        bucket.Lower,
+        bucket.Upper,
+        bucket.Count,
+        bucket.MeanPredicted,
+        bucket.Observed,
+    });
 
     private static object Side(SideState side) => new
     {
@@ -275,4 +369,55 @@ public sealed class SideBody
 
         return new SideState(Id ?? "", Rating.Value, Rd ?? 350, Sigma ?? 0.06, Form ?? 0.5);
     }
+}
+
+public sealed class OddsImportBody
+{
+    public List<OddsBody>? Rows { get; set; }
+}
+
+public sealed class OddsBody
+{
+    public string? MatchId { get; set; }
+
+    public string? Sport { get; set; }
+
+    public string? Bookmaker { get; set; }
+
+    public string? Source { get; set; }
+
+    public DateTimeOffset CapturedAt { get; set; }
+
+    public DateTimeOffset StartsAt { get; set; }
+
+    public string? Method { get; set; }
+
+    public List<OddsPriceBody>? Outcomes { get; set; }
+
+    public MarketQuote ToQuote()
+    {
+        if (!string.Equals(Sport, "cricket", StringComparison.OrdinalIgnoreCase) && !string.Equals(Sport, "chess", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ForecastRejectedException(ForecastRejection.Invalid, "sport must be chess or cricket.");
+        }
+
+        var sport = string.Equals(Sport, "cricket", StringComparison.OrdinalIgnoreCase) ? Core.Sport.Cricket : Core.Sport.Chess;
+        var method = string.Equals(Method, "shin", StringComparison.OrdinalIgnoreCase) ? OddsRemoval.Shin : OddsRemoval.Proportional;
+        return new MarketQuote(
+            MatchId ?? "",
+            sport,
+            Bookmaker ?? "",
+            Source ?? "",
+            CapturedAt,
+            StartsAt,
+            method,
+            (Outcomes ?? []).Select(outcome => new QuotedPrice(outcome.Id ?? "", outcome.DecimalOdds)).ToList());
+    }
+}
+
+public sealed class OddsPriceBody
+{
+    public string? Id { get; set; }
+
+    public double DecimalOdds { get; set; }
 }

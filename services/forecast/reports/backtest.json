@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T17:39:03.719813+00:00",
+  "generatedAt": "2026-11-16T18:27:30.4894953+00:00",
   "source": "fixtures/history.json",
   "options": {
     "minimumTrainRows": 48,
@@ -943,8 +943,8 @@
       "metrics": {
         "counted": 48,
         "accuracy": 0.6458333333333334,
-        "brier": 0.47912679149553744,
-        "logLoss": 0.9726004156498774,
+        "brier": 0.4769657592375592,
+        "logLoss": 0.9696505443120165,
         "calibration": [
           {
             "label": "0.0\u20130.1",
@@ -974,57 +974,57 @@
             "label": "0.3\u20130.4",
             "lower": 0.3,
             "upper": 0.4,
-            "count": 3,
-            "meanPredicted": 0.36679608058768537,
-            "observed": 0.3333333333333333
+            "count": 2,
+            "meanPredicted": 0.3685538017634353,
+            "observed": 0.5
           },
           {
             "label": "0.4\u20130.5",
             "lower": 0.4,
             "upper": 0.5,
-            "count": 9,
-            "meanPredicted": 0.4421149593890676,
-            "observed": 0.3333333333333333
+            "count": 10,
+            "meanPredicted": 0.44009397781005816,
+            "observed": 0.4
           },
           {
             "label": "0.5\u20130.6",
             "lower": 0.5,
             "upper": 0.6,
-            "count": 10,
-            "meanPredicted": 0.5429550657586968,
-            "observed": 0.7
+            "count": 9,
+            "meanPredicted": 0.5387799544348563,
+            "observed": 0.5555555555555556
           },
           {
             "label": "0.6\u20130.7",
             "lower": 0.6,
             "upper": 0.7,
-            "count": 6,
-            "meanPredicted": 0.6323373393305017,
-            "observed": 0.6666666666666666
+            "count": 7,
+            "meanPredicted": 0.6600483604929185,
+            "observed": 0.7142857142857143
           },
           {
             "label": "0.7\u20130.8",
             "lower": 0.7,
             "upper": 0.8,
             "count": 5,
-            "meanPredicted": 0.7273357505199454,
+            "meanPredicted": 0.7309567446447325,
             "observed": 0.4
           },
           {
             "label": "0.8\u20130.9",
             "lower": 0.8,
             "upper": 0.9,
-            "count": 6,
-            "meanPredicted": 0.866251477033137,
+            "count": 9,
+            "meanPredicted": 0.8712792572999639,
             "observed": 1
           },
           {
             "label": "0.9\u20131.0",
             "lower": 0.9,
             "upper": 1,
-            "count": 9,
-            "meanPredicted": 0.9327092541702806,
-            "observed": 0.8888888888888888
+            "count": 6,
+            "meanPredicted": 0.9364441416269803,
+            "observed": 0.8333333333333334
           }
         ]
       },
@@ -1035,8 +1035,8 @@
           "metrics": {
             "counted": 16,
             "accuracy": 0.5,
-            "brier": 0.6725757355181302,
-            "logLoss": 1.541677688312593,
+            "brier": 0.6700216549896296,
+            "logLoss": 1.5327009988263174,
             "calibration": [
               {
                 "label": "0.0\u20130.1",
@@ -1074,24 +1074,24 @@
                 "label": "0.4\u20130.5",
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 2,
-                "meanPredicted": 0.440132866748909,
-                "observed": 0.5
+                "count": 3,
+                "meanPredicted": 0.44867587351536314,
+                "observed": 0.6666666666666666
               },
               {
                 "label": "0.5\u20130.6",
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 3,
-                "meanPredicted": 0.5435087715789074,
-                "observed": 0.3333333333333333
+                "count": 2,
+                "meanPredicted": 0.5254345617515968,
+                "observed": 0
               },
               {
                 "label": "0.6\u20130.7",
                 "lower": 0.6,
                 "upper": 0.7,
                 "count": 1,
-                "meanPredicted": 0.6247837860233879,
+                "meanPredicted": 0.6375374967137359,
                 "observed": 0
               },
               {
@@ -1099,7 +1099,7 @@
                 "lower": 0.7,
                 "upper": 0.8,
                 "count": 3,
-                "meanPredicted": 0.7408294732465234,
+                "meanPredicted": 0.7263405739059249,
                 "observed": 0
               },
               {
@@ -1107,7 +1107,7 @@
                 "lower": 0.8,
                 "upper": 0.9,
                 "count": 3,
-                "meanPredicted": 0.8600796539169924,
+                "meanPredicted": 0.8602280073987312,
                 "observed": 1
               },
               {
@@ -1115,7 +1115,7 @@
                 "lower": 0.9,
                 "upper": 1,
                 "count": 4,
-                "meanPredicted": 0.940408571533962,
+                "meanPredicted": 0.9437718208821032,
                 "observed": 0.75
               }
             ]
@@ -1127,8 +1127,8 @@
           "metrics": {
             "counted": 16,
             "accuracy": 0.75,
-            "brier": 0.3684932419632237,
-            "logLoss": 0.680276766930663,
+            "brier": 0.3720632893746253,
+            "logLoss": 0.6881283175991542,
             "calibration": [
               {
                 "label": "0.0\u20130.1",
@@ -1158,24 +1158,24 @@
                 "label": "0.3\u20130.4",
                 "lower": 0.3,
                 "upper": 0.4,
-                "count": 2,
-                "meanPredicted": 0.36925401593441287,
+                "count": 1,
+                "meanPredicted": 0.3541215030949275,
                 "observed": 0
               },
               {
                 "label": "0.4\u20130.5",
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 3,
-                "meanPredicted": 0.439648579861658,
-                "observed": 0.6666666666666666
+                "count": 4,
+                "meanPredicted": 0.42907049152717824,
+                "observed": 0.5
               },
               {
                 "label": "0.5\u20130.6",
                 "lower": 0.5,
                 "upper": 0.6,
                 "count": 3,
-                "meanPredicted": 0.5412111289557605,
+                "meanPredicted": 0.5449017013856868,
                 "observed": 1
               },
               {
@@ -1183,7 +1183,7 @@
                 "lower": 0.6,
                 "upper": 0.7,
                 "count": 3,
-                "meanPredicted": 0.6353641127930009,
+                "meanPredicted": 0.6424907731409818,
                 "observed": 0.6666666666666666
               },
               {
@@ -1191,24 +1191,24 @@
                 "lower": 0.7,
                 "upper": 0.8,
                 "count": 1,
-                "meanPredicted": 0.7085762710235382,
+                "meanPredicted": 0.7363374999019783,
                 "observed": 1
               },
               {
                 "label": "0.8\u20130.9",
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 3,
-                "meanPredicted": 0.8724233001492815,
+                "count": 4,
+                "meanPredicted": 0.8809675331606496,
                 "observed": 1
               },
               {
                 "label": "0.9\u20131.0",
                 "lower": 0.9,
                 "upper": 1,
-                "count": 1,
-                "meanPredicted": 0.9013551423179911,
-                "observed": 1
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
               }
             ]
           }
@@ -1219,8 +1219,8 @@
           "metrics": {
             "counted": 16,
             "accuracy": 0.6875,
-            "brier": 0.39631139700525836,
-            "logLoss": 0.6958467917063755,
+            "brier": 0.3888123333484224,
+            "logLoss": 0.6881223165105794,
             "calibration": [
               {
                 "label": "0.0\u20130.1",
@@ -1251,15 +1251,15 @@
                 "lower": 0.3,
                 "upper": 0.4,
                 "count": 1,
-                "meanPredicted": 0.36188020989423036,
+                "meanPredicted": 0.38298610043194303,
                 "observed": 1
               },
               {
                 "label": "0.4\u20130.5",
                 "lower": 0.4,
                 "upper": 0.5,
-                "count": 4,
-                "meanPredicted": 0.444955790354704,
+                "count": 3,
+                "meanPredicted": 0.44621006381525974,
                 "observed": 0
               },
               {
@@ -1267,15 +1267,15 @@
                 "lower": 0.5,
                 "upper": 0.6,
                 "count": 4,
-                "meanPredicted": 0.5438477389957412,
-                "observed": 0.75
+                "meanPredicted": 0.5408613405633631,
+                "observed": 0.5
               },
               {
                 "label": "0.6\u20130.7",
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 2,
-                "meanPredicted": 0.6315739557903097,
+                "count": 3,
+                "meanPredicted": 0.6851095691045826,
                 "observed": 1
               },
               {
@@ -1283,23 +1283,23 @@
                 "lower": 0.7,
                 "upper": 0.8,
                 "count": 1,
-                "meanPredicted": 0.7056140618366187,
+                "meanPredicted": 0.7394245016039098,
                 "observed": 1
               },
               {
                 "label": "0.8\u20130.9",
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 0,
-                "meanPredicted": null,
-                "observed": null
+                "count": 2,
+                "meanPredicted": 0.8684795804304422,
+                "observed": 1
               },
               {
                 "label": "0.9\u20131.0",
                 "lower": 0.9,
                 "upper": 1,
-                "count": 4,
-                "meanPredicted": 0.932848464769672,
+                "count": 2,
+                "meanPredicted": 0.9217887831167345,
                 "observed": 1
               }
             ]
@@ -1682,9 +1682,9 @@
       "model": "mlnet-sdca",
       "metrics": {
         "counted": 48,
-        "accuracy": 0.8958333333333334,
-        "brier": 0.21304749762391129,
-        "logLoss": 0.3423834299106923,
+        "accuracy": 0.875,
+        "brier": 0.21641159079553887,
+        "logLoss": 0.348219869827902,
         "calibration": [
           {
             "label": "0.0\u20130.1",
@@ -1730,41 +1730,41 @@
             "label": "0.5\u20130.6",
             "lower": 0.5,
             "upper": 0.6,
-            "count": 7,
-            "meanPredicted": 0.5352368625701539,
-            "observed": 0.8571428571428571
+            "count": 8,
+            "meanPredicted": 0.5447973285846209,
+            "observed": 0.75
           },
           {
             "label": "0.6\u20130.7",
             "lower": 0.6,
             "upper": 0.7,
-            "count": 6,
-            "meanPredicted": 0.6524718079019786,
-            "observed": 0.6666666666666666
+            "count": 5,
+            "meanPredicted": 0.6550834957678402,
+            "observed": 0.6
           },
           {
             "label": "0.7\u20130.8",
             "lower": 0.7,
             "upper": 0.8,
-            "count": 8,
-            "meanPredicted": 0.7760388400314375,
-            "observed": 0.875
+            "count": 7,
+            "meanPredicted": 0.7729293240291417,
+            "observed": 1
           },
           {
             "label": "0.8\u20130.9",
             "lower": 0.8,
             "upper": 0.9,
-            "count": 5,
-            "meanPredicted": 0.8374941258485421,
-            "observed": 1
+            "count": 7,
+            "meanPredicted": 0.8445657001764315,
+            "observed": 0.8571428571428571
           },
           {
             "label": "0.9\u20131.0",
             "lower": 0.9,
             "upper": 1,
-            "count": 22,
-            "meanPredicted": 0.9505180449309438,
-            "observed": 0.9545454545454546
+            "count": 21,
+            "meanPredicted": 0.9498490098312706,
+            "observed": 0.9523809523809523
           }
         ]
       },
@@ -1775,8 +1775,8 @@
           "metrics": {
             "counted": 16,
             "accuracy": 0.875,
-            "brier": 0.25169338861275714,
-            "logLoss": 0.40056967813544336,
+            "brier": 0.2560759245181137,
+            "logLoss": 0.40639036891321545,
             "calibration": [
               {
                 "label": "0.0\u20130.1",
@@ -1822,40 +1822,40 @@
                 "label": "0.5\u20130.6",
                 "lower": 0.5,
                 "upper": 0.6,
-                "count": 3,
-                "meanPredicted": 0.5533578352273999,
-                "observed": 0.6666666666666666
+                "count": 4,
+                "meanPredicted": 0.5591390565159685,
+                "observed": 0.75
               },
               {
                 "label": "0.6\u20130.7",
                 "lower": 0.6,
                 "upper": 0.7,
-                "count": 3,
-                "meanPredicted": 0.6231171672871118,
+                "count": 2,
+                "meanPredicted": 0.6354266014704614,
                 "observed": 1
               },
               {
                 "label": "0.7\u20130.8",
                 "lower": 0.7,
                 "upper": 0.8,
-                "count": 3,
-                "meanPredicted": 0.7707451453428206,
-                "observed": 0.6666666666666666
+                "count": 2,
+                "meanPredicted": 0.781124323260992,
+                "observed": 1
               },
               {
                 "label": "0.8\u20130.9",
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 3,
-                "meanPredicted": 0.8197090882780103,
-                "observed": 1
+                "count": 4,
+                "meanPredicted": 0.8190763598648196,
+                "observed": 0.75
               },
               {
                 "label": "0.9\u20131.0",
                 "lower": 0.9,
                 "upper": 1,
                 "count": 4,
-                "meanPredicted": 0.9429038173234876,
+                "meanPredicted": 0.9363139352833277,
                 "observed": 1
               }
             ]
@@ -1866,9 +1866,9 @@
           "fold": 1,
           "metrics": {
             "counted": 16,
-            "accuracy": 0.9375,
-            "brier": 0.15596431851055134,
-            "logLoss": 0.26898351725823705,
+            "accuracy": 0.875,
+            "brier": 0.15908165296306226,
+            "logLoss": 0.2747113781727768,
             "calibration": [
               {
                 "label": "0.0\u20130.1",
@@ -1915,15 +1915,15 @@
                 "lower": 0.5,
                 "upper": 0.6,
                 "count": 2,
-                "meanPredicted": 0.5123824996474584,
-                "observed": 1
+                "meanPredicted": 0.5395217316076792,
+                "observed": 0.5
               },
               {
                 "label": "0.6\u20130.7",
                 "lower": 0.6,
                 "upper": 0.7,
                 "count": 1,
-                "meanPredicted": 0.6924444437026978,
+                "meanPredicted": 0.6837611779188056,
                 "observed": 0
               },
               {
@@ -1931,23 +1931,23 @@
                 "lower": 0.7,
                 "upper": 0.8,
                 "count": 5,
-                "meanPredicted": 0.7792150568446079,
+                "meanPredicted": 0.7696513243364015,
                 "observed": 1
               },
               {
                 "label": "0.8\u20130.9",
                 "lower": 0.8,
                 "upper": 0.9,
-                "count": 1,
-                "meanPredicted": 0.8740110377386114,
+                "count": 2,
+                "meanPredicted": 0.8771452073765043,
                 "observed": 1
               },
               {
                 "label": "0.9\u20131.0",
                 "lower": 0.9,
                 "upper": 1,
-                "count": 7,
-                "meanPredicted": 0.9448011764328276,
+                "count": 6,
+                "meanPredicted": 0.9494641386422188,
                 "observed": 1
               }
             ]
@@ -1959,8 +1959,8 @@
           "metrics": {
             "counted": 16,
             "accuracy": 0.875,
-            "brier": 0.2314847857484254,
-            "logLoss": 0.3575970943383961,
+            "brier": 0.23407719490544066,
+            "logLoss": 0.3635578623977135,
             "calibration": [
               {
                 "label": "0.0\u20130.1",
@@ -2007,7 +2007,7 @@
                 "lower": 0.5,
                 "upper": 0.6,
                 "count": 2,
-                "meanPredicted": 0.5309097665069804,
+                "meanPredicted": 0.5213894696988677,
                 "observed": 1
               },
               {
@@ -2015,7 +2015,7 @@
                 "lower": 0.6,
                 "upper": 0.7,
                 "count": 2,
-                "meanPredicted": 0.6765174509239191,
+                "meanPredicted": 0.6604015489897364,
                 "observed": 0.5
               },
               {
@@ -2031,7 +2031,7 @@
                 "lower": 0.8,
                 "upper": 0.9,
                 "count": 1,
-                "meanPredicted": 0.8543323266700678,
+                "meanPredicted": 0.8813640470227333,
                 "observed": 1
               },
               {
@@ -2039,13 +2039,907 @@
                 "lower": 0.9,
                 "upper": 1,
                 "count": 11,
-                "meanPredicted": 0.9569248621960934,
+                "meanPredicted": 0.9549807848609148,
                 "observed": 0.9090909090909091
               }
             ]
           }
         }
       ]
+    }
+  ],
+  "markets": [
+    {
+      "sport": 0,
+      "modelName": "baseline-glicko2",
+      "bookmaker": "fixture-book",
+      "sampleSize": 48,
+      "modelBrier": 0.4536540283847548,
+      "marketBrier": 0.4536540283847548,
+      "brierDifference": {
+        "mean": -3.0068540250264654E-17,
+        "low": -5.204170427930421E-17,
+        "high": -1.0408340855860843E-17
+      },
+      "modelLogLoss": 0.7970579401599664,
+      "marketLogLoss": 0.7970579401599666,
+      "logLossDifference": {
+        "mean": -7.517135062566164E-17,
+        "low": -1.0870933782787991E-16,
+        "high": -4.5102810375396984E-17
+      },
+      "modelCalibration": {
+        "counted": 48,
+        "accuracy": 0.6875,
+        "brier": 0.4536540283847548,
+        "logLoss": 0.7970579401599664,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 18,
+            "meanPredicted": 0.4323850199700264,
+            "observed": 0.5
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 6,
+            "meanPredicted": 0.5668462645886403,
+            "observed": 0.6666666666666666
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 12,
+            "meanPredicted": 0.6367022179403603,
+            "observed": 0.75
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 12,
+            "meanPredicted": 0.7520800302553247,
+            "observed": 0.9166666666666666
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "marketCalibration": {
+        "counted": 48,
+        "accuracy": 0.6875,
+        "brier": 0.4536540283847548,
+        "logLoss": 0.7970579401599666,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 18,
+            "meanPredicted": 0.4323850199700263,
+            "observed": 0.5
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 6,
+            "meanPredicted": 0.5668462645886402,
+            "observed": 0.6666666666666666
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 12,
+            "meanPredicted": 0.6367022179403601,
+            "observed": 0.75
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 12,
+            "meanPredicted": 0.7520800302553247,
+            "observed": 0.9166666666666666
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "rolling": [
+        {
+          "through": "2023-02",
+          "count": 10,
+          "modelBrier": 0.7064057057071655,
+          "marketBrier": 0.7064057057071655,
+          "brierDifference": -4.4408920985006264E-17,
+          "logLossDifference": -7.771561172376095E-17
+        },
+        {
+          "through": "2023-03",
+          "count": 41,
+          "modelBrier": 0.47325944291706845,
+          "marketBrier": 0.47325944291706845,
+          "brierDifference": -3.046343665130003E-17,
+          "logLossDifference": -7.311224796312007E-17
+        },
+        {
+          "through": "2023-04",
+          "count": 48,
+          "modelBrier": 0.4536540283847548,
+          "marketBrier": 0.4536540283847548,
+          "brierDifference": -3.0068540250264654E-17,
+          "logLossDifference": -7.517135062566164E-17
+        }
+      ],
+      "note": "Beating the market is hard. A small sample proves nothing. The bootstrap interval on this sample of 48 does not cover zero. Difference is model minus market, so a negative number means the model score is lower, which is better. Chess has almost no bookmaker markets, so a chess row here is only a shape check."
+    },
+    {
+      "sport": 0,
+      "modelName": "mlnet-sdca",
+      "bookmaker": "fixture-book",
+      "sampleSize": 48,
+      "modelBrier": 0.4769657592375592,
+      "marketBrier": 0.4536540283847548,
+      "brierDifference": {
+        "mean": 0.023311730852804368,
+        "low": -0.03849624121307982,
+        "high": 0.09095645669980985
+      },
+      "modelLogLoss": 0.9696505443120165,
+      "marketLogLoss": 0.7970579401599666,
+      "logLossDifference": {
+        "mean": 0.17259260415205055,
+        "low": -0.06664760036868539,
+        "high": 0.5540989852011374
+      },
+      "modelCalibration": {
+        "counted": 48,
+        "accuracy": 0.6458333333333334,
+        "brier": 0.4769657592375592,
+        "logLoss": 0.9696505443120165,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 2,
+            "meanPredicted": 0.3685538017634353,
+            "observed": 0.5
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 10,
+            "meanPredicted": 0.44009397781005816,
+            "observed": 0.4
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 9,
+            "meanPredicted": 0.5387799544348563,
+            "observed": 0.5555555555555556
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 7,
+            "meanPredicted": 0.6600483604929185,
+            "observed": 0.7142857142857143
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 5,
+            "meanPredicted": 0.7309567446447325,
+            "observed": 0.4
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 9,
+            "meanPredicted": 0.8712792572999639,
+            "observed": 1
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 6,
+            "meanPredicted": 0.9364441416269803,
+            "observed": 0.8333333333333334
+          }
+        ]
+      },
+      "marketCalibration": {
+        "counted": 48,
+        "accuracy": 0.6875,
+        "brier": 0.4536540283847548,
+        "logLoss": 0.7970579401599666,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 18,
+            "meanPredicted": 0.4323850199700263,
+            "observed": 0.5
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 6,
+            "meanPredicted": 0.5668462645886402,
+            "observed": 0.6666666666666666
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 12,
+            "meanPredicted": 0.6367022179403601,
+            "observed": 0.75
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 12,
+            "meanPredicted": 0.7520800302553247,
+            "observed": 0.9166666666666666
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "rolling": [
+        {
+          "through": "2023-02",
+          "count": 10,
+          "modelBrier": 0.9282181777191731,
+          "marketBrier": 0.7064057057071655,
+          "brierDifference": 0.22181247201200743,
+          "logLossDifference": 1.0456245451540827
+        },
+        {
+          "through": "2023-03",
+          "count": 41,
+          "modelBrier": 0.5073233570555924,
+          "marketBrier": 0.47325944291706845,
+          "brierDifference": 0.03406391413852388,
+          "logLossDifference": 0.21762130555724563
+        },
+        {
+          "through": "2023-04",
+          "count": 48,
+          "modelBrier": 0.4769657592375592,
+          "marketBrier": 0.4536540283847548,
+          "brierDifference": 0.023311730852804368,
+          "logLossDifference": 0.17259260415205055
+        }
+      ],
+      "note": "Beating the market is hard. A small sample proves nothing. The bootstrap interval on this sample of 48 covers zero or the two scores disagree. Difference is model minus market, so a negative number means the model score is lower, which is better. Chess has almost no bookmaker markets, so a chess row here is only a shape check."
+    },
+    {
+      "sport": 1,
+      "modelName": "baseline-glicko2",
+      "bookmaker": "fixture-book",
+      "sampleSize": 48,
+      "modelBrier": 0.28799665637826755,
+      "marketBrier": 0.28799665637826755,
+      "brierDifference": {
+        "mean": -6.938893903907228E-18,
+        "low": -1.2721305490496585E-17,
+        "high": -2.3129646346357427E-18
+      },
+      "modelLogLoss": 0.46159286103313274,
+      "marketLogLoss": 0.46159286103313274,
+      "logLossDifference": {
+        "mean": 0,
+        "low": 0,
+        "high": 0
+      },
+      "modelCalibration": {
+        "counted": 48,
+        "accuracy": 0.8541666666666666,
+        "brier": 0.28799665637826755,
+        "logLoss": 0.46159286103313274,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 18,
+            "meanPredicted": 0.5699886514924444,
+            "observed": 0.7777777777777778
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 6,
+            "meanPredicted": 0.6718532307489699,
+            "observed": 0.5
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 18,
+            "meanPredicted": 0.7443954460942547,
+            "observed": 1
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 6,
+            "meanPredicted": 0.8407261589834246,
+            "observed": 1
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "marketCalibration": {
+        "counted": 48,
+        "accuracy": 0.8541666666666666,
+        "brier": 0.28799665637826755,
+        "logLoss": 0.46159286103313274,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 18,
+            "meanPredicted": 0.5699886514924444,
+            "observed": 0.7777777777777778
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 6,
+            "meanPredicted": 0.6718532307489699,
+            "observed": 0.5
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 18,
+            "meanPredicted": 0.7443954460942547,
+            "observed": 1
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 6,
+            "meanPredicted": 0.8407261589834246,
+            "observed": 1
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "rolling": [
+        {
+          "through": "2023-02",
+          "count": 9,
+          "modelBrier": 0.31211331133130343,
+          "marketBrier": 0.31211331133130343,
+          "brierDifference": -6.1679056923619804E-18,
+          "logLossDifference": 0
+        },
+        {
+          "through": "2023-03",
+          "count": 40,
+          "modelBrier": 0.2864115543678376,
+          "marketBrier": 0.2864115543678376,
+          "brierDifference": -6.938893903907228E-18,
+          "logLossDifference": 0
+        },
+        {
+          "through": "2023-04",
+          "count": 48,
+          "modelBrier": 0.28799665637826755,
+          "marketBrier": 0.28799665637826755,
+          "brierDifference": -6.938893903907228E-18,
+          "logLossDifference": 0
+        }
+      ],
+      "note": "Beating the market is hard. A small sample proves nothing. The bootstrap interval on this sample of 48 covers zero or the two scores disagree. Difference is model minus market, so a negative number means the model score is lower, which is better. This benchmark is meant for cricket, where a book sometimes posts a price."
+    },
+    {
+      "sport": 1,
+      "modelName": "mlnet-sdca",
+      "bookmaker": "fixture-book",
+      "sampleSize": 48,
+      "modelBrier": 0.21641159079553887,
+      "marketBrier": 0.28799665637826755,
+      "brierDifference": {
+        "mean": -0.07158506558272872,
+        "low": -0.12533680524010982,
+        "high": -0.006445599523678027
+      },
+      "modelLogLoss": 0.348219869827902,
+      "marketLogLoss": 0.46159286103313274,
+      "logLossDifference": {
+        "mean": -0.11337299120523076,
+        "low": -0.1889369163247819,
+        "high": -0.012064850527426806
+      },
+      "modelCalibration": {
+        "counted": 48,
+        "accuracy": 0.875,
+        "brier": 0.21641159079553887,
+        "logLoss": 0.348219869827902,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 8,
+            "meanPredicted": 0.5447973285846209,
+            "observed": 0.75
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 5,
+            "meanPredicted": 0.6550834957678402,
+            "observed": 0.6
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 7,
+            "meanPredicted": 0.7729293240291417,
+            "observed": 1
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 7,
+            "meanPredicted": 0.8445657001764315,
+            "observed": 0.8571428571428571
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 21,
+            "meanPredicted": 0.9498490098312706,
+            "observed": 0.9523809523809523
+          }
+        ]
+      },
+      "marketCalibration": {
+        "counted": 48,
+        "accuracy": 0.8541666666666666,
+        "brier": 0.28799665637826755,
+        "logLoss": 0.46159286103313274,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 18,
+            "meanPredicted": 0.5699886514924444,
+            "observed": 0.7777777777777778
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 6,
+            "meanPredicted": 0.6718532307489699,
+            "observed": 0.5
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 18,
+            "meanPredicted": 0.7443954460942547,
+            "observed": 1
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 6,
+            "meanPredicted": 0.8407261589834246,
+            "observed": 1
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "rolling": [
+        {
+          "through": "2023-02",
+          "count": 9,
+          "modelBrier": 0.3156817082663848,
+          "marketBrier": 0.31211331133130343,
+          "brierDifference": 0.0035683969350813966,
+          "logLossDifference": -0.009497964743359058
+        },
+        {
+          "through": "2023-03",
+          "count": 40,
+          "modelBrier": 0.18454891144993216,
+          "marketBrier": 0.2864115543678376,
+          "brierDifference": -0.10186264291790548,
+          "logLossDifference": -0.15281502873283462
+        },
+        {
+          "through": "2023-04",
+          "count": 48,
+          "modelBrier": 0.21641159079553887,
+          "marketBrier": 0.28799665637826755,
+          "brierDifference": -0.07158506558272872,
+          "logLossDifference": -0.11337299120523076
+        }
+      ],
+      "note": "Beating the market is hard. A small sample proves nothing. The bootstrap interval on this sample of 48 does not cover zero. Difference is model minus market, so a negative number means the model score is lower, which is better. This benchmark is meant for cricket, where a book sometimes posts a price."
     }
   ]
 }

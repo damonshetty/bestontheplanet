@@ -362,3 +362,119 @@ public sealed class EfScoreStore(ForecastDbContext db) : IScoreStore
         entity.Correct,
         entity.ScoredAt);
 }
+
+public sealed class EfOddsStore(ForecastDbContext db) : IOddsStore
+{
+    public async Task<LockedOdds?> FindAsync(string matchId, string bookmaker, CancellationToken cancellationToken)
+    {
+        var entity = await db.Odds.AsNoTracking().FirstOrDefaultAsync(
+            odds => odds.MatchId == matchId && odds.Bookmaker == bookmaker,
+            cancellationToken);
+        return entity is null ? null : Map(entity);
+    }
+
+    public async Task<IReadOnlyList<LockedOdds>> ListByMatchAsync(string matchId, CancellationToken cancellationToken)
+    {
+        var entities = await db.Odds.AsNoTracking().Where(odds => odds.MatchId == matchId).ToListAsync(cancellationToken);
+        return entities.Select(Map).ToList();
+    }
+
+    public async Task AddAsync(LockedOdds odds, CancellationToken cancellationToken)
+    {
+        db.Odds.Add(new LockedOddsEntity
+        {
+            Id = odds.Id,
+            MatchId = odds.MatchId,
+            Sport = Names.Sport(odds.Sport),
+            Bookmaker = odds.Bookmaker,
+            Source = odds.Source,
+            CapturedAt = odds.CapturedAt,
+            StartsAt = odds.StartsAt,
+            LockedAt = odds.LockedAt,
+            Method = odds.Method.ToString().ToLowerInvariant(),
+            PricesJson = StoredJson.Write(odds.Prices),
+            ImpliedJson = StoredJson.Write(odds.Implied),
+            Overround = odds.Overround,
+        });
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (Names.IsUnique(exception))
+        {
+            db.ChangeTracker.Clear();
+            throw new OddsAlreadyExistsException();
+        }
+    }
+
+    public Task<bool> HasMarketScoreAsync(Guid oddsId, CancellationToken cancellationToken) =>
+        db.MarketScores.AsNoTracking().AnyAsync(score => score.OddsId == oddsId, cancellationToken);
+
+    public async Task<bool> AddMarketScoreAsync(MarketScore score, CancellationToken cancellationToken)
+    {
+        db.MarketScores.Add(new MarketScoreEntity
+        {
+            Id = score.Id,
+            OddsId = score.OddsId,
+            MatchId = score.MatchId,
+            Sport = Names.Sport(score.Sport),
+            Bookmaker = score.Bookmaker,
+            StartsAt = score.StartsAt,
+            ProbabilitiesJson = StoredJson.Write(score.Distribution),
+            Actual = Names.Outcome(score.Actual),
+            Brier = score.Brier,
+            LogLoss = score.LogLoss,
+            Correct = score.Correct,
+            ScoredAt = score.ScoredAt,
+        });
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException exception) when (Names.IsUnique(exception))
+        {
+            db.ChangeTracker.Clear();
+            return false;
+        }
+    }
+
+    public async Task<IReadOnlyList<MarketScore>> ListScoresAsync(Sport? sport, CancellationToken cancellationToken)
+    {
+        var query = db.MarketScores.AsNoTracking().AsQueryable();
+        if (sport is not null)
+        {
+            var name = Names.Sport(sport.Value);
+            query = query.Where(score => score.Sport == name);
+        }
+
+        var entities = await query.OrderBy(score => score.StartsAt).ToListAsync(cancellationToken);
+        return entities.Select(entity => new MarketScore(
+            entity.Id,
+            entity.OddsId,
+            entity.MatchId,
+            Names.ParseSport(entity.Sport),
+            entity.Bookmaker,
+            entity.StartsAt,
+            StoredJson.Read<OutcomeDistribution>(entity.ProbabilitiesJson),
+            Names.ParseOutcome(entity.Actual),
+            entity.Brier,
+            entity.LogLoss,
+            entity.Correct,
+            entity.ScoredAt)).ToList();
+    }
+
+    private static LockedOdds Map(LockedOddsEntity entity) => new(
+        entity.Id,
+        entity.MatchId,
+        Names.ParseSport(entity.Sport),
+        entity.Bookmaker,
+        entity.Source,
+        entity.CapturedAt,
+        entity.StartsAt,
+        entity.LockedAt,
+        entity.Method.Equals("shin", StringComparison.OrdinalIgnoreCase) ? OddsRemoval.Shin : OddsRemoval.Proportional,
+        StoredJson.Read<List<QuotedPrice>>(entity.PricesJson),
+        StoredJson.Read<OutcomeDistribution>(entity.ImpliedJson),
+        entity.Overround);
+}

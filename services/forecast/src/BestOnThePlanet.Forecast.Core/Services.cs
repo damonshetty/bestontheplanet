@@ -145,6 +145,7 @@ public sealed class ResultScoringService(
     IForecastStore forecasts,
     IModelRegistry registry,
     IScoreStore scores,
+    IOddsStore odds,
     IPredictor predictor,
     IClock clock)
 {
@@ -207,7 +208,45 @@ public sealed class ResultScoringService(
             }
         }
 
-        var inserted = await scores.ApplyAsync(messageId, pending, cancellationToken);
+        var marketPending = new List<MarketScore>();
+        foreach (var quote in await odds.ListByMatchAsync(message.MatchId, cancellationToken))
+        {
+            if (quote.Sport != message.Sport || await odds.HasMarketScoreAsync(quote.Id, cancellationToken))
+            {
+                continue;
+            }
+
+            var scored = Scoring.Score(quote.Implied, message.Outcome);
+            if (scored is null)
+            {
+                continue;
+            }
+
+            marketPending.Add(new MarketScore(
+                Guid.NewGuid(),
+                quote.Id,
+                quote.MatchId,
+                quote.Sport,
+                quote.Bookmaker,
+                quote.StartsAt,
+                quote.Implied,
+                message.Outcome,
+                scored.Value.Brier,
+                scored.Value.LogLoss,
+                scored.Value.Correct,
+                clock.UtcNow));
+        }
+
+        var marketInserted = 0;
+        foreach (var market in marketPending)
+        {
+            if (await odds.AddMarketScoreAsync(market, cancellationToken))
+            {
+                marketInserted += 1;
+            }
+        }
+
+        var inserted = await scores.ApplyAsync(messageId, pending, cancellationToken) + marketInserted;
         if (inserted == 0)
         {
             ForecastTelemetry.ResultsDuplicate.Add(1);
@@ -276,18 +315,110 @@ public sealed record ModelEvaluation(
 public sealed record EvaluationReport(
     Sport? Sport,
     int ForecastsScored,
-    IReadOnlyList<ModelEvaluation> Models);
+    IReadOnlyList<ModelEvaluation> Models,
+    IReadOnlyList<MarketComparison> Markets);
 
-public sealed class EvaluationService(IScoreStore scores)
+public sealed class EvaluationService(IScoreStore scores, IOddsStore odds)
 {
     public async Task<EvaluationReport> BuildAsync(Sport? sport, CancellationToken cancellationToken)
     {
         var rows = await scores.ListAsync(sport, cancellationToken);
+        var markets = await odds.ListScoresAsync(sport, cancellationToken);
         var models = rows
             .GroupBy(row => row.ModelVersionId)
             .Select(group => new ModelEvaluation(group.Key, group.First().ModelName, Scoring.Aggregate(group.ToList())))
             .OrderBy(model => model.ModelName, StringComparer.Ordinal)
             .ToList();
-        return new EvaluationReport(sport, rows.Select(row => row.ForecastId).Distinct().Count(), models);
+        return new EvaluationReport(sport, rows.Select(row => row.ForecastId).Distinct().Count(), models, OddsMath.Compare(rows, markets));
+    }
+}
+
+public sealed class OddsService(IOddsStore store, IClock clock)
+{
+    public async Task<OddsLockResult> LockAsync(MarketQuote quote, CancellationToken cancellationToken)
+    {
+        using var activity = ForecastTelemetry.Activity.StartActivity("odds.lock");
+        activity?.SetTag("match.id", quote.MatchId);
+        if (string.IsNullOrWhiteSpace(quote.MatchId) || string.IsNullOrWhiteSpace(quote.Bookmaker) || string.IsNullOrWhiteSpace(quote.Source))
+        {
+            throw new ForecastRejectedException(ForecastRejection.Invalid, "Odds need a match id, a bookmaker and a source.");
+        }
+
+        var matchId = quote.MatchId.Trim();
+        var bookmaker = quote.Bookmaker.Trim();
+        var existing = await store.FindAsync(matchId, bookmaker, cancellationToken);
+        if (existing is not null)
+        {
+            return new OddsLockResult(existing, true);
+        }
+
+        try
+        {
+            LockRulesOdds.EnsureBeforeStart(clock.UtcNow, quote.CapturedAt, quote.StartsAt);
+        }
+        catch (ForecastRejectedException)
+        {
+            ForecastTelemetry.ForecastsRejected.Add(1);
+            throw;
+        }
+
+        var devig = OddsMath.Devig(quote.Sport, quote.Prices, quote.Method);
+        var locked = new LockedOdds(
+            Guid.NewGuid(),
+            matchId,
+            quote.Sport,
+            bookmaker,
+            quote.Source.Trim(),
+            quote.CapturedAt,
+            quote.StartsAt,
+            clock.UtcNow,
+            quote.Method,
+            quote.Prices.ToList(),
+            devig.Implied,
+            devig.Overround);
+        try
+        {
+            await store.AddAsync(locked, cancellationToken);
+        }
+        catch (OddsAlreadyExistsException)
+        {
+            var raced = await store.FindAsync(matchId, bookmaker, cancellationToken);
+            if (raced is not null)
+            {
+                return new OddsLockResult(raced, true);
+            }
+
+            throw;
+        }
+
+        return new OddsLockResult(locked, false);
+    }
+
+    public async Task<OddsImportResult> ImportAsync(IReadOnlyList<MarketQuote> quotes, CancellationToken cancellationToken)
+    {
+        var locked = 0;
+        var already = 0;
+        var rejected = new List<string>();
+        foreach (var quote in quotes)
+        {
+            try
+            {
+                var result = await LockAsync(quote, cancellationToken);
+                if (result.AlreadyLocked)
+                {
+                    already += 1;
+                }
+                else
+                {
+                    locked += 1;
+                }
+            }
+            catch (ForecastRejectedException exception)
+            {
+                rejected.Add($"{quote.MatchId}: {exception.Message}");
+            }
+        }
+
+        return new OddsImportResult(locked, already, rejected);
     }
 }

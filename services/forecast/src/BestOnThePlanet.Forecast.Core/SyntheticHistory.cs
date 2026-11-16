@@ -65,6 +65,39 @@ public static class SyntheticHistory
         await File.WriteAllTextAsync(Path.Combine(directory, "history.json"), JsonSerializer.Serialize(history, json), cancellationToken);
         await File.WriteAllTextAsync(Path.Combine(directory, "ratings.json"), JsonSerializer.Serialize(ratings, json), cancellationToken);
         await File.WriteAllTextAsync(Path.Combine(directory, "cricket-sample.csv"), CsvHistory.Write(matches.Where(match => match.Sport == Sport.Cricket).Take(8)), cancellationToken);
+        var quotes = Quotes(matches);
+        await File.WriteAllTextAsync(
+            Path.Combine(directory, "odds.json"),
+            JsonSerializer.Serialize(new
+            {
+                publication = Publication,
+                publicSite = false,
+                note = "Fictional decimal odds. Not taken from a bookmaker. Chess rows exist only so the shape can be tested; the benchmark is for cricket.",
+                rows = quotes.Select(OddsFile.ToDto),
+            }, json),
+            cancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(directory, "odds-sample.csv"), OddsFile.WriteCsv(quotes.Where(quote => quote.Sport == Sport.Cricket).Take(4)), cancellationToken);
+    }
+
+    /// <summary>Prices from the pre-match expected score plus a 6% margin. The result is not used.</summary>
+    public static IReadOnlyList<MarketQuote> Quotes(IReadOnlyList<HistoricalMatch> matches, double margin = 0.06)
+    {
+        return matches.Select(match =>
+        {
+            var fair = BaselinePredictor.Predict(match.Features);
+            var prices = fair.Outcomes
+                .Select(outcome => new QuotedPrice(outcome.Id, 1.0 / (outcome.Probability * (1 + margin))))
+                .ToList();
+            return new MarketQuote(
+                match.MatchId,
+                match.Sport,
+                "fixture-book",
+                "synthetic-fixture",
+                match.StartsAt.AddHours(-6),
+                match.StartsAt,
+                OddsRemoval.Proportional,
+                prices);
+        }).ToList();
     }
 
     private static IEnumerable<HistoricalMatch> SportSeries(Sport sport, int count, Random random, DateTimeOffset start)

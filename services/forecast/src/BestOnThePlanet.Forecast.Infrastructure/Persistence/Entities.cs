@@ -110,3 +110,57 @@ public sealed class InboxEntity
 
     public DateTimeOffset ProcessedAt { get; set; }
 }
+
+public sealed class LockedOddsEntity
+{
+    public Guid Id { get; set; }
+
+    public string MatchId { get; set; } = "";
+
+    public string Sport { get; set; } = "";
+
+    public string Bookmaker { get; set; } = "";
+
+    public string Source { get; set; } = "";
+
+    public DateTimeOffset CapturedAt { get; set; }
+
+    public DateTimeOffset StartsAt { get; set; }
+
+    public DateTimeOffset LockedAt { get; set; }
+
+    public string Method { get; set; } = "";
+
+    public string PricesJson { get; set; } = "";
+
+    public string ImpliedJson { get; set; } = "";
+
+    public double Overround { get; set; }
+}
+
+public sealed class MarketScoreEntity
+{
+    public Guid Id { get; set; }
+
+    public Guid OddsId { get; set; }
+
+    public string MatchId { get; set; } = "";
+
+    public string Sport { get; set; } = "";
+
+    public string Bookmaker { get; set; } = "";
+
+    public DateTimeOffset StartsAt { get; set; }
+
+    public string ProbabilitiesJson { get; set; } = "";
+
+    public string Actual { get; set; } = "";
+
+    public double Brier { get; set; }
+
+    public double LogLoss { get; set; }
+
+    public bool Correct { get; set; }
+
+    public DateTimeOffset ScoredAt { get; set; }
+}

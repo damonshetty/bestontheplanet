@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 using BestOnThePlanet.Forecast.Core;
 using Microsoft.ML;
@@ -109,18 +110,21 @@ public sealed class MlNetTrainer : IModelTrainer
 
     public static MlNetTrainedModel Load(string path, Sport sport)
     {
-        var ml = new MLContext(seed: 42);
-        var model = ml.Model.Load(path, out var schema);
-        var sidecar = path + ".labels.json";
-        string[] slots;
-        if (File.Exists(sidecar))
+        MLContext ml = null!;
+        ITransformer model = null!;
+        DataViewSchema schema = null!;
+        string[] slots = [];
+        ModelFileLock.WithExclusive(path, () =>
         {
-            slots = JsonSerializer.Deserialize<string[]>(File.ReadAllText(sidecar)) ?? [];
-        }
-        else
-        {
-            slots = ReadSlots(model, schema);
-        }
+            ml = new MLContext(seed: 42);
+            var loaded = ml.Model.Load(path, out var loadedSchema);
+            model = loaded;
+            schema = loadedSchema;
+            var sidecar = path + ".labels.json";
+            slots = File.Exists(sidecar)
+                ? JsonSerializer.Deserialize<string[]>(File.ReadAllText(sidecar)) ?? []
+                : ReadSlots(loaded, loadedSchema);
+        });
 
         return new MlNetTrainedModel(ml, model, schema, sport, slots);
     }
@@ -193,14 +197,59 @@ public sealed class MlNetTrainedModel : ITrainedModel
 
     public void Save(string path)
     {
-        var directory = Path.GetDirectoryName(path);
-        if (!string.IsNullOrEmpty(directory))
+        var labels = JsonSerializer.Serialize(_slots);
+        ModelFileLock.Replace(path, temp =>
         {
-            Directory.CreateDirectory(directory);
-        }
+            _ml.Model.Save(_model, _schema, temp);
+            File.WriteAllText(temp + ".labels.json", labels);
+        }, alsoLabels: true);
+    }
+}
 
-        _ml.Model.Save(_model, _schema, path);
-        File.WriteAllText(path + ".labels.json", JsonSerializer.Serialize(_slots));
+/// <summary>
+/// One writer at a time for a model zip. Threads in this process share a monitor.
+/// Other processes, including the API and the worker on the same volume, take an exclusive lock on a sibling file.
+/// The zip is written to a temporary name and moved into place, so a reader never sees a half-written model.
+/// </summary>
+public static class ModelFileLock
+{
+    private static readonly ConcurrentDictionary<string, object> Gates = new(StringComparer.Ordinal);
+
+    public static void Replace(string path, Action<string> writeTemp, bool alsoLabels = false)
+    {
+        WithExclusive(path, () =>
+        {
+            var labelsPath = path + ".labels.json";
+            if (File.Exists(path) && new FileInfo(path).Length > 0 && (!alsoLabels || (File.Exists(labelsPath) && new FileInfo(labelsPath).Length > 0)))
+            {
+                return;
+            }
+
+            var temp = path + ".partial-" + Guid.NewGuid().ToString("n");
+            writeTemp(temp);
+            File.Move(temp, path, overwrite: true);
+            if (alsoLabels && File.Exists(temp + ".labels.json"))
+            {
+                File.Move(temp + ".labels.json", labelsPath, overwrite: true);
+            }
+        });
+    }
+
+    public static void WithExclusive(string path, Action action)
+    {
+        var full = Path.GetFullPath(path);
+        var gate = Gates.GetOrAdd(full, _ => new object());
+        lock (gate)
+        {
+            var directory = Path.GetDirectoryName(full);
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            using var stream = new FileStream(full + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            action();
+        }
     }
 }
 

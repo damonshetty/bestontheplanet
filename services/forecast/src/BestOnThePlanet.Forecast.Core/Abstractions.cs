@@ -30,6 +30,29 @@ public interface IModelRegistry
     Task<IReadOnlyList<PromotionDecision>> ListDecisionsAsync(Sport? sport, CancellationToken cancellationToken);
 }
 
+public interface IOddsStore
+{
+    Task<LockedOdds?> FindAsync(string matchId, string bookmaker, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<LockedOdds>> ListByMatchAsync(string matchId, CancellationToken cancellationToken);
+
+    Task AddAsync(LockedOdds odds, CancellationToken cancellationToken);
+
+    Task<bool> HasMarketScoreAsync(Guid oddsId, CancellationToken cancellationToken);
+
+    Task<bool> AddMarketScoreAsync(MarketScore score, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<MarketScore>> ListScoresAsync(Sport? sport, CancellationToken cancellationToken);
+}
+
+public sealed class OddsAlreadyExistsException : Exception
+{
+    public OddsAlreadyExistsException()
+        : base("Those bookmaker odds are already locked for this match.")
+    {
+    }
+}
+
 public interface IScoreStore
 {
     Task<bool> HasScoreAsync(Guid forecastId, Guid modelId, CancellationToken cancellationToken);

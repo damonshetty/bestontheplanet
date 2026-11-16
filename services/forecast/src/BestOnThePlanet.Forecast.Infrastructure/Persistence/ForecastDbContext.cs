@@ -16,6 +16,10 @@ public sealed class ForecastDbContext(DbContextOptions<ForecastDbContext> option
 
     public DbSet<InboxEntity> Inbox => Set<InboxEntity>();
 
+    public DbSet<LockedOddsEntity> Odds => Set<LockedOddsEntity>();
+
+    public DbSet<MarketScoreEntity> MarketScores => Set<MarketScoreEntity>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);
@@ -87,6 +91,32 @@ public sealed class ForecastDbContext(DbContextOptions<ForecastDbContext> option
             entity.ToTable("inbox");
             entity.HasKey(message => message.MessageId);
             entity.Property(message => message.MessageId).HasMaxLength(180);
+        });
+
+        modelBuilder.Entity<LockedOddsEntity>(entity =>
+        {
+            entity.ToTable("locked_odds");
+            entity.HasKey(odds => odds.Id);
+            entity.Property(odds => odds.MatchId).HasMaxLength(120).IsRequired();
+            entity.Property(odds => odds.Sport).HasMaxLength(16).IsRequired();
+            entity.Property(odds => odds.Bookmaker).HasMaxLength(80).IsRequired();
+            entity.Property(odds => odds.Source).HasMaxLength(200).IsRequired();
+            entity.Property(odds => odds.Method).HasMaxLength(24).IsRequired();
+            entity.Property(odds => odds.PricesJson).HasColumnType("jsonb").IsRequired();
+            entity.Property(odds => odds.ImpliedJson).HasColumnType("jsonb").IsRequired();
+            entity.HasIndex(odds => new { odds.MatchId, odds.Bookmaker }).IsUnique();
+        });
+
+        modelBuilder.Entity<MarketScoreEntity>(entity =>
+        {
+            entity.ToTable("market_scores");
+            entity.HasKey(score => score.Id);
+            entity.Property(score => score.MatchId).HasMaxLength(120).IsRequired();
+            entity.Property(score => score.Sport).HasMaxLength(16).IsRequired();
+            entity.Property(score => score.Bookmaker).HasMaxLength(80).IsRequired();
+            entity.Property(score => score.Actual).HasMaxLength(16).IsRequired();
+            entity.Property(score => score.ProbabilitiesJson).HasColumnType("jsonb").IsRequired();
+            entity.HasIndex(score => score.OddsId).IsUnique();
         });
     }
 }

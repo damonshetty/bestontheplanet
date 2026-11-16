@@ -79,6 +79,7 @@ public static class ForecastHost
         builder.Services.AddScoped<IForecastStore, EfForecastStore>();
         builder.Services.AddScoped<IModelRegistry, EfModelRegistry>();
         builder.Services.AddScoped<IScoreStore, EfScoreStore>();
+        builder.Services.AddScoped<IOddsStore, EfOddsStore>();
         builder.Services.AddSingleton<IPredictor, RoutingPredictor>();
         builder.Services.AddSingleton<IModelTrainer, MlNetTrainer>();
         builder.Services.AddSingleton<IMatchCatalog>(_ => new JsonMatchCatalog(configuration["History:Path"] ?? "fixtures/history.json"));
@@ -93,6 +94,7 @@ public static class ForecastHost
         builder.Services.AddScoped<ResultScoringService>();
         builder.Services.AddScoped<PromotionService>();
         builder.Services.AddScoped<EvaluationService>();
+        builder.Services.AddScoped<OddsService>();
         builder.Services.AddScoped<ModelBootstrap>();
         builder.Services.AddHostedService<DatabaseInitialiser>();
     }
@@ -155,8 +157,26 @@ public sealed class DatabaseInitialiser(
             {
                 using var scope = services.CreateScope();
                 var db = scope.ServiceProvider.GetRequiredService<ForecastDbContext>();
-                await db.Database.MigrateAsync(cancellationToken);
-                await scope.ServiceProvider.GetRequiredService<ModelBootstrap>().SeedAsync(cancellationToken);
+                var connectionString = db.Database.GetConnectionString()
+                    ?? throw new InvalidOperationException("The forecast database connection string is missing.");
+                await using var connection = new Npgsql.NpgsqlConnection(connectionString);
+                await connection.OpenAsync(cancellationToken);
+                await using (var acquire = new Npgsql.NpgsqlCommand("SELECT pg_advisory_lock(8675309)", connection))
+                {
+                    await acquire.ExecuteScalarAsync(cancellationToken);
+                }
+
+                try
+                {
+                    await db.Database.MigrateAsync(cancellationToken);
+                    await scope.ServiceProvider.GetRequiredService<ModelBootstrap>().SeedAsync(cancellationToken);
+                }
+                finally
+                {
+                    await using var release = new Npgsql.NpgsqlCommand("SELECT pg_advisory_unlock(8675309)", connection);
+                    await release.ExecuteScalarAsync(CancellationToken.None);
+                }
+
                 gate.Release();
                 return;
             }
@@ -204,16 +224,8 @@ public sealed class ModelBootstrap(
 {
     public async Task SeedAsync(CancellationToken cancellationToken)
     {
-        await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_lock(8675309)", cancellationToken);
-        try
-        {
-            await SeedSportAsync(Sport.Chess, cancellationToken);
-            await SeedSportAsync(Sport.Cricket, cancellationToken);
-        }
-        finally
-        {
-            await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_unlock(8675309)", cancellationToken);
-        }
+        await SeedSportAsync(Sport.Chess, cancellationToken);
+        await SeedSportAsync(Sport.Cricket, cancellationToken);
     }
 
     private async Task SeedSportAsync(Sport sport, CancellationToken cancellationToken)
@@ -233,7 +245,14 @@ public sealed class ModelBootstrap(
                 Role = "champion",
                 CreatedAt = DateTimeOffset.UtcNow,
             });
-            await db.SaveChangesAsync(cancellationToken);
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException exception) when (Persistence.Names.IsUnique(exception))
+            {
+                db.ChangeTracker.Clear();
+            }
         }
 
         var directory = ForecastPaths.Resolve(configuration["Models:Directory"] ?? "artifacts");
@@ -268,7 +287,14 @@ public sealed class ModelBootstrap(
                 ArtifactPath = artifact,
                 CreatedAt = DateTimeOffset.UtcNow,
             });
-            await db.SaveChangesAsync(cancellationToken);
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException exception) when (Persistence.Names.IsUnique(exception))
+            {
+                db.ChangeTracker.Clear();
+            }
         }
         else if (challenger.ArtifactPath != artifact)
         {

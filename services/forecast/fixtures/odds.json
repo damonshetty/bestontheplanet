@@ -1,0 +1,4039 @@
+{
+  "publication": "synthetic-fixture",
+  "publicSite": false,
+  "note": "Fictional decimal odds. Not taken from a bookmaker. Chess rows exist only so the shape can be tested; the benchmark is for cricket.",
+  "rows": [
+    {
+      "matchId": "chess-001",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-02T09:00:00+00:00",
+      "startsAt": "2023-01-02T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-002",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-03T09:00:00+00:00",
+      "startsAt": "2023-01-03T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-003",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-04T09:00:00+00:00",
+      "startsAt": "2023-01-04T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-004",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-05T09:00:00+00:00",
+      "startsAt": "2023-01-05T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-005",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-06T09:00:00+00:00",
+      "startsAt": "2023-01-06T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-006",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-07T09:00:00+00:00",
+      "startsAt": "2023-01-07T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-007",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-08T09:00:00+00:00",
+      "startsAt": "2023-01-08T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-008",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-09T09:00:00+00:00",
+      "startsAt": "2023-01-09T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-009",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-10T09:00:00+00:00",
+      "startsAt": "2023-01-10T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-010",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-11T09:00:00+00:00",
+      "startsAt": "2023-01-11T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-011",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-12T09:00:00+00:00",
+      "startsAt": "2023-01-12T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-012",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-13T09:00:00+00:00",
+      "startsAt": "2023-01-13T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-013",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-14T09:00:00+00:00",
+      "startsAt": "2023-01-14T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-014",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-15T09:00:00+00:00",
+      "startsAt": "2023-01-15T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-015",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-16T09:00:00+00:00",
+      "startsAt": "2023-01-16T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-016",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-17T09:00:00+00:00",
+      "startsAt": "2023-01-17T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-017",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-18T09:00:00+00:00",
+      "startsAt": "2023-01-18T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-018",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-19T09:00:00+00:00",
+      "startsAt": "2023-01-19T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-019",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-20T09:00:00+00:00",
+      "startsAt": "2023-01-20T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-020",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-21T09:00:00+00:00",
+      "startsAt": "2023-01-21T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-021",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-22T09:00:00+00:00",
+      "startsAt": "2023-01-22T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-022",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-23T09:00:00+00:00",
+      "startsAt": "2023-01-23T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-023",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-24T09:00:00+00:00",
+      "startsAt": "2023-01-24T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-024",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-25T09:00:00+00:00",
+      "startsAt": "2023-01-25T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-025",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-26T09:00:00+00:00",
+      "startsAt": "2023-01-26T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-026",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-27T09:00:00+00:00",
+      "startsAt": "2023-01-27T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-027",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-28T09:00:00+00:00",
+      "startsAt": "2023-01-28T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-028",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-29T09:00:00+00:00",
+      "startsAt": "2023-01-29T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-029",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-30T09:00:00+00:00",
+      "startsAt": "2023-01-30T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-030",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-31T09:00:00+00:00",
+      "startsAt": "2023-01-31T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-031",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-01T09:00:00+00:00",
+      "startsAt": "2023-02-01T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-032",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-02T09:00:00+00:00",
+      "startsAt": "2023-02-02T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-033",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-03T09:00:00+00:00",
+      "startsAt": "2023-02-03T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-034",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-04T09:00:00+00:00",
+      "startsAt": "2023-02-04T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-035",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-05T09:00:00+00:00",
+      "startsAt": "2023-02-05T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-036",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-06T09:00:00+00:00",
+      "startsAt": "2023-02-06T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-037",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-07T09:00:00+00:00",
+      "startsAt": "2023-02-07T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-038",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-08T09:00:00+00:00",
+      "startsAt": "2023-02-08T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-039",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-09T09:00:00+00:00",
+      "startsAt": "2023-02-09T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-040",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-10T09:00:00+00:00",
+      "startsAt": "2023-02-10T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-041",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-11T09:00:00+00:00",
+      "startsAt": "2023-02-11T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-042",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-12T09:00:00+00:00",
+      "startsAt": "2023-02-12T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-043",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-13T09:00:00+00:00",
+      "startsAt": "2023-02-13T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-044",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-14T09:00:00+00:00",
+      "startsAt": "2023-02-14T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-045",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-15T09:00:00+00:00",
+      "startsAt": "2023-02-15T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-046",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-16T09:00:00+00:00",
+      "startsAt": "2023-02-16T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-047",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-17T09:00:00+00:00",
+      "startsAt": "2023-02-17T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-048",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-18T09:00:00+00:00",
+      "startsAt": "2023-02-18T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-049",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-19T09:00:00+00:00",
+      "startsAt": "2023-02-19T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-050",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-20T09:00:00+00:00",
+      "startsAt": "2023-02-20T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-051",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-21T09:00:00+00:00",
+      "startsAt": "2023-02-21T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-052",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-22T09:00:00+00:00",
+      "startsAt": "2023-02-22T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-053",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-23T09:00:00+00:00",
+      "startsAt": "2023-02-23T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-054",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-24T09:00:00+00:00",
+      "startsAt": "2023-02-24T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-055",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-25T09:00:00+00:00",
+      "startsAt": "2023-02-25T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-056",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-26T09:00:00+00:00",
+      "startsAt": "2023-02-26T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-057",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-27T09:00:00+00:00",
+      "startsAt": "2023-02-27T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-058",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-28T09:00:00+00:00",
+      "startsAt": "2023-02-28T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-059",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-01T09:00:00+00:00",
+      "startsAt": "2023-03-01T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-060",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-02T09:00:00+00:00",
+      "startsAt": "2023-03-02T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-061",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-03T09:00:00+00:00",
+      "startsAt": "2023-03-03T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-062",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-04T09:00:00+00:00",
+      "startsAt": "2023-03-04T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-063",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-05T09:00:00+00:00",
+      "startsAt": "2023-03-05T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-064",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-06T09:00:00+00:00",
+      "startsAt": "2023-03-06T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-065",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-07T09:00:00+00:00",
+      "startsAt": "2023-03-07T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-066",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-08T09:00:00+00:00",
+      "startsAt": "2023-03-08T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-067",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-09T09:00:00+00:00",
+      "startsAt": "2023-03-09T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-068",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-10T09:00:00+00:00",
+      "startsAt": "2023-03-10T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-069",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-11T09:00:00+00:00",
+      "startsAt": "2023-03-11T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-070",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-12T09:00:00+00:00",
+      "startsAt": "2023-03-12T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-071",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-13T09:00:00+00:00",
+      "startsAt": "2023-03-13T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-072",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-14T09:00:00+00:00",
+      "startsAt": "2023-03-14T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-073",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-15T09:00:00+00:00",
+      "startsAt": "2023-03-15T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-074",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-16T09:00:00+00:00",
+      "startsAt": "2023-03-16T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-075",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-17T09:00:00+00:00",
+      "startsAt": "2023-03-17T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-076",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-18T09:00:00+00:00",
+      "startsAt": "2023-03-18T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-077",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-19T09:00:00+00:00",
+      "startsAt": "2023-03-19T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-078",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-20T09:00:00+00:00",
+      "startsAt": "2023-03-20T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-079",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-21T09:00:00+00:00",
+      "startsAt": "2023-03-21T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-080",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-22T09:00:00+00:00",
+      "startsAt": "2023-03-22T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-081",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-23T09:00:00+00:00",
+      "startsAt": "2023-03-23T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-082",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-24T09:00:00+00:00",
+      "startsAt": "2023-03-24T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-083",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-25T09:00:00+00:00",
+      "startsAt": "2023-03-25T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-084",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-26T09:00:00+00:00",
+      "startsAt": "2023-03-26T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-085",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-27T09:00:00+00:00",
+      "startsAt": "2023-03-27T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-086",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-28T09:00:00+00:00",
+      "startsAt": "2023-03-28T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-087",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-29T09:00:00+00:00",
+      "startsAt": "2023-03-29T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-088",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-30T09:00:00+00:00",
+      "startsAt": "2023-03-30T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "chess-089",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-31T09:00:00+00:00",
+      "startsAt": "2023-03-31T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1025776933084424
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.5293011330991337
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.3216951840933024
+        }
+      ]
+    },
+    {
+      "matchId": "chess-090",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-01T09:00:00+00:00",
+      "startsAt": "2023-04-01T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6642893944087573
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 4.492064959645972
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.227825844372679
+        }
+      ]
+    },
+    {
+      "matchId": "chess-091",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-02T09:00:00+00:00",
+      "startsAt": "2023-04-02T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4939701755376111
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.27976218401604
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 4.969187937897449
+        }
+      ]
+    },
+    {
+      "matchId": "chess-092",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-03T09:00:00+00:00",
+      "startsAt": "2023-04-03T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 3.162422845141059
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.360074272962376
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2412766451411383
+        }
+      ]
+    },
+    {
+      "matchId": "chess-093",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-04T09:00:00+00:00",
+      "startsAt": "2023-04-04T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.206514785131265
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 3.3989972846424643
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.1990562678987895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-094",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-05T09:00:00+00:00",
+      "startsAt": "2023-04-05T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 6.412144159395606
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 6.812903169357831
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.3205406006806895
+        }
+      ]
+    },
+    {
+      "matchId": "chess-095",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-06T09:00:00+00:00",
+      "startsAt": "2023-04-06T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4696128944301234
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 5.434085226262802
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 5.114433154129696
+        }
+      ]
+    },
+    {
+      "matchId": "chess-096",
+      "sport": "chess",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-07T09:00:00+00:00",
+      "startsAt": "2023-04-07T15:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 8.710453536701765
+        },
+        {
+          "id": "draw",
+          "decimalOdds": 9.254856882745623
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1945375589480176
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-001",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-03T03:00:00+00:00",
+      "startsAt": "2023-01-03T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-002",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-04T03:00:00+00:00",
+      "startsAt": "2023-01-04T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-003",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-05T03:00:00+00:00",
+      "startsAt": "2023-01-05T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-004",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-06T03:00:00+00:00",
+      "startsAt": "2023-01-06T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-005",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-07T03:00:00+00:00",
+      "startsAt": "2023-01-07T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-006",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-08T03:00:00+00:00",
+      "startsAt": "2023-01-08T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-007",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-09T03:00:00+00:00",
+      "startsAt": "2023-01-09T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-008",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-10T03:00:00+00:00",
+      "startsAt": "2023-01-10T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-009",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-11T03:00:00+00:00",
+      "startsAt": "2023-01-11T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-010",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-12T03:00:00+00:00",
+      "startsAt": "2023-01-12T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-011",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-13T03:00:00+00:00",
+      "startsAt": "2023-01-13T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-012",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-14T03:00:00+00:00",
+      "startsAt": "2023-01-14T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-013",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-15T03:00:00+00:00",
+      "startsAt": "2023-01-15T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-014",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-16T03:00:00+00:00",
+      "startsAt": "2023-01-16T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-015",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-17T03:00:00+00:00",
+      "startsAt": "2023-01-17T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-016",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-18T03:00:00+00:00",
+      "startsAt": "2023-01-18T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-017",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-19T03:00:00+00:00",
+      "startsAt": "2023-01-19T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-018",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-20T03:00:00+00:00",
+      "startsAt": "2023-01-20T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-019",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-21T03:00:00+00:00",
+      "startsAt": "2023-01-21T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-020",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-22T03:00:00+00:00",
+      "startsAt": "2023-01-22T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-021",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-23T03:00:00+00:00",
+      "startsAt": "2023-01-23T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-022",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-24T03:00:00+00:00",
+      "startsAt": "2023-01-24T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-023",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-25T03:00:00+00:00",
+      "startsAt": "2023-01-25T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-024",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-26T03:00:00+00:00",
+      "startsAt": "2023-01-26T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-025",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-27T03:00:00+00:00",
+      "startsAt": "2023-01-27T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-026",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-28T03:00:00+00:00",
+      "startsAt": "2023-01-28T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-027",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-29T03:00:00+00:00",
+      "startsAt": "2023-01-29T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-028",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-30T03:00:00+00:00",
+      "startsAt": "2023-01-30T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-029",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-01-31T03:00:00+00:00",
+      "startsAt": "2023-01-31T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-030",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-01T03:00:00+00:00",
+      "startsAt": "2023-02-01T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-031",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-02T03:00:00+00:00",
+      "startsAt": "2023-02-02T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-032",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-03T03:00:00+00:00",
+      "startsAt": "2023-02-03T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-033",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-04T03:00:00+00:00",
+      "startsAt": "2023-02-04T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-034",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-05T03:00:00+00:00",
+      "startsAt": "2023-02-05T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-035",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-06T03:00:00+00:00",
+      "startsAt": "2023-02-06T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-036",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-07T03:00:00+00:00",
+      "startsAt": "2023-02-07T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-037",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-08T03:00:00+00:00",
+      "startsAt": "2023-02-08T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-038",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-09T03:00:00+00:00",
+      "startsAt": "2023-02-09T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-039",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-10T03:00:00+00:00",
+      "startsAt": "2023-02-10T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-040",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-11T03:00:00+00:00",
+      "startsAt": "2023-02-11T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-041",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-12T03:00:00+00:00",
+      "startsAt": "2023-02-12T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-042",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-13T03:00:00+00:00",
+      "startsAt": "2023-02-13T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-043",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-14T03:00:00+00:00",
+      "startsAt": "2023-02-14T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-044",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-15T03:00:00+00:00",
+      "startsAt": "2023-02-15T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-045",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-16T03:00:00+00:00",
+      "startsAt": "2023-02-16T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-046",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-17T03:00:00+00:00",
+      "startsAt": "2023-02-17T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-047",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-18T03:00:00+00:00",
+      "startsAt": "2023-02-18T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-048",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-19T03:00:00+00:00",
+      "startsAt": "2023-02-19T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-049",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-20T03:00:00+00:00",
+      "startsAt": "2023-02-20T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-050",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-21T03:00:00+00:00",
+      "startsAt": "2023-02-21T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-051",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-22T03:00:00+00:00",
+      "startsAt": "2023-02-22T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-052",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-23T03:00:00+00:00",
+      "startsAt": "2023-02-23T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-053",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-24T03:00:00+00:00",
+      "startsAt": "2023-02-24T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-054",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-25T03:00:00+00:00",
+      "startsAt": "2023-02-25T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-055",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-26T03:00:00+00:00",
+      "startsAt": "2023-02-26T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-056",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-27T03:00:00+00:00",
+      "startsAt": "2023-02-27T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-057",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-02-28T03:00:00+00:00",
+      "startsAt": "2023-02-28T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-058",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-01T03:00:00+00:00",
+      "startsAt": "2023-03-01T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-059",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-02T03:00:00+00:00",
+      "startsAt": "2023-03-02T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-060",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-03T03:00:00+00:00",
+      "startsAt": "2023-03-03T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-061",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-04T03:00:00+00:00",
+      "startsAt": "2023-03-04T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-062",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-05T03:00:00+00:00",
+      "startsAt": "2023-03-05T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-063",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-06T03:00:00+00:00",
+      "startsAt": "2023-03-06T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-064",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-07T03:00:00+00:00",
+      "startsAt": "2023-03-07T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-065",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-08T03:00:00+00:00",
+      "startsAt": "2023-03-08T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-066",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-09T03:00:00+00:00",
+      "startsAt": "2023-03-09T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-067",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-10T03:00:00+00:00",
+      "startsAt": "2023-03-10T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-068",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-11T03:00:00+00:00",
+      "startsAt": "2023-03-11T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-069",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-12T03:00:00+00:00",
+      "startsAt": "2023-03-12T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-070",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-13T03:00:00+00:00",
+      "startsAt": "2023-03-13T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-071",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-14T03:00:00+00:00",
+      "startsAt": "2023-03-14T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-072",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-15T03:00:00+00:00",
+      "startsAt": "2023-03-15T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-073",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-16T03:00:00+00:00",
+      "startsAt": "2023-03-16T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-074",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-17T03:00:00+00:00",
+      "startsAt": "2023-03-17T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-075",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-18T03:00:00+00:00",
+      "startsAt": "2023-03-18T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-076",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-19T03:00:00+00:00",
+      "startsAt": "2023-03-19T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-077",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-20T03:00:00+00:00",
+      "startsAt": "2023-03-20T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-078",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-21T03:00:00+00:00",
+      "startsAt": "2023-03-21T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-079",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-22T03:00:00+00:00",
+      "startsAt": "2023-03-22T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-080",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-23T03:00:00+00:00",
+      "startsAt": "2023-03-23T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-081",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-24T03:00:00+00:00",
+      "startsAt": "2023-03-24T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-082",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-25T03:00:00+00:00",
+      "startsAt": "2023-03-25T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-083",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-26T03:00:00+00:00",
+      "startsAt": "2023-03-26T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-084",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-27T03:00:00+00:00",
+      "startsAt": "2023-03-27T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-085",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-28T03:00:00+00:00",
+      "startsAt": "2023-03-28T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-086",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-29T03:00:00+00:00",
+      "startsAt": "2023-03-29T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-087",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-30T03:00:00+00:00",
+      "startsAt": "2023-03-30T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-088",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-03-31T03:00:00+00:00",
+      "startsAt": "2023-03-31T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-089",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-01T03:00:00+00:00",
+      "startsAt": "2023-04-01T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6200161700179108
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.2587527251834456
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-090",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-02T03:00:00+00:00",
+      "startsAt": "2023-04-02T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.4041701122184278
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.874921574173422
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-091",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-03T03:00:00+00:00",
+      "startsAt": "2023-04-03T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.3088000676217637
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.379047797770266
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-092",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-04T03:00:00+00:00",
+      "startsAt": "2023-04-04T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 2.1504475346959206
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.680727302491587
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-093",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-05T03:00:00+00:00",
+      "startsAt": "2023-04-05T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.6658181957479634
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 2.1753582621711773
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-094",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-06T03:00:00+00:00",
+      "startsAt": "2023-04-06T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 4.360258028389011
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.2038681130743936
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-095",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-07T03:00:00+00:00",
+      "startsAt": "2023-04-07T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 1.2945602128632847
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 3.4778145448081927
+        }
+      ]
+    },
+    {
+      "matchId": "cricket-096",
+      "sport": "cricket",
+      "bookmaker": "fixture-book",
+      "source": "synthetic-fixture",
+      "capturedAt": "2023-04-08T03:00:00+00:00",
+      "startsAt": "2023-04-08T09:00:00+00:00",
+      "method": "proportional",
+      "outcomes": [
+        {
+          "id": "side_a",
+          "decimalOdds": 5.9231084049572
+        },
+        {
+          "id": "side_b",
+          "decimalOdds": 1.1221207004618656
+        }
+      ]
+    }
+  ]
+}
