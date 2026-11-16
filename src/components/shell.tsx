@@ -65,6 +65,7 @@ export function SiteFooter() {
       <p>Operated by Damon S as a personal project in the United Kingdom. No tracking, no advertising, no third-party fonts.</p>
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
+        <Link href="/changelog">Changelog</Link>
         <Link href="/compare">Head to head</Link>
         <Link href="/form-vs-official">Form vs official</Link>
         <Link href="/risers-and-fallers">Risers and fallers</Link>
