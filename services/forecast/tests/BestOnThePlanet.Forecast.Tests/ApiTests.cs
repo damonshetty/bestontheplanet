@@ -29,6 +29,7 @@ public sealed class ForecastApiFactory : WebApplicationFactory<Program>
             services.RemoveAll<IForecastStore>();
             services.RemoveAll<IModelRegistry>();
             services.RemoveAll<IScoreStore>();
+            services.RemoveAll<IOddsStore>();
             services.RemoveAll<IMatchCatalog>();
             services.RemoveAll<IRatingSource>();
             services.RemoveAll<IPredictor>();
@@ -38,6 +39,7 @@ public sealed class ForecastApiFactory : WebApplicationFactory<Program>
             services.AddSingleton<IForecastStore>(sp => sp.GetRequiredService<InMemoryForecastDatabase>());
             services.AddSingleton<IModelRegistry>(sp => sp.GetRequiredService<InMemoryForecastDatabase>());
             services.AddSingleton<IScoreStore>(sp => sp.GetRequiredService<InMemoryForecastDatabase>());
+            services.AddSingleton<IOddsStore>(sp => sp.GetRequiredService<InMemoryForecastDatabase>());
             services.AddSingleton<IMatchCatalog>(sp => sp.GetRequiredService<InMemoryForecastDatabase>());
             services.AddSingleton<IRatingSource>(sp => sp.GetRequiredService<InMemoryForecastDatabase>());
             services.AddSingleton<IPredictor>(new StubPredictor(OutcomeDistribution.FromLabelMap(Sport.Chess, new Dictionary<string, double>

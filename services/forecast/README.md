@@ -97,7 +97,7 @@ dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- \
   publish-result --match-id demo-chess-1 --sport chess --outcome side_a
 ```
 
-`GET /forecasts/{id}` gains a `score` with Brier, log loss and whether the sole favourite happened. `GET /evaluation?sport=chess` aggregates every scored model, with calibration bins.
+`GET /forecasts/{id}` gains a `score` with Brier, log loss and whether the sole favourite happened. If bookmaker odds were locked for that match, it also gains a `marketScore`. `GET /evaluation?sport=chess` aggregates every scored model, with calibration bins, and compares each model with the market.
 
 The result body is `{ "matchId", "sport", "outcome" }`. `outcome` is `side_a`, `draw` or `side_b`. A cricket draw is rejected.
 
@@ -148,6 +148,54 @@ On this fixture the cricket challenger has a lower Brier and a lower log loss th
 
 `dotnet ef` is a local tool (`.config/dotnet-tools.json`). `dotnet tool restore` installs it. The migration is `Persistence/Migrations`.
 
+## Bookmaker odds
+
+Odds are locked beside a forecast. They are decimal prices per outcome, a bookmaker name, a source string, and the time the price was captured. The capture time has to be before the match start, and the lock itself has to happen before the start. A late price is rejected with **409**. A second lock for the same match and bookmaker returns the original prices.
+
+The stored probabilities have the margin taken out. The default is proportional normalisation: each raw price `1 / decimal` is divided by the sum. Shin's method is optional (`"method": "shin"`). It solves for an insider share and is there for a sensitivity check, not as the default. The overround is stored with the lock.
+
+```bash
+curl -s -X POST http://127.0.0.1:5080/odds \
+  -H 'content-type: application/json' \
+  -d '{
+    "matchId": "demo-cricket-1",
+    "sport": "cricket",
+    "bookmaker": "fixture-book",
+    "source": "manual",
+    "capturedAt": "2026-11-16T09:00:00Z",
+    "startsAt": "2026-12-01T09:00:00Z",
+    "outcomes": [
+      { "id": "side_a", "decimalOdds": 1.8 },
+      { "id": "side_b", "decimalOdds": 2.1 }
+    ]
+  }'
+```
+
+A file import uses the same fields. JSON has a `rows` array. CSV columns are `matchId,sport,bookmaker,source,capturedAt,startsAt,method,outcome,decimalOdds`, one row per outcome.
+
+```bash
+dotnet run --project src/BestOnThePlanet.Forecast.Worker -c Release -- import-odds --file path/to/upcoming.json
+```
+
+`import-odds` uses the same clock as the API. A row whose match has already started is rejected and reported, and the rest of the file is still read. `fixtures/odds.json` is the backtest's historical file, so importing it today rejects every row. The backtest reads that file itself and does not lock those rows.
+
+`fixtures/odds.json` is fictional, built from the synthetic ratings plus a 6% margin. It is not a bookmaker dump. `fixtures/odds-sample.csv` is a short cricket slice of the same idea.
+
+When a result arrives, the worker scores the devigged market with Brier and log loss next to the champion and the challenger. A duplicate result does not add a second market score. `GET /evaluation` and `reports/backtest.md` compare them per sport: both scores, the difference (model minus market), a bootstrap 95% interval, the sample size, calibration bins for both, and a cumulative monthly trace. Negative means the model score is lower, which is better. The report says that beating the market is hard and that a small sample proves nothing. Chess has almost no bookmaker markets, so the benchmark is mainly for cricket. The chess rows in the fixture exist so the three-outcome shape can be tested.
+
+### Sources Damon can choose later
+
+This service does not download any of these. It does not scrape a bookmaker site, and it does not call an odds API. Each one has terms that need a fresh reading before anyone downloads a file or creates an account.
+
+| Source | What it is | Caveat |
+| --- | --- | --- |
+| [football-data.co.uk](https://www.football-data.co.uk/) historical CSVs | Free match odds, mostly football. A few other sports appear in some files. | The site's terms allow personal use and ask for attribution. Republishing the files, or building a competing odds service, is not allowed. It is not a cricket feed. |
+| Cricket odds in academic papers | A few papers release match-level prices under a data note. | The note usually forbids redistribution. Read that note. Cricsheet does not include bookmaker odds. |
+| [The Odds API](https://the-odds-api.com/) | A paid JSON API across books, with a small free trial tier. | An API key is a secret and must not be committed. The terms restrict caching and redistribution. This prototype does not sign up. |
+| Betfair historical data | Paid exchange tapes, not a traditional book. | A paid licence. Exchange prices are not the same object as bookmaker decimal odds. |
+| OddsPortal, Flashscore, bookmaker sites | Pages of current prices. | Scraping is against their terms. Do not scrape them. |
+| Chess | Almost no standing bookmaker market. | A world-championship match sometimes attracts a novelty book. Do not treat chess as a market benchmark. |
+
 ## HTTP surface
 
 | Method | Path | |
@@ -157,7 +205,10 @@ On this fixture the cricket challenger has a lower Brier and a lower log loss th
 | `GET` | `/forecasts/{id}` | The lock, plus the champion score once a result has been applied. |
 | `GET` | `/models` | Versions, roles, and every promotion decision. |
 | `POST` | `/models/promotions?sport=chess` | Compare the challenger with the champion and record the decision. |
-| `GET` | `/evaluation?sport=chess` | Brier, log loss, accuracy and calibration per model. |
+| `GET` | `/evaluation?sport=chess` | Brier, log loss, accuracy and calibration per model, plus the market comparison. |
+| `POST` | `/odds` | Lock decimal odds for one match. |
+| `POST` | `/odds/import` | Lock a file of odds. Late rows are listed and not stored. |
+| `GET` | `/odds?matchId=` | The locked prices and the devigged probabilities. |
 
 There is no authentication. Do not expose these ports. The sketch's Container Apps ingress is internal for the same reason.
 

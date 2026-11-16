@@ -42,7 +42,7 @@ public sealed class PipelineTests
             HomeAdvantage.Neutral,
             PieceColour.SideAWhite), CancellationToken.None);
 
-        var scoring = new ResultScoringService(database, database, database, new StubPredictor(challenger), clock);
+        var scoring = new ResultScoringService(database, database, database, database, new StubPredictor(challenger), clock);
         var body = ResultMessageParser.Serialise(new MatchResultMessage("live-1", Sport.Chess, MatchOutcome.SideA, clock.UtcNow));
         var first = await scoring.HandleAsync("msg-1", body, CancellationToken.None);
         var second = await scoring.HandleAsync("msg-1", body, CancellationToken.None);
@@ -74,7 +74,7 @@ public sealed class PipelineTests
             BaselineTests.SampleFeatures(Sport.Cricket, 1500, 80, 1500, 80) with { Colour = PieceColour.NotApplicable },
             distribution);
         await database.AddAsync(forecast, CancellationToken.None);
-        var scoring = new ResultScoringService(database, database, database, new StubPredictor(distribution), new FixedClock(DateTimeOffset.UnixEpoch));
+        var scoring = new ResultScoringService(database, database, database, database, new StubPredictor(distribution), new FixedClock(DateTimeOffset.UnixEpoch));
         await scoring.HandleAsync("msg", ResultMessageParser.Serialise(new MatchResultMessage("c-1", Sport.Cricket, MatchOutcome.SideB, null)), CancellationToken.None);
         var score = Assert.Single(await database.ListForForecastAsync(forecast.Id, CancellationToken.None));
         Assert.Equal(Scoring.MulticlassBrier([0.25, 0.75], 1), score.Brier, precision: 9);

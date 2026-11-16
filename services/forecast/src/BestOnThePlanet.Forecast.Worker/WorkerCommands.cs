@@ -13,7 +13,8 @@ public static class WorkerCommands
             return args[0] switch
             {
                 "generate-fixtures" => await GenerateAsync(Value(args, "--output") ?? "fixtures"),
-                "backtest" => await BacktestAsync(Value(args, "--history") ?? "fixtures/history.json", Value(args, "--output") ?? "reports"),
+                "backtest" => await BacktestAsync(Value(args, "--history") ?? "fixtures/history.json", Value(args, "--output") ?? "reports", Value(args, "--odds") ?? "fixtures/odds.json"),
+                "import-odds" => await ImportOddsAsync(Value(args, "--file") ?? "fixtures/odds.json"),
                 "publish-result" => await PublishResultAsync(args),
                 "publish-raw" => await PublishRawAsync(Value(args, "--body") ?? ""),
                 "dlq" => await DeadLetterAsync(args),
@@ -34,7 +35,7 @@ public static class WorkerCommands
         return 0;
     }
 
-    private static async Task<int> BacktestAsync(string history, string output)
+    private static async Task<int> BacktestAsync(string history, string output, string oddsPath)
     {
         var matches = JsonMatchCatalog.Load(history);
         if (matches.Count == 0)
@@ -43,10 +44,51 @@ public static class WorkerCommands
             return 1;
         }
 
-        var report = new BacktestRunner(new MlNetTrainer(), new SystemClock()).Run(matches, BacktestOptions.Default, history);
+        IReadOnlyList<MarketQuote> quotes = [];
+        var resolved = ForecastPaths.Resolve(oddsPath);
+        if (File.Exists(resolved))
+        {
+            quotes = OddsFile.Parse(await File.ReadAllTextAsync(resolved));
+        }
+
+        var report = new BacktestRunner(new MlNetTrainer(), new SystemClock()).Run(matches, BacktestOptions.Default, history, quotes);
         await BacktestReportWriter.WriteAsync(report, output, CancellationToken.None);
         Console.WriteLine(BacktestReportWriter.ToMarkdown(report));
         return 0;
+    }
+
+    private static async Task<int> ImportOddsAsync(string file)
+    {
+        var resolved = ForecastPaths.Resolve(file);
+        if (!File.Exists(resolved))
+        {
+            Console.Error.WriteLine($"No odds file at {file}.");
+            return 1;
+        }
+
+        var text = await File.ReadAllTextAsync(resolved);
+        var quotes = resolved.EndsWith(".csv", StringComparison.OrdinalIgnoreCase) ? OddsFile.ParseCsv(text) : OddsFile.Parse(text);
+        var builder = WebApplication.CreateBuilder();
+        builder.AddForecastServices();
+        builder.Services.AddSingleton<IClock, SystemClock>();
+        var app = builder.Build();
+        await app.StartAsync();
+        try
+        {
+            using var scope = app.Services.CreateScope();
+            var result = await scope.ServiceProvider.GetRequiredService<OddsService>().ImportAsync(quotes, CancellationToken.None);
+            Console.WriteLine($"Locked {result.Locked}, already locked {result.AlreadyLocked}, rejected {result.Rejected.Count}.");
+            foreach (var rejection in result.Rejected)
+            {
+                Console.WriteLine(rejection);
+            }
+
+            return 0;
+        }
+        finally
+        {
+            await app.StopAsync();
+        }
     }
 
     private static async Task<int> PublishResultAsync(string[] args)
@@ -187,7 +229,7 @@ public static class WorkerCommands
 
     private static int Unknown()
     {
-        Console.Error.WriteLine("Commands: generate-fixtures, backtest, publish-result, publish-raw, dlq peek, dlq replay.");
+        Console.Error.WriteLine("Commands: generate-fixtures, backtest, import-odds, publish-result, publish-raw, dlq peek, dlq replay.");
         return 1;
     }
 }

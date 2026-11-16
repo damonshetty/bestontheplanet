@@ -43,12 +43,34 @@ created="$(curl -fsS -X POST "$API/forecasts" -H 'content-type: application/json
 echo "$created"
 ID="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])' <<<"$created")"
 
+CAPTURED="$(date -u -d '-2 hours' +%Y-%m-%dT%H:%M:%SZ)"
+late_odds="$(curl -sS -o /tmp/forecast-late-odds.json -w '%{http_code}' -X POST "$API/odds" \
+  -H 'content-type: application/json' \
+  -d "{\"matchId\":\"${MATCH}\",\"sport\":\"chess\",\"bookmaker\":\"fixture-book\",\"source\":\"e2e\",\"capturedAt\":\"${START}\",\"startsAt\":\"${START}\",\"outcomes\":[{\"id\":\"side_a\",\"decimalOdds\":1.7},{\"id\":\"draw\",\"decimalOdds\":4.2},{\"id\":\"side_b\",\"decimalOdds\":4.5}]}")"
+if [[ "$late_odds" != "409" ]]; then
+  echo "Expected 409 for odds captured at the start, got ${late_odds}." >&2
+  cat /tmp/forecast-late-odds.json >&2
+  exit 1
+fi
+echo "Late odds rejected with 409."
+
+odds_code="$(curl -sS -o /tmp/forecast-odds.json -w '%{http_code}' -X POST "$API/odds" \
+  -H 'content-type: application/json' \
+  -d "{\"matchId\":\"${MATCH}\",\"sport\":\"chess\",\"bookmaker\":\"fixture-book\",\"source\":\"e2e\",\"capturedAt\":\"${CAPTURED}\",\"startsAt\":\"${START}\",\"outcomes\":[{\"id\":\"side_a\",\"decimalOdds\":1.7},{\"id\":\"draw\",\"decimalOdds\":4.2},{\"id\":\"side_b\",\"decimalOdds\":4.5}]}")"
+if [[ "$odds_code" != "201" ]]; then
+  echo "Expected 201 when locking odds, got ${odds_code}." >&2
+  cat /tmp/forecast-odds.json >&2
+  exit 1
+fi
+python3 -c 'import json; body=json.load(open("/tmp/forecast-odds.json")); assert abs(sum(item["probability"] for item in body["implied"]) - 1) < 1e-6; assert body["overround"] > 0'
+echo "Odds locked and the margin was removed."
+
 "${WORKER[@]}" publish-result --match-id "$MATCH" --sport chess --outcome side_a
 
 scored=0
 for _ in $(seq 1 30); do
   body="$(curl -fsS "$API/forecasts/$ID")"
-  if python3 -c 'import json,sys; body=json.load(sys.stdin); raise SystemExit(0 if body.get("score") else 1)' <<<"$body"; then
+  if python3 -c 'import json,sys; body=json.load(sys.stdin); raise SystemExit(0 if body.get("score") and body.get("marketScore") else 1)' <<<"$body"; then
     echo "$body"
     scored=1
     break

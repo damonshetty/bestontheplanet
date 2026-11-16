@@ -2,13 +2,15 @@ using BestOnThePlanet.Forecast.Core;
 
 namespace BestOnThePlanet.Forecast.Tests;
 
-public sealed class InMemoryForecastDatabase : IForecastStore, IModelRegistry, IScoreStore, IMatchCatalog, IRatingSource
+public sealed class InMemoryForecastDatabase : IForecastStore, IModelRegistry, IScoreStore, IOddsStore, IMatchCatalog, IRatingSource
 {
     private readonly object _gate = new();
     private readonly List<LockedForecast> _forecasts = [];
     private readonly List<ModelVersion> _models = [];
     private readonly List<ForecastScore> _scores = [];
     private readonly List<PromotionDecision> _decisions = [];
+    private readonly List<LockedOdds> _odds = [];
+    private readonly List<MarketScore> _marketScores = [];
     private readonly HashSet<string> _inbox = new(StringComparer.Ordinal);
     private readonly HashSet<string> _training = new(StringComparer.Ordinal);
     private readonly List<RatedPlayer> _ratings = [];
@@ -247,6 +249,85 @@ public sealed class InMemoryForecastDatabase : IForecastStore, IModelRegistry, I
         var player = _ratings.FirstOrDefault(candidate =>
             candidate.Sport == sport && candidate.State.Id.Equals(sideId, StringComparison.OrdinalIgnoreCase));
         return Task.FromResult(player?.State);
+    }
+
+    public Task<LockedOdds?> FindAsync(string matchId, string bookmaker, CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            return Task.FromResult(_odds.FirstOrDefault(odds =>
+                odds.MatchId == matchId && odds.Bookmaker.Equals(bookmaker, StringComparison.OrdinalIgnoreCase)));
+        }
+    }
+
+    Task<IReadOnlyList<LockedOdds>> IOddsStore.ListByMatchAsync(string matchId, CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            return Task.FromResult<IReadOnlyList<LockedOdds>>(_odds.Where(odds => odds.MatchId == matchId).ToList());
+        }
+    }
+
+    public Task AddAsync(LockedOdds odds, CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            if (_odds.Any(existing => existing.MatchId == odds.MatchId && existing.Bookmaker.Equals(odds.Bookmaker, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new OddsAlreadyExistsException();
+            }
+
+            _odds.Add(odds);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task<bool> HasMarketScoreAsync(Guid oddsId, CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            return Task.FromResult(_marketScores.Any(score => score.OddsId == oddsId));
+        }
+    }
+
+    public Task<bool> AddMarketScoreAsync(MarketScore score, CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            if (_marketScores.Any(existing => existing.OddsId == score.OddsId))
+            {
+                return Task.FromResult(false);
+            }
+
+            _marketScores.Add(score);
+            return Task.FromResult(true);
+        }
+    }
+
+    public Task<IReadOnlyList<MarketScore>> ListScoresAsync(Sport? sport, CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            IEnumerable<MarketScore> rows = _marketScores;
+            if (sport is not null)
+            {
+                rows = rows.Where(score => score.Sport == sport);
+            }
+
+            return Task.FromResult<IReadOnlyList<MarketScore>>(rows.ToList());
+        }
+    }
+
+    public int MarketScoreCount
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _marketScores.Count;
+            }
+        }
     }
 
     public int ScoreCount

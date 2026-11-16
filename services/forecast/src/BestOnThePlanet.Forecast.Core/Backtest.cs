@@ -26,7 +26,8 @@ public sealed record BacktestReport(
     string Source,
     BacktestOptions Options,
     IReadOnlyList<FoldReport> Folds,
-    IReadOnlyList<SportModelReport> Sports);
+    IReadOnlyList<SportModelReport> Sports,
+    IReadOnlyList<MarketComparison> Markets);
 
 public sealed record SportModelReport(
     Sport Sport,
@@ -36,10 +37,18 @@ public sealed record SportModelReport(
 
 public sealed class BacktestRunner(IModelTrainer trainer, IClock clock)
 {
-    public BacktestReport Run(IReadOnlyList<HistoricalMatch> matches, BacktestOptions options, string source)
+    public BacktestReport Run(
+        IReadOnlyList<HistoricalMatch> matches,
+        BacktestOptions options,
+        string source,
+        IReadOnlyList<MarketQuote>? quotes = null)
     {
+        var byMatch = (quotes ?? [])
+            .GroupBy(quote => quote.MatchId, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
         var folds = new List<FoldReport>();
         var scored = new List<(Sport Sport, string Model, int Fold, ForecastScore Score)>();
+        var marketScores = new List<MarketScore>();
         foreach (var sport in new[] { Sport.Chess, Sport.Cricket })
         {
             var ordered = matches
@@ -107,6 +116,26 @@ public sealed class BacktestRunner(IModelTrainer trainer, IClock clock)
                     {
                         scored.Add((sport, model.Name, fold, ScoreOf(model.Name, match, model.Predict(match.Features))));
                     }
+
+                    if (byMatch.TryGetValue(match.MatchId, out var quote) && quote.Sport == sport)
+                    {
+                        var devig = OddsMath.Devig(sport, quote.Prices, quote.Method);
+                        var market = Scoring.Score(devig.Implied, match.Outcome)
+                            ?? throw new InvalidOperationException($"No market score for {match.MatchId}.");
+                        marketScores.Add(new MarketScore(
+                            Guid.Empty,
+                            Guid.Empty,
+                            match.MatchId,
+                            sport,
+                            quote.Bookmaker,
+                            match.StartsAt,
+                            devig.Implied,
+                            match.Outcome,
+                            market.Brier,
+                            market.LogLoss,
+                            market.Correct,
+                            match.StartsAt));
+                    }
                 }
 
                 fold += 1;
@@ -136,7 +165,8 @@ public sealed class BacktestRunner(IModelTrainer trainer, IClock clock)
             .ThenBy(report => report.Model, StringComparer.Ordinal)
             .ToList();
 
-        return new BacktestReport(clock.UtcNow, source, options, folds, sports);
+        var markets = OddsMath.Compare(scored.Select(row => row.Score).ToList(), marketScores);
+        return new BacktestReport(clock.UtcNow, source, options, folds, sports, markets);
     }
 
     private static ForecastScore ScoreOf(string model, HistoricalMatch match, OutcomeDistribution distribution)
@@ -233,6 +263,40 @@ public static class BacktestReportWriter
             foreach (var bucket in sport.Metrics.Calibration.Where(bucket => bucket.Count > 0))
             {
                 builder.AppendLine($"| {bucket.Label} | {bucket.Count} | {Format(bucket.MeanPredicted)} | {Format(bucket.Observed)} |");
+            }
+
+            builder.AppendLine();
+        }
+
+        builder.AppendLine("## Bookmaker odds");
+        builder.AppendLine();
+        builder.AppendLine("Beating the market is hard. A small sample proves nothing, including this synthetic one. Difference is model minus market: negative means the model score is lower, which is better. The interval is a bootstrap percentile interval of that paired difference. If it covers zero, the sample does not separate them. Chess has almost no bookmaker markets, so the benchmark is mainly for cricket. These prices are fictional.");
+        builder.AppendLine();
+        if (report.Markets.Count == 0)
+        {
+            builder.AppendLine("No bookmaker odds were joined to the test windows.");
+            builder.AppendLine();
+        }
+        else
+        {
+            builder.AppendLine("| Sport | Model | Book | n | Model Brier | Market Brier | Brier difference | 95% interval | Model log loss | Market log loss | Log loss difference | 95% interval |");
+            builder.AppendLine("| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- |");
+            foreach (var market in report.Markets)
+            {
+                builder.AppendLine($"| {market.Sport.ToString().ToLowerInvariant()} | {market.ModelName} | {market.Bookmaker} | {market.SampleSize} | {Format(market.ModelBrier)} | {Format(market.MarketBrier)} | {Format(market.BrierDifference.Mean)} | {Format(market.BrierDifference.Low)} to {Format(market.BrierDifference.High)} | {Format(market.ModelLogLoss)} | {Format(market.MarketLogLoss)} | {Format(market.LogLossDifference.Mean)} | {Format(market.LogLossDifference.Low)} to {Format(market.LogLossDifference.High)} |");
+            }
+
+            builder.AppendLine();
+            builder.AppendLine("Rolling figures are cumulative through each month of the test windows.");
+            builder.AppendLine();
+            builder.AppendLine("| Sport | Model | Through | n | Model Brier | Market Brier | Brier difference |");
+            builder.AppendLine("| --- | --- | --- | ---: | ---: | ---: | ---: |");
+            foreach (var market in report.Markets)
+            {
+                foreach (var point in market.Rolling)
+                {
+                    builder.AppendLine($"| {market.Sport.ToString().ToLowerInvariant()} | {market.ModelName} | {point.Through} | {point.Count} | {Format(point.ModelBrier)} | {Format(point.MarketBrier)} | {Format(point.BrierDifference)} |");
+                }
             }
 
             builder.AppendLine();
