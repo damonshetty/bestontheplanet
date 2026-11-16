@@ -1,0 +1,135 @@
+{
+  "publication": "synthetic-fixture",
+  "publicSite": false,
+  "note": "A small lookup of the same fictional players, for forecast requests that pass ids instead of ratings.",
+  "ratings": [
+    {
+      "id": "chess-p01",
+      "sport": "chess",
+      "rating": 1680,
+      "rd": 55,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "chess-p02",
+      "sport": "chess",
+      "rating": 1620,
+      "rd": 70,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "chess-p03",
+      "sport": "chess",
+      "rating": 1575,
+      "rd": 48,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "chess-p04",
+      "sport": "chess",
+      "rating": 1530,
+      "rd": 90,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "chess-p05",
+      "sport": "chess",
+      "rating": 1490,
+      "rd": 64,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "chess-p06",
+      "sport": "chess",
+      "rating": 1440,
+      "rd": 110,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "chess-p07",
+      "sport": "chess",
+      "rating": 1710,
+      "rd": 42,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "chess-p08",
+      "sport": "chess",
+      "rating": 1395,
+      "rd": 130,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p01",
+      "sport": "cricket",
+      "rating": 1680,
+      "rd": 55,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p02",
+      "sport": "cricket",
+      "rating": 1620,
+      "rd": 70,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p03",
+      "sport": "cricket",
+      "rating": 1575,
+      "rd": 48,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p04",
+      "sport": "cricket",
+      "rating": 1530,
+      "rd": 90,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p05",
+      "sport": "cricket",
+      "rating": 1490,
+      "rd": 64,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p06",
+      "sport": "cricket",
+      "rating": 1440,
+      "rd": 110,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p07",
+      "sport": "cricket",
+      "rating": 1710,
+      "rd": 42,
+      "sigma": 0.06,
+      "form": 0.5
+    },
+    {
+      "id": "cricket-p08",
+      "sport": "cricket",
+      "rating": 1395,
+      "rd": 130,
+      "sigma": 0.06,
+      "form": 0.5
+    }
+  ]
+}

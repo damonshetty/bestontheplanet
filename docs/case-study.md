@@ -88,3 +88,11 @@ Also not in this milestone: People’s rank voting, reader accounts, comments, a
 ## Run it locally
 
 See [README.md](../README.md). On current `main` the local steps are under **Setup**. The employer-facing README rewrite lives in open pull request [#25](https://github.com/damonshetty/bestontheplanet/pull/25).
+
+## Private .NET forecast prototype
+
+A local C# service under `services/forecast/` is a portfolio sketch of how a locked forecast could run beside this site. It is not deployed. It does not change the Next.js app, the Railway go-live path, or `SITE_NOINDEX`, `BOTP_READONLY` and `BOTP_ENABLED_SPORTS`.
+
+The API locks a win/draw/loss forecast for chess, or a win/loss forecast for cricket, and only before the match starts. A worker scores that lock once, with multiclass Brier and log loss, when a result arrives on a local Azure Service Bus emulator. A Glicko-2 expected-score baseline stays champion until an ML.NET challenger beats it on both scores, by a configured margin, on the same locked forecasts. The backtest uses a synthetic fixture and a rolling train/test split. Real Lichess and Cricsheet rows stay in the existing offline studies.
+
+ML.NET is used instead of Azure Machine Learning so training stays in-process, with no paid workspace or compute cluster. The Terraform under `services/forecast/infra/terraform` sketches Container Apps, a Basic Service Bus queue and its dead-letter sub-queue, Key Vault, Application Insights and a Log Analytics resource group. It has not been planned or applied. Nothing in the service is linked from the public site. How to run it is in `services/forecast/README.md`.

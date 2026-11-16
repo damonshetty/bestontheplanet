@@ -1,0 +1,2051 @@
+{
+  "generatedAt": "2026-11-16T17:39:03.719813+00:00",
+  "source": "fixtures/history.json",
+  "options": {
+    "minimumTrainRows": 48,
+    "testWindow": 16,
+    "minimumTail": 8
+  },
+  "folds": [
+    {
+      "sport": 0,
+      "fold": 0,
+      "trainCount": 48,
+      "testCount": 16,
+      "trainMaxStartsAt": "2023-02-18T15:00:00+00:00",
+      "testMinStartsAt": "2023-02-19T15:00:00+00:00",
+      "trainMatchIds": [
+        "chess-001",
+        "chess-002",
+        "chess-003",
+        "chess-004",
+        "chess-005",
+        "chess-006",
+        "chess-007",
+        "chess-008",
+        "chess-009",
+        "chess-010",
+        "chess-011",
+        "chess-012",
+        "chess-013",
+        "chess-014",
+        "chess-015",
+        "chess-016",
+        "chess-017",
+        "chess-018",
+        "chess-019",
+        "chess-020",
+        "chess-021",
+        "chess-022",
+        "chess-023",
+        "chess-024",
+        "chess-025",
+        "chess-026",
+        "chess-027",
+        "chess-028",
+        "chess-029",
+        "chess-030",
+        "chess-031",
+        "chess-032",
+        "chess-033",
+        "chess-034",
+        "chess-035",
+        "chess-036",
+        "chess-037",
+        "chess-038",
+        "chess-039",
+        "chess-040",
+        "chess-041",
+        "chess-042",
+        "chess-043",
+        "chess-044",
+        "chess-045",
+        "chess-046",
+        "chess-047",
+        "chess-048"
+      ],
+      "testMatchIds": [
+        "chess-049",
+        "chess-050",
+        "chess-051",
+        "chess-052",
+        "chess-053",
+        "chess-054",
+        "chess-055",
+        "chess-056",
+        "chess-057",
+        "chess-058",
+        "chess-059",
+        "chess-060",
+        "chess-061",
+        "chess-062",
+        "chess-063",
+        "chess-064"
+      ],
+      "mlSkippedReason": null
+    },
+    {
+      "sport": 0,
+      "fold": 1,
+      "trainCount": 64,
+      "testCount": 16,
+      "trainMaxStartsAt": "2023-03-06T15:00:00+00:00",
+      "testMinStartsAt": "2023-03-07T15:00:00+00:00",
+      "trainMatchIds": [
+        "chess-001",
+        "chess-002",
+        "chess-003",
+        "chess-004",
+        "chess-005",
+        "chess-006",
+        "chess-007",
+        "chess-008",
+        "chess-009",
+        "chess-010",
+        "chess-011",
+        "chess-012",
+        "chess-013",
+        "chess-014",
+        "chess-015",
+        "chess-016",
+        "chess-017",
+        "chess-018",
+        "chess-019",
+        "chess-020",
+        "chess-021",
+        "chess-022",
+        "chess-023",
+        "chess-024",
+        "chess-025",
+        "chess-026",
+        "chess-027",
+        "chess-028",
+        "chess-029",
+        "chess-030",
+        "chess-031",
+        "chess-032",
+        "chess-033",
+        "chess-034",
+        "chess-035",
+        "chess-036",
+        "chess-037",
+        "chess-038",
+        "chess-039",
+        "chess-040",
+        "chess-041",
+        "chess-042",
+        "chess-043",
+        "chess-044",
+        "chess-045",
+        "chess-046",
+        "chess-047",
+        "chess-048",
+        "chess-049",
+        "chess-050",
+        "chess-051",
+        "chess-052",
+        "chess-053",
+        "chess-054",
+        "chess-055",
+        "chess-056",
+        "chess-057",
+        "chess-058",
+        "chess-059",
+        "chess-060",
+        "chess-061",
+        "chess-062",
+        "chess-063",
+        "chess-064"
+      ],
+      "testMatchIds": [
+        "chess-065",
+        "chess-066",
+        "chess-067",
+        "chess-068",
+        "chess-069",
+        "chess-070",
+        "chess-071",
+        "chess-072",
+        "chess-073",
+        "chess-074",
+        "chess-075",
+        "chess-076",
+        "chess-077",
+        "chess-078",
+        "chess-079",
+        "chess-080"
+      ],
+      "mlSkippedReason": null
+    },
+    {
+      "sport": 0,
+      "fold": 2,
+      "trainCount": 80,
+      "testCount": 16,
+      "trainMaxStartsAt": "2023-03-22T15:00:00+00:00",
+      "testMinStartsAt": "2023-03-23T15:00:00+00:00",
+      "trainMatchIds": [
+        "chess-001",
+        "chess-002",
+        "chess-003",
+        "chess-004",
+        "chess-005",
+        "chess-006",
+        "chess-007",
+        "chess-008",
+        "chess-009",
+        "chess-010",
+        "chess-011",
+        "chess-012",
+        "chess-013",
+        "chess-014",
+        "chess-015",
+        "chess-016",
+        "chess-017",
+        "chess-018",
+        "chess-019",
+        "chess-020",
+        "chess-021",
+        "chess-022",
+        "chess-023",
+        "chess-024",
+        "chess-025",
+        "chess-026",
+        "chess-027",
+        "chess-028",
+        "chess-029",
+        "chess-030",
+        "chess-031",
+        "chess-032",
+        "chess-033",
+        "chess-034",
+        "chess-035",
+        "chess-036",
+        "chess-037",
+        "chess-038",
+        "chess-039",
+        "chess-040",
+        "chess-041",
+        "chess-042",
+        "chess-043",
+        "chess-044",
+        "chess-045",
+        "chess-046",
+        "chess-047",
+        "chess-048",
+        "chess-049",
+        "chess-050",
+        "chess-051",
+        "chess-052",
+        "chess-053",
+        "chess-054",
+        "chess-055",
+        "chess-056",
+        "chess-057",
+        "chess-058",
+        "chess-059",
+        "chess-060",
+        "chess-061",
+        "chess-062",
+        "chess-063",
+        "chess-064",
+        "chess-065",
+        "chess-066",
+        "chess-067",
+        "chess-068",
+        "chess-069",
+        "chess-070",
+        "chess-071",
+        "chess-072",
+        "chess-073",
+        "chess-074",
+        "chess-075",
+        "chess-076",
+        "chess-077",
+        "chess-078",
+        "chess-079",
+        "chess-080"
+      ],
+      "testMatchIds": [
+        "chess-081",
+        "chess-082",
+        "chess-083",
+        "chess-084",
+        "chess-085",
+        "chess-086",
+        "chess-087",
+        "chess-088",
+        "chess-089",
+        "chess-090",
+        "chess-091",
+        "chess-092",
+        "chess-093",
+        "chess-094",
+        "chess-095",
+        "chess-096"
+      ],
+      "mlSkippedReason": null
+    },
+    {
+      "sport": 1,
+      "fold": 0,
+      "trainCount": 48,
+      "testCount": 16,
+      "trainMaxStartsAt": "2023-02-19T09:00:00+00:00",
+      "testMinStartsAt": "2023-02-20T09:00:00+00:00",
+      "trainMatchIds": [
+        "cricket-001",
+        "cricket-002",
+        "cricket-003",
+        "cricket-004",
+        "cricket-005",
+        "cricket-006",
+        "cricket-007",
+        "cricket-008",
+        "cricket-009",
+        "cricket-010",
+        "cricket-011",
+        "cricket-012",
+        "cricket-013",
+        "cricket-014",
+        "cricket-015",
+        "cricket-016",
+        "cricket-017",
+        "cricket-018",
+        "cricket-019",
+        "cricket-020",
+        "cricket-021",
+        "cricket-022",
+        "cricket-023",
+        "cricket-024",
+        "cricket-025",
+        "cricket-026",
+        "cricket-027",
+        "cricket-028",
+        "cricket-029",
+        "cricket-030",
+        "cricket-031",
+        "cricket-032",
+        "cricket-033",
+        "cricket-034",
+        "cricket-035",
+        "cricket-036",
+        "cricket-037",
+        "cricket-038",
+        "cricket-039",
+        "cricket-040",
+        "cricket-041",
+        "cricket-042",
+        "cricket-043",
+        "cricket-044",
+        "cricket-045",
+        "cricket-046",
+        "cricket-047",
+        "cricket-048"
+      ],
+      "testMatchIds": [
+        "cricket-049",
+        "cricket-050",
+        "cricket-051",
+        "cricket-052",
+        "cricket-053",
+        "cricket-054",
+        "cricket-055",
+        "cricket-056",
+        "cricket-057",
+        "cricket-058",
+        "cricket-059",
+        "cricket-060",
+        "cricket-061",
+        "cricket-062",
+        "cricket-063",
+        "cricket-064"
+      ],
+      "mlSkippedReason": null
+    },
+    {
+      "sport": 1,
+      "fold": 1,
+      "trainCount": 64,
+      "testCount": 16,
+      "trainMaxStartsAt": "2023-03-07T09:00:00+00:00",
+      "testMinStartsAt": "2023-03-08T09:00:00+00:00",
+      "trainMatchIds": [
+        "cricket-001",
+        "cricket-002",
+        "cricket-003",
+        "cricket-004",
+        "cricket-005",
+        "cricket-006",
+        "cricket-007",
+        "cricket-008",
+        "cricket-009",
+        "cricket-010",
+        "cricket-011",
+        "cricket-012",
+        "cricket-013",
+        "cricket-014",
+        "cricket-015",
+        "cricket-016",
+        "cricket-017",
+        "cricket-018",
+        "cricket-019",
+        "cricket-020",
+        "cricket-021",
+        "cricket-022",
+        "cricket-023",
+        "cricket-024",
+        "cricket-025",
+        "cricket-026",
+        "cricket-027",
+        "cricket-028",
+        "cricket-029",
+        "cricket-030",
+        "cricket-031",
+        "cricket-032",
+        "cricket-033",
+        "cricket-034",
+        "cricket-035",
+        "cricket-036",
+        "cricket-037",
+        "cricket-038",
+        "cricket-039",
+        "cricket-040",
+        "cricket-041",
+        "cricket-042",
+        "cricket-043",
+        "cricket-044",
+        "cricket-045",
+        "cricket-046",
+        "cricket-047",
+        "cricket-048",
+        "cricket-049",
+        "cricket-050",
+        "cricket-051",
+        "cricket-052",
+        "cricket-053",
+        "cricket-054",
+        "cricket-055",
+        "cricket-056",
+        "cricket-057",
+        "cricket-058",
+        "cricket-059",
+        "cricket-060",
+        "cricket-061",
+        "cricket-062",
+        "cricket-063",
+        "cricket-064"
+      ],
+      "testMatchIds": [
+        "cricket-065",
+        "cricket-066",
+        "cricket-067",
+        "cricket-068",
+        "cricket-069",
+        "cricket-070",
+        "cricket-071",
+        "cricket-072",
+        "cricket-073",
+        "cricket-074",
+        "cricket-075",
+        "cricket-076",
+        "cricket-077",
+        "cricket-078",
+        "cricket-079",
+        "cricket-080"
+      ],
+      "mlSkippedReason": null
+    },
+    {
+      "sport": 1,
+      "fold": 2,
+      "trainCount": 80,
+      "testCount": 16,
+      "trainMaxStartsAt": "2023-03-23T09:00:00+00:00",
+      "testMinStartsAt": "2023-03-24T09:00:00+00:00",
+      "trainMatchIds": [
+        "cricket-001",
+        "cricket-002",
+        "cricket-003",
+        "cricket-004",
+        "cricket-005",
+        "cricket-006",
+        "cricket-007",
+        "cricket-008",
+        "cricket-009",
+        "cricket-010",
+        "cricket-011",
+        "cricket-012",
+        "cricket-013",
+        "cricket-014",
+        "cricket-015",
+        "cricket-016",
+        "cricket-017",
+        "cricket-018",
+        "cricket-019",
+        "cricket-020",
+        "cricket-021",
+        "cricket-022",
+        "cricket-023",
+        "cricket-024",
+        "cricket-025",
+        "cricket-026",
+        "cricket-027",
+        "cricket-028",
+        "cricket-029",
+        "cricket-030",
+        "cricket-031",
+        "cricket-032",
+        "cricket-033",
+        "cricket-034",
+        "cricket-035",
+        "cricket-036",
+        "cricket-037",
+        "cricket-038",
+        "cricket-039",
+        "cricket-040",
+        "cricket-041",
+        "cricket-042",
+        "cricket-043",
+        "cricket-044",
+        "cricket-045",
+        "cricket-046",
+        "cricket-047",
+        "cricket-048",
+        "cricket-049",
+        "cricket-050",
+        "cricket-051",
+        "cricket-052",
+        "cricket-053",
+        "cricket-054",
+        "cricket-055",
+        "cricket-056",
+        "cricket-057",
+        "cricket-058",
+        "cricket-059",
+        "cricket-060",
+        "cricket-061",
+        "cricket-062",
+        "cricket-063",
+        "cricket-064",
+        "cricket-065",
+        "cricket-066",
+        "cricket-067",
+        "cricket-068",
+        "cricket-069",
+        "cricket-070",
+        "cricket-071",
+        "cricket-072",
+        "cricket-073",
+        "cricket-074",
+        "cricket-075",
+        "cricket-076",
+        "cricket-077",
+        "cricket-078",
+        "cricket-079",
+        "cricket-080"
+      ],
+      "testMatchIds": [
+        "cricket-081",
+        "cricket-082",
+        "cricket-083",
+        "cricket-084",
+        "cricket-085",
+        "cricket-086",
+        "cricket-087",
+        "cricket-088",
+        "cricket-089",
+        "cricket-090",
+        "cricket-091",
+        "cricket-092",
+        "cricket-093",
+        "cricket-094",
+        "cricket-095",
+        "cricket-096"
+      ],
+      "mlSkippedReason": null
+    }
+  ],
+  "sports": [
+    {
+      "sport": 0,
+      "model": "baseline-glicko2",
+      "metrics": {
+        "counted": 48,
+        "accuracy": 0.6875,
+        "brier": 0.4536540283847548,
+        "logLoss": 0.7970579401599664,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 18,
+            "meanPredicted": 0.4323850199700264,
+            "observed": 0.5
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 6,
+            "meanPredicted": 0.5668462645886403,
+            "observed": 0.6666666666666666
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 12,
+            "meanPredicted": 0.6367022179403603,
+            "observed": 0.75
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 12,
+            "meanPredicted": 0.7520800302553247,
+            "observed": 0.9166666666666666
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "folds": [
+        {
+          "model": "baseline-glicko2",
+          "fold": 0,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.625,
+            "brier": 0.5577553448583862,
+            "logLoss": 0.9414766723643887,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 6,
+                "meanPredicted": 0.4323850199700265,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 2,
+                "meanPredicted": 0.5668462645886403,
+                "observed": 0.5
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 4,
+                "meanPredicted": 0.6367022179403602,
+                "observed": 0.5
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 4,
+                "meanPredicted": 0.7520800302553245,
+                "observed": 0.75
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ]
+          }
+        },
+        {
+          "model": "baseline-glicko2",
+          "fold": 1,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.75,
+            "brier": 0.3851177366399545,
+            "logLoss": 0.701509694950415,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 6,
+                "meanPredicted": 0.4323850199700265,
+                "observed": 0.5
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 2,
+                "meanPredicted": 0.5668462645886403,
+                "observed": 0.5
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 4,
+                "meanPredicted": 0.6367022179403602,
+                "observed": 1
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 4,
+                "meanPredicted": 0.7520800302553245,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ]
+          }
+        },
+        {
+          "model": "baseline-glicko2",
+          "fold": 2,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.6875,
+            "brier": 0.41808900365592344,
+            "logLoss": 0.7481874531650959,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 6,
+                "meanPredicted": 0.4323850199700265,
+                "observed": 0.3333333333333333
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 2,
+                "meanPredicted": 0.5668462645886403,
+                "observed": 1
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 4,
+                "meanPredicted": 0.6367022179403602,
+                "observed": 0.75
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 4,
+                "meanPredicted": 0.7520800302553245,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sport": 0,
+      "model": "mlnet-sdca",
+      "metrics": {
+        "counted": 48,
+        "accuracy": 0.6458333333333334,
+        "brier": 0.47912679149553744,
+        "logLoss": 0.9726004156498774,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 3,
+            "meanPredicted": 0.36679608058768537,
+            "observed": 0.3333333333333333
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 9,
+            "meanPredicted": 0.4421149593890676,
+            "observed": 0.3333333333333333
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 10,
+            "meanPredicted": 0.5429550657586968,
+            "observed": 0.7
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 6,
+            "meanPredicted": 0.6323373393305017,
+            "observed": 0.6666666666666666
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 5,
+            "meanPredicted": 0.7273357505199454,
+            "observed": 0.4
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 6,
+            "meanPredicted": 0.866251477033137,
+            "observed": 1
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 9,
+            "meanPredicted": 0.9327092541702806,
+            "observed": 0.8888888888888888
+          }
+        ]
+      },
+      "folds": [
+        {
+          "model": "mlnet-sdca",
+          "fold": 0,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.5,
+            "brier": 0.6725757355181302,
+            "logLoss": 1.541677688312593,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 2,
+                "meanPredicted": 0.440132866748909,
+                "observed": 0.5
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 3,
+                "meanPredicted": 0.5435087715789074,
+                "observed": 0.3333333333333333
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 1,
+                "meanPredicted": 0.6247837860233879,
+                "observed": 0
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 3,
+                "meanPredicted": 0.7408294732465234,
+                "observed": 0
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 3,
+                "meanPredicted": 0.8600796539169924,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 4,
+                "meanPredicted": 0.940408571533962,
+                "observed": 0.75
+              }
+            ]
+          }
+        },
+        {
+          "model": "mlnet-sdca",
+          "fold": 1,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.75,
+            "brier": 0.3684932419632237,
+            "logLoss": 0.680276766930663,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 2,
+                "meanPredicted": 0.36925401593441287,
+                "observed": 0
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 3,
+                "meanPredicted": 0.439648579861658,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 3,
+                "meanPredicted": 0.5412111289557605,
+                "observed": 1
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 3,
+                "meanPredicted": 0.6353641127930009,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 1,
+                "meanPredicted": 0.7085762710235382,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 3,
+                "meanPredicted": 0.8724233001492815,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 1,
+                "meanPredicted": 0.9013551423179911,
+                "observed": 1
+              }
+            ]
+          }
+        },
+        {
+          "model": "mlnet-sdca",
+          "fold": 2,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.6875,
+            "brier": 0.39631139700525836,
+            "logLoss": 0.6958467917063755,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 1,
+                "meanPredicted": 0.36188020989423036,
+                "observed": 1
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 4,
+                "meanPredicted": 0.444955790354704,
+                "observed": 0
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 4,
+                "meanPredicted": 0.5438477389957412,
+                "observed": 0.75
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 2,
+                "meanPredicted": 0.6315739557903097,
+                "observed": 1
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 1,
+                "meanPredicted": 0.7056140618366187,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 4,
+                "meanPredicted": 0.932848464769672,
+                "observed": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sport": 1,
+      "model": "baseline-glicko2",
+      "metrics": {
+        "counted": 48,
+        "accuracy": 0.8541666666666666,
+        "brier": 0.28799665637826755,
+        "logLoss": 0.46159286103313274,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 18,
+            "meanPredicted": 0.5699886514924444,
+            "observed": 0.7777777777777778
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 6,
+            "meanPredicted": 0.6718532307489699,
+            "observed": 0.5
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 18,
+            "meanPredicted": 0.7443954460942547,
+            "observed": 1
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 6,
+            "meanPredicted": 0.8407261589834246,
+            "observed": 1
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "folds": [
+        {
+          "model": "baseline-glicko2",
+          "fold": 0,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.875,
+            "brier": 0.2811351949581703,
+            "logLoss": 0.45466834772610654,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 6,
+                "meanPredicted": 0.5699886514924443,
+                "observed": 0.8333333333333334
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 2,
+                "meanPredicted": 0.6718532307489699,
+                "observed": 0.5
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 6,
+                "meanPredicted": 0.7443954460942548,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 2,
+                "meanPredicted": 0.8407261589834246,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ]
+          }
+        },
+        {
+          "model": "baseline-glicko2",
+          "fold": 1,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.875,
+            "brier": 0.28113519495817035,
+            "logLoss": 0.45466834772610654,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 6,
+                "meanPredicted": 0.5699886514924443,
+                "observed": 0.8333333333333334
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 2,
+                "meanPredicted": 0.6718532307489699,
+                "observed": 0.5
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 6,
+                "meanPredicted": 0.7443954460942548,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 2,
+                "meanPredicted": 0.8407261589834246,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ]
+          }
+        },
+        {
+          "model": "baseline-glicko2",
+          "fold": 2,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.8125,
+            "brier": 0.301719579218462,
+            "logLoss": 0.47544188764718487,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 6,
+                "meanPredicted": 0.5699886514924443,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 2,
+                "meanPredicted": 0.6718532307489699,
+                "observed": 0.5
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 6,
+                "meanPredicted": 0.7443954460942548,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 2,
+                "meanPredicted": 0.8407261589834246,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sport": 1,
+      "model": "mlnet-sdca",
+      "metrics": {
+        "counted": 48,
+        "accuracy": 0.8958333333333334,
+        "brier": 0.21304749762391129,
+        "logLoss": 0.3423834299106923,
+        "calibration": [
+          {
+            "label": "0.0\u20130.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1\u20130.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2\u20130.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3\u20130.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4\u20130.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5\u20130.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 7,
+            "meanPredicted": 0.5352368625701539,
+            "observed": 0.8571428571428571
+          },
+          {
+            "label": "0.6\u20130.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 6,
+            "meanPredicted": 0.6524718079019786,
+            "observed": 0.6666666666666666
+          },
+          {
+            "label": "0.7\u20130.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 8,
+            "meanPredicted": 0.7760388400314375,
+            "observed": 0.875
+          },
+          {
+            "label": "0.8\u20130.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 5,
+            "meanPredicted": 0.8374941258485421,
+            "observed": 1
+          },
+          {
+            "label": "0.9\u20131.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 22,
+            "meanPredicted": 0.9505180449309438,
+            "observed": 0.9545454545454546
+          }
+        ]
+      },
+      "folds": [
+        {
+          "model": "mlnet-sdca",
+          "fold": 0,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.875,
+            "brier": 0.25169338861275714,
+            "logLoss": 0.40056967813544336,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 3,
+                "meanPredicted": 0.5533578352273999,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 3,
+                "meanPredicted": 0.6231171672871118,
+                "observed": 1
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 3,
+                "meanPredicted": 0.7707451453428206,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 3,
+                "meanPredicted": 0.8197090882780103,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 4,
+                "meanPredicted": 0.9429038173234876,
+                "observed": 1
+              }
+            ]
+          }
+        },
+        {
+          "model": "mlnet-sdca",
+          "fold": 1,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.9375,
+            "brier": 0.15596431851055134,
+            "logLoss": 0.26898351725823705,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 2,
+                "meanPredicted": 0.5123824996474584,
+                "observed": 1
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 1,
+                "meanPredicted": 0.6924444437026978,
+                "observed": 0
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 5,
+                "meanPredicted": 0.7792150568446079,
+                "observed": 1
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 1,
+                "meanPredicted": 0.8740110377386114,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 7,
+                "meanPredicted": 0.9448011764328276,
+                "observed": 1
+              }
+            ]
+          }
+        },
+        {
+          "model": "mlnet-sdca",
+          "fold": 2,
+          "metrics": {
+            "counted": 16,
+            "accuracy": 0.875,
+            "brier": 0.2314847857484254,
+            "logLoss": 0.3575970943383961,
+            "calibration": [
+              {
+                "label": "0.0\u20130.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1\u20130.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2\u20130.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3\u20130.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4\u20130.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5\u20130.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 2,
+                "meanPredicted": 0.5309097665069804,
+                "observed": 1
+              },
+              {
+                "label": "0.6\u20130.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 2,
+                "meanPredicted": 0.6765174509239191,
+                "observed": 0.5
+              },
+              {
+                "label": "0.7\u20130.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.8\u20130.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 1,
+                "meanPredicted": 0.8543323266700678,
+                "observed": 1
+              },
+              {
+                "label": "0.9\u20131.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 11,
+                "meanPredicted": 0.9569248621960934,
+                "observed": 0.9090909090909091
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
