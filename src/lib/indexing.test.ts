@@ -130,6 +130,8 @@ describe('buildSitemapPaths', () => {
     expect(paths).toContain('/methodology')
     expect(paths).toContain('/methodology/forecasting')
     expect(paths).toContain('/about')
+    expect(paths).toContain('/privacy')
+    expect(paths).toContain('/terms')
     expect(paths).toContain('/cricket')
     expect(paths).toContain('/sports')
     expect(paths).toContain('/methodology/cricket-v0-2-0')

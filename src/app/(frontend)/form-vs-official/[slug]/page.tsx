@@ -5,6 +5,7 @@ import { getCategory } from '@/lib/data'
 import { formatUkDate } from '@/lib/format'
 import { biggestGap, datesMatch, gapRows, type GapRow } from '@/lib/official/gap'
 import { OFFICIAL_SPORTS, officialList } from '@/lib/official/load'
+import { isSportEnabled } from '@/lib/sports'
 import { pageMetadata } from '@/lib/seo'
 
 type Args = { params: Promise<{ slug: string }> }
@@ -25,7 +26,7 @@ function shortGap(row: GapRow): string {
 export async function generateMetadata({ params }: Args) {
   const { slug } = await params
   const loaded = await getCategory(slug)
-  if (!loaded || !(OFFICIAL_SPORTS as readonly string[]).includes(slug)) return {}
+  if (!loaded || !(OFFICIAL_SPORTS as readonly string[]).includes(slug) || !isSportEnabled(slug)) return {}
   return pageMetadata({
     title: `${loaded.category.name}: form vs official ranking`,
     description: `Who is best on current form in ${loaded.category.name.toLowerCase()}, next to the official ranking, with the biggest gap picked out.`,
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Args) {
 
 export default async function FormVsOfficialPage({ params }: Args) {
   const { slug } = await params
-  if (!(OFFICIAL_SPORTS as readonly string[]).includes(slug)) notFound()
+  if (!(OFFICIAL_SPORTS as readonly string[]).includes(slug) || !isSportEnabled(slug)) notFound()
   const loaded = await getCategory(slug)
   if (!loaded) notFound()
   const { category, snapshot } = loaded

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { operatorName } from '@/lib/operator'
 import { publicWidgetEnabled } from '@/lib/settings'
 
 import { isNoindex, SITE_NAME } from '@/lib/site'
@@ -62,7 +63,12 @@ export function SiteFooter() {
         bestontheplanet.org is independent and not affiliated with or endorsed by any governing body, tour, league,
         club, prize committee or person featured.
       </p>
-      <p>Operated by Damon S as a personal project in the United Kingdom. No tracking, no advertising, no third-party fonts.</p>
+      <p>
+        {operatorName()
+          ? `Operated by ${operatorName()} as a personal project in the United Kingdom.`
+          : 'Operated as a personal project in the United Kingdom.'}{' '}
+        No tracking, no advertising, no third-party fonts.
+      </p>
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
         <Link href="/changelog">Changelog</Link>
@@ -73,6 +79,8 @@ export function SiteFooter() {
         <Link href="/quizzes">Quizzes</Link>
         <Link href="/games">Daily games</Link>
         <Link href="/about">About and corrections</Link>
+        <Link href="/privacy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
         <Link href="/admin">Admin</Link>
       </p>
     </footer>

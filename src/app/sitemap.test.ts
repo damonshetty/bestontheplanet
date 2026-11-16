@@ -123,6 +123,8 @@ describe('sitemap', () => {
     expect(urls).toContain('https://bestontheplanet.org/methodology')
     expect(urls).toContain('https://bestontheplanet.org/methodology/forecasting')
     expect(urls).toContain('https://bestontheplanet.org/about')
+    expect(urls).toContain('https://bestontheplanet.org/privacy')
+    expect(urls).toContain('https://bestontheplanet.org/terms')
     expect(urls).toContain('https://bestontheplanet.org/cricket')
     expect(urls).toContain('https://bestontheplanet.org/sports')
     expect(urls).toContain('https://bestontheplanet.org/methodology/cricket-v0-2-0')
