@@ -4,6 +4,7 @@ import { getCategory } from '@/lib/data'
 import { formatUkDate } from '@/lib/format'
 import { datesMatch } from '@/lib/official/gap'
 import { OFFICIAL_SPORTS, officialList } from '@/lib/official/load'
+import { isSportEnabled } from '@/lib/sports'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -23,7 +24,7 @@ const NAMES: Record<string, string> = {
 
 export default async function FormVsOfficialIndex() {
   const formDates = Object.fromEntries(
-    await Promise.all(OFFICIAL_SPORTS.map(async (slug) => [slug, (await getCategory(slug))?.snapshot?.asOf ?? null] as const)),
+    await Promise.all(OFFICIAL_SPORTS.filter((slug) => isSportEnabled(slug)).map(async (slug) => [slug, (await getCategory(slug))?.snapshot?.asOf ?? null] as const)),
   )
   return (
     <article className="prose wide-prose">
@@ -31,7 +32,7 @@ export default async function FormVsOfficialIndex() {
       <p className="intro">Who is best right now on form, next to who is top of the official list.</p>
       <p className="flag demo">Test data. The official ranks used on these pages are invented until real figures are checked.</p>
       <ul className="plain-links">
-        {OFFICIAL_SPORTS.map((slug) => {
+        {OFFICIAL_SPORTS.filter((slug) => isSportEnabled(slug)).map((slug) => {
           const list = officialList(slug)
           return (
             <li key={slug}>
