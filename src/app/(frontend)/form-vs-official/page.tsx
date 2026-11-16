@@ -10,6 +10,7 @@ export const metadata = pageMetadata({
   title: 'Form vs official ranking',
   description: 'Current form next to the official ranking in snooker, darts, cricket, Formula 1 and chess.',
   path: '/form-vs-official',
+  indexable: false,
 })
 
 const NAMES: Record<string, string> = {

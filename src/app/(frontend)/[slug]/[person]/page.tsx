@@ -14,6 +14,7 @@ import { ageBandLabel } from '@/lib/age'
 import { getPerson } from '@/lib/data'
 import { formSeries } from '@/lib/form'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
+import { personPageIsIndexable } from '@/lib/indexing-pages'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { sportTheme } from '@/lib/sports'
@@ -24,12 +25,14 @@ export async function generateMetadata({ params }: Args) {
   const { slug, person: personSlug } = await params
   const loaded = await getPerson(slug, personSlug)
   if (!loaded) return {}
+  const indexable = await personPageIsIndexable(loaded.person)
   return pageMetadata({
     title: `${loaded.person.name} ${loaded.category.name} form`,
     description: loaded.person.isDemo
       ? `${loaded.person.name} is a fictional demonstration record in the ${loaded.category.name} draft ranking.`
       : `${loaded.person.name} in the ${loaded.category.name} live form ranking.`,
     path: `/${loaded.category.slug}/${loaded.person.slug}`,
+    indexable,
   })
 }
 

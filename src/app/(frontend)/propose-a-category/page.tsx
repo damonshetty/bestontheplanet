@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   title: 'Propose a category',
   description: 'Suggest a new ranking. It needs official sources and an example scoring config.',
   path: '/propose-a-category',
+  indexable: false,
 })
 
 export const dynamic = 'force-dynamic'
