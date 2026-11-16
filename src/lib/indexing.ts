@@ -25,7 +25,7 @@ export const MIN_INDEXABLE_PERSON_RESULTS = 3
 export const SITEMAP_PAGE_SIZE = 500
 
 /** Editorial pages that may be indexed on a public build, independent of ranking volume. */
-export const CORE_INDEXABLE_PATHS = ['/', '/methodology', '/methodology/forecasting', '/about'] as const
+export const CORE_INDEXABLE_PATHS = ['/', '/methodology', '/methodology/forecasting', '/about', '/privacy', '/terms'] as const
 
 /**
  * Routes that stay noindex and out of the sitemap. /search is already marked

@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 import { demoGuardProblems, isPublicBuild, testRankProblems, type GuardRecord, type RankFile } from '../lib/guards/demo-guard'
+import { operatorGuardProblems } from '../lib/operator'
 
 function rankFiles(): RankFile[] {
   const dir = path.join(process.cwd(), 'data', 'official-ranks')
@@ -28,6 +29,12 @@ async function main() {
   if (!isPublicBuild(process.env)) {
     console.log('demo-guard: site is noindex, demo data allowed.')
     return
+  }
+  const operatorProblems = operatorGuardProblems(process.env)
+  if (operatorProblems.length) {
+    console.error('demo-guard: operator identity is missing on a public build. Set OPERATOR_NAME and OPERATOR_EMAIL to real values first.')
+    for (const line of operatorProblems) console.error(`  ${line}`)
+    process.exit(1)
   }
   const fileProblems = testRankProblems(process.env, rankFiles())
   if (fileProblems.length) {

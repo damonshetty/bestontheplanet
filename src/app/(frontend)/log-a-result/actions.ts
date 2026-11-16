@@ -8,6 +8,7 @@ import { ipHash, parseSubmission, rateLimited, spamReason, type FieldErrors } fr
 import { refusePublicWrite } from '@/lib/readonly'
 import { publicResultsEnabled } from '@/lib/settings'
 import { ukToday } from '@/lib/format'
+import { isSportEnabled } from '@/lib/sports'
 
 export type SendState = { ok: boolean; errors: FieldErrors; values: Record<string, string | string[]>; near?: string[] }
 
@@ -31,7 +32,7 @@ export async function sendResult(_prev: SendState, form: FormData): Promise<Send
   const secret = intakeSecret()
   const payload = await db()
   const cats = await payload.find({ collection: 'categories', where: { kind: { equals: 'ranking' }, status: { not_equals: 'retired' } }, limit: 200, depth: 0, overrideAccess: true })
-  const bySlug = new Map(cats.docs.map((c) => [c.slug as string, c.id]))
+  const bySlug = new Map(cats.docs.filter((c) => isSportEnabled(String(c.slug))).map((c) => [c.slug as string, c.id]))
   const today = ukToday(now)
   const { input, errors } = parseSubmission(form, today, [...bySlug.keys()])
   if (!input) return { ok: false, errors, values }
