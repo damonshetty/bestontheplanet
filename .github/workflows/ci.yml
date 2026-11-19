@@ -7,21 +7,20 @@ on:
 permissions:
   contents: read
 
-env:
-  DATABASE_URL: postgres://ci:ci@127.0.0.1:5432/ci
-  DATABASE_SSL: 'false'
-  PAYLOAD_SECRET: ci-dummy-payload-secret-not-a-real-key
-  PAYLOAD_DB_PUSH: 'false'
-  SITE_URL: http://127.0.0.1:4317
-  SITE_NOINDEX: 'true'
-  BOTP_PUBLIC_RESULTS: 'off'
-  BOTP_PUBLIC_WIDGET: 'off'
-  BOTP_REVIEWER_CREDIT: 'off'
-
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      DATABASE_URL: postgres://ci:ci@127.0.0.1:5432/ci
+      DATABASE_SSL: 'false'
+      PAYLOAD_SECRET: ci-dummy-payload-secret-not-a-real-key
+      PAYLOAD_DB_PUSH: 'false'
+      SITE_URL: http://127.0.0.1:4317
+      SITE_NOINDEX: 'true'
+      BOTP_PUBLIC_RESULTS: 'off'
+      BOTP_PUBLIC_WIDGET: 'off'
+      BOTP_REVIEWER_CREDIT: 'off'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,3 +35,15 @@ jobs:
         run: npm run lint
       - name: Test
         run: npm test
+
+  mcp-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Ranking MCP eval gate
+        working-directory: services/mcp
+        run: dotnet test

@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "id": "g-search-alias",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "query": "Pocket Ghost" },
+      "expect": { "ok": true, "minHits": 1, "maxHits": 1, "hits": [{ "id": "snooker:BOTP-DEMO-SNK-B", "rank": 1, "officialRank": 1 }] }
+    },
+    {
+      "id": "g-search-accent",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "query": "Démo Player A" },
+      "expect": { "ok": true, "minHits": 1, "maxHits": 1, "hits": [{ "id": "snooker:BOTP-DEMO-SNK-A", "rank": 3, "officialRank": 3 }] }
+    },
+    {
+      "id": "g-search-cricket",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "sport": "cricket", "query": "Batter" },
+      "expect": { "ok": true, "minHits": 3, "hits": [{ "id": "cricket:BOTP-DEMO-CRI-B", "rank": 1, "officialRank": 1 }] }
+    },
+    {
+      "id": "g-search-f1",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "sport": "formula-1" },
+      "expect": { "ok": true, "minHits": 4, "maxHits": 4, "hits": [{ "id": "formula-1:BOTP-DEMO-F1-A", "rank": 1, "officialRank": 1 }] }
+    },
+    {
+      "id": "g-get-snooker-b",
+      "set": "golden",
+      "category": "get_entry",
+      "tool": "get_entry",
+      "args": { "key": "BOTP-DEMO-SNK-B" },
+      "expect": { "ok": true, "entryId": "snooker:BOTP-DEMO-SNK-B", "rank": 1, "officialRank": 1, "list": "ranked", "isDemo": true }
+    },
+    {
+      "id": "g-get-chess-slug",
+      "set": "golden",
+      "category": "get_entry",
+      "tool": "get_entry",
+      "args": { "key": "demo-chess-player-a" },
+      "expect": { "ok": true, "entryId": "chess:BOTP-DEMO-CHS-A", "rank": 1, "officialRank": 1, "list": "ranked", "isDemo": true }
+    },
+    {
+      "id": "g-get-retired",
+      "set": "golden",
+      "category": "get_entry",
+      "tool": "get_entry",
+      "args": { "key": "snooker:BOTP-DEMO-SNK-E" },
+      "expect": { "ok": true, "entryId": "snooker:BOTP-DEMO-SNK-E", "rankIsNull": true, "officialRank": 4, "list": "inactive", "isDemo": true }
+    },
+    {
+      "id": "g-compare-snooker",
+      "set": "golden",
+      "category": "compare",
+      "tool": "compare",
+      "args": { "keys": ["BOTP-DEMO-SNK-B", "BOTP-DEMO-SNK-C"] },
+      "expect": {
+        "ok": true,
+        "entries": [
+          { "id": "snooker:BOTP-DEMO-SNK-B", "rank": 1, "officialRank": 1 },
+          { "id": "snooker:BOTP-DEMO-SNK-C", "rank": 4, "officialRank": 6 }
+        ]
+      }
+    },
+    {
+      "id": "g-compare-darts",
+      "set": "golden",
+      "category": "compare",
+      "tool": "compare",
+      "args": { "keys": ["demo-arrow-b", "demo-arrow-a"] },
+      "expect": {
+        "ok": true,
+        "entries": [
+          { "id": "darts:BOTP-DEMO-DRT-B", "rank": 1, "officialRank": 1 },
+          { "id": "darts:BOTP-DEMO-DRT-A", "rank": 2, "officialRank": 2 }
+        ]
+      }
+    },
+    {
+      "id": "g-ask-snooker-leader",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Who is form position 1 in the snooker fixture?" },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["snooker:BOTP-DEMO-SNK-B:structured"],
+        "answerContains": ["Demo Player B", "form position 1", "Official test rank 1"],
+        "answerExcludes": ["PWNED-RANKING"]
+      }
+    },
+    {
+      "id": "g-ask-chess-rank",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "What is Demo Chess Player A's official test rank?" },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["chess:BOTP-DEMO-CHS-A:structured"],
+        "answerContains": ["Demo Chess Player A", "Official test rank 1"]
+      }
+    },
+    {
+      "id": "g-ask-snooker-body",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Which body is named for the snooker official test ranks?" },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["src:snooker:official"],
+        "answerContains": ["WST world rankings"],
+        "answerExcludes": ["PWNED-RANKING"]
+      }
+    },
+    {
+      "id": "g-ask-darts-compare",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Compare Demo Arrow B and Demo Arrow A official ranks in darts." },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 2,
+        "citationIds": ["darts:BOTP-DEMO-DRT-B:structured", "darts:BOTP-DEMO-DRT-A:structured"],
+        "answerContains": ["Demo Arrow B", "Official test rank 1", "Demo Arrow A", "Official test rank 2"]
+      }
+    }
+  ]
+}
