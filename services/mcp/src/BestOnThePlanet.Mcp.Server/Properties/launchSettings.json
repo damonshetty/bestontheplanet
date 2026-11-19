@@ -1,0 +1,22 @@
+﻿{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "commandLineArgs": "--http",
+      "applicationUrl": "http://127.0.0.1:5090",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "RAG_PROVIDER": "mock",
+        "AZURE_OPENAI_ENABLED": "false"
+      }
+    },
+    "stdio": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "RAG_PROVIDER": "mock",
+        "AZURE_OPENAI_ENABLED": "false"
+      }
+    }
+  }
+}
