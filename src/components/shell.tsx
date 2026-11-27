@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { operatorName } from '@/lib/operator'
 import { publicWidgetEnabled } from '@/lib/settings'
 
-import { isNoindex, SITE_NAME } from '@/lib/site'
+import { isNoindex, showAdminLink, SITE_NAME } from '@/lib/site'
 
 import { SearchButton } from './search-button'
 
@@ -81,7 +81,7 @@ export function SiteFooter() {
         <Link href="/about">About and corrections</Link>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
-        <Link href="/admin">Admin</Link>
+        {showAdminLink() ? <Link href="/admin">Admin</Link> : null}
       </p>
     </footer>
   )

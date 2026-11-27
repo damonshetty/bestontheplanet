@@ -1,0 +1,14 @@
+node_modules
+.next
+.next-export-trial
+static-export
+.git
+.env
+.env.*
+!.env.preview.example
+data/backtests/cache
+coverage
+media
+uploads
+*.md
+!docs/local-preview.md

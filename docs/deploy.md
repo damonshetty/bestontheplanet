@@ -96,12 +96,14 @@ GoDaddy is on Railway's list of providers that do **not** support CNAME flatteni
 
 Do not change nameservers or forwarding until Damon has said yes.
 
+A local Docker Desktop preview of this same v1 setup, including the licensed import, is in [local-preview.md](local-preview.md). That preview is not a deploy.
+
 ## Staging first
 
 1. Take a backup (below).
 2. Create a staging service and a staging database (Supabase Free is fine here).
 3. Set the environment from the table above, with a staging `SITE_URL`, `SITE_NOINDEX=true`, and `BOTP_READONLY=on`.
-4. Run `npm ci`, `npm run build`, and `npm start` on the host, or let the host do that from `main`. On Next.js 16.4.3 the first `npm run build` can exit 1 with an upstream security notice and succeed when the same command is run again.
+4. Run `npm ci`, `npm run build`, and `npm start` on the host, or let the host do that from `main`. Next.js is pinned to 16.4.6 so a vulnerable 16.4.3 release does not stop the build. The security check stays on (`experimental.agentUpgrade` is `security`).
 5. Restore a copy of the local rankings database, or run `npm run seed`, `npm run clear-demo`, `npm run import:licensed -- --enable --commit`, then `npm run recompute -- --category chess` and `npm run recompute -- --category cricket`.
 6. Check the staging URL by hand: home, `/chess`, `/cricket`, `/about`, `/methodology`, `/privacy`, `/terms`. Confirm `/snooker`, `/darts` and `/formula-1` are 404, forecasts are not public, and every page still asks search engines not to index.
 7. Only after that review, and an explicit yes, point DNS and put a live service in front of a database that will not pause.
