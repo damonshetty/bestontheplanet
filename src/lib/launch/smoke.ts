@@ -81,6 +81,10 @@ function issue(issues: LaunchIssue[], path: string, message: string) {
   issues.push({ path, message })
 }
 
+function adminLinkPresent(body: string): boolean {
+  return body.includes('href="/admin"') || body.includes('href\\":\\"/admin\\"')
+}
+
 export function credentialLeakKinds(text: string): string[] {
   const kinds: string[] = []
   if (/postgres(?:ql)?:\/\/[^\s'"`<>]+:[^\s'"`<>]+@/i.test(text)) kinds.push('postgres-url')
@@ -162,6 +166,9 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
       if (page.body.includes(`href="${sport}"`) || page.body.includes(`href="${sport}/"`)) {
         issue(issues, path, `links to hidden route ${sport}`)
       }
+    }
+    if (input.mode === 'static' && adminLinkPresent(page.body)) {
+      issue(issues, path, 'footer still links to /admin')
     }
   }
 

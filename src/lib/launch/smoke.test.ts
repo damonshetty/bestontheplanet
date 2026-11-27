@@ -63,6 +63,13 @@ describe('launch smoke', () => {
     expect(checkLaunch(passing('server')).ok).toBe(true)
   })
 
+  it('fails a static snapshot that still links to admin', () => {
+    const input = passing('static')
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body += '<a href="/admin">Admin</a>'
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('/admin'))).toBe(true)
+  })
+
   it('accepts a static snapshot that keeps noindex in _headers', () => {
     const input = passing('static')
     for (const page of input.pages) delete page.headers['x-robots-tag']

@@ -24,14 +24,14 @@ The normal `npm run build` / `npm start` path is unchanged.
 
 `npm run export:public` fetches the running site and writes `static-export/`. It follows normal links and the command-palette links stored in the page. It does not save `/admin`, `/api`, `/predictions`, `/widgets`, `/log-a-result`, `/propose-a-category`, `/contributors`, or `/embed`.
 
-On 27 Nov 2026, against the local v1 server (demo data cleared, chess and cricket only, forecasts off, noindex on):
+On 27 Nov 2026, after the licensed chess and cricket import, against the local v1 server (`BOTP_STATIC_EXPORT=on`, forecasts off, noindex on):
 
 | | |
 | --- | --- |
-| Routes saved | 31 (the HTML pages, `/robots.txt`, `/sitemap.xml`, `/icon.svg`) |
-| JS/CSS/font assets | 26 |
-| Files on disk | 59, including `_headers` and `404.html` |
-| Size | 1,529,550 bytes (about 1.5 MiB) |
+| Routes saved | 400, which is the crawler’s cap. The chess board in this folder has 11 ranked rows. The cricket page was rendered from a recompute that only loaded 5,000 of 13,874 results, so it shows 168 ranked rows. A later recompute pages through every result; the Docker preview’s cricket board has 1,139 ranked. Not every linked person page fits under the cap. |
+| JS/CSS/font assets | 22 |
+| Files on disk | 424, including `_headers` and `404.html` |
+| Size | 123,940,645 bytes (about 118 MiB) |
 
 `npm run serve:static -- static-export 4321` serves that folder with clean URLs and applies `_headers`. `npm run smoke:launch -- --base-url http://127.0.0.1:4321 --mode static --static-dir static-export` passed.
 
@@ -57,10 +57,10 @@ Checked on that server:
 
 - **Search results.** `/search` is a static form. `/search?q=chess` returns that same empty form. The static server ignores the query string. There is no database to search.
 - **Client-side Next navigations.** A request with the RSC header gets the HTML document back, not a flight payload. Following a link may do a full page load of a saved file, or it may break if the Next router insists on a flight response. Direct URL loads are the reliable path.
-- **Admin and API.** Not exported. The footer “Admin” link 404s. There is no Payload login and no REST or GraphQL.
+- **Admin and API.** Not exported. With `BOTP_STATIC_EXPORT=on` the footer does not link to `/admin`. There is no Payload login and no REST or GraphQL.
 - **Writes.** Log-a-result, proposals, comments, votes, and server actions have nowhere to go.
 - **Forecast board.** `/predictions` is not exported (it is 404 on the server while `BOTP_PUBLIC_FORECASTS` is off). The method essay at `/methodology/forecasting` is included and says the public predictions page is switched off. It does not show locked probabilities.
-- **Live rankings.** This snapshot was taken after `npm run clear-demo`, so chess and cricket render with no board. A useful public snapshot needs the real ranking database first. Nothing in this trial invented results.
+- **Every person page.** The crawler stops at 400 routes. This snapshot includes the ranked boards and as many person pages as fit, then stops. Links past that cap 404. Raise the cap in `src/scripts/export-public.ts` and export again for a fuller set.
 - **Canonical URLs.** They are whatever `SITE_URL` was at render time. This trial used `http://127.0.0.1:4317`. Set `SITE_URL` to the public origin before the build you actually upload.
 - **Refresh.** There is no revalidation. Change the database, restart the server (or let it read the new rows), run `npm run export:public` again, and upload the new folder.
 
@@ -70,12 +70,14 @@ Postgres must already be migrated, and the v1 environment must be set (`SITE_NOI
 
 ```bash
 npm ci
-npm run build          # first run may stop on a Next.js security notice; run it again
-npm start              # listens on PORT, or 4317
-npm run export:public  # reads EXPORT_BASE_URL, default http://127.0.0.1:4317
+npm run build
+BOTP_STATIC_EXPORT=on npm start   # listens on PORT, or 4317; hides the footer Admin link
+npm run export:public             # reads EXPORT_BASE_URL, default http://127.0.0.1:4317
 npm run serve:static -- static-export 4321
 npm run smoke:launch -- --base-url http://127.0.0.1:4321 --mode static --static-dir static-export
 ```
+
+`BOTP_STATIC_EXPORT=on` is only for the process that renders the snapshot. Leave it unset on the ordinary Node server, where the noindex preview still shows the Admin link. An indexable public build (`SITE_NOINDEX=false`) hides that link as well.
 
 `static-export/` is gitignored. Do not commit it.
 
