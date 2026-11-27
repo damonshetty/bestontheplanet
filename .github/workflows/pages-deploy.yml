@@ -1,0 +1,148 @@
+name: Deploy static site to Cloudflare Pages
+
+# Manual only. A push does not deploy, and nothing here creates a Cloudflare
+# account or project. Damon adds the two secrets himself before deploy=true.
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: Public origin, no trailing slash
+        required: true
+        default: https://bestontheplanet.org
+        type: string
+      deploy:
+        description: Upload the snapshot to the existing Pages project
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: botp
+          POSTGRES_DB: botp
+          # Unique to this run. Not a password stored in the repository.
+          POSTGRES_PASSWORD: ${{ github.run_id }}${{ github.run_attempt }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U botp -d botp"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://botp:${{ github.run_id }}${{ github.run_attempt }}@127.0.0.1:5432/botp
+      DATABASE_SSL: 'false'
+      SITE_NOINDEX: 'true'
+      BOTP_READONLY: 'on'
+      BOTP_ENABLED_SPORTS: chess,cricket
+      BOTP_PUBLIC_RESULTS: 'off'
+      BOTP_PUBLIC_WIDGET: 'off'
+      BOTP_PUBLIC_FORECASTS: 'off'
+      BOTP_REVIEWER_CREDIT: 'off'
+      BOTP_STATIC_EXPORT: 'on'
+      PAYLOAD_DB_PUSH: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install database client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Generate a throwaway Payload secret
+        run: |
+          secret=$(openssl rand -base64 32 | tr -d '\n')
+          echo "::add-mask::$secret"
+          echo "PAYLOAD_SECRET=$secret" >> "$GITHUB_ENV"
+
+      - name: Normalise the public origin
+        env:
+          RAW_SITE_URL: ${{ inputs.site_url }}
+        run: |
+          url="${RAW_SITE_URL%/}"
+          case "$url" in
+            https://*) ;;
+            *)
+              echo "site_url must be an https origin, for example https://bestontheplanet.org"
+              exit 1
+              ;;
+          esac
+          echo "SITE_URL=$url" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the noindex snapshot
+        run: sh scripts/pages-snapshot.sh
+
+      - name: Upload the static snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-export
+          path: static-export/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Require Cloudflare secrets
+        if: inputs.deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=""
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            missing="CLOUDFLARE_API_TOKEN"
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            if [ -n "$missing" ]; then
+              missing="$missing and CLOUDFLARE_ACCOUNT_ID"
+            else
+              missing="CLOUDFLARE_ACCOUNT_ID"
+            fi
+          fi
+          if [ -n "$missing" ]; then
+            echo "Refusing to deploy. Add the repository secret(s) $missing first."
+            echo "The token needs only Account, Cloudflare Pages, Edit. See docs/cloudflare-pages.md."
+            exit 1
+          fi
+
+      - name: Create the Pages project if needed
+        if: inputs.deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          output=$(npx --yes wrangler pages project create bestontheplanet --production-branch main 2>&1)
+          status=$?
+          set -e
+          printf '%s\n' "$output"
+          if [ "$status" -eq 0 ]; then
+            exit 0
+          fi
+          if printf '%s\n' "$output" | grep -qi 'already exists'; then
+            echo "Pages project bestontheplanet already exists. Continuing."
+            exit 0
+          fi
+          echo "Could not create the Pages project bestontheplanet."
+          exit "$status"
+
+      - name: Deploy to Cloudflare Pages
+        if: inputs.deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler pages deploy static-export --project-name=bestontheplanet --branch=main

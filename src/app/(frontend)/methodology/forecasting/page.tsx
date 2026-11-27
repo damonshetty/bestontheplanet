@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { pageMetadata } from '@/lib/seo'
+import { forecastsPublic } from '@/lib/settings'
 
 export const metadata = pageMetadata({
   title: 'How forecasts are made',
@@ -9,13 +10,21 @@ export const metadata = pageMetadata({
 })
 
 export default function ForecastingPage() {
+  const showPredictions = forecastsPublic()
   return (
     <article className="prose">
       <p className="kicker">Method · draft 0.2.0</p>
       <h1 className="page-title">How forecasts are made</h1>
       <p>
-        <Link href="/predictions">Predictions</Link> are a draft. The weights below are the published starting point. They
-        are not an approved fit, and they are not a claim about real athletes. The demonstration uses fictional names.
+        {showPredictions ? (
+          <>
+            <Link href="/predictions">Predictions</Link> are a draft.
+          </>
+        ) : (
+          <>The public predictions page is switched off.</>
+        )}{' '}
+        The weights below are the published starting point. They are not an approved fit, and they are not a claim
+        about real athletes. The demonstration uses fictional names.
       </p>
       <h2>Point rating and deviation</h2>
       <p>

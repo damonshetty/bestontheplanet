@@ -1,0 +1,182 @@
+import { describe, expect, it } from 'vitest'
+
+import { NOINDEX_HEADERS_FILE, headersForPath } from './headers'
+import {
+  ADMIN_WRITE_PATHS,
+  DISABLED_SPORTS,
+  FORECAST_READ_PATHS,
+  HIDDEN_ROUTES,
+  LAUNCH_PAGES,
+  LEGAL_PAGES,
+  PUBLIC_WRITE_PATHS,
+  checkLaunch,
+  credentialLeakKinds,
+  graphqlExposesDocs,
+  type LaunchInput,
+  type PageSnapshot,
+} from './smoke'
+
+function page(path: string, status: number, body: string, headers: Record<string, string> = {}): PageSnapshot {
+  return { path, status, body, headers }
+}
+
+function html(title: string, extra = ''): string {
+  return `<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><title>${title}</title></head><body><h1>${title}</h1>${extra}</body></html>`
+}
+
+const HEADS: Record<string, string> = {
+  '/': 'Who is best on the planet right now',
+  '/chess': 'Best chess player right now',
+  '/cricket': 'Best cricket player right now',
+  '/about': 'About this ranking',
+  '/methodology': 'How the score works',
+  '/privacy': 'Privacy notice',
+  '/terms': 'Terms of use',
+}
+
+function passing(mode: 'server' | 'static'): LaunchInput {
+  const noindex = { 'x-robots-tag': 'noindex, nofollow' }
+  const pages: PageSnapshot[] = LAUNCH_PAGES.map((path) => {
+    const contact = (LEGAL_PAGES as readonly string[]).includes(path)
+      ? '<p>A public contact email will appear here before the site is opened to search engines.</p>'
+      : ''
+    return page(path, 200, html(HEADS[path], contact), noindex)
+  })
+  pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft'), noindex))
+  for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) pages.push(page(path, 404, 'missing', noindex))
+  pages.push(page('/robots.txt', 200, 'User-agent: *\nDisallow: /\n'))
+  pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'))
+  const input: LaunchInput = { mode, pages }
+  if (mode === 'static') {
+    input.headersFile = NOINDEX_HEADERS_FILE
+    pages.push(page('/admin', 404, 'missing'), page('/api', 404, 'missing'), page('/api/people', 404, 'missing'))
+  } else {
+    input.writes = [...PUBLIC_WRITE_PATHS, ...ADMIN_WRITE_PATHS].map((path) => page(path, path.startsWith('/api/') ? 401 : 403, ''))
+    input.forecastReads = FORECAST_READ_PATHS.map((path) => page(path, 403, ''))
+    input.graphql = page('/api/graphql', 200, JSON.stringify({ data: null, errors: [{ message: 'denied' }] }))
+  }
+  return input
+}
+
+describe('launch smoke', () => {
+  it('accepts a v1 server snapshot', () => {
+    expect(checkLaunch(passing('server')).ok).toBe(true)
+  })
+
+  it('fails a static snapshot that still links to admin', () => {
+    const input = passing('static')
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body += '<a href="/admin">Admin</a>'
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('/admin'))).toBe(true)
+  })
+
+  it('fails a production export that still points at the render machine', () => {
+    const input = passing('static')
+    input.forbidLocalUrls = true
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body += '<link rel="canonical" href="http://127.0.0.1:4317/">'
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('127.0.0.1'))).toBe(true)
+  })
+
+  it('accepts a static snapshot that keeps noindex in _headers', () => {
+    const input = passing('static')
+    for (const page of input.pages) delete page.headers['x-robots-tag']
+    expect(checkLaunch(input).ok).toBe(true)
+  })
+
+  it('ignores the not-found copy that Next embeds in the flight payload', () => {
+    const input = passing('server')
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body += '"notFound":[["$","h1",null,{"children":"That page is not here"}]]'
+    expect(checkLaunch(input).ok).toBe(true)
+  })
+
+  it('fails when a public page drops noindex', () => {
+    const input = passing('server')
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body = home.body.replace('noindex, nofollow', 'index, follow')
+    const report = checkLaunch(input)
+    expect(report.ok).toBe(false)
+    expect(report.issues.some((item) => item.path === '/' && item.message.includes('robots meta'))).toBe(true)
+  })
+
+  it('fails when demo copy is still on a ranking page', () => {
+    const input = passing('server')
+    const chess = input.pages.find((entry) => entry.path === '/chess')!
+    chess.body += '<p>Demo Player A</p>'
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('Demo Player'))).toBe(true)
+  })
+
+  it('fails when a disabled sport is served', () => {
+    const input = passing('server')
+    const snooker = input.pages.find((entry) => entry.path === '/snooker')!
+    snooker.status = 200
+    expect(checkLaunch(input).issues.some((item) => item.path === '/snooker')).toBe(true)
+  })
+
+  it('fails when forecasts are readable', () => {
+    const input = passing('server')
+    const predictions = input.pages.find((entry) => entry.path === '/predictions')!
+    predictions.status = 200
+    const api = input.forecastReads!.find((entry) => entry.path === '/api/predictions')!
+    api.status = 200
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.path === '/predictions')).toBe(true)
+    expect(report.issues.some((item) => item.path === '/api/predictions')).toBe(true)
+  })
+
+  it('fails when an anonymous write succeeds', () => {
+    const input = passing('server')
+    input.writes!.find((entry) => entry.path === '/api/people')!.status = 201
+    expect(checkLaunch(input).issues.some((item) => item.path === '/api/people')).toBe(true)
+  })
+
+  it('fails when a placeholder operator value is printed', () => {
+    const input = passing('server')
+    const privacy = input.pages.find((entry) => entry.path === '/privacy')!
+    privacy.body += '<p>placeholder@example.com</p>'
+    expect(checkLaunch(input).issues.some((item) => item.path === '/privacy')).toBe(true)
+  })
+
+  it('accepts a real mailto once the placeholder sentence is gone', () => {
+    const input = passing('server')
+    const about = input.pages.find((entry) => entry.path === '/about')!
+    about.body = about.body.replace(/A public contact email will appear here[^<]*/, '')
+    about.body += '<a href="mailto:ada@example.org">ada@example.org</a>'
+    expect(checkLaunch(input).ok).toBe(true)
+  })
+
+  it('fails when reviewer names are rendered', () => {
+    const input = passing('server')
+    const method = input.pages.find((entry) => entry.path.startsWith('/methodology/'))!
+    method.body += '<h2>Config reviewed by</h2>'
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('reviewer'))).toBe(true)
+  })
+
+  it('fails when a configured secret is in a script', () => {
+    const input = passing('server')
+    input.forbidden = ['placeholder-payload-secret-not-for-production']
+    input.scanned = [{ label: '/_next/static/chunks/app.js', body: 'const s="placeholder-payload-secret-not-for-production"' }]
+    const report = checkLaunch(input)
+    expect(report.ok).toBe(false)
+    expect(report.issues[0]?.message).toBe('forbidden string 1 found')
+    expect(report.issues[0]?.message.includes('placeholder-payload')).toBe(false)
+  })
+
+  it('flags a database url in a bundle without being given the secret', () => {
+    expect(credentialLeakKinds('ok')).toEqual([])
+    expect(credentialLeakKinds('postgres://bestontheplanet:bestontheplanet@127.0.0.1:5432/bestontheplanet')).toEqual(['postgres-url'])
+  })
+
+  it('treats graphql errors as not exposing docs', () => {
+    expect(graphqlExposesDocs('{"errors":[{"message":"nope"}]}')).toBe(false)
+    expect(graphqlExposesDocs('{"data":{"Predictions":{"docs":[{"id":1}]}}}')).toBe(true)
+  })
+})
+
+describe('headers file', () => {
+  it('applies the generated noindex rule to every path', () => {
+    expect(headersForPath(NOINDEX_HEADERS_FILE, '/')['x-robots-tag']).toMatch(/noindex/)
+    expect(headersForPath(NOINDEX_HEADERS_FILE, '/chess')['x-robots-tag']).toMatch(/noindex/)
+  })
+})

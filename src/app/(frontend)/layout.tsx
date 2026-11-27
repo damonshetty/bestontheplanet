@@ -7,7 +7,7 @@ import { PreviewBanner, SiteFooter, SiteHeader } from '@/components/shell'
 import { ViewTransitionNavigation } from '@/components/view-transition'
 import { getCatalogue } from '@/lib/data'
 import { condensed, sans, serif } from '@/lib/fonts'
-import { absoluteUrl, isNoindex, SITE_NAME, siteUrl } from '@/lib/site'
+import { absoluteUrl, isNoindex, organizationJsonLd, SITE_NAME, siteUrl } from '@/lib/site'
 
 import './styles.css'
 
@@ -22,15 +22,7 @@ export const metadata: Metadata = {
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const catalogue = await getCatalogue()
-  const organization = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: absoluteUrl('/'),
-    description:
-      'Independent live rankings of who is best on the planet right now. Not affiliated with any governing body.',
-    founder: { '@type': 'Person', name: 'Damon S' },
-  }
+  const organization = organizationJsonLd(absoluteUrl('/'))
   return (
     <html lang="en-GB" className={`${sans.variable} ${serif.variable} ${condensed.variable}`}>
       <body>
