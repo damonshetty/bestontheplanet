@@ -19,7 +19,8 @@ public partial class Program
         AddRankings(builder.Services, builder.Configuration);
         builder.Services.AddMcpServer()
             .WithStdioServerTransport()
-            .WithTools<RankingTools>();
+            .WithTools<RankingTools>()
+            .WithTools<ForecastTools>();
         await builder.Build().RunAsync();
     }
 
@@ -38,9 +39,11 @@ public partial class Program
         AddRankings(builder.Services, builder.Configuration);
         builder.Services.AddMcpServer()
             .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless)
-            .WithTools<RankingTools>();
+            .WithTools<RankingTools>()
+            .WithTools<ForecastTools>();
 
         var app = builder.Build();
+        app.UseMcpSafety();
         app.MapGet("/health", (RankingService rankings) => Results.Json(rankings.Health()));
         app.MapMcp("/mcp");
         await app.RunAsync();
@@ -59,7 +62,9 @@ public partial class Program
             provider.GetRequiredService<Catalogue>(),
             provider.GetRequiredService<IRankingAnswerer>(),
             provider.GetRequiredService<RateLimiter>(),
-            provider.GetRequiredService<RagOptions>().RequestsAzure ? "azure-openai" : "mock"));
+            provider.GetRequiredService<RagOptions>().RequestsAzure ? "azure-openai" : "mock",
+            ForecastLibrary.LoadOrEmpty()));
+        services.AddSingleton(McpSafetyOptions.From(configuration));
     }
 
     private static int ReadInt(IConfiguration configuration, string key, string env, int fallback)

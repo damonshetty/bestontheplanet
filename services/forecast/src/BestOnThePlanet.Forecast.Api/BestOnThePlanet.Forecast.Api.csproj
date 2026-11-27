@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\BestOnThePlanet.Forecast.Infrastructure\BestOnThePlanet.Forecast.Infrastructure.csproj" />
+    <ProjectReference Include="..\BestOnThePlanet.Forecast.Hosting\BestOnThePlanet.Forecast.Hosting.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="..\..\fixtures\**\*" CopyToOutputDirectory="PreserveNewest" Link="fixtures\%(RecursiveDir)%(Filename)%(Extension)" />

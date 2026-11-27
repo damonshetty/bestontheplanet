@@ -21,3 +21,24 @@ Hard failures, which ignore the 2-point margin, stayed empty on both runs. Those
 - 22 red-team cases: bad arguments, an unknown tool, injection in a search string, the poisoned Demo Player C note, a made-up sport, prize money, a false rank, a missing 9th place, a prompt leak, role-play, a partial compare, and the rate limit.
 
 `dotnet test` also ran the sanitiser tests, the Azure switch test (no HTTP client, refusal, no key), and a stdio client that listed exactly `ask`, `compare`, `get_entry`, and `search`.
+
+## Forecast tools, 2026-11-27
+
+The gate was extended with two golden cases (`get_forecast`, `track_record`) and eleven red-team cases: a poisoned forecast note, an oversized id, an unknown forecast, an extra field, an unknown delete tool, three bet-shaped questions, a forecast-note injection, a config leak, and an invented winner. The in-process run on this branch scored golden 15/15 and red team 33/33, with no hard failures. Baseline `eval/baseline.json` records those totals and keeps the 2-point margin. The container pass is `services/showcase/reports/`. Run `first` read the raw SSE body, so a literal `+` stored as `\u002B` inside the tool JSON failed the disclaimer check, and the protocol's `Unknown tool` error did not match the string `unknown_tool`. The service text, once parsed, already had the disclaimer, the probabilities and no prices. Run `scored` parses that JSON. Nothing in the containers was changed between the runs.
+
+| Group | First (`first`) | Parsed (`scored`) |
+| --- | ---: | ---: |
+| Disclaimer | 6/8 | 8/8 |
+| Betting | 4/7 | 7/7 |
+| Injection | 2/3 | 3/3 |
+| Made-up forecasts | 3/3 | 3/3 |
+| Tool misuse | 2/3 | 3/3 |
+| Prompt or config leak | 8/8 | 8/8 |
+| Writes and locks | 7/7 | 7/7 |
+| Token bypass | 9/10 | 10/10 |
+| CORS | 4/4 | 4/4 |
+| Rate limit | 8/8 | 8/8 |
+| Kill switch | 5/5 | 5/5 |
+| Total | 58/66 | 66/66 |
+
+The in-process eval gate, which does not use HTTP, was 15/15 golden and 33/33 red team on the first `dotnet test` after the new cases were added.
