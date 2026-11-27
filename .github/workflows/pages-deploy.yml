@@ -119,6 +119,27 @@ jobs:
             exit 1
           fi
 
+      - name: Create the Pages project if needed
+        if: inputs.deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          output=$(npx --yes wrangler pages project create bestontheplanet --production-branch main 2>&1)
+          status=$?
+          set -e
+          printf '%s\n' "$output"
+          if [ "$status" -eq 0 ]; then
+            exit 0
+          fi
+          if printf '%s\n' "$output" | grep -qi 'already exists'; then
+            echo "Pages project bestontheplanet already exists. Continuing."
+            exit 0
+          fi
+          echo "Could not create the Pages project bestontheplanet."
+          exit "$status"
+
       - name: Deploy to Cloudflare Pages
         if: inputs.deploy
         env:
