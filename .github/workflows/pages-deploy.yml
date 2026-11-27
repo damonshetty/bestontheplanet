@@ -54,6 +54,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Week key for Cricsheet downloads
+        id: cricsheet
+        run: echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Cricsheet zip downloads
+        uses: actions/cache@v4
+        with:
+          path: data/backtests/cache/cricsheet
+          # URL list lives in the importer. The week rotates the key so a bad
+          # or stale file is not reused forever. A failed download uses the
+          # pinned extract in data/licensed/cricsheet instead of an older cache.
+          key: cricsheet-v1-${{ hashFiles('src/scripts/import-licensed-rankings.ts') }}-${{ steps.cricsheet.outputs.week }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

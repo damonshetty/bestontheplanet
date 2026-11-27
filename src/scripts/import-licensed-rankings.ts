@@ -1,12 +1,13 @@
 import 'dotenv/config'
 import { createHash, randomBytes } from 'node:crypto'
 import { execFile } from 'node:child_process'
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile, copyFile } from 'node:fs/promises'
 import path from 'node:path'
 import { promisify } from 'node:util'
 
 import { parseCricsheetMatch } from '../importers/cricsheet'
 import { assertCollectionAllowed, CRICSHEET_CREDIT, LICHESS_CREDIT } from '../importers/policy'
+import { lastCurlHeaders, SNAPSHOT_USER_AGENT, zipDownloadProblem } from '../lib/licensed/zip-download'
 import { slugify } from '../lib/text'
 
 import { enabled, flag } from './import-shared'
@@ -16,6 +17,7 @@ const execFileAsync = promisify(execFile)
 
 const CHESS_FILE = path.resolve('data/backtests/chess.json')
 const CRICSHEET_CACHE = path.resolve('data/backtests/cache/cricsheet')
+const CRICSHEET_PIN = path.resolve('data/licensed/cricsheet')
 const LICHESS_INDEX = 'https://lichess.org/api'
 const CRICSHEET_INDEX = 'https://cricsheet.org/downloads/'
 
@@ -32,8 +34,10 @@ const SINGLE_SOURCE_NOTE =
  * Loads licensed open data into Payload tables as verified, non-demo results, then
  * leaves recompute to `npm run recompute`. Off unless --enable is passed.
  *
- * Chess is read from the committed Lichess CC0 backtest file.
- * Cricket batting innings are parsed from Cricsheet men's international packs (ODC-By).
+ * Chess is read from the committed Lichess CC0 file data/backtests/chess.json.
+ * That step does not download from Lichess. Cricket downloads the Cricsheet
+ * men's international packs (ODC-By) and falls back to data/licensed/cricsheet
+ * when the response is not a zip.
  *
  * Results are marked verified so they can enter a ranking. A second source URL is
  * required by the schema; here it is the collection index for the same dataset.
@@ -89,6 +93,7 @@ type ResultRow = {
 }
 
 async function loadChess(file: string, from: string, to: string): Promise<Prepared> {
+  await assertLocalJson(file)
   const dataset = JSON.parse(await readFile(file, 'utf8')) as {
     records: Array<{
       eventDate: string
@@ -158,7 +163,7 @@ async function loadCricket(from: string, to: string): Promise<Prepared> {
   await mkdir(CRICSHEET_CACHE, { recursive: true })
   for (const pack of PACKS) {
     assertCollectionAllowed(pack.url)
-    const zip = await download(pack.url, path.join(CRICSHEET_CACHE, pack.name))
+    const zip = await download(pack.url, path.join(CRICSHEET_CACHE, pack.name), pack.name)
     const dir = path.join(CRICSHEET_CACHE, `${pack.format}-import`)
     await rm(dir, { recursive: true, force: true })
     await execFileAsync('unzip', ['-q', '-o', zip, '-d', dir])
@@ -253,17 +258,122 @@ function later(current: string | null, value: string): string {
   return !current || value > current ? value : current
 }
 
-async function download(url: string, dest: string): Promise<string> {
+async function assertLocalJson(file: string): Promise<void> {
+  let body: Buffer
   try {
-    await readFile(dest)
+    body = await readFile(file)
+  } catch {
+    throw new Error(`Chess file ${file} is missing. The Lichess extract is committed at data/backtests/chess.json and is not downloaded.`)
+  }
+  const start = body.subarray(0, 64).toString('utf8').trimStart().toLowerCase()
+  if (start.startsWith('<') || start.startsWith('<!doctype')) {
+    throw new Error(`Chess file ${file} looks like HTML, not the CC0 Lichess extract. First bytes ${JSON.stringify(start.slice(0, 48))}`)
+  }
+  if (!start.startsWith('{') && !start.startsWith('[')) {
+    throw new Error(`Chess file ${file} is not JSON. First bytes ${JSON.stringify(start.slice(0, 48))}`)
+  }
+}
+
+async function fileIsZip(file: string): Promise<boolean> {
+  try {
+    const body = await readFile(file)
+    return zipDownloadProblem({ status: 200, contentType: 'application/zip', body }) == null
+  } catch {
+    return false
+  }
+}
+
+async function pinnedZip(name: string): Promise<string | null> {
+  const file = path.join(CRICSHEET_PIN, name)
+  const sumsPath = path.join(CRICSHEET_PIN, 'SHA256SUMS')
+  let sums = ''
+  try {
+    sums = await readFile(sumsPath, 'utf8')
+  } catch {
+    return null
+  }
+  const line = sums.split('\n').find((entry) => entry.trim().endsWith(`  ${name}`) || entry.trim().endsWith(` ${name}`))
+  if (!line) return null
+  const expected = line.trim().split(/\s+/)[0]
+  let body: Buffer
+  try {
+    body = await readFile(file)
+  } catch {
+    return null
+  }
+  const actual = createHash('sha256').update(body).digest('hex')
+  if (actual !== expected) {
+    throw new Error(`Pinned Cricsheet file ${name} does not match SHA256SUMS. Expected ${expected}, got ${actual}.`)
+  }
+  if (zipDownloadProblem({ status: 200, contentType: 'application/zip', body })) {
+    throw new Error(`Pinned Cricsheet file ${name} is not a zip.`)
+  }
+  return file
+}
+
+async function download(url: string, dest: string, packName: string): Promise<string> {
+  if (await fileIsZip(dest)) {
     console.error(`using cached ${path.basename(dest)}`)
     return dest
-  } catch {
-    // continue
   }
+  await rm(dest, { force: true })
+  await mkdir(path.dirname(dest), { recursive: true })
+  const partial = `${dest}.partial`
+  const headerPath = `${dest}.headers`
+  await rm(partial, { force: true })
   console.error(`downloading ${url}`)
-  await execFileAsync('curl', ['-fsSL', '-A', 'bestontheplanet-import/1 (licensed rankings load; ODC-By / CC0)', '-o', dest, url])
-  return dest
+  let curlError = ''
+  let status = 0
+  let contentType = ''
+  let body = Buffer.alloc(0)
+  try {
+    const result = await execFileAsync('curl', [
+      '--retry', '5',
+      '--retry-all-errors',
+      '--retry-delay', '2',
+      '--connect-timeout', '20',
+      '--max-time', '180',
+      '-L',
+      '-A', SNAPSHOT_USER_AGENT,
+      '-D', headerPath,
+      '-o', partial,
+      '-w', '%{http_code}',
+      url,
+    ])
+    status = Number(result.stdout.trim() || 0)
+    const headers = await readFile(headerPath, 'utf8').catch(() => '')
+    const parsed = lastCurlHeaders(headers)
+    if (!status) status = parsed.status
+    contentType = parsed.contentType
+    body = await readFile(partial).catch(() => Buffer.alloc(0))
+  } catch (error) {
+    curlError = error instanceof Error ? error.message.split('\n')[0] : String(error)
+    body = await readFile(partial).catch(() => Buffer.alloc(0))
+    const headers = await readFile(headerPath, 'utf8').catch(() => '')
+    const parsed = lastCurlHeaders(headers)
+    status = parsed.status || status
+    contentType = parsed.contentType
+  } finally {
+    await rm(headerPath, { force: true })
+  }
+  const problem = curlError
+    ? `curl failed (${curlError}). ${zipDownloadProblem({ status: status || 0, contentType, body }) ?? `first bytes ${body.subarray(0, 48).toString('utf8').replace(/[^\x20-\x7e]/g, '.')}`}`
+    : zipDownloadProblem({ status, contentType, body })
+  if (!problem) {
+    await copyFile(partial, dest)
+    await rm(partial, { force: true })
+    return dest
+  }
+  await rm(partial, { force: true })
+  const pinned = await pinnedZip(packName).catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : String(error)
+    throw new Error(`Download of ${url} is not a zip. ${problem} Pinned copy could not be used: ${message}`)
+  })
+  if (!pinned) {
+    throw new Error(`Download of ${url} is not a zip. ${problem} No pinned copy is available.`)
+  }
+  console.error(`live download of ${url} is not a zip (${problem}). Using the pinned ODC-By extract ${path.basename(pinned)}.`)
+  return pinned
 }
 
 async function insertAll(chess: Prepared, cricket: Prepared) {
