@@ -88,6 +88,23 @@ function toPublic(row: EngineRow, person: { id: number; name: string; slug: stri
   }
 }
 
+/**
+ * `pagination: false` still honours `limit`, so a category with more than a few
+ * thousand results was only partly scored, and which rows were kept depended on
+ * insert order. Page until the collection is exhausted.
+ */
+async function findAll(payload: Payload, args: Parameters<Payload['find']>[0]): Promise<any[]> {
+  const docs: any[] = []
+  let page = 1
+  while (page <= 200) {
+    const found = await payload.find({ ...args, limit: 1000, page, pagination: true })
+    docs.push(...found.docs)
+    if (!found.hasNextPage) return docs
+    page += 1
+  }
+  throw new Error(`Too many ${String(args.collection)} rows to recompute in one pass.`)
+}
+
 export async function recomputeCategory(
   payload: Payload,
   options: { categorySlug: string; asOf: string; kind?: 'recompute' | 'weekly' },
@@ -114,34 +131,27 @@ export async function recomputeCategory(
   })
   const config = parseScoringConfig(version.config)
 
-  const peopleResult = await payload.find({
+  const people = await findAll(payload, {
     collection: 'people',
     where: { categories: { equals: category.id } },
-    limit: 1000,
     depth: 0,
     overrideAccess: true,
-    pagination: false,
   })
-  const people = peopleResult.docs
-  const byCode = new Map(people.map((person) => [person.personCode, person]))
+  const byCode = new Map(people.map((person) => [String(person.personCode), person]))
 
-  const eventsResult = await payload.find({
+  const eventDocs = await findAll(payload, {
     collection: 'events',
     where: { category: { equals: category.id } },
-    limit: 1000,
     depth: 0,
     overrideAccess: true,
-    pagination: false,
   })
-  const events = new Map(eventsResult.docs.map((event) => [String(event.id), event]))
+  const events = new Map(eventDocs.map((event) => [String(event.id), event]))
 
-  const resultsResult = await payload.find({
+  const resultDocs = await findAll(payload, {
     collection: 'results',
     where: { category: { equals: category.id } },
-    limit: 5000,
     depth: 0,
     overrideAccess: true,
-    pagination: false,
   })
 
   const enginePeople: EnginePerson[] = people.map((person) => ({
@@ -150,7 +160,7 @@ export async function recomputeCategory(
   }))
 
   const engineResults: EngineResult[] = []
-  for (const result of resultsResult.docs) {
+  for (const result of resultDocs) {
     const person = byCode.get(
       people.find((candidate) => candidate.id === asId(result.person))?.personCode ?? '',
     )
@@ -261,7 +271,7 @@ export async function recomputeCategory(
       asOf: options.asOf,
       computedAt: new Date().toISOString(),
       fingerprint: digest,
-      containsDemoData: people.some((person) => person.isDemo) || resultsResult.docs.some((result) => result.isDemo),
+      containsDemoData: people.some((person) => person.isDemo) || resultDocs.some((result) => result.isDemo),
       configSnapshot: config,
       ranked,
       provisional,

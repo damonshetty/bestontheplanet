@@ -20,6 +20,11 @@ export const SETTINGS = {
     label: '[BOTP REVIEWER CREDIT TBC]',
     help: 'The "Config reviewed by" section on method pages, naming outside reviewers. Off by default.',
   },
+  publicForecasts: {
+    env: 'BOTP_PUBLIC_FORECASTS',
+    label: '[BOTP PUBLIC FORECASTS TBC]',
+    help: 'The public predictions page and anonymous reads of forecast collections. Off by default. The methodology note stays.',
+  },
 } as const
 
 function on(env: Env, key: string): boolean {
@@ -36,6 +41,11 @@ export function reviewerCreditEnabled(env: Env = process.env): boolean {
 
 export function publicWidgetEnabled(env: Env = process.env): boolean {
   return on(env, SETTINGS.publicWidget.env)
+}
+
+/** Locked forecasts and the /predictions page. Off unless exactly 'on'. */
+export function forecastsPublic(env: Env = process.env): boolean {
+  return on(env, SETTINGS.publicForecasts.env)
 }
 
 /**

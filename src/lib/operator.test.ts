@@ -8,9 +8,11 @@ describe('operator identity', () => {
     expect(operatorName({ OPERATOR_NAME: '  ' })).toBeNull()
     expect(operatorName({ OPERATOR_NAME: 'OPERATOR_NAME' })).toBeNull()
     expect(operatorName({ OPERATOR_NAME: 'Your Name' })).toBeNull()
+    expect(operatorName({ OPERATOR_NAME: 'PLACEHOLDER' })).toBeNull()
     expect(operatorEmail({})).toBeNull()
     expect(operatorEmail({ OPERATOR_EMAIL: 'OPERATOR_EMAIL' })).toBeNull()
     expect(operatorEmail({ OPERATOR_EMAIL: 'you@example.com' })).toBeNull()
+    expect(operatorEmail({ OPERATOR_EMAIL: 'placeholder@example.com' })).toBeNull()
     expect(operatorEmail({ OPERATOR_EMAIL: 'not-an-email' })).toBeNull()
   })
 

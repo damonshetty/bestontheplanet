@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { slugify } from '../lib/text'
-import { anyone, authenticated } from './access'
+import { authenticated, forecastReaders } from './access'
 
 export const PredictionModels: CollectionConfig = {
   slug: 'prediction-models',
@@ -14,7 +14,7 @@ export const PredictionModels: CollectionConfig = {
       'A forecast model version. The retune job adds a version only when it beats the champion on held-out results. Ranking methodology versions are not rewritten here.',
   },
   access: {
-    read: anyone,
+    read: forecastReaders,
     create: authenticated,
     update: authenticated,
     delete: authenticated,
