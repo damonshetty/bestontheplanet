@@ -9,6 +9,8 @@
 # next.js
 /.next/
 /out/
+/static-export/
+/.next-export-trial/
 
 # production
 /build
