@@ -12,6 +12,7 @@ import {
   checkLaunch,
   credentialLeakKinds,
   graphqlExposesDocs,
+  launchResponseBody,
   type LaunchInput,
   type PageSnapshot,
 } from './smoke'
@@ -89,6 +90,29 @@ describe('launch smoke', () => {
     const home = input.pages.find((entry) => entry.path === '/')!
     home.body += '"notFound":[["$","h1",null,{"children":"That page is not here"}]]'
     expect(checkLaunch(input).ok).toBe(true)
+  })
+
+  it('sees a robots meta that was streamed past the first 1.5MB', () => {
+    const input = passing('static')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.body = cricket.body.replace(/<meta name="robots"[^>]*>/, '')
+    cricket.body += 'x'.repeat(1_500_000)
+    cricket.body += '<meta name="robots" content="noindex, nofollow"/>'
+    const report = checkLaunch(input)
+    expect(report.issues.filter((item) => item.path === '/cricket' && item.message.includes('robots'))).toEqual([])
+  })
+
+  it('fails an exported page whose own robots meta dropped noindex', () => {
+    const input = passing('static')
+    input.exportedHtml = [{ label: 'cricket/index.html', body: '<meta name="robots" content="index, follow"/>' }]
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.path === 'cricket/index.html' && item.message.includes('robots meta'))).toBe(true)
+  })
+
+  it('keeps an entire html response for the robots check and still caps other bodies', () => {
+    const huge = 'm'.repeat(1_500_001)
+    expect(launchResponseBody('text/html; charset=utf-8', huge)).toBe(huge)
+    expect(launchResponseBody('application/javascript', huge)).toHaveLength(1_500_000)
   })
 
   it('fails when a public page drops noindex', () => {
