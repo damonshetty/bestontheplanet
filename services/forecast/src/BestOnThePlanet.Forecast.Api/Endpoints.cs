@@ -150,6 +150,8 @@ public static class Endpoints
         modelVersionId = forecast.ModelVersionId,
         alreadyLocked,
         outcomes = forecast.Distribution.Outcomes.Select(outcome => new { id = outcome.Id, probability = outcome.Probability }),
+        disclaimer = PublicCopy.Disclaimer,
+        disclaimerUrl = PublicCopy.DisclaimerUrl,
         features = new
         {
             sideA = Side(forecast.Features.SideA),

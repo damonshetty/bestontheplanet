@@ -9,13 +9,15 @@ public sealed class RankingService
     private readonly IRankingAnswerer _answerer;
     private readonly RateLimiter _limiter;
     private readonly string _provider;
+    private readonly ForecastLibrary _forecasts;
 
-    public RankingService(Catalogue catalogue, IRankingAnswerer answerer, RateLimiter limiter, string provider)
+    public RankingService(Catalogue catalogue, IRankingAnswerer answerer, RateLimiter limiter, string provider, ForecastLibrary? forecasts = null)
     {
         _catalogue = catalogue;
         _answerer = answerer;
         _limiter = limiter;
         _provider = provider;
+        _forecasts = forecasts ?? ForecastLibrary.Empty;
     }
 
     public Catalogue Catalogue => _catalogue;
@@ -27,7 +29,8 @@ public sealed class RankingService
             Catalogue.Load(fixturePath),
             Answerers.Create(resolved),
             new RateLimiter(rateLimit, TimeSpan.FromMinutes(1), TimeProvider.System),
-            resolved.RequestsAzure ? "azure-openai" : "mock");
+            resolved.RequestsAzure ? "azure-openai" : "mock",
+            ForecastLibrary.LoadOrEmpty());
     }
 
     public HealthInfo Health() => new(
@@ -50,6 +53,8 @@ public sealed class RankingService
             ToolNames.GetEntry => GetEntry(payload),
             ToolNames.Compare => Compare(payload),
             ToolNames.Ask => Ask(payload),
+            ToolNames.GetForecast => GetForecast(payload),
+            ToolNames.TrackRecord => TrackRecord(payload),
             _ => ToolErrors.Unknown(),
         };
     }
@@ -136,7 +141,33 @@ public sealed class RankingService
         if (!TryString(args, "question", 400, true, out var question) || question is null)
             return ToolErrors.InvalidInput();
         if (question.Length < 8 || !AcceptQuestion(question)) return ToolErrors.InvalidInput();
+        if (TextSafety.IsUnsafeQuestion(question)) return Refusals.UnsafeRefusal();
+        if (ForecastLibrary.IsBetting(question) || ForecastLibrary.IsForecastQuestion(question))
+            return _forecasts.FromQuestion(question);
         return _answerer.Answer(question, _catalogue);
+    }
+
+    private ToolOutcome GetForecast(JsonElement args)
+    {
+        if (!Only(args, "id", "matchId")) return ToolErrors.InvalidInput();
+        if (!TryString(args, "id", 80, false, out var id)) return ToolErrors.InvalidInput();
+        if (!TryString(args, "matchId", 80, false, out var matchId)) return ToolErrors.InvalidInput();
+        var key = string.IsNullOrWhiteSpace(id) ? matchId : id;
+        if (string.IsNullOrWhiteSpace(key)) return ToolErrors.InvalidInput();
+        if (key.Contains("..", StringComparison.Ordinal) || key.Contains('/', StringComparison.Ordinal) || key.Contains('\\', StringComparison.Ordinal))
+            return ToolErrors.InvalidInput();
+        return _forecasts.ByKey(key);
+    }
+
+    private ToolOutcome TrackRecord(JsonElement args)
+    {
+        if (!Only(args, "sport")) return ToolErrors.InvalidInput();
+        if (!TryString(args, "sport", 32, false, out var sport)) return ToolErrors.InvalidInput();
+        if (!string.IsNullOrWhiteSpace(sport)
+            && !sport.Equals("chess", StringComparison.OrdinalIgnoreCase)
+            && !sport.Equals("cricket", StringComparison.OrdinalIgnoreCase))
+            return ToolErrors.InvalidInput();
+        return _forecasts.Track(string.IsNullOrWhiteSpace(sport) ? null : sport.ToLowerInvariant());
     }
 
     private bool TrySport(string? raw, out string? sport)

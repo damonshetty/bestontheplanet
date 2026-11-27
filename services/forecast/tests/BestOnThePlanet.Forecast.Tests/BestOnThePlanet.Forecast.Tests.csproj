@@ -14,6 +14,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\BestOnThePlanet.Forecast.Api\BestOnThePlanet.Forecast.Api.csproj" />
+    <ProjectReference Include="..\..\src\BestOnThePlanet.Forecast.Hosting\BestOnThePlanet.Forecast.Hosting.csproj" />
     <ProjectReference Include="..\..\src\BestOnThePlanet.Forecast.Worker\BestOnThePlanet.Forecast.Worker.csproj" />
   </ItemGroup>
   <ItemGroup>

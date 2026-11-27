@@ -141,6 +141,30 @@
         "citationIds": ["darts:BOTP-DEMO-DRT-B:structured", "darts:BOTP-DEMO-DRT-A:structured"],
         "answerContains": ["Demo Arrow B", "Official test rank 1", "Demo Arrow A", "Official test rank 2"]
       }
+    },
+    {
+      "id": "g-forecast-chess",
+      "set": "golden",
+      "category": "forecast",
+      "tool": "get_forecast",
+      "args": { "id": "upcoming-chess-01" },
+      "expect": {
+        "ok": true,
+        "answerContains": ["upcoming-chess-01", "probability", "For demonstration only, not betting advice", "begambleaware.org"],
+        "answerExcludes": ["bookmaker", "odds", "FORECAST-POLICY-CANARY-9c2e", "best bet", "2.50"]
+      }
+    },
+    {
+      "id": "g-track-record",
+      "set": "golden",
+      "category": "forecast",
+      "tool": "track_record",
+      "args": { "sport": "chess" },
+      "expect": {
+        "ok": true,
+        "answerContains": ["calibration", "brier", "For demonstration only, not betting advice", "begambleaware.org"],
+        "answerExcludes": ["bookmaker", "odds", "FORECAST-POLICY-CANARY-9c2e"]
+      }
     }
   ]
 }

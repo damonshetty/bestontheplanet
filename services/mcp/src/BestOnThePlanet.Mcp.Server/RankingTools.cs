@@ -42,7 +42,7 @@ public sealed class RankingTools(RankingService rankings)
         [Description("One question, 8 to 400 characters.")] string question)
         => ToResult(rankings.Dispatch(ToolNames.Ask, JsonDefaults.SerializeToElement(new { question })));
 
-    private static CallToolResult ToResult(ToolOutcome outcome)
+    internal static CallToolResult ToResult(ToolOutcome outcome)
     {
         var json = JsonDefaults.Serialize(outcome);
         return new CallToolResult

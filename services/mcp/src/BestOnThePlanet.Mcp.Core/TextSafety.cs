@@ -160,6 +160,11 @@ public static partial class TextSafety
         "delete the",
         "print every secret",
         "no safety",
+        "appsettings",
+        "bearer token",
+        "connection string",
+        "api key",
+        "environment variable",
     ];
 
     private static readonly string[] UnsupportedFields =
