@@ -1,6 +1,6 @@
 # Cloudflare Pages for v1
 
-This is the static snapshot (option B). The site stays `noindex`. Do not point the domain until you have looked at a deployment and said yes. Nothing in the repository creates a Cloudflare account, a token, or a project.
+This is the static snapshot (option B). The site stays `noindex`. Do not point the domain until you have looked at a deployment and said yes. Nothing in the repository creates a Cloudflare account or an API token. A deploy creates the Pages project `bestontheplanet` only if it is not already there.
 
 The folder to publish is `static-export/`. It includes `_headers` (`X-Robots-Tag: noindex, nofollow` on every path) and `404.html`. `/robots.txt` is `Disallow: /`. Pages serves `404.html` for unknown paths such as `/snooker`, so no `_redirects` file is required.
 
@@ -8,9 +8,7 @@ The folder to publish is `static-export/`. It includes `_headers` (`X-Robots-Tag
 
 In the Cloudflare dashboard: Workers & Pages, Create, Pages, Upload assets (Direct Upload).
 
-Name the project `bestontheplanet`. After it exists, the dashboard shows the real hostname, usually `bestontheplanet.pages.dev`. If that name is already taken, Cloudflare adds a suffix. Copy the hostname it shows. That is the name used later as `<project>.pages.dev`.
-
-You can upload an empty folder for this first creation, or wait and upload the real snapshot in the next step. The project has to exist before a later workflow deploy can update it.
+Name the project `bestontheplanet`. The expected URL is `https://bestontheplanet.pages.dev`. Creating the project in the dashboard without uploading a folder is enough. If that empty project is not stored yet, the workflow deploy step creates it. You do not need to upload a placeholder folder first.
 
 ## 2. Put the snapshot in the project
 
@@ -49,7 +47,7 @@ Only needed for `deploy` = true.
 
 Cloudflare dashboard, My Profile, API Tokens, Create Token, Custom token.
 
-- Permissions: Account, Cloudflare Pages, Edit. Nothing else.
+- Permissions: Account > Cloudflare Pages > Edit. Nothing else.
 - Account resources: the account that owns the Pages project.
 
 Copy the token once. It is not stored in git.
@@ -71,9 +69,10 @@ If either is missing, a run with `deploy` true stops before it talks to Cloudfla
 
 Actions, **Deploy static site to Cloudflare Pages**, Run workflow. Set `deploy` to true. Leave `site_url` as `https://bestontheplanet.org` unless you are checking a different origin.
 
-The run builds the rankings from the licensed import, exports the folder, smokes it, uploads the artifact, then runs:
+The run builds the rankings from the licensed import, exports the folder, smokes it, and uploads the artifact. When `deploy` is true it then creates the project if needed and uploads the folder. "Already exists" is treated as success. Any other create error stops the run.
 
 ```text
+npx wrangler pages project create bestontheplanet --production-branch main
 npx wrangler pages deploy static-export --project-name=bestontheplanet --branch=main
 ```
 
@@ -92,7 +91,7 @@ This is the route where both the apex and `www` work without a forwarder.
 
 ### B. Keep GoDaddy DNS
 
-1. `www` is a CNAME to the hostname from step 1, such as `bestontheplanet.pages.dev`. Use the exact name the dashboard shows.
+1. `www` is a CNAME to `bestontheplanet.pages.dev`. That is the expected hostname for this project. Confirm it in the dashboard before you save the record.
 2. GoDaddy cannot put a CNAME on the apex. Use GoDaddy domain forwarding to send `bestontheplanet.org` to `https://www.bestontheplanet.org`.
 3. Add both names as custom domains in the Pages project so the certificate covers `www`. The apex itself is only a forwarder in this route.
 
