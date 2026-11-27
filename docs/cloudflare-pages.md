@@ -41,6 +41,8 @@ Leave `deploy` off until the two secrets below exist. Download the artifact from
 
 The workflow does not run on push or on a schedule.
 
+The cricket files are downloaded from Cricsheet during the run. The request uses a named user agent, retries, and a timeout, and it refuses the file unless the response is HTTP 200 and a real zip. GitHub caches a good download for the calendar week. If the download is an HTML block page or a truncated file, the run uses the small extract committed in `data/licensed/cricsheet/` (men's international matches from 1 November 2025, ODC-By, about 3.6MB) instead of failing. That extract does not include matches published after 25 November 2026. The full packs are about 48MB together, so they are not committed. Chess is not downloaded in this step: the CC0 Lichess games are already in `data/backtests/chess.json`.
+
 ## 3. API token
 
 Only needed for `deploy` = true.
