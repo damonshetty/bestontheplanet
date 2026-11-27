@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 import { loadNextBuildEnv } from '../lib/guards/load-env'
@@ -25,6 +25,8 @@ const base = (arg('--base-url') || process.env.SMOKE_BASE_URL || 'http://127.0.0
 const staticDir = arg('--static-dir')
 const mode: LaunchMode = (arg('--mode') as LaunchMode | undefined) || (staticDir ? 'static' : 'server')
 const scanDir = arg('--scan-dir')
+const requirePublicOrigin = process.argv.includes('--require-public-origin')
+const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg'])
 
 async function fetchPage(urlPath: string, method = 'GET', body?: string): Promise<PageSnapshot> {
   const response = await fetch(`${base}${urlPath}`, {
@@ -67,6 +69,16 @@ function walkFiles(dir: string, extension: string, found: string[] = []): string
     const stat = statSync(full)
     if (stat.isDirectory()) walkFiles(full, extension, found)
     else if (name.endsWith(extension)) found.push(full)
+  }
+  return found
+}
+
+function walkText(dir: string, found: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name)
+    const stat = statSync(full)
+    if (stat.isDirectory()) walkText(full, found)
+    else if (TEXT_EXT.has(path.extname(name).toLowerCase())) found.push(full)
   }
   return found
 }
@@ -115,9 +127,19 @@ async function main() {
   console.log(`scanning responses for ${forbidden.length} configured secret values`)
 
   let headersFile: string | undefined
+  const fileProblems: string[] = []
   if (staticDir) {
-    const file = path.resolve(staticDir, '_headers')
+    const root = path.resolve(staticDir)
+    const file = path.join(root, '_headers')
     headersFile = readFileSync(file, 'utf8')
+    if (requirePublicOrigin) {
+      if (!existsSync(path.join(root, '404.html'))) fileProblems.push('404.html')
+      const files = walkText(root)
+      for (const entry of files) {
+        scanned.push({ label: path.relative(process.cwd(), entry), body: readFileSync(entry, 'utf8') })
+      }
+      console.log(`scanned ${files.length} export files for loopback URLs`)
+    }
   }
 
   const input = {
@@ -126,6 +148,7 @@ async function main() {
     headersFile,
     forbidden,
     scanned,
+    forbidLocalUrls: requirePublicOrigin,
     writes: mode === 'server' ? await Promise.all([...PUBLIC_WRITE_PATHS, ...ADMIN_WRITE_PATHS].map((urlPath) => fetchPage(urlPath, 'POST', '{}'))) : undefined,
     forecastReads: mode === 'server' ? await Promise.all(FORECAST_READ_PATHS.map((urlPath) => fetchPage(urlPath))) : undefined,
     graphql:
@@ -135,6 +158,8 @@ async function main() {
   }
 
   const report = checkLaunch(input)
+  for (const name of fileProblems) report.issues.push({ path: name, message: 'missing from the static export' })
+  report.ok = report.issues.length === 0
   if (report.ok) {
     console.log(`launch smoke passed (${mode}) against ${base}`)
     return

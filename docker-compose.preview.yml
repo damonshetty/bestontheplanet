@@ -47,6 +47,8 @@ services:
       PORT: '4317'
     volumes:
       - preview-state:/var/lib/botp
+      # The export command writes the Pages folder here, on the PC.
+      - ./static-export:/app/static-export
     restart: unless-stopped
 
 volumes:

@@ -2,8 +2,11 @@ import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { NOINDEX_HEADERS_FILE } from '../lib/launch/headers'
+import { isLocalSiteUrl, stripAdminLink, toPublicOrigin } from '../lib/launch/origins'
 
 const base = (process.env.EXPORT_BASE_URL || 'http://127.0.0.1:4317').replace(/\/$/, '')
+const siteUrl = (process.env.SITE_URL || '').trim()
+const publish = siteUrl && !isLocalSiteUrl(siteUrl) ? siteUrl : ''
 const outDir = path.resolve(process.env.EXPORT_DIR || 'static-export')
 
 const SEEDS = ['/', '/chess', '/cricket', '/about', '/methodology', '/privacy', '/terms', '/robots.txt', '/sitemap.xml']
@@ -46,10 +49,29 @@ function allowedPage(urlPath: string): boolean {
   return true
 }
 
+const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg', '.map'])
+
+function forPublish(rel: string, body: Buffer, type: string): Buffer {
+  if (!publish) return body
+  const ext = path.posix.extname(rel).toLowerCase()
+  const textual = TEXT_EXT.has(ext) || type.includes('text/') || type.includes('json') || type.includes('javascript') || type.includes('xml')
+  if (!textual) return body
+  let text = stripAdminLink(body.toString('utf8'))
+  if (publish) text = toPublicOrigin(text, publish)
+  return Buffer.from(text)
+}
+
 async function save(rel: string, body: Buffer) {
   const full = path.join(outDir, rel)
   await mkdir(path.dirname(full), { recursive: true })
   await writeFile(full, body)
+}
+
+/** Clear a previous snapshot without removing the directory. It may be a bind mount. */
+async function emptyDir(dir: string) {
+  await mkdir(dir, { recursive: true })
+  const entries = await readdir(dir)
+  await Promise.all(entries.map((name) => rm(path.join(dir, name), { recursive: true, force: true })))
 }
 
 async function fetchUrl(urlPath: string): Promise<{ status: number; type: string; body: Buffer }> {
@@ -70,8 +92,7 @@ async function directorySize(dir: string): Promise<number> {
 }
 
 async function main() {
-  await rm(outDir, { recursive: true, force: true })
-  await mkdir(outDir, { recursive: true })
+  await emptyDir(outDir)
 
   const queued = [...SEEDS]
   const seen = new Set<string>()
@@ -95,7 +116,7 @@ async function main() {
       skipped.push(`${urlPath} (${fetched.status})`)
       continue
     }
-    await save(destFor(urlPath), fetched.body)
+    await save(destFor(urlPath), forPublish(destFor(urlPath), fetched.body, fetched.type))
     savedPages.push(urlPath)
     if (!isHtml && !isText) continue
     const text = fetched.body.toString('utf8')
@@ -114,7 +135,8 @@ async function main() {
     assetSeen.add(urlPath)
     const fetched = await fetchUrl(urlPath)
     if (fetched.status !== 200) continue
-    await save(urlPath.replace(/^\//, ''), fetched.body)
+    const rel = urlPath.replace(/^\//, '')
+    await save(rel, forPublish(rel, fetched.body, fetched.type))
     savedAssets.add(urlPath)
     if (fetched.type.includes('javascript') || urlPath.endsWith('.js') || urlPath.endsWith('.css')) {
       assetQueue.push(...localPaths(fetched.body.toString('utf8')).assets)
@@ -122,8 +144,9 @@ async function main() {
   }
 
   const missing = await fetchUrl('/snooker')
-  if (missing.status === 404) await save('404.html', missing.body)
+  if (missing.status === 404) await save('404.html', forPublish('404.html', missing.body, missing.type))
   await writeFile(path.join(outDir, '_headers'), NOINDEX_HEADERS_FILE)
+  if (publish) console.log(`rewrote loopback origins to ${publish}`)
 
   const bytes = await directorySize(outDir)
   const lines = [

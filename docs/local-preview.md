@@ -52,6 +52,16 @@ docker compose --env-file .env.preview -f docker-compose.preview.yml up -d --bui
 
 Leave `PREVIEW_PAYLOAD_SECRET` empty to generate one. Do not commit `.env.preview`.
 
+## Export a folder for Cloudflare Pages
+
+The preview keeps serving `http://127.0.0.1:4317`. This command writes a separate folder, `static-export`, on your PC, with canonicals rewritten to the public site and the Admin link removed. Wait until the first boot has finished.
+
+```powershell
+docker compose -f docker-compose.preview.yml exec -e SITE_URL=https://bestontheplanet.org app npm run export:public
+```
+
+The folder is the one you drag into Cloudflare Pages. Details are in [cloudflare-pages.md](cloudflare-pages.md).
+
 ## What you should see
 
 Home, `/chess`, and `/cricket` load. `/snooker`, `/darts`, and `/formula-1` are 404. Pages ask search engines not to index the site. The contact line says a public email will appear later. The footer Admin link is still there on this noindex preview; it is hidden on an indexable build and in the static export.

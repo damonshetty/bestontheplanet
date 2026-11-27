@@ -70,6 +70,14 @@ describe('launch smoke', () => {
     expect(checkLaunch(input).issues.some((item) => item.message.includes('/admin'))).toBe(true)
   })
 
+  it('fails a production export that still points at the render machine', () => {
+    const input = passing('static')
+    input.forbidLocalUrls = true
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body += '<link rel="canonical" href="http://127.0.0.1:4317/">'
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('127.0.0.1'))).toBe(true)
+  })
+
   it('accepts a static snapshot that keeps noindex in _headers', () => {
     const input = passing('static')
     for (const page of input.pages) delete page.headers['x-robots-tag']
