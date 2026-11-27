@@ -11,6 +11,7 @@ import { loadComparison, type LoadedPlayer } from '@/lib/compare/load'
 import type { CompareSearchParams } from '@/lib/compare/refs'
 import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
+import { forecastsPublic } from '@/lib/settings'
 import { absoluteUrl } from '@/lib/site'
 
 type Args = { searchParams: Promise<CompareSearchParams> }
@@ -210,6 +211,7 @@ export default async function ComparePage({ searchParams }: Args) {
               </table>
             </div>
           </section>
+          {forecastsPublic() ? (
           <section className="section">
             <h2>{forecast.kind === 'order' ? 'Predicted order' : forecast.kind === 'match' ? 'Win probability' : 'Forecast'}</h2>
             {players.some((player) => player.isDemo) ? (
@@ -263,6 +265,7 @@ export default async function ComparePage({ searchParams }: Args) {
               </p>
             ) : null}
           </section>
+          ) : null}
           <section className="section">
             <h2>Shared events</h2>
             {meetings.length === 0 ? (

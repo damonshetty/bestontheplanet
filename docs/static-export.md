@@ -1,0 +1,95 @@
+# Static export trial
+
+This is a local experiment. No Cloudflare account was created, no DNS was changed, and nothing here was deployed.
+
+Verdict: **yes for the v1 read-only pages, no for the app as a whole.**
+
+The public pages (home, chess, cricket, about, methodology, privacy, terms, and the pages linked from them) can be rendered to a folder and served with no Node process and no database. The same launch smoke checks pass against that folder. Search results, the admin, the API, and anything that posts back to the server do not survive the snapshot. Rankings change only when someone rebuilds and exports again.
+
+`output: 'export'` in Next.js is not a usable path for this app. The working approach is a crawler that saves the HTML the normal production server already renders.
+
+## What was tried
+
+### Next.js `output: 'export'`
+
+A one-off build with `output: 'export'` (and a separate `distDir`, since reverted) does not finish.
+
+- Next warns that `headers()` in `next.config.ts` does not apply to an export, so `X-Robots-Tag` would not be set that way.
+- The build then stops: `/robots.txt` is a dynamic route and is not marked `force-static`.
+- That is the first hard error. The app would also fail the documented export rules after it: the root layout is `force-dynamic`, `[slug]` routes have no `generateStaticParams`, `src/proxy.ts` is a proxy, and Payload's `/api` and `/admin` routes need a server. See the Next.js static export guide shipped with this version (`node_modules/next/dist/docs/01-app/02-guides/static-exports.md`).
+
+The normal `npm run build` / `npm start` path is unchanged.
+
+### Crawler export
+
+`npm run export:public` fetches the running site and writes `static-export/`. It follows normal links and the command-palette links stored in the page. It does not save `/admin`, `/api`, `/predictions`, `/widgets`, `/log-a-result`, `/propose-a-category`, `/contributors`, or `/embed`.
+
+On 27 Nov 2026, against the local v1 server (demo data cleared, chess and cricket only, forecasts off, noindex on):
+
+| | |
+| --- | --- |
+| Routes saved | 31 (the HTML pages, `/robots.txt`, `/sitemap.xml`, `/icon.svg`) |
+| JS/CSS/font assets | 26 |
+| Files on disk | 59, including `_headers` and `404.html` |
+| Size | 1,529,550 bytes (about 1.5 MiB) |
+
+`npm run serve:static -- static-export 4321` serves that folder with clean URLs and applies `_headers`. `npm run smoke:launch -- --base-url http://127.0.0.1:4321 --mode static --static-dir static-export` passed.
+
+Checked on that server:
+
+- 200: `/`, `/chess`, `/cricket`, `/about`, `/methodology`, `/privacy`, `/terms`
+- 404: `/snooker`, `/darts`, `/formula-1`, `/predictions`, `/admin`, `/api/predictions`
+- Every saved HTML page has `<meta name="robots" content="noindex, nofollow">`
+- `_headers` sets `X-Robots-Tag: noindex, nofollow` for `/*`, and the static server sends that header
+- `/robots.txt` is `Disallow: /`
+- `/sitemap.xml` has no `<loc>`
+- Privacy, terms, and about say “A public contact email will appear here before the site is opened to search engines.” The placeholder operator values are not printed.
+- No `PAYLOAD_SECRET`, admin password, or `postgres://` URL in the saved pages or JS
+
+## What works
+
+- Direct loads of the saved URLs: the ranking shell, chess, cricket, method pages, about, privacy, terms, changelog, compare (with no players selected), quizzes, and the games pages as they were rendered.
+- The “ask search engines not to index this” banner, because `SITE_NOINDEX` was on when the server rendered the HTML.
+- The command palette’s catalogue is embedded in each page, so a direct load can offer those links if the client JavaScript hydrates. Hydration was not clicked through in a browser; the JS files are present and return 200.
+- Disabled sports, predictions, admin, and API URLs 404, using the saved `404.html`.
+
+## What does not work
+
+- **Search results.** `/search` is a static form. `/search?q=chess` returns that same empty form. The static server ignores the query string. There is no database to search.
+- **Client-side Next navigations.** A request with the RSC header gets the HTML document back, not a flight payload. Following a link may do a full page load of a saved file, or it may break if the Next router insists on a flight response. Direct URL loads are the reliable path.
+- **Admin and API.** Not exported. The footer “Admin” link 404s. There is no Payload login and no REST or GraphQL.
+- **Writes.** Log-a-result, proposals, comments, votes, and server actions have nowhere to go.
+- **Forecast board.** `/predictions` is not exported (it is 404 on the server while `BOTP_PUBLIC_FORECASTS` is off). The method essay at `/methodology/forecasting` is included and says the public predictions page is switched off. It does not show locked probabilities.
+- **Live rankings.** This snapshot was taken after `npm run clear-demo`, so chess and cricket render with no board. A useful public snapshot needs the real ranking database first. Nothing in this trial invented results.
+- **Canonical URLs.** They are whatever `SITE_URL` was at render time. This trial used `http://127.0.0.1:4317`. Set `SITE_URL` to the public origin before the build you actually upload.
+- **Refresh.** There is no revalidation. Change the database, restart the server (or let it read the new rows), run `npm run export:public` again, and upload the new folder.
+
+## How to build it
+
+Postgres must already be migrated, and the v1 environment must be set (`SITE_NOINDEX=true`, `BOTP_READONLY=on`, `BOTP_ENABLED_SPORTS=chess,cricket`, the other `BOTP_*` flags off). See [deploy.md](deploy.md).
+
+```bash
+npm ci
+npm run build          # first run may stop on a Next.js security notice; run it again
+npm start              # listens on PORT, or 4317
+npm run export:public  # reads EXPORT_BASE_URL, default http://127.0.0.1:4317
+npm run serve:static -- static-export 4321
+npm run smoke:launch -- --base-url http://127.0.0.1:4321 --mode static --static-dir static-export
+```
+
+`static-export/` is gitignored. Do not commit it.
+
+Set `SITE_URL` to the origin you will publish (no trailing slash) before `npm run build`, so canonicals and Open Graph URLs match that host. Operator name and email are read at render time. Placeholders are omitted and the contact line says where they will appear. Real values are baked into the HTML.
+
+## Cloudflare Pages, later
+
+Documentation only. No project was created.
+
+1. Do not set the Pages build command to `npm run build` or `next build`. There is no database on the Pages builder, and `output: 'export'` fails.
+2. Produce `static-export/` on a machine that has the database, using the commands above, with `SITE_URL` set to the public origin.
+3. Create a Pages project whose output is that folder. Direct upload works. A CI job can also upload the folder as the artifact. The Pages build command should be empty, or it should only publish the folder a previous step already built.
+4. Pages reads `_headers` and will send `X-Robots-Tag: noindex, nofollow`. Pages uses `404.html` for unknown paths, which is how `/snooker`, `/admin`, and `/api` stay 404.
+5. Add the custom domain only after Damon has agreed the host. This file does not do that.
+6. To refresh rankings, repeat step 2 and upload again. There is no runtime database.
+
+A free static host is a reasonable place for this read-only snapshot. It is not a substitute for the Node server if the admin, the API, or live search have to keep working.

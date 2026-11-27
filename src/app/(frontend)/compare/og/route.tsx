@@ -5,6 +5,7 @@ import { ImageResponse } from 'next/og'
 
 import { loadComparison } from '@/lib/compare/load'
 import type { CompareSearchParams } from '@/lib/compare/refs'
+import { forecastsPublic } from '@/lib/settings'
 import { isNoindex } from '@/lib/site'
 
 export const runtime = 'nodejs'
@@ -38,8 +39,9 @@ export async function GET(request: Request) {
     font('@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff'),
   ])
   const demo = loaded.players.some((player) => player.isDemo)
-  const match = loaded.forecast.kind === 'match' ? loaded.forecast : null
-  const order = loaded.forecast.kind === 'order' ? loaded.forecast : null
+  const showForecast = forecastsPublic()
+  const match = showForecast && loaded.forecast.kind === 'match' ? loaded.forecast : null
+  const order = showForecast && loaded.forecast.kind === 'order' ? loaded.forecast : null
   const image = new ImageResponse(
     (
       <div
