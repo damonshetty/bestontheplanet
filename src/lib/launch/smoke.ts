@@ -1,4 +1,5 @@
 import { headersForPath } from './headers'
+import { localUrlKinds } from './origins'
 
 export const LAUNCH_PAGES = ['/', '/chess', '/cricket', '/about', '/methodology', '/privacy', '/terms'] as const
 
@@ -60,6 +61,8 @@ export type LaunchInput = {
   headersFile?: string
   forbidden?: string[]
   scanned?: { label: string; body: string }[]
+  /** Production snapshot: canonicals must not still point at the machine that rendered them. */
+  forbidLocalUrls?: boolean
 }
 
 export type LaunchReport = { ok: boolean; issues: LaunchIssue[] }
@@ -251,6 +254,18 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     else if (input.graphql.status === 200 && graphqlExposesDocs(input.graphql.body)) {
       issue(issues, '/api/graphql', 'anonymous graphql returned forecast docs')
     }
+  }
+
+  if (input.forbidLocalUrls) {
+    const seen = new Set<string>()
+    const consider = (label: string, body: string) => {
+      if (seen.has(label)) return
+      seen.add(label)
+      const kinds = localUrlKinds(body)
+      if (kinds.length) issue(issues, label, `local URL remains (${kinds.join(', ')})`)
+    }
+    for (const page of input.pages) consider(page.path, page.body)
+    for (const scanned of input.scanned ?? []) consider(scanned.label, scanned.body)
   }
 
   checkSecrets(issues, input)

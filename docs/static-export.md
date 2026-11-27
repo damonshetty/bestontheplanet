@@ -94,4 +94,4 @@ Documentation only. No project was created.
 5. Add the custom domain only after Damon has agreed the host. This file does not do that.
 6. To refresh rankings, repeat step 2 and upload again. There is no runtime database.
 
-A free static host is a reasonable place for this read-only snapshot. It is not a substitute for the Node server if the admin, the API, or live search have to keep working.
+A free static host is a reasonable place for this read-only snapshot. It is not a substitute for the Node server if the admin, the API, or live search have to keep working. The Cloudflare Pages steps for this v1 choice are in [cloudflare-pages.md](cloudflare-pages.md).
