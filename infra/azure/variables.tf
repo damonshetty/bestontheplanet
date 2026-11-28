@@ -48,7 +48,7 @@ variable "mcp_api_token" {
 
 variable "mcp_require_token" {
   type        = bool
-  description = "When true, the whole MCP endpoint requires the bearer token. Default is public read-only."
+  description = "Damon chose a public MCP server, so this stays false. True would require a bearer token on /mcp. Either way, every response sends X-Robots-Tag: noindex, nofollow."
   default     = false
 }
 

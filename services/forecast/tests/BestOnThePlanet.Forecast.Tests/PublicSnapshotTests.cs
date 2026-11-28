@@ -136,6 +136,7 @@ public sealed class PublicSnapshotTests
         Assert.Equal(HttpStatusCode.OK, second.StatusCode);
         var third = await client.GetAsync("/calibration");
         Assert.Equal(HttpStatusCode.TooManyRequests, third.StatusCode);
+        AssertNoIndex(third);
         Assert.True(third.Headers.RetryAfter?.Delta is { } delta && delta.TotalSeconds >= 1);
         var limited = await third.Content.ReadFromJsonAsync<JsonElement>();
         Assert.True(limited.GetProperty("retryAfterSeconds").GetInt32() >= 1);
@@ -144,9 +145,15 @@ public sealed class PublicSnapshotTests
         var killedClient = Client(killed);
         var live = await killedClient.GetAsync("/health/live");
         Assert.Equal(HttpStatusCode.OK, live.StatusCode);
+        AssertNoIndex(live);
         var down = await killedClient.GetAsync("/forecasts/upcoming");
         Assert.Equal(HttpStatusCode.ServiceUnavailable, down.StatusCode);
+        AssertNoIndex(down);
         Assert.Contains("turned off", await down.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+        var robots = await killedClient.GetAsync("/robots.txt");
+        Assert.Equal(HttpStatusCode.OK, robots.StatusCode);
+        AssertNoIndex(robots);
+        Assert.Equal("User-agent: *\nDisallow: /\n", (await robots.Content.ReadAsStringAsync()).Replace("\r\n", "\n"));
 
         var context = new Microsoft.AspNetCore.Http.DefaultHttpContext();
         context.Connection.RemoteIpAddress = IPAddress.Parse("203.0.113.9");
@@ -155,6 +162,42 @@ public sealed class PublicSnapshotTests
         context.Connection.RemoteIpAddress = IPAddress.Parse("10.1.0.4");
         Assert.Equal("198.51.100.4", ClientAddress.Resolve(context, trustIngress: true));
         Assert.Equal("10.1.0.4", ClientAddress.Resolve(context, trustIngress: false));
+    }
+
+    [Fact]
+    public async Task Public_responses_are_not_indexed()
+    {
+        var snapshot = PublicSnapshotFile.Load(Path.Combine(ForecastRoot(), "snapshot", "public.json"));
+        await using var app = Start(snapshot, new ShowcaseSafetyOptions
+        {
+            BearerToken = "local-test-token",
+            RequireTokenForSensitive = true,
+            PerIpLimit = 100,
+            GlobalLimit = 100,
+            IsSensitive = ShowcaseSafetyOptions.ForecastSensitive,
+        });
+        var client = Client(app);
+
+        var health = await client.GetAsync("/health/live");
+        var upcoming = await client.GetAsync("/forecasts/upcoming");
+        var locked = await client.PostAsync("/forecasts", new StringContent("{}"));
+        var robots = await client.GetAsync("/robots.txt");
+
+        Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, upcoming.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, locked.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, robots.StatusCode);
+        AssertNoIndex(health);
+        AssertNoIndex(upcoming);
+        AssertNoIndex(locked);
+        AssertNoIndex(robots);
+        Assert.Equal("User-agent: *\nDisallow: /\n", (await robots.Content.ReadAsStringAsync()).Replace("\r\n", "\n"));
+    }
+
+    private static void AssertNoIndex(HttpResponseMessage response)
+    {
+        Assert.True(response.Headers.TryGetValues("X-Robots-Tag", out var values));
+        Assert.Equal("noindex, nofollow", Assert.Single(values));
     }
 
     private static WebApplication Start(PublicSnapshot snapshot, ShowcaseSafetyOptions options)

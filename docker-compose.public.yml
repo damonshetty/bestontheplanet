@@ -1,6 +1,7 @@
 # Local public demonstration. Both ports are bound to 127.0.0.1.
 # No Postgres, no Service Bus, no registry push, no live model call.
 # FORECAST_API_TOKEN below is a local placeholder. Do not reuse it in Azure.
+# MCP_REQUIRE_TOKEN stays false: Damon chose a public MCP server. Both services send noindex.
 name: botp-public-demo
 
 services:

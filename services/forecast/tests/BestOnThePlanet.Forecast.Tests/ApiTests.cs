@@ -161,4 +161,17 @@ public sealed class ApiTests : IClassFixture<ForecastApiFactory>
         Assert.False(body.GetProperty("promoted").GetBoolean());
         Assert.False(string.IsNullOrWhiteSpace(body.GetProperty("reason").GetString()));
     }
+
+    [Fact]
+    public async Task Forecast_api_is_not_indexed()
+    {
+        var client = _factory.CreateClient();
+        var health = await client.GetAsync("/health/live");
+        var robots = await client.GetAsync("/robots.txt");
+        Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, robots.StatusCode);
+        Assert.Equal("noindex, nofollow", Assert.Single(health.Headers.GetValues("X-Robots-Tag")));
+        Assert.Equal("noindex, nofollow", Assert.Single(robots.Headers.GetValues("X-Robots-Tag")));
+        Assert.Equal("User-agent: *\nDisallow: /\n", (await robots.Content.ReadAsStringAsync()).Replace("\r\n", "\n"));
+    }
 }

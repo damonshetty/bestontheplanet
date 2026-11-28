@@ -183,6 +183,8 @@ resource "azurerm_container_app" "mcp" {
         value = "true"
       }
 
+      # Chosen setting: the MCP server is public. Leave mcp_require_token false.
+      # Indexing is blocked in the app (X-Robots-Tag and /robots.txt), not by a token.
       env {
         name  = "MCP_REQUIRE_TOKEN"
         value = var.mcp_require_token ? "true" : "false"
