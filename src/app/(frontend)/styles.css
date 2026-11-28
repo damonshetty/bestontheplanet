@@ -839,6 +839,10 @@ button.retry { background: var(--brass); color: var(--brass-ink); }
 .prose a, .results a, .meta a, .hero-meta a { text-underline-offset: 0.15em; }
 .prose a, .results a { color: var(--brass); }
 .empty { color: var(--muted); }
+.architecture-diagram { margin: 1.2rem 0 1.6rem; }
+.architecture-diagram svg { width: 100%; height: auto; display: block; background: var(--bg-raised); }
+.architecture-diagram figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.45rem; }
+
 .prose { max-width: 42rem; }
 .prose h2 { margin-top: 2rem; }
 .hub-list { list-style: none; padding: 0; }
