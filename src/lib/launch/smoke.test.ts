@@ -206,6 +206,8 @@ describe('page weight', () => {
     expect(MAX_PUBLIC_HTML_BYTES).toBe(baseline.budgets.launchHtmlMax)
     expect(baseline.budgets.totalByteWeightMax).toBe(476946)
     expect(baseline.budgets.performanceMin).toBe(0.98)
+    expect(baseline.budgets.numberOfRuns).toBe(3)
+    expect(baseline.budgets.aggregationMethod).toBe('median')
   })
 
   it('fails a launch page over the html budget', () => {
