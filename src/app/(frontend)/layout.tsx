@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import React from 'react'
 
+import { AnalyticsPageViews, CookieBanner } from '@/components/cookie-banner'
 import { JsonLd } from '@/components/json-ld'
 import { SearchProvider } from '@/components/search-provider'
 import { PreviewBanner, SiteFooter, SiteHeader } from '@/components/shell'
 import { ViewTransitionNavigation } from '@/components/view-transition'
+import { analyticsBootstrap, measurementId } from '@/lib/analytics/ga'
 import { getCatalogue } from '@/lib/data'
 import { condensed, sans, serif } from '@/lib/fonts'
 import { robotsMetaContent, siteRobots } from '@/lib/seo'
@@ -25,11 +27,19 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   const catalogue = await getCatalogue()
   const organization = organizationJsonLd(absoluteUrl('/'))
   const robots = siteRobots(true)
+  const gaId = measurementId()
   return (
-    <html lang="en-GB" className={`${sans.variable} ${serif.variable} ${condensed.variable}`}>
-      {robots.index ? null : (
+    <html
+      lang="en-GB"
+      className={`${sans.variable} ${serif.variable} ${condensed.variable}`}
+      suppressHydrationWarning
+    >
+      {robots.index && !gaId ? null : (
         <head>
-          <meta name="robots" content={robotsMetaContent(robots)} />
+          {gaId ? (
+            <script id="botp-ga-consent" dangerouslySetInnerHTML={{ __html: analyticsBootstrap(gaId) }} />
+          ) : null}
+          {robots.index ? null : <meta name="robots" content={robotsMetaContent(robots)} />}
         </head>
       )}
       <body>
@@ -38,11 +48,13 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         </a>
         <SearchProvider catalogue={catalogue}>
           <PreviewBanner />
+          {gaId ? <CookieBanner /> : null}
           <SiteHeader />
           <main id="content" className="shell">
             <ViewTransitionNavigation>{children}</ViewTransitionNavigation>
           </main>
           <SiteFooter />
+          {gaId ? <AnalyticsPageViews /> : null}
         </SearchProvider>
         <JsonLd data={organization} />
       </body>
