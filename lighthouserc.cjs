@@ -5,9 +5,12 @@
  * Licensed cricket and chess were loaded (1,027 ranked cricket places).
  *
  * Local lowest performance was 0.99. GitHub Actions on the fictional seed
- * measured home and chess at 0.98 (28 Nov, run 46193056981). The budget is
- * that CI floor. Accessibility was 1 and best practices was 1 on both machines.
- * Heaviest total-byte-weight: compare, 476946 bytes, measured locally.
+ * measured home and chess at 0.98 (28 Nov, run 46193056981). A later single
+ * sample of the same pages scored home at 0.82 (run 46194403069). That one
+ * sample does not lower the floor. The gate stays at 0.98 and takes the
+ * median of three simulated runs. Accessibility was 1 and best practices
+ * was 1 on both machines. Heaviest total-byte-weight: compare, 476946 bytes,
+ * measured locally.
  *
  * CI builds the fictional seed, which is lighter than this measurement, so a
  * page that grows past the heaviest measured page still fails.
@@ -23,7 +26,7 @@ module.exports = {
         'http://127.0.0.1:4317/methodology',
         'http://127.0.0.1:4317/compare',
       ],
-      numberOfRuns: 1,
+      numberOfRuns: 3,
       settings: {
         formFactor: 'mobile',
         screenEmulation: {
@@ -39,6 +42,7 @@ module.exports = {
       },
     },
     assert: {
+      aggregationMethod: 'median',
       assertions: {
         'categories:performance': ['error', { minScore: 0.98 }],
         'categories:accessibility': ['error', { minScore: 1 }],
