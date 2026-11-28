@@ -60,7 +60,8 @@ Checked on that server:
 - **Admin and API.** Not exported. With `BOTP_STATIC_EXPORT=on` the footer does not link to `/admin`. There is no Payload login and no REST or GraphQL.
 - **Writes.** Log-a-result, proposals, comments, votes, and server actions have nowhere to go.
 - **Forecast board.** `/predictions` is not exported (it is 404 on the server while `BOTP_PUBLIC_FORECASTS` is off). The method essay at `/methodology/forecasting` is included and says the public predictions page is switched off. It does not show locked probabilities.
-- **Every person page.** The crawler stops at 400 routes. This snapshot includes the ranked boards and as many person pages as fit, then stops. Links past that cap 404. Raise the cap in `src/scripts/export-public.ts` and export again for a fuller set.
+- **Every person page.** The crawler stops at 480 routes (`EXPORT_PAGE_CAP`). Ranking place pages (`/cricket/places/2` and the rest) and long provisional or inactive lists are queued ahead of person pages. The cap is 80 higher than the old 400 so the split cricket list (measured at 29 place pages and 22 provisional pages on 28 Nov 2026) does not push person pages off the snapshot. Links past the cap 404. Raise the cap in `src/lib/launch/crawl.ts` and export again for a fuller set.
+- **Cricket page weight.** `/cricket` is the first 40 places. Later places are `/cricket/places/2`, `/cricket/places/3`, and so on. A long provisional or inactive list moves to `/cricket/lists/provisional` or `/cricket/lists/inactive`.
 - **Canonical URLs.** They are whatever `SITE_URL` was at render time. This trial used `http://127.0.0.1:4317`. Set `SITE_URL` to the public origin before the build you actually upload.
 - **Refresh.** There is no revalidation. Change the database, restart the server (or let it read the new rows), run `npm run export:public` again, and upload the new folder.
 

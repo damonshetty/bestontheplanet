@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 import { loadNextBuildEnv } from '../lib/guards/load-env'
+import { continuationPaths } from '../lib/rank-pages'
 import {
   ADMIN_WRITE_PATHS,
   DISABLED_SPORTS,
@@ -94,6 +95,13 @@ async function main() {
     ...(mode === 'static' ? ['/admin', '/api', '/api/people'] : []),
   ]
   const pages = await Promise.all(paths.map((urlPath) => fetchPage(urlPath)))
+  const continuations = [
+    ...new Set(pages.filter((entry) => entry.status === 200).flatMap((entry) => continuationPaths(entry.body))),
+  ]
+  if (continuations.length > 0) {
+    console.log(`checking ${continuations.length} ranking continuation pages`)
+    pages.push(...(await Promise.all(continuations.map((urlPath) => fetchPage(urlPath)))))
+  }
   const methodology = pages.find((entry) => entry.path === '/methodology')
   if (methodology && methodology.status === 200) {
     const extra = methodLinks(methodology.body).slice(0, 8)

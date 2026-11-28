@@ -43,6 +43,8 @@
     "draft:movers": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/draft-movers.ts",
     "freshness": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/freshness.ts",
     "smoke:launch": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/smoke-launch.ts",
+    "test:e2e": "playwright test",
+    "audit:lighthouse": "lhci autorun",
     "export:public": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/export-public.ts",
     "serve:static": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/serve-static.ts"
   },
@@ -64,12 +66,16 @@
     "sharp": "0.35.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3.3.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
+    "lighthouse": "^13.6.0",
     "tsx": "4.23.15",
     "typescript": "5.7.3",
     "vite-tsconfig-paths": "6.0.5",

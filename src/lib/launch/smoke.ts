@@ -1,3 +1,4 @@
+import { continuationPaths } from '../rank-pages'
 import { headersForPath } from './headers'
 import { localUrlKinds } from './origins'
 
@@ -28,6 +29,19 @@ export const FORECAST_READ_PATHS = [
 ] as const
 
 export const DEMO_MARKERS = ['Demo Player', 'Demonstration data', 'BOTP-DEMO'] as const
+
+/**
+ * Whole-document HTML cap for a launch page.
+ *
+ * Measured 28 Nov 2026 from the production server after clear-demo and a
+ * licensed recompute (cricket: 1,124 ranked, 872 provisional), uncompressed:
+ * /cricket 423046, /cricket/places/2 385493, / 294355, /chess 344122.
+ * /compare was 831514 and is not a launch page.
+ *
+ * The cap is the measured cricket document. An unpaged board (about 3MB, and
+ * 965527 bytes for the board markup alone) fails it.
+ */
+export const MAX_PUBLIC_HTML_BYTES = 423_046
 
 const PLACEHOLDER_MARKERS = [/placeholder@/i, /\bOPERATOR_NAME\b/, /\bOPERATOR_EMAIL\b/, /you@example\.com/i, /\bYour Name\b/]
 
@@ -282,6 +296,29 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
 
   for (const file of input.exportedHtml ?? []) {
     if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
+  }
+
+  const linkedContinuations = new Set<string>()
+  for (const page of input.pages) {
+    if (page.status !== 200) continue
+    for (const path of continuationPaths(page.body)) linkedContinuations.add(path)
+    if ((LAUNCH_PAGES as readonly string[]).includes(page.path) && page.body.length > MAX_PUBLIC_HTML_BYTES) {
+      issue(issues, page.path, `html is ${page.body.length} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
+    }
+  }
+  for (const path of linkedContinuations) {
+    const page = pages.get(path)
+    if (!page) {
+      issue(issues, path, 'ranking continuation linked from a fetched page was not fetched')
+      continue
+    }
+    if (page.status !== 200) issue(issues, path, `expected 200, got ${page.status}`)
+    else {
+      checkNoindex(issues, page, input)
+      if (page.body.length > MAX_PUBLIC_HTML_BYTES) {
+        issue(issues, path, `html is ${page.body.length} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
+      }
+    }
   }
 
   checkSecrets(issues, input)

@@ -1,0 +1,38 @@
+{
+  "measuredOn": "2026-11-28",
+  "server": "production",
+  "data": "Lighthouse ran with licensed cricket and chess plus leftover demonstration rows (1027 ranked). HTML bytes below are after clear-demo (1124 ranked, 872 provisional).",
+  "formFactor": "mobile",
+  "screen": { "width": 412, "height": 823, "deviceScaleFactor": 1.75 },
+  "throttling": "lighthouse simulated slow 4G",
+  "htmlBytesUncompressed": {
+    "/": 294355,
+    "/cricket": 423046,
+    "/cricket/places/2": 385493,
+    "/cricket/places/26": 352363,
+    "/cricket/lists/provisional": 306125,
+    "/chess": 344122,
+    "/about": 284861,
+    "/methodology": 284464,
+    "/privacy": 283528,
+    "/terms": 284022,
+    "/compare": 831514
+  },
+  "runs": [
+    { "path": "/", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 344477 },
+    { "path": "/cricket", "performance": 0.99, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 361035, "note": "first pass, before the paired runs" },
+    { "path": "/cricket", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 361034 },
+    { "path": "/cricket/places/2", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 395996 },
+    { "path": "/chess", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 353556 },
+    { "path": "/about", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 333403 },
+    { "path": "/methodology", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 333127 },
+    { "path": "/compare", "performance": 0.99, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 476946 }
+  ],
+  "budgets": {
+    "performanceMin": 0.99,
+    "accessibilityMin": 1,
+    "bestPracticesMin": 1,
+    "totalByteWeightMax": 476946,
+    "launchHtmlMax": 423046
+  }
+}

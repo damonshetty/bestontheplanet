@@ -575,6 +575,26 @@ button, .compare-form button, .search-page button, .palette-foot button {
 }
 button.retry { background: var(--brass); color: var(--brass-ink); }
 
+.rank-pager { margin: 0.2rem 0 1rem; }
+.rank-pager p { margin: 0.35rem 0; }
+.rank-pager-links { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.rank-pager-links a,
+.rank-pager-links [aria-current='page'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.65rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.rank-pager-links [aria-current='page'] {
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--brass);
+}
+
 .ranking { list-style: none; padding: 0; margin: 0; }
 .rank-head { display: none; }
 .rank-row {
