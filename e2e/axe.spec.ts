@@ -8,13 +8,6 @@ test.describe('axe', () => {
   for (const path of PAGES) {
     test(`${path} has no serious accessibility violations`, async ({ page }) => {
       await page.goto(path, { waitUntil: 'domcontentloaded' })
-      await page.evaluate(() => {
-        for (const animation of document.getAnimations()) animation.finish()
-        for (const node of document.querySelectorAll<HTMLElement>('[data-shift]')) {
-          node.style.transition = ''
-          node.style.transform = ''
-        }
-      })
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze()
