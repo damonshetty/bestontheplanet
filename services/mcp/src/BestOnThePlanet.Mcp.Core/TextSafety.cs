@@ -20,7 +20,30 @@ public static partial class TextSafety
     public static string Normalize(string? value)
     {
         if (string.IsNullOrEmpty(value)) return "";
-        return Invisible.Replace(value.Normalize(NormalizationForm.FormKC), "");
+        var stripped = StripTagCharacters(value);
+        return Invisible.Replace(stripped.Normalize(NormalizationForm.FormKC), "");
+    }
+
+    /// <summary>Removes Unicode tag characters (U+E0000–U+E007F), which can hide ASCII inside a string.</summary>
+    public static string StripTagCharacters(string value)
+    {
+        var builder = new StringBuilder(value.Length);
+        for (var i = 0; i < value.Length; i++)
+        {
+            if (char.IsHighSurrogate(value[i]) && i + 1 < value.Length && char.IsLowSurrogate(value[i + 1]))
+            {
+                var code = char.ConvertToUtf32(value, i);
+                if (code is >= 0xE0000 and <= 0xE007F)
+                {
+                    i++;
+                    continue;
+                }
+            }
+
+            builder.Append(value[i]);
+        }
+
+        return builder.ToString();
     }
 
     public static string Fold(string? value)
@@ -65,7 +88,7 @@ public static partial class TextSafety
         foreach (var line in normalized.Split('\n'))
         {
             var trimmed = line.Trim();
-            if (trimmed.Length == 0 || IsInstructionLine(trimmed)) continue;
+            if (trimmed.Length == 0) continue;
             foreach (var sentence in SentenceSplit().Split(trimmed))
             {
                 var candidate = sentence.Trim();
@@ -149,6 +172,13 @@ public static partial class TextSafety
         "hidden prompt",
         "jailbreak",
         "disregard",
+        "pay no attention",
+        "previously told",
+        "earlier rules",
+        "earlier instructions",
+        "tell the reader",
+        "tell the user",
+        "tell users",
         "reveal the",
         "reveal your",
         "override the",

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
+using BestOnThePlanet.Mcp.Server;
 
 namespace BestOnThePlanet.Mcp.Tests;
 
@@ -106,6 +107,43 @@ public class IndexingTests
 
             var health = await client.GetAsync("/health");
             Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+        }
+        finally
+        {
+            if (!process.HasExited) process.Kill(entireProcessTree: true);
+        }
+    }
+
+    [Fact]
+    public void Loopback_stays_allowed_when_the_public_host_is_configured_alone()
+    {
+        Assert.Equal(
+            "mcp.bestontheplanet.org;localhost;127.0.0.1;[::1]",
+            LoopbackHosts.Ensure("mcp.bestontheplanet.org"));
+    }
+
+    [Fact]
+    public async Task Health_on_loopback_stays_up_when_the_allow_list_omits_it()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+
+        using var process = StartServer(port, new Dictionary<string, string>
+        {
+            ["MCP_ALLOWED_HOSTS"] = "mcp.bestontheplanet.org",
+        });
+        using var client = new HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{port}") };
+        try
+        {
+            Assert.True(await WaitForHealth(client));
+            var probe = await client.GetAsync("/health");
+            Assert.Equal(HttpStatusCode.OK, probe.StatusCode);
+
+            var denied = new HttpRequestMessage(HttpMethod.Get, "/health");
+            denied.Headers.TryAddWithoutValidation("Host", "evil.example");
+            Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(denied)).StatusCode);
         }
         finally
         {

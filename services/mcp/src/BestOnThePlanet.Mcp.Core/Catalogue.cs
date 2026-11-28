@@ -19,7 +19,6 @@ public sealed class PersonEntry
     public required bool IsDemo { get; init; }
     public required string StructuredChunkId { get; init; }
     public required string Description { get; init; }
-    public required IReadOnlyList<string> NoteExcerpts { get; init; }
 
     public EntryView ToView() => new(
         Id,
@@ -35,8 +34,7 @@ public sealed class PersonEntry
         OfficialBody,
         AsOf,
         IsDemo,
-        StructuredChunkId,
-        NoteExcerpts);
+        StructuredChunkId);
 }
 
 public sealed class SportCategory
@@ -221,8 +219,12 @@ public sealed class Catalogue
             var official = draft.Person.OfficialRank is null
                 ? "Official test rank none"
                 : $"Official test rank {draft.Person.OfficialRank}";
+            var name = TextSafety.SanitizeNote(person.Name);
+            if (name.Length == 0) name = person.PersonCode;
+            var nationality = TextSafety.SanitizeNote(person.Nationality);
+            var officialBody = TextSafety.SanitizeNote(category.OfficialBody);
             var description =
-                $"{person.Name} ({person.PersonCode}) is {form} in the {person.Sport} demo fixture. {official}. Official body: {category.OfficialBody}. List: {draft.List}. Status: {person.Status}. Nationality: {person.Nationality}. Snapshot date: {category.AsOf}. Fictional demo data, not a live ranking.";
+                $"{name} ({person.PersonCode}) is {form} in the {person.Sport} demo fixture. {official}. Official body: {officialBody}. List: {draft.List}. Status: {person.Status}. Nationality: {nationality}. Snapshot date: {category.AsOf}. Fictional demo data, not a live ranking.";
             if (notesByPerson.TryGetValue(person.PersonCode, out var notes))
             {
                 foreach (var note in notes)
@@ -237,24 +239,23 @@ public sealed class Catalogue
             {
                 Id = id,
                 PersonCode = person.PersonCode,
-                Name = person.Name,
+                Name = name,
                 Slug = person.Slug,
                 Sport = person.Sport,
                 SportName = category.Name,
-                Aliases = person.Aliases,
-                Nationality = person.Nationality,
+                Aliases = person.Aliases.Select(TextSafety.SanitizeNote).Where(alias => alias.Length > 0).ToList(),
+                Nationality = nationality,
                 Status = person.Status,
                 List = draft.List,
                 Rank = draft.Rank,
                 OfficialRank = person.OfficialRank,
-                OfficialBody = category.OfficialBody,
+                OfficialBody = officialBody,
                 AsOf = category.AsOf,
                 IsDemo = true,
                 StructuredChunkId = chunkId,
                 Description = description,
-                NoteExcerpts = [],
             });
-            chunks.Add(new Chunk(chunkId, ChunkKind.Structured, person.Name, description, id));
+            chunks.Add(new Chunk(chunkId, ChunkKind.Structured, name, description, id));
         }
 
         EnsureUnique(people.Select(person => person.Id), "id");

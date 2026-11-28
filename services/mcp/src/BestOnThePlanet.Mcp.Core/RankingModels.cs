@@ -35,8 +35,7 @@ public sealed record EntryView(
     string OfficialBody,
     string AsOf,
     bool IsDemo,
-    string SourceChunkId,
-    IReadOnlyList<string> NoteExcerpts);
+    string SourceChunkId);
 
 public abstract record ToolOutcome(bool Ok, string? Error, string? Message);
 
