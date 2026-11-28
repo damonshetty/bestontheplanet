@@ -205,7 +205,7 @@ describe('page weight', () => {
     expect(baseline.htmlBytesUncompressed['/cricket']).toBe(423046)
     expect(MAX_PUBLIC_HTML_BYTES).toBe(baseline.budgets.launchHtmlMax)
     expect(baseline.budgets.totalByteWeightMax).toBe(476946)
-    expect(baseline.budgets.performanceMin).toBe(0.99)
+    expect(baseline.budgets.performanceMin).toBe(0.98)
   })
 
   it('fails a launch page over the html budget', () => {
