@@ -79,6 +79,7 @@ export function SiteFooter() {
         <Link href="/quizzes">Quizzes</Link>
         <Link href="/games">Daily games</Link>
         <Link href="/about">About and corrections</Link>
+        <Link href="/architecture">Architecture</Link>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
         {showAdminLink() ? <Link href="/admin">Admin</Link> : null}

@@ -1,0 +1,9 @@
+# Scale to zero, and a £10 monthly budget
+
+Status: Plan only. Not deployed.
+
+Draft pull request #33 adds `infra/azure` as Terraform for a later demonstration. It has not been applied. There is no Azure subscription wired up from this repository, and CI does not run `terraform apply`.
+
+The plan is a resource group `rg-bestontheplanet-uk-south` in `uksouth`, a Log Analytics workspace with a daily cap and 30-day retention, and two Container Apps (the forecast API and the MCP server). Each app is drawn at 0 to 1 replica so an idle demo does not keep a machine warm. Postgres and Service Bus are not in that module. Custom domains `api.` and `mcp.bestontheplanet.org` default off.
+
+A budget alert of £10 a month, at 80% and at 100%, is in the plan so a forgotten replica is noticed before it costs more than a meal. The alert has no email until someone enters one at plan time. The cost notes in that pull request are estimates, not a quote. No Azure resource was created.
