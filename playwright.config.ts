@@ -16,7 +16,18 @@ export default defineConfig({
   projects: [
     {
       name: 'phone',
+      testIgnore: /axe\.spec\.ts/,
       use: { ...devices['Pixel 5'], viewport: { width: 375, height: 812 } },
+    },
+    {
+      name: 'axe-phone',
+      testMatch: /axe\.spec\.ts/,
+      use: { ...devices['Pixel 5'], viewport: { width: 375, height: 812 } },
+    },
+    {
+      name: 'axe-desktop',
+      testMatch: /axe\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
     },
   ],
 })

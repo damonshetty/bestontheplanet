@@ -99,8 +99,11 @@ jobs:
         run: npm run audit:lighthouse
       - name: Upload Lighthouse reports
         if: always()
+        run: rm -rf lighthouse-reports-upload && mkdir -p lighthouse-reports-upload && cp -a .lighthouseci/. lighthouse-reports-upload/ || true
+      - name: Store Lighthouse reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-reports
-          path: .lighthouseci
+          path: lighthouse-reports-upload
           if-no-files-found: ignore

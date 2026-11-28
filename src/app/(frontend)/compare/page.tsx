@@ -9,6 +9,7 @@ import { CompareFinder } from '@/components/compare-finder'
 import { DemoFlag } from '@/components/shell'
 import { loadComparison, type LoadedPlayer } from '@/lib/compare/load'
 import type { CompareSearchParams } from '@/lib/compare/refs'
+import type { CatalogueEntry } from '@/lib/search/rank'
 import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
@@ -44,14 +45,13 @@ export async function generateMetadata({ searchParams }: Args): Promise<Metadata
   }
 }
 
-function slotValue(players: LoadedPlayer[], index: number): string {
-  return players[index]?.ref.key ?? ''
+function slimCatalogueEntry(entry: CatalogueEntry): CatalogueEntry {
+  return { ...entry, detail: '', aliases: entry.aliases.slice(0, 3) }
 }
 
 export default async function ComparePage({ searchParams }: Args) {
   const loaded = await loadComparison(await searchParams)
   const { players, catalogue, selection, missing, stats, records, meetings, forecast } = loaded
-  const sports = [...new Set(catalogue.map((player) => player.sport).filter((sport): sport is string => Boolean(sport)))]
   const cell = (row: string, column: string) => records.find((entry) => entry.row === row && entry.column === column)
   const selected = [
     ...players.map((player) => ({ key: player.ref.key, name: player.name, stroke: player.stroke })),
@@ -64,7 +64,7 @@ export default async function ComparePage({ searchParams }: Args) {
       <h1 className="page-title">Compare players</h1>
       <p className="dek">Two to four players. The address is the comparison, so the same link opens the same sheet.</p>
       <DemoFlag on={players.some((player) => player.isDemo) || catalogue.some((player) => player.isDemo)} />
-      <CompareFinder catalogue={catalogue} selected={selected} />
+      <CompareFinder catalogue={catalogue.map(slimCatalogueEntry)} selected={selected} />
       {players.length >= 2 ? (
         <p className="share-row">
           <span>Share this comparison</span>
@@ -72,32 +72,10 @@ export default async function ComparePage({ searchParams }: Args) {
           <CompareCopy path={loaded.sharePath} />
         </p>
       ) : null}
-      <details className="compare-fallback">
-        <summary>Choose from the full list</summary>
-        <form className="compare-form" action="/compare" method="get">
-          {[0, 1, 2, 3].map((index) => (
-            <label key={index}>
-              Player {index + 1}
-              <select name="p" defaultValue={slotValue(players, index)}>
-                <option value="">None</option>
-                {sports.map((sport) => (
-                  <optgroup key={sport} label={sport}>
-                    {catalogue
-                      .filter((player) => player.sport === sport)
-                      .map((player) => (
-                        <option key={player.id} value={player.href.replace(/^\//, '')}>
-                          {player.title}
-                          {player.isDemo ? ' (fictional)' : ''}
-                        </option>
-                      ))}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
-          ))}
-          <button type="submit">Compare</button>
-        </form>
-      </details>
+      <p>
+        Search adds a player. Each sport ranking lists everyone, so this page does not print the full list
+        four times.
+      </p>
       {selection.overflow ? <p className="empty">A comparison holds four players. Later names were left out.</p> : null}
       {selection.invalid.length > 0 ? <p className="empty">Could not read {selection.invalid.join(', ')}.</p> : null}
       {missing.map((key) => (

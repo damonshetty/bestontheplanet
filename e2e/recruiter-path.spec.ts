@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { comingSoonDeadEnd } from '../src/lib/launch/dead-ends'
 import { RECRUITER_STOPS, SLOW_4G, plainHeading } from './recruiter-path'
 
 async function throttle(page: Page) {
@@ -29,6 +30,8 @@ async function assertPage(page: Page, path: string) {
   const unique = [...new Set(hrefs.map((href) => href.split('?')[0].split('#')[0]))]
   expect(unique.length, `${path} has no way onward`).toBeGreaterThan(0)
   expect(unique.some((href) => href === '/' || href === ''), `${path} has no way back home`).toBe(true)
+  const mainText = await page.locator('main').innerText()
+  expect(comingSoonDeadEnd(mainText), `${path} is a coming-soon dead end`).toBeNull()
   const broken: string[] = []
   for (const href of unique) {
     if (href === path) continue
