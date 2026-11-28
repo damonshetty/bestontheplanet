@@ -63,6 +63,8 @@ export type LaunchInput = {
   scanned?: { label: string; body: string }[]
   /** Production snapshot: canonicals must not still point at the machine that rendered them. */
   forbidLocalUrls?: boolean
+  /** Every exported HTML file. A page-level robots override must not drop noindex. */
+  exportedHtml?: { label: string; body: string }[]
 }
 
 export type LaunchReport = { ok: boolean; issues: LaunchIssue[] }
@@ -75,9 +77,19 @@ function header(page: PageSnapshot, name: string): string {
   return page.headers[name.toLowerCase()] ?? ''
 }
 
-function hasRobotsMeta(body: string): boolean {
+export function hasRobotsNoindexMeta(body: string): boolean {
   return /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(body) ||
     /<meta\b[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i.test(body)
+}
+
+/**
+ * Keep HTML whole. Next streams generateMetadata onto the end of the body, so
+ * the robots meta on a large ranking page sits past a fixed prefix.
+ */
+export function launchResponseBody(contentType: string, text: string): string {
+  const type = contentType.toLowerCase()
+  if (type.includes('text/html') || type.includes('application/xhtml')) return text
+  return text.length > 1_500_000 ? text.slice(0, 1_500_000) : text
 }
 
 function issue(issues: LaunchIssue[], path: string, message: string) {
@@ -121,7 +133,7 @@ function requirePage(issues: LaunchIssue[], pages: Map<string, PageSnapshot>, pa
 }
 
 function checkNoindex(issues: LaunchIssue[], page: PageSnapshot, input: LaunchInput) {
-  const meta = hasRobotsMeta(page.body)
+  const meta = hasRobotsNoindexMeta(page.body)
   const response = /noindex/i.test(header(page, 'x-robots-tag'))
   const file = input.headersFile ? /noindex/i.test(headersForPath(input.headersFile, page.path)['x-robots-tag'] ?? '') : false
   if (input.mode === 'server') {
@@ -266,6 +278,10 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     }
     for (const page of input.pages) consider(page.path, page.body)
     for (const scanned of input.scanned ?? []) consider(scanned.label, scanned.body)
+  }
+
+  for (const file of input.exportedHtml ?? []) {
+    if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
   }
 
   checkSecrets(issues, input)
