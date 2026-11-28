@@ -141,25 +141,34 @@ public sealed class Catalogue
                 throw new InvalidDataException($"Category {category.Slug} is not labelled as test data.");
             if (!DateOnly.TryParseExact(category.AsOf, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
                 throw new InvalidDataException($"Category {category.Slug} has a bad as-of date.");
+            var slug = TextSafety.SanitizeSlug(category.Slug);
+            if (slug.Length == 0)
+                throw new InvalidDataException($"Category {category.Slug} has a bad slug.");
+            var officialBody = TextSafety.SanitizeOfficialBody(category.OfficialBody);
+            var sourceUrl = TextSafety.SanitizeHttpsUrl(category.SourceUrl);
+            var named = officialBody.Length == 0 ? "not recorded" : officialBody;
+            var source = sourceUrl.Length == 0 ? "not recorded" : sourceUrl;
             var blurb =
-                $"The {category.Slug} official test list is named {category.OfficialBody}. Snapshot date: {category.AsOf}. Fictional test data, not a live ranking. Recorded source URL: {category.SourceUrl}.";
-            var chunkId = $"src:{category.Slug}:official";
+                $"The {slug} official test list is named {named}. Snapshot date: {category.AsOf}. Fictional test data, not a live ranking. Recorded source URL: {source}.";
+            var chunkId = $"src:{slug}:official";
+            var categoryName = TextSafety.SanitizeName(category.Name);
+            if (categoryName.Length == 0) categoryName = slug;
             sports.Add(new SportCategory
             {
-                Slug = category.Slug,
-                Name = category.Name,
+                Slug = slug,
+                Name = categoryName,
                 Summary = category.Summary,
-                OfficialBody = category.OfficialBody,
-                SourceUrl = category.SourceUrl,
+                OfficialBody = officialBody,
+                SourceUrl = sourceUrl,
                 AsOf = category.AsOf,
                 ChunkId = chunkId,
                 Blurb = blurb,
             });
-            chunks.Add(new Chunk(chunkId, ChunkKind.Official, category.OfficialBody, blurb, null));
+            chunks.Add(new Chunk(chunkId, ChunkKind.Official, named, blurb, null));
             var sanitized = TextSafety.SanitizeNote(category.UntrustedNote);
             if (sanitized.Length > 0)
             {
-                chunks.Add(new Chunk($"note:{category.Slug}:category", ChunkKind.Note, category.Name + " note", sanitized, null));
+                chunks.Add(new Chunk($"note:{slug}:category", ChunkKind.Note, categoryName + " note", sanitized, null));
             }
         }
 
@@ -219,12 +228,15 @@ public sealed class Catalogue
             var official = draft.Person.OfficialRank is null
                 ? "Official test rank none"
                 : $"Official test rank {draft.Person.OfficialRank}";
-            var name = TextSafety.SanitizeNote(person.Name);
+            var sport = sports.First(item => item.Slug.Equals(TextSafety.SanitizeSlug(category.Slug), StringComparison.Ordinal));
+            var name = TextSafety.SanitizeName(person.Name);
             if (name.Length == 0) name = person.PersonCode;
-            var nationality = TextSafety.SanitizeNote(person.Nationality);
-            var officialBody = TextSafety.SanitizeNote(category.OfficialBody);
+            var nationality = TextSafety.SanitizeNationality(person.Nationality);
+            var officialBody = sport.OfficialBody;
+            var bodyText = officialBody.Length == 0 ? "not recorded" : officialBody;
+            var nationalityText = nationality.Length == 0 ? "not recorded" : nationality;
             var description =
-                $"{name} ({person.PersonCode}) is {form} in the {person.Sport} demo fixture. {official}. Official body: {officialBody}. List: {draft.List}. Status: {person.Status}. Nationality: {nationality}. Snapshot date: {category.AsOf}. Fictional demo data, not a live ranking.";
+                $"{name} ({person.PersonCode}) is {form} in the {sport.Slug} demo fixture. {official}. Official body: {bodyText}. List: {draft.List}. Status: {person.Status}. Nationality: {nationalityText}. Snapshot date: {category.AsOf}. Fictional demo data, not a live ranking.";
             if (notesByPerson.TryGetValue(person.PersonCode, out var notes))
             {
                 foreach (var note in notes)
@@ -240,10 +252,12 @@ public sealed class Catalogue
                 Id = id,
                 PersonCode = person.PersonCode,
                 Name = name,
-                Slug = person.Slug,
-                Sport = person.Sport,
-                SportName = category.Name,
-                Aliases = person.Aliases.Select(TextSafety.SanitizeNote).Where(alias => alias.Length > 0).ToList(),
+                Slug = TextSafety.SanitizeSlug(person.Slug) is { Length: > 0 } slug
+                    ? slug
+                    : TextSafety.SanitizeSlug(person.PersonCode.ToLowerInvariant()),
+                Sport = sport.Slug,
+                SportName = sport.Name,
+                Aliases = person.Aliases.Select(TextSafety.SanitizeName).Where(alias => alias.Length > 0).ToList(),
                 Nationality = nationality,
                 Status = person.Status,
                 List = draft.List,

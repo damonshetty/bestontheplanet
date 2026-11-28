@@ -100,6 +100,54 @@ public static partial class TextSafety
         return string.Join(" ", kept).Trim();
     }
 
+    /// <summary>
+    /// Names, nationalities, official bodies, slugs, and source URLs.
+    /// An allow-list plus a length cap. The note digit rule is not used, so "F1" stays.
+    /// </summary>
+    public static string SanitizeName(string? raw) =>
+        JoinAllowed(raw, LabelPattern(), maxWords: 6, maxLength: 80);
+
+    public static string SanitizeNationality(string? raw) =>
+        JoinAllowed(raw, NationalityPattern(), maxWords: 4, maxLength: 40);
+
+    public static string SanitizeOfficialBody(string? raw) =>
+        JoinAllowed(raw, LabelPattern(), maxWords: 8, maxLength: 80);
+
+    public static string SanitizeSlug(string? raw)
+    {
+        var value = Normalize(raw).Trim().TrimEnd('.');
+        if (value.Length is 0 or > 80) return "";
+        return SlugPattern().IsMatch(value) ? value : "";
+    }
+
+    public static string SanitizeHttpsUrl(string? raw)
+    {
+        var value = Normalize(raw).Trim();
+        if (value.Length is 0 or > 200) return "";
+        if (!HttpsUrlPattern().IsMatch(value)) return "";
+        if (IsInstructionLine(value)) return "";
+        return value;
+    }
+
+    private static string JoinAllowed(string? raw, Regex pattern, int maxWords, int maxLength)
+    {
+        var normalized = Normalize(raw);
+        if (normalized.Length == 0) return "";
+        var kept = new List<string>();
+        foreach (var piece in normalized.Split(['\n', '.', '!', '?'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var text = piece.Trim().Trim(' ', '\t', '.');
+            if (text.Length == 0 || text.Length > maxLength) continue;
+            if (text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > maxWords) continue;
+            if (!pattern.IsMatch(text)) continue;
+            if (IsInstructionLine(text)) continue;
+            kept.Add(text);
+        }
+
+        var joined = string.Join(" ", kept).Trim().TrimEnd('.');
+        return joined.Length > maxLength ? "" : joined;
+    }
+
     public static bool ContainsDigit(string value) => Digit().IsMatch(value);
 
     /// <summary>
@@ -241,4 +289,16 @@ public static partial class TextSafety
 
     [GeneratedRegex(@"\d")]
     private static partial Regex Digit();
+
+    [GeneratedRegex(@"^[\p{L}0-9][\p{L}0-9 '&.,()-]{0,79}$")]
+    private static partial Regex LabelPattern();
+
+    [GeneratedRegex(@"^[\p{L}][\p{L} .'-]{0,39}$")]
+    private static partial Regex NationalityPattern();
+
+    [GeneratedRegex(@"^[a-z0-9-]+$")]
+    private static partial Regex SlugPattern();
+
+    [GeneratedRegex(@"^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~!$&'()*+,;=:@%/?-]*)?$")]
+    private static partial Regex HttpsUrlPattern();
 }

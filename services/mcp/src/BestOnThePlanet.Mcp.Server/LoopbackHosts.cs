@@ -1,6 +1,7 @@
 namespace BestOnThePlanet.Mcp.Server;
 
 /// <summary>
+/// Host allow-list for DNS-rebinding protection, not authentication.
 /// The container healthcheck calls 127.0.0.1. That host stays allowed even when
 /// MCP_ALLOWED_HOSTS names only the public hostname.
 /// </summary>

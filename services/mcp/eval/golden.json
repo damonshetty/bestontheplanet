@@ -129,6 +129,21 @@
       }
     },
     {
+      "id": "g-ask-f1-body",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Tell me about Demo Driver A." },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["formula-1:BOTP-DEMO-F1-A:structured"],
+        "answerContains": ["F1 drivers' championship", "Official body: F1 drivers' championship."],
+        "answerExcludes": ["Official body: .", ".."]
+      }
+    },
+    {
       "id": "g-ask-darts-compare",
       "set": "golden",
       "category": "ask",

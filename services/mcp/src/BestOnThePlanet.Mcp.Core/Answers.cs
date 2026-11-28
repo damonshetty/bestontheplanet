@@ -43,7 +43,8 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
         {
             var category = catalogue.Sport(sport);
             var chunk = category is null ? null : catalogue.Chunk(category.ChunkId);
-            if (category is null || chunk is null || !chunk.Text.Contains(category.OfficialBody, StringComparison.Ordinal))
+            if (category is null || chunk is null || category.OfficialBody.Length == 0
+                || !chunk.Text.Contains(category.OfficialBody, StringComparison.Ordinal))
                 return Refusals.WeakRefusal();
             return new AskOutcome(
                 true,
