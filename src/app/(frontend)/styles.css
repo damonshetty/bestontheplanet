@@ -1290,8 +1290,9 @@ html[data-analytics-consent='denied'] .cookie-banner { display: none; }
   cursor: pointer;
 }
 @media (max-width: 720px) {
-  .cookie-actions { flex-direction: column; }
-  .cookie-actions .cookie-choice { max-width: none; width: 100%; }
+  .cookie-actions { flex-direction: column; align-items: stretch; }
+  /* flex-basis is the height in a column, so do not reuse the desktop width basis. */
+  .cookie-actions .cookie-choice { flex: none; max-width: none; width: 100%; }
 }
 @media (forced-colors: active) {
   .cookie-banner { background: Canvas; color: CanvasText; border-bottom-color: CanvasText; }
