@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import baseline from '../../../e2e/lighthouse-baseline.json'
 import { NOINDEX_HEADERS_FILE, headersForPath } from './headers'
 import {
   ADMIN_WRITE_PATHS,
@@ -9,6 +10,7 @@ import {
   LAUNCH_PAGES,
   LEGAL_PAGES,
   PUBLIC_WRITE_PATHS,
+  MAX_PUBLIC_HTML_BYTES,
   checkLaunch,
   credentialLeakKinds,
   graphqlExposesDocs,
@@ -195,6 +197,37 @@ describe('launch smoke', () => {
   it('treats graphql errors as not exposing docs', () => {
     expect(graphqlExposesDocs('{"errors":[{"message":"nope"}]}')).toBe(false)
     expect(graphqlExposesDocs('{"data":{"Predictions":{"docs":[{"id":1}]}}}')).toBe(true)
+  })
+})
+
+describe('page weight', () => {
+  it('keeps the html cap on the measured cricket document', () => {
+    expect(baseline.htmlBytesUncompressed['/cricket']).toBe(423046)
+    expect(MAX_PUBLIC_HTML_BYTES).toBe(baseline.budgets.launchHtmlMax)
+    expect(baseline.budgets.totalByteWeightMax).toBe(476946)
+    expect(baseline.budgets.performanceMin).toBe(0.99)
+  })
+
+  it('fails a launch page over the html budget', () => {
+    const input = passing('static')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.body += 'x'.repeat(MAX_PUBLIC_HTML_BYTES)
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.path === '/cricket' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('requires a fetched continuation page to stay under the same budget', () => {
+    const input = passing('static')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.body += '<a href="/cricket/places/2">Next</a>'
+    expect(checkLaunch(input).issues.some((item) => item.path === '/cricket/places/2')).toBe(true)
+
+    input.pages.push(page('/cricket/places/2', 200, html('Cricket places 41 to 80'), { 'x-robots-tag': 'noindex, nofollow' }))
+    expect(checkLaunch(input).ok).toBe(true)
+
+    const places = input.pages.find((entry) => entry.path === '/cricket/places/2')!
+    places.body += 'x'.repeat(MAX_PUBLIC_HTML_BYTES)
+    expect(checkLaunch(input).issues.some((item) => item.path === '/cricket/places/2' && item.message.includes('byte budget'))).toBe(true)
   })
 })
 
