@@ -18,8 +18,8 @@ export default function ScorecardPage() {
       <p className="kicker">Automated test results</p>
       <h1 className="page-title">Eval scorecard</h1>
       <p className="flag">
-        These are automated test results from the CI gate and from container runs. They are not an independent
-        review, and a perfect later score does not erase an earlier miss.
+        These are automated test results. The independent red-team is included and is marked failed, with
+        fixes pending. A perfect later score does not erase an earlier miss.
       </p>
       <p>
         The assistant itself is in draft pull request #33 and is not merged. This page publishes the runs that
@@ -58,14 +58,18 @@ export default function ScorecardPage() {
           <Failures run={run} />
         </section>
       ))}
-      <h2>Independent red-team</h2>
-      {waiting.map((run) => (
-        <section key={run.id} id={run.id}>
-          <h3>{run.runnerLabel}</h3>
-          <p>{run.note}</p>
-          <p className="empty">No cases yet.</p>
-        </section>
-      ))}
+      {waiting.length > 0 ? (
+        <>
+          <h2>Independent red-team</h2>
+          {waiting.map((run) => (
+            <section key={run.id} id={run.id}>
+              <h3>{run.runnerLabel}</h3>
+              <p>{run.note}</p>
+              <p className="empty">No cases yet.</p>
+            </section>
+          ))}
+        </>
+      ) : null}
       <p>
         <Link href="/">Back to the rankings</Link>
       </p>
@@ -97,7 +101,7 @@ function ScoreTrend({ runs }: { runs: ScorecardRun[] }) {
         ))}
       </svg>
       <figcaption>
-        Left to right: {points.map((point) => point.name).join(', ')}. The middle point is the first container run, 58 of 66.
+        Left to right: {points.map((point) => point.label).join(', then ')}. That includes 58 of 66, the 19:44 run at 59 of 66, and the independent run at 68 of 82.
       </figcaption>
     </figure>
   )
