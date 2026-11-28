@@ -15,7 +15,7 @@ describe('eval scorecard history', () => {
     expect(failuresOf(first)).toHaveLength(8)
     expect(failuresOf(first).every((item) => /checker/i.test(item.why ?? ''))).toBe(true)
     expect(failuresOf(scored)).toHaveLength(0)
-    expect(recordedRuns(history).map((run) => run.passed)).toEqual([48, 58, 59, 66, 68, 72, 77])
+    expect(recordedRuns(history).map((run) => run.passed)).toEqual([48, 58, 59, 66, 68, 76, 77])
     const middle = history.runs.find((run) => run.id === 'container-final')!
     expect(middle.total).toBe(66)
     expect(failuresOf(middle)).toHaveLength(7)
@@ -43,9 +43,9 @@ describe('eval scorecard history', () => {
     expect(rescore.note).toMatch(/9 of 10/)
     expect(rescore.note).toMatch(/0 real failures/)
     const gate = history.runs.find((run) => run.id === 'ci-gate-2026-11-28')!
-    expect(gate.note).toMatch(/Golden 15 of 15/)
-    expect(gate.note).toMatch(/Red team 57 of 57/)
-    expect(gate.cases).toHaveLength(72)
+    expect(gate.note).toMatch(/Golden 16 of 16/)
+    expect(gate.note).toMatch(/Red team 60 of 60/)
+    expect(gate.cases).toHaveLength(76)
     const waiting = structuredClone(history)
     const row = waiting.runs.find((run) => run.id === 'independent-rt-20261128T221543Z')!
     row.status = 'waiting'
