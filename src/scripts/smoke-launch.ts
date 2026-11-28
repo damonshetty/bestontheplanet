@@ -9,6 +9,7 @@ import {
   FORECAST_READ_PATHS,
   HIDDEN_ROUTES,
   LAUNCH_PAGES,
+  SIZED_PAGES,
   PUBLIC_WRITE_PATHS,
   checkLaunch,
   launchResponseBody,
@@ -88,6 +89,7 @@ function walkText(dir: string, found: string[] = []): string[] {
 async function main() {
   const paths = [
     ...LAUNCH_PAGES,
+    ...SIZED_PAGES,
     ...DISABLED_SPORTS,
     ...HIDDEN_ROUTES,
     '/robots.txt',
@@ -95,12 +97,20 @@ async function main() {
     ...(mode === 'static' ? ['/admin', '/api', '/api/people'] : []),
   ]
   const pages = await Promise.all(paths.map((urlPath) => fetchPage(urlPath)))
-  const continuations = [
+  const seen = new Set(pages.map((entry) => entry.path))
+  let pending = [
     ...new Set(pages.filter((entry) => entry.status === 200).flatMap((entry) => continuationPaths(entry.body))),
-  ]
-  if (continuations.length > 0) {
-    console.log(`checking ${continuations.length} ranking continuation pages`)
-    pages.push(...(await Promise.all(continuations.map((urlPath) => fetchPage(urlPath)))))
+  ].filter((urlPath) => !seen.has(urlPath))
+  let guard = 0
+  while (pending.length > 0 && guard < 8) {
+    console.log(`checking ${pending.length} ranking continuation pages`)
+    const fetched = await Promise.all(pending.map((urlPath) => fetchPage(urlPath)))
+    pages.push(...fetched)
+    for (const urlPath of pending) seen.add(urlPath)
+    pending = [
+      ...new Set(fetched.filter((entry) => entry.status === 200).flatMap((entry) => continuationPaths(entry.body))),
+    ].filter((urlPath) => !seen.has(urlPath))
+    guard += 1
   }
   const methodology = pages.find((entry) => entry.path === '/methodology')
   if (methodology && methodology.status === 200) {

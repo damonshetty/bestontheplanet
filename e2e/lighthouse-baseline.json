@@ -1,22 +1,22 @@
 {
   "measuredOn": "2026-11-28",
   "server": "production",
-  "data": "Lighthouse ran with licensed cricket and chess plus leftover demonstration rows (1027 ranked). HTML bytes below are after clear-demo (1124 ranked, 872 provisional).",
+  "data": "Lighthouse ran with licensed cricket and chess plus leftover demonstration rows (1027 ranked). The first HTML lengths were after clear-demo (1124 ranked, 872 provisional). The 28 Nov evening re-measure is UTF-8 bytes on the production server against 2034 cricket people and 181 chess people.",
   "formFactor": "mobile",
   "screen": { "width": 412, "height": 823, "deviceScaleFactor": 1.75 },
   "throttling": "lighthouse simulated slow 4G",
   "htmlBytesUncompressed": {
-    "/": 294355,
-    "/cricket": 423046,
-    "/cricket/places/2": 385493,
-    "/cricket/places/26": 352363,
-    "/cricket/lists/provisional": 306125,
-    "/chess": 344122,
-    "/about": 284861,
-    "/methodology": 284464,
-    "/privacy": 283528,
-    "/terms": 284022,
-    "/compare": 831514
+    "/": 294420,
+    "/cricket": 423111,
+    "/cricket/places/2": 385558,
+    "/cricket/places/26": 386207,
+    "/cricket/lists/provisional": 313097,
+    "/chess": 344187,
+    "/about": 291864,
+    "/methodology": 291467,
+    "/privacy": 290531,
+    "/terms": 291025,
+    "/compare": 289382
   },
   "runs": [
     { "path": "/", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 344477 },
@@ -30,13 +30,13 @@
   ],
   "budgets": {
     "performanceMin": 0.9,
-    "performanceMinSource": "GitHub Actions ubuntu-latest, fictional seed. One sample (run 46193056981) scored home and chess at 0.98. The next single sample (run 46194403069, job 141132246520) scored home at 0.82. The median of three runs (run 46195122636, job 141134469176) cleared 0.98 on every URL. The floor is 0.90: eight points under that passing median, so one 0.82 sample does not set the number, and a median that drops to that sample still fails.",
+    "performanceMinSource": "The 0.90 floor rests on 6 medians of 3 samples from the green GitHub audit on ceaa8f3 (run 46198652843, ubuntu-latest, fictional seed). Those medians are / 0.99 (samples 0.76, 0.99, 1.00), /about 1.00, /chess 1.00, /compare 1.00, /cricket 0.99 (samples 0.93, 1.00, 0.99), /methodology 1.00. The lowest of the six is 0.99, so 0.90 is 0.09 under it. An earlier single sample (run 46194403069, job 141132246520) scored home at 0.82, and one sample inside the home median above was 0.76, which is why the floor is not the median itself. A median that falls to 0.82 still fails.",
     "numberOfRuns": 3,
     "aggregationMethod": "median",
     "accessibilityMin": 1,
     "bestPracticesMin": 1,
     "totalByteWeightMax": 476946,
     "launchHtmlMax": 528808,
-    "launchHtmlMaxSource": "25% above the measured cricket document of 423046 JavaScript characters. The smoke check counts UTF-8 bytes."
+    "launchHtmlMaxSource": "25% above the earlier cricket document of 423046 JavaScript characters. Re-measured UTF-8 bytes the same evening: /cricket 423111, /compare 289382 after the catalogue was sent once. Both stay under 528808. The smoke check counts UTF-8 bytes and fetches /compare."
   }
 }

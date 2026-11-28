@@ -95,8 +95,13 @@ jobs:
           exit 1
       - name: Accessibility and recruiter path
         run: npm run test:e2e
+      - name: HTML byte cap
+        run: npm run smoke:launch
       - name: Lighthouse budgets
         run: npm run audit:lighthouse
+      - name: Print Lighthouse medians
+        if: always()
+        run: node scripts/print-lighthouse-medians.mjs
       - name: Upload Lighthouse reports
         if: always()
         run: rm -rf lighthouse-reports-upload && mkdir -p lighthouse-reports-upload && cp -a .lighthouseci/. lighthouse-reports-upload/ || true

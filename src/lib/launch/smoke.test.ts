@@ -203,7 +203,10 @@ describe('launch smoke', () => {
 
 describe('page weight', () => {
   it('keeps the html cap on the measured cricket document', () => {
-    expect(baseline.htmlBytesUncompressed['/cricket']).toBe(423046)
+    expect(baseline.htmlBytesUncompressed['/cricket']).toBe(423111)
+    expect(baseline.htmlBytesUncompressed['/compare']).toBe(289382)
+    expect(baseline.htmlBytesUncompressed['/cricket']).toBeLessThan(MAX_PUBLIC_HTML_BYTES)
+    expect(baseline.htmlBytesUncompressed['/compare']).toBeLessThan(MAX_PUBLIC_HTML_BYTES)
     expect(MAX_PUBLIC_HTML_BYTES).toBe(baseline.budgets.launchHtmlMax)
     expect(baseline.budgets.totalByteWeightMax).toBe(476946)
     expect(baseline.budgets.performanceMin).toBe(0.9)
