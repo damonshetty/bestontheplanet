@@ -18,6 +18,7 @@ public static class ServiceDefaults
         var azure = OtlpGate.AzureMonitorConnectionString();
         if (azure is not null)
         {
+            // Azure export skips the local-only host check below. Leave BOTP_OTEL_EXPORTER unset to stay local.
             builder.Services.AddOpenTelemetry().UseAzureMonitor(options => options.ConnectionString = azure);
             return builder;
         }

@@ -67,8 +67,13 @@ public static class AskSteps
         return string.Join(' ', parts).Trim();
     }
 
+    static readonly string QuestionSalt = Guid.NewGuid().ToString("n");
+
+    /// <summary>
+    /// Salted with a random value for this process. The salt is not written on the span.
+    /// </summary>
     public static string Sha256(string tidy) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(tidy))).ToLowerInvariant();
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(QuestionSalt + "\n" + tidy))).ToLowerInvariant();
 
     public static int EstimateTokens(string? text)
     {
