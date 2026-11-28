@@ -17,9 +17,9 @@ export default function ArchitecturePage() {
       <p className="kicker">Architecture</p>
       <h1 className="page-title">How this site is put together</h1>
       <p>
-        This page is for the interview walk-through. Solid parts are in this repository. Dashed parts are not
-        live. Azure Container Apps is plan only and has not been deployed. The .NET MCP server lives in draft
-        pull request #33 and is not merged.
+        This page is for the interview walk-through. Solid boxes exist today. Dashed boxes are draft pull
+        request #33 or a plan that has not been applied. Azure Container Apps is plan only and has not been
+        deployed. The .NET MCP server lives in draft pull request #33 and is not merged.
       </p>
       <ArchitectureDiagram />
       <p>

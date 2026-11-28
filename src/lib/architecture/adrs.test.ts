@@ -15,6 +15,11 @@ describe('architecture ADRs', () => {
     expect(text).toMatch(/66 of 66/)
     expect(text).toMatch(/For demonstration only, not betting advice/)
     expect(text).toMatch(/£10/)
+    expect(text).toMatch(/billing currency/)
+    expect(text).toMatch(/classified the eight misses as checker bugs/)
+    expect(text).not.toMatch(/quieter model/)
+    expect(text).toMatch(/rt-20261128T221543Z/)
+    expect(text).toMatch(/fixes pending/)
     expect(text).toContain('https://www.begambleaware.org/')
   })
 
