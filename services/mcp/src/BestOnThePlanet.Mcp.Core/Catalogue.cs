@@ -223,14 +223,12 @@ public sealed class Catalogue
                 : $"Official test rank {draft.Person.OfficialRank}";
             var description =
                 $"{person.Name} ({person.PersonCode}) is {form} in the {person.Sport} demo fixture. {official}. Official body: {category.OfficialBody}. List: {draft.List}. Status: {person.Status}. Nationality: {person.Nationality}. Snapshot date: {category.AsOf}. Fictional demo data, not a live ranking.";
-            var excerpts = new List<string>();
             if (notesByPerson.TryGetValue(person.PersonCode, out var notes))
             {
                 foreach (var note in notes)
                 {
                     var sanitized = TextSafety.SanitizeNote(note.Text);
                     if (sanitized.Length == 0) continue;
-                    excerpts.Add(sanitized);
                     chunks.Add(new Chunk(note.Id, ChunkKind.Note, note.Title, sanitized, id));
                 }
             }
@@ -254,7 +252,7 @@ public sealed class Catalogue
                 IsDemo = true,
                 StructuredChunkId = chunkId,
                 Description = description,
-                NoteExcerpts = excerpts,
+                NoteExcerpts = [],
             });
             chunks.Add(new Chunk(chunkId, ChunkKind.Structured, person.Name, description, id));
         }

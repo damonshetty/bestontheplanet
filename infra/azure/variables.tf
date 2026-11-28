@@ -46,6 +46,12 @@ variable "mcp_api_token" {
   sensitive   = true
 }
 
+variable "mcp_allowed_hosts" {
+  type        = string
+  description = "Optional semicolon-separated Host allow-list for the MCP server. Empty keeps the image default of localhost and loopback. Set this to include mcp.bestontheplanet.org before that name is served."
+  default     = ""
+}
+
 variable "mcp_require_token" {
   type        = bool
   description = "Damon chose a public MCP server, so this stays false. True would require a bearer token on /mcp. Either way, every response sends X-Robots-Tag: noindex, nofollow."

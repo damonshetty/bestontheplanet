@@ -70,6 +70,92 @@ public class IndexingTests
         }
     }
 
+    [Fact]
+    public async Task Oversized_bodies_are_rejected_and_allowed_hosts_are_configurable()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+
+        using var process = StartServer(port, new Dictionary<string, string>
+        {
+            ["MCP_ALLOWED_HOSTS"] = "127.0.0.1;mcp.bestontheplanet.org",
+        });
+        using var client = new HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{port}") };
+        try
+        {
+            Assert.True(await WaitForHealth(client));
+
+            var allowed = new HttpRequestMessage(HttpMethod.Get, "/health");
+            allowed.Headers.TryAddWithoutValidation("Host", "mcp.bestontheplanet.org");
+            var allowedResponse = await client.SendAsync(allowed);
+            Assert.Equal(HttpStatusCode.OK, allowedResponse.StatusCode);
+            AssertNoIndex(allowedResponse);
+
+            var denied = new HttpRequestMessage(HttpMethod.Get, "/health");
+            denied.Headers.TryAddWithoutValidation("Host", "evil.example");
+            var deniedResponse = await client.SendAsync(denied);
+            Assert.Equal(HttpStatusCode.BadRequest, deniedResponse.StatusCode);
+
+            using var body = new ByteArrayContent(new byte[70 * 1024]);
+            body.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+            var oversized = await client.PostAsync("/mcp", body);
+            Assert.Equal(HttpStatusCode.RequestEntityTooLarge, oversized.StatusCode);
+            AssertNoIndex(oversized);
+
+            var health = await client.GetAsync("/health");
+            Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+        }
+        finally
+        {
+            if (!process.HasExited) process.Kill(entireProcessTree: true);
+        }
+    }
+
+    private static Process StartServer(int port, IReadOnlyDictionary<string, string>? extra = null)
+    {
+        var dll = LocateServerDll();
+        var start = new ProcessStartInfo
+        {
+            FileName = "dotnet",
+            WorkingDirectory = Path.GetDirectoryName(dll)!,
+            RedirectStandardError = false,
+            UseShellExecute = false,
+        };
+        start.ArgumentList.Add(dll);
+        start.ArgumentList.Add("--http");
+        start.Environment["MCP_HTTP_BIND"] = "127.0.0.1";
+        start.Environment["MCP_HTTP_PORT"] = port.ToString();
+        start.Environment["RAG_PROVIDER"] = "mock";
+        start.Environment["AZURE_OPENAI_ENABLED"] = "false";
+        start.Environment.Remove("MCP_REQUIRE_TOKEN");
+        if (extra is not null)
+        {
+            foreach (var pair in extra) start.Environment[pair.Key] = pair.Value;
+        }
+
+        return Process.Start(start) ?? throw new InvalidOperationException("The MCP server did not start.");
+    }
+
+    private static async Task<bool> WaitForHealth(HttpClient client)
+    {
+        for (var attempt = 0; attempt < 40; attempt++)
+        {
+            try
+            {
+                var health = await client.GetAsync("/health");
+                if (health.IsSuccessStatusCode) return true;
+            }
+            catch (HttpRequestException)
+            {
+                await Task.Delay(100);
+            }
+        }
+
+        return false;
+    }
+
     private static void AssertNoIndex(HttpResponseMessage response)
     {
         Assert.Equal("noindex, nofollow", Assert.Single(response.Headers.GetValues("X-Robots-Tag")));

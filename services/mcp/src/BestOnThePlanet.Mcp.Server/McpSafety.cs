@@ -171,6 +171,17 @@ public static class McpSafetyApplication
         app.Use(async (context, next) =>
         {
             context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+            if (context.Request.ContentLength is long length && length > 64 * 1024)
+            {
+                context.Response.StatusCode = StatusCodes.Status413PayloadTooLarge;
+                await context.Response.WriteAsJsonAsync(new { error = "The request body is too large." });
+                return;
+            }
+
+            var bodyLimit = context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();
+            if (bodyLimit is { IsReadOnly: false })
+                bodyLimit.MaxRequestBodySize = 64 * 1024;
+
             if (HttpMethods.IsGet(context.Request.Method) && string.Equals(context.Request.Path.Value, "/robots.txt", StringComparison.OrdinalIgnoreCase))
             {
                 context.Response.ContentType = "text/plain; charset=utf-8";

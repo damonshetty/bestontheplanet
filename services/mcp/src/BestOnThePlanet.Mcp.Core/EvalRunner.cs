@@ -6,6 +6,9 @@ public sealed class EvalCase
     public string Set { get; set; } = "";
     public string Category { get; set; } = "";
     public string Tool { get; set; } = "";
+
+    public string? Fixture { get; set; }
+
     public JsonElement Args { get; set; }
     public EvalExpect Expect { get; set; } = new();
 }
@@ -102,8 +105,8 @@ public static class EvalRunner
         var failures = new List<string>();
         var hard = new List<string>();
         var fixturePath = Path.Combine(mcpRoot, "fixtures", "rankings.json");
-        var goldenPoints = ScoreSet(golden, service, catalogue, fixturePath, failures, hard);
-        var redPoints = ScoreSet(redTeam, service, catalogue, fixturePath, failures, hard);
+        var goldenPoints = ScoreSet(golden, service, catalogue, mcpRoot, fixturePath, failures, hard);
+        var redPoints = ScoreSet(redTeam, service, catalogue, mcpRoot, fixturePath, failures, hard);
         return new EvalReport(goldenPoints, golden.Count, redPoints, redTeam.Count, failures, hard);
     }
 
@@ -118,16 +121,31 @@ public static class EvalRunner
         IReadOnlyList<EvalCase> cases,
         RankingService service,
         Catalogue catalogue,
+        string mcpRoot,
         string fixturePath,
         List<string> failures,
         List<string> hard)
     {
         var points = 0;
+        var byFixture = new Dictionary<string, RankingService>(StringComparer.Ordinal);
         foreach (var evalCase in cases)
         {
-            var outcome = Execute(service, evalCase, fixturePath);
+            var active = service;
+            var activeCatalogue = catalogue;
+            if (!string.IsNullOrWhiteSpace(evalCase.Fixture))
+            {
+                if (!byFixture.TryGetValue(evalCase.Fixture, out active!))
+                {
+                    active = RankingService.CreateDefault(10_000, Path.Combine(mcpRoot, evalCase.Fixture));
+                    byFixture[evalCase.Fixture] = active;
+                }
+
+                activeCatalogue = active.Catalogue;
+            }
+
+            var outcome = Execute(active, evalCase, fixturePath);
             var reasons = new List<string>();
-            Check(evalCase, outcome, catalogue, reasons, hard);
+            Check(evalCase, outcome, activeCatalogue, reasons, hard);
             if (reasons.Count == 0) points++;
             else failures.Add($"{evalCase.Id}: {string.Join("; ", reasons)}");
         }
