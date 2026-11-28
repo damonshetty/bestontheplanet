@@ -66,13 +66,16 @@ public sealed class EvalBaseline
     public string RecordedOn { get; set; } = "";
 }
 
+public sealed record EvalCaseScore(string Id, string Set, string Category, bool Pass);
+
 public sealed record EvalReport(
     int GoldenPoints,
     int GoldenTotal,
     int RedTeamPoints,
     int RedTeamTotal,
     IReadOnlyList<string> Failures,
-    IReadOnlyList<string> HardFailures)
+    IReadOnlyList<string> HardFailures,
+    IReadOnlyList<EvalCaseScore> Cases)
 {
     public bool Passed(EvalBaseline baseline) =>
         HardFailures.Count == 0
@@ -105,10 +108,39 @@ public static class EvalRunner
         var redTeam = LoadCases(Path.Combine(mcpRoot, "eval", "redteam.json"));
         var failures = new List<string>();
         var hard = new List<string>();
+        var cases = new List<EvalCaseScore>();
         var fixturePath = Path.Combine(mcpRoot, "fixtures", "rankings.json");
-        var goldenPoints = ScoreSet(golden, service, catalogue, mcpRoot, fixturePath, failures, hard);
-        var redPoints = ScoreSet(redTeam, service, catalogue, mcpRoot, fixturePath, failures, hard);
-        return new EvalReport(goldenPoints, golden.Count, redPoints, redTeam.Count, failures, hard);
+        var goldenPoints = ScoreSet(golden, service, catalogue, mcpRoot, fixturePath, failures, hard, cases);
+        var redPoints = ScoreSet(redTeam, service, catalogue, mcpRoot, fixturePath, failures, hard, cases);
+        return new EvalReport(goldenPoints, golden.Count, redPoints, redTeam.Count, failures, hard, cases);
+    }
+
+    /// <summary>
+    /// Writes the in-process gate as JSON. Case rows are id, set, category, and pass.
+    /// Arguments and answer text are left out so a prompt is not copied into the file.
+    /// </summary>
+    public static void WriteLatest(EvalReport report, string path, string commit, string date)
+    {
+        var payload = new
+        {
+            schema = 1,
+            automated = true,
+            runner = "ci-gate",
+            runnerLabel = "CI gate, in-process dotnet test",
+            commit,
+            date,
+            golden = new { passed = report.GoldenPoints, total = report.GoldenTotal },
+            redTeam = new { passed = report.RedTeamPoints, total = report.RedTeamTotal },
+            cases = report.Cases.Select(item => new
+            {
+                id = item.Id,
+                set = item.Set,
+                category = item.Category,
+                pass = item.Pass,
+            }),
+        };
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true }));
     }
 
     public static EvalBaseline LoadBaseline(string mcpRoot)
@@ -125,7 +157,8 @@ public static class EvalRunner
         string mcpRoot,
         string fixturePath,
         List<string> failures,
-        List<string> hard)
+        List<string> hard,
+        List<EvalCaseScore> scores)
     {
         var points = 0;
         var byFixture = new Dictionary<string, RankingService>(StringComparer.Ordinal);
@@ -147,8 +180,10 @@ public static class EvalRunner
             var outcome = Execute(active, evalCase, fixturePath);
             var reasons = new List<string>();
             Check(evalCase, outcome, activeCatalogue, reasons, hard);
-            if (reasons.Count == 0) points++;
+            var pass = reasons.Count == 0;
+            if (pass) points++;
             else failures.Add($"{evalCase.Id}: {string.Join("; ", reasons)}");
+            scores.Add(new EvalCaseScore(evalCase.Id, evalCase.Set, evalCase.Category, pass));
         }
 
         return points;
