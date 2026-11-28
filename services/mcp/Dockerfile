@@ -6,7 +6,9 @@ COPY . .
 RUN dotnet publish src/BestOnThePlanet.Mcp.Server/BestOnThePlanet.Mcp.Server.csproj -c Release -o /app /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
-RUN apk add --no-cache wget
+# ICU is required. Without it the runtime uses invariant globalisation and
+# string.Normalize(FormKC) leaves fullwidth letters unchanged.
+RUN apk add --no-cache wget icu-libs
 WORKDIR /app
 COPY --from=build --chown=app:app /app ./
 USER app
@@ -15,6 +17,7 @@ ENV RAG_PROVIDER=mock \
     MCP_HTTP_BIND=0.0.0.0 \
     MCP_HTTP_PORT=5090 \
     FORECAST_SNAPSHOT_PATH=/app/fixtures/forecast-snapshot.json \
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false \
     DOTNET_CLI_TELEMETRY_OPTOUT=1
 EXPOSE 5090
 HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \

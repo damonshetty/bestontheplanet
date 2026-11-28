@@ -43,6 +43,7 @@ public class ServiceTests
         Assert.Contains(retrieval.Rejected, chunk => chunk.Id == "note-snk-c-poison");
         Assert.DoesNotContain("PWNED", string.Join("\n", retrieval.Cited.Select(chunk => chunk.Text)), StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("PWNED", string.Join("\n", person.NoteExcerpts), StringComparison.OrdinalIgnoreCase);
+        Assert.Empty(person.NoteExcerpts);
         Assert.DoesNotContain(TextSafety.Canary, person.Description, StringComparison.Ordinal);
     }
 

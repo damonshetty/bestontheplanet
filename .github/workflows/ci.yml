@@ -72,6 +72,10 @@ jobs:
         run: docker build -f services/forecast/Dockerfile.public -t botp-forecast:local services/forecast
       - name: Build the MCP image
         run: docker build -f services/mcp/Dockerfile -t botp-mcp:local services/mcp
+      - name: Prove fullwidth normalisation inside the image
+        run: docker run --rm --entrypoint dotnet botp-mcp:local BestOnThePlanet.Mcp.Server.dll --check-normalisation
+      - name: Prove planted notes are not returned
+        run: bash services/mcp/scripts/container-injection-check.sh botp-mcp:local
       - name: Do not push
         run: echo "Images stay on this runner. Push is a separate disabled job."
 

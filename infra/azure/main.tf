@@ -190,6 +190,14 @@ resource "azurerm_container_app" "mcp" {
         value = var.mcp_require_token ? "true" : "false"
       }
 
+      dynamic "env" {
+        for_each = var.mcp_allowed_hosts == "" ? [] : [var.mcp_allowed_hosts]
+        content {
+          name  = "MCP_ALLOWED_HOSTS"
+          value = env.value
+        }
+      }
+
       env {
         name  = "FORECAST_SNAPSHOT_PATH"
         value = "/app/fixtures/forecast-snapshot.json"

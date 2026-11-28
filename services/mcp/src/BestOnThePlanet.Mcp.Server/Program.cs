@@ -7,6 +7,11 @@ public partial class Program
 {
     public static async Task Main(string[] args)
     {
+        if (args.Contains("--check-normalisation"))
+        {
+            Environment.Exit(TextSafety.ContainerNormalisationHolds() ? 0 : 1);
+        }
+
         if (args.Contains("--http")) await RunHttpAsync(args);
         else await RunStdioAsync(args);
     }
@@ -32,6 +37,9 @@ public partial class Program
         var bind = Environment.GetEnvironmentVariable("MCP_HTTP_BIND") ?? "127.0.0.1";
         if (bind is not ("127.0.0.1" or "localhost" or "::1" or "0.0.0.0"))
             throw new InvalidOperationException("The HTTP listener only binds to loopback, or to 0.0.0.0 for the local compose file.");
+        var allowedHosts = Environment.GetEnvironmentVariable("MCP_ALLOWED_HOSTS");
+        if (!string.IsNullOrWhiteSpace(allowedHosts))
+            builder.WebHost.UseSetting("AllowedHosts", allowedHosts.Trim());
         var port = Environment.GetEnvironmentVariable("MCP_HTTP_PORT")
             ?? builder.Configuration["Mcp:HttpPort"]
             ?? "5090";
