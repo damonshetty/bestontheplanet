@@ -1,4 +1,5 @@
 using BestOnThePlanet.Mcp.Core;
+using BestOnThePlanet.ServiceDefaults;
 using ModelContextProtocol.AspNetCore;
 
 namespace BestOnThePlanet.Mcp.Server;
@@ -21,6 +22,7 @@ public partial class Program
         var builder = Host.CreateApplicationBuilder(args);
         builder.Logging.ClearProviders();
         builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
+        builder.AddBotpTelemetry("bestontheplanet-mcp");
         AddRankings(builder.Services, builder.Configuration);
         builder.Services.AddMcpServer()
             .WithStdioServerTransport()
@@ -44,6 +46,7 @@ public partial class Program
             ?? builder.Configuration["Mcp:HttpPort"]
             ?? "5090";
         builder.WebHost.UseUrls($"http://{bind}:{port}");
+        builder.AddBotpTelemetry("bestontheplanet-mcp");
         AddRankings(builder.Services, builder.Configuration);
         builder.Services.AddMcpServer()
             .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless)

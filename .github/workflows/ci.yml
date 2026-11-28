@@ -140,6 +140,8 @@ jobs:
       - name: Public host compiles
         working-directory: services/forecast
         run: dotnet build src/BestOnThePlanet.Forecast.Public -c Release
+      - name: Aspire AppHost builds
+        run: dotnet build services/observability/BestOnThePlanet.AppHost/BestOnThePlanet.AppHost.csproj -c Release
 
   showcase-images:
     runs-on: ubuntu-latest
@@ -147,9 +149,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the public forecast image
-        run: docker build -f services/forecast/Dockerfile.public -t botp-forecast:local services/forecast
+        run: docker build -f services/forecast/Dockerfile.public -t botp-forecast:local services
       - name: Build the MCP image
-        run: docker build -f services/mcp/Dockerfile -t botp-mcp:local services/mcp
+        run: docker build -f services/mcp/Dockerfile -t botp-mcp:local services
       - name: Prove fullwidth normalisation inside the image
         run: docker run --rm --entrypoint dotnet botp-mcp:local BestOnThePlanet.Mcp.Server.dll --check-normalisation
       - name: Prove loopback health when the public host is configured alone

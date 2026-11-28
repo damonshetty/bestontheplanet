@@ -7,8 +7,8 @@ name: botp-public-demo
 services:
   forecast:
     build:
-      context: ./services/forecast
-      dockerfile: Dockerfile.public
+      context: ./services
+      dockerfile: forecast/Dockerfile.public
     ports:
       - "127.0.0.1:5080:8080"
     environment:
@@ -25,8 +25,8 @@ services:
 
   mcp:
     build:
-      context: ./services/mcp
-      dockerfile: Dockerfile
+      context: ./services
+      dockerfile: mcp/Dockerfile
     ports:
       - "127.0.0.1:5090:5090"
     environment:

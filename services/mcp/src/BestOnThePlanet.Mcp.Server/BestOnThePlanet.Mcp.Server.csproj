@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BestOnThePlanet.Mcp.Core\BestOnThePlanet.Mcp.Core.csproj" />
+    <ProjectReference Include="..\..\..\observability\BestOnThePlanet.ServiceDefaults\BestOnThePlanet.ServiceDefaults.csproj" />
   </ItemGroup>
 
   <ItemGroup>
