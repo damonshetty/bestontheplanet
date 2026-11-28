@@ -9,7 +9,6 @@ import { CompareFinder } from '@/components/compare-finder'
 import { DemoFlag } from '@/components/shell'
 import { loadComparison, type LoadedPlayer } from '@/lib/compare/load'
 import type { CompareSearchParams } from '@/lib/compare/refs'
-import type { CatalogueEntry } from '@/lib/search/rank'
 import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
@@ -45,10 +44,6 @@ export async function generateMetadata({ searchParams }: Args): Promise<Metadata
   }
 }
 
-function slimCatalogueEntry(entry: CatalogueEntry): CatalogueEntry {
-  return { ...entry, detail: '', aliases: entry.aliases.slice(0, 3) }
-}
-
 export default async function ComparePage({ searchParams }: Args) {
   const loaded = await loadComparison(await searchParams)
   const { players, catalogue, selection, missing, stats, records, meetings, forecast } = loaded
@@ -64,7 +59,7 @@ export default async function ComparePage({ searchParams }: Args) {
       <h1 className="page-title">Compare players</h1>
       <p className="dek">Two to four players. The address is the comparison, so the same link opens the same sheet.</p>
       <DemoFlag on={players.some((player) => player.isDemo) || catalogue.some((player) => player.isDemo)} />
-      <CompareFinder catalogue={catalogue.map(slimCatalogueEntry)} selected={selected} />
+      <CompareFinder selected={selected} />
       {players.length >= 2 ? (
         <p className="share-row">
           <span>Share this comparison</span>

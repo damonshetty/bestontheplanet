@@ -4,12 +4,12 @@
  * Two simulated Slow 4G passes, form factor mobile, 412×823 @ 1.75x.
  * Licensed cricket and chess were loaded (1,027 ranked cricket places).
  *
- * Local lowest performance was 0.99. On the GitHub runner, fictional seed:
- * - run 46193056981, one sample: home 0.98, chess 0.98
- * - run 46194403069, one sample: home 0.82 (job 141132246520)
- * - run 46195122636, median of three: every URL cleared 0.98 (job 141134469176)
- * The floor is 0.90. That is eight points under the lowest median this runner
- * has cleared, and it still fails a median that falls back to the 0.82 sample.
+ * The 0.90 floor rests on 6 medians of 3 from the green GitHub audit on
+ * ceaa8f3 (run 46198652843). Lowest of those six is 0.99 (home and cricket).
+ * Home's three samples were 0.76, 0.99 and 1.00. An earlier single sample
+ * (run 46194403069, job 141132246520) scored home at 0.82. The floor stays
+ * 0.09 under the lowest measured median, and a median that falls to 0.82
+ * still fails.
  * Accessibility was 1 and best practices was 1. Heaviest total-byte-weight:
  * compare, 476946 bytes, measured locally.
  *
