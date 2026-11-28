@@ -31,17 +31,26 @@ export const FORECAST_READ_PATHS = [
 export const DEMO_MARKERS = ['Demo Player', 'Demonstration data', 'BOTP-DEMO'] as const
 
 /**
- * Whole-document HTML cap for a launch page.
+ * Whole-document HTML cap for a public page, in UTF-8 bytes.
  *
  * Measured 28 Nov 2026 from the production server after clear-demo and a
- * licensed recompute (cricket: 1,124 ranked, 872 provisional), uncompressed:
- * /cricket 423046, /cricket/places/2 385493, / 294355, /chess 344122.
- * /compare was 831514 and is not a launch page.
+ * licensed recompute (cricket: 1,124 ranked, 872 provisional). Those figures
+ * were JavaScript string lengths, not UTF-8 bytes: /cricket 423046,
+ * /cricket/places/2 385493, / 294355, /chess 344122, /compare 831514.
  *
- * The cap is the measured cricket document. An unpaged board (about 3MB, and
- * 965527 bytes for the board markup alone) fails it.
+ * The cap is 25% above that cricket document (the same headroom the board
+ * weight test uses). The check uses UTF-8 byte length, so an accented name
+ * counts for more than one. /compare is included: it used to print the full
+ * player list four times.
  */
-export const MAX_PUBLIC_HTML_BYTES = 423_046
+export const MEASURED_CRICKET_HTML_CHARS = 423_046
+export const MAX_PUBLIC_HTML_BYTES = Math.ceil(MEASURED_CRICKET_HTML_CHARS * 1.25)
+
+export function htmlByteLength(body: string): number {
+  return Buffer.byteLength(body, 'utf8')
+}
+
+const SIZED_PAGES = new Set<string>([...LAUNCH_PAGES, '/compare'])
 
 const PLACEHOLDER_MARKERS = [/placeholder@/i, /\bOPERATOR_NAME\b/, /\bOPERATOR_EMAIL\b/, /you@example\.com/i, /\bYour Name\b/]
 
@@ -302,8 +311,8 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   for (const page of input.pages) {
     if (page.status !== 200) continue
     for (const path of continuationPaths(page.body)) linkedContinuations.add(path)
-    if ((LAUNCH_PAGES as readonly string[]).includes(page.path) && page.body.length > MAX_PUBLIC_HTML_BYTES) {
-      issue(issues, page.path, `html is ${page.body.length} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
+    if (SIZED_PAGES.has(page.path) && htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
+      issue(issues, page.path, `html is ${htmlByteLength(page.body)} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
     }
   }
   for (const path of linkedContinuations) {
@@ -315,8 +324,8 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     if (page.status !== 200) issue(issues, path, `expected 200, got ${page.status}`)
     else {
       checkNoindex(issues, page, input)
-      if (page.body.length > MAX_PUBLIC_HTML_BYTES) {
-        issue(issues, path, `html is ${page.body.length} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
+      if (htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
+        issue(issues, path, `html is ${htmlByteLength(page.body)} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
       }
     }
   }

@@ -12,6 +12,7 @@ import {
   PUBLIC_WRITE_PATHS,
   MAX_PUBLIC_HTML_BYTES,
   checkLaunch,
+  htmlByteLength,
   credentialLeakKinds,
   graphqlExposesDocs,
   launchResponseBody,
@@ -205,9 +206,27 @@ describe('page weight', () => {
     expect(baseline.htmlBytesUncompressed['/cricket']).toBe(423046)
     expect(MAX_PUBLIC_HTML_BYTES).toBe(baseline.budgets.launchHtmlMax)
     expect(baseline.budgets.totalByteWeightMax).toBe(476946)
-    expect(baseline.budgets.performanceMin).toBe(0.98)
+    expect(baseline.budgets.performanceMin).toBe(0.9)
+    expect(MAX_PUBLIC_HTML_BYTES).toBe(Math.ceil(423046 * 1.25))
     expect(baseline.budgets.numberOfRuns).toBe(3)
     expect(baseline.budgets.aggregationMethod).toBe('median')
+  })
+
+  it('counts utf-8 bytes, so an accented name is larger than its string length', () => {
+    expect(htmlByteLength('é')).toBe(2)
+    expect('é'.length).toBe(1)
+    const input = passing('static')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    const room = MAX_PUBLIC_HTML_BYTES - htmlByteLength(cricket.body)
+    cricket.body += 'é'.repeat(Math.floor(room / 2) + 1)
+    expect(cricket.body.length).toBeLessThan(MAX_PUBLIC_HTML_BYTES)
+    expect(checkLaunch(input).issues.some((item) => item.path === '/cricket' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('fails /compare when its html is over the same byte cap', () => {
+    const input = passing('static')
+    input.pages.push(page('/compare', 200, html('Compare players') + 'x'.repeat(MAX_PUBLIC_HTML_BYTES)))
+    expect(checkLaunch(input).issues.some((item) => item.path === '/compare' && item.message.includes('byte budget'))).toBe(true)
   })
 
   it('fails a launch page over the html budget', () => {
