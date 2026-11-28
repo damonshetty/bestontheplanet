@@ -125,6 +125,12 @@ jobs:
       - name: Ranking MCP eval gate
         working-directory: services/mcp
         run: dotnet test
+      - name: Publish the eval scorecard JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-scorecard
+          path: services/mcp/eval/latest.json
+          if-no-files-found: error
 
   forecast-test:
     runs-on: ubuntu-latest

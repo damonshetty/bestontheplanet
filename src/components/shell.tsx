@@ -80,6 +80,7 @@ export function SiteFooter() {
         <Link href="/games">Daily games</Link>
         <Link href="/about">About and corrections</Link>
         <Link href="/architecture">Architecture</Link>
+        <Link href="/scorecard">Eval scorecard</Link>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
         {showAdminLink() ? <Link href="/admin">Admin</Link> : null}
