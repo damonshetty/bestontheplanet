@@ -29,6 +29,7 @@ const staticDir = arg('--static-dir')
 const mode: LaunchMode = (arg('--mode') as LaunchMode | undefined) || (staticDir ? 'static' : 'server')
 const scanDir = arg('--scan-dir')
 const requirePublicOrigin = process.argv.includes('--require-public-origin')
+const sizeOnly = process.argv.includes('--size-only')
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg'])
 
 async function fetchPage(urlPath: string, method = 'GET', body?: string): Promise<PageSnapshot> {
@@ -188,6 +189,9 @@ async function main() {
 
   const report = checkLaunch(input)
   for (const name of fileProblems) report.issues.push({ path: name, message: 'missing from the static export' })
+  if (sizeOnly) {
+    report.issues = report.issues.filter((item) => item.message.includes('byte budget') || item.message.includes('continuation'))
+  }
   report.ok = report.issues.length === 0
   if (report.ok) {
     console.log(`launch smoke passed (${mode}) against ${base}`)

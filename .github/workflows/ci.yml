@@ -39,7 +39,8 @@ jobs:
 
   # Phone-width journey, axe, and Lighthouse. Uses the fictional seed, which is
   # what this job can build without downloading Cricsheet. The HTML byte cap in
-  # src/lib/launch/smoke.ts was measured on the licensed cricket board.
+  # src/lib/launch/smoke.ts was measured on the licensed cricket board. CI runs
+  # that cap with --size-only, because the fictional seed still says Demo Player.
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -96,7 +97,7 @@ jobs:
       - name: Accessibility and recruiter path
         run: npm run test:e2e
       - name: HTML byte cap
-        run: npm run smoke:launch
+        run: npm run smoke:launch -- --size-only
       - name: Lighthouse budgets
         run: npm run audit:lighthouse
       - name: Print Lighthouse medians
