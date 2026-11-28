@@ -18,8 +18,9 @@ export default function ScorecardPage() {
       <p className="kicker">Automated test results</p>
       <h1 className="page-title">Eval scorecard</h1>
       <p className="flag">
-        These are automated test results. The independent red-team is included and is marked failed, with
-        fixes pending. A perfect later score does not erase an earlier miss.
+        These are automated test results. The first independent red-team failed, with fixes pending, and
+        that run stays. The re-score after the fix found no real failures. A later score does not erase an
+        earlier miss.
       </p>
       <p>
         The assistant itself is in draft pull request #33 and is not merged. This page publishes the runs that
@@ -101,7 +102,7 @@ function ScoreTrend({ runs }: { runs: ScorecardRun[] }) {
         ))}
       </svg>
       <figcaption>
-        Left to right: {points.map((point) => point.label).join(', then ')}. That includes 58 of 66, the 19:44 run at 59 of 66, and the independent run at 68 of 82.
+        Left to right: {points.map((point) => point.label).join(', then ')}. The failed independent run at 68 of 82 stays. The later point is the after-fix re-score.
       </figcaption>
     </figure>
   )
