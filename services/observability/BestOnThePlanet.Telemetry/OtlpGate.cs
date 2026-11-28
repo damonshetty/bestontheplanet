@@ -44,14 +44,23 @@ public static class OtlpGate
             }
             return false;
         }
-        if (host.Contains('.')) return false;
-        if (host.Length > 63) return false;
-        if (!char.IsAsciiLetterOrDigit(host[0]) || !char.IsAsciiLetterOrDigit(host[^1])) return false;
-        foreach (var ch in host)
+        return AllowedHost(host);
+    }
+
+    /// <summary>
+    /// A single word such as "collector" is not treated as local. A DNS search
+    /// suffix can send it off the machine. Name it in BOTP_OTLP_ALLOWED_HOSTS
+    /// when a compose network needs that name.
+    /// </summary>
+    static bool AllowedHost(string host)
+    {
+        var allowed = Environment.GetEnvironmentVariable("BOTP_OTLP_ALLOWED_HOSTS");
+        if (string.IsNullOrWhiteSpace(allowed)) return false;
+        foreach (var name in allowed.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
-            if (!char.IsAsciiLetterOrDigit(ch) && ch != '-') return false;
+            if (name.Equals(host, StringComparison.OrdinalIgnoreCase)) return true;
         }
-        return true;
+        return false;
     }
 
     /// <summary>
