@@ -79,6 +79,14 @@ export function RankingBoard({
       for (const item of moving) {
         item.style.transition = 'transform 720ms cubic-bezier(.16, 1, .3, 1)'
         item.style.transform = 'translate3d(0, 0, 0)'
+        item.addEventListener(
+          'transitionend',
+          () => {
+            item.style.transition = ''
+            item.style.transform = ''
+          },
+          { once: true },
+        )
       }
     })
     return () => cancelAnimationFrame(frame)

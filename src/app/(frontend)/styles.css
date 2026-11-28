@@ -595,7 +595,14 @@ button.retry { background: var(--brass); color: var(--brass-ink); }
   border-bottom: 2px solid var(--brass);
 }
 
-.ranking { list-style: none; padding: 0; margin: 0; }
+.ranking {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .rank-head { display: none; }
 .rank-row {
   display: grid;
