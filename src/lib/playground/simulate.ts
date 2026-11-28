@@ -159,7 +159,7 @@ function entry(person: PersonRow) {
     nationality: person.nationality,
     officialBody: person.officialBody,
     asOf: person.asOf,
-    noteExcerpts: [] as string[],
+    sourceChunkId: `${person.id}:structured`,
   }
 }
 
