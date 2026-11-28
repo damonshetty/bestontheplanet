@@ -13,26 +13,41 @@ public class AskTraceTests
     {
         var names = new List<string>();
         var tags = new List<(string Name, string Key, string? Value)>();
+        var gate = new object();
         using var listener = Listen(
-            activity => names.Add(activity.OperationName),
             activity =>
             {
-                foreach (var tag in activity.TagObjects)
-                    tags.Add((activity.OperationName, tag.Key, tag.Value?.ToString()));
+                lock (gate) names.Add(activity.OperationName);
+            },
+            activity =>
+            {
+                lock (gate)
+                {
+                    foreach (var tag in activity.TagObjects)
+                        tags.Add((activity.OperationName, tag.Key, tag.Value?.ToString()));
+                }
             });
 
         var service = RankingService.CreateDefault();
         var outcome = service.Dispatch("ask", JsonDefaults.SerializeToElement(new { question = Question }));
+        listener.Dispose();
+        string[] seenNames;
+        (string Name, string Key, string? Value)[] seenTags;
+        lock (gate)
+        {
+            seenNames = names.ToArray();
+            seenTags = tags.ToArray();
+        }
 
         Assert.IsType<AskOutcome>(outcome);
-        Assert.Contains("mcp.tool.ask", names);
-        Assert.Contains("ask", names);
-        Assert.Contains("ask.guard", names);
-        Assert.Contains("ask.retrieval", names);
-        Assert.Contains("ask.provider", names);
-        Assert.Contains("ask.faithfulness", names);
-        Assert.DoesNotContain(tags, tag => tag.Value?.Contains(Question, StringComparison.Ordinal) == true);
-        var root = tags.Where(tag => tag.Name == "ask").ToList();
+        Assert.Contains("mcp.tool.ask", seenNames);
+        Assert.Contains("ask", seenNames);
+        Assert.Contains("ask.guard", seenNames);
+        Assert.Contains("ask.retrieval", seenNames);
+        Assert.Contains("ask.provider", seenNames);
+        Assert.Contains("ask.faithfulness", seenNames);
+        Assert.DoesNotContain(seenTags, tag => tag.Value?.Contains(Question, StringComparison.Ordinal) == true);
+        var root = seenTags.Where(tag => tag.Name == "ask").ToList();
         Assert.Contains(root, tag => tag.Key == "ask.question.length" && tag.Value == AskSteps.Tidy(Question).Length.ToString());
         Assert.Contains(root, tag => tag.Key == "ask.question.sha256" && tag.Value == AskSteps.Sha256(AskSteps.Tidy(Question)));
         Assert.Contains(root, tag => tag.Key == "ask.cost_label" && tag.Value == "MOCK");
