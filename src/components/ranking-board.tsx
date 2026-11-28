@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useLayoutEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { AGE_BANDS, type AgeBandId } from '@/lib/age'
 import type { BoardRow } from '@/lib/data'
@@ -65,32 +65,6 @@ export function RankingBoard({
   )
   const shown = applyRankingFilters(rows, filters)
   const shifts = useMemo(() => shiftsFor(rows), [rows])
-
-  useLayoutEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
-    const items = [...document.querySelectorAll<HTMLElement>('[data-shift]')]
-    const moving = items.filter((item) => Number(item.dataset.shift || 0) !== 0)
-    for (const item of moving) {
-      const shift = Number(item.dataset.shift || 0)
-      item.style.transform = `translate3d(0, ${shift * item.offsetHeight}px, 0)`
-    }
-    const frame = requestAnimationFrame(() => {
-      for (const item of moving) {
-        item.style.transition = 'transform 720ms cubic-bezier(.16, 1, .3, 1)'
-        item.style.transform = 'translate3d(0, 0, 0)'
-        item.addEventListener(
-          'transitionend',
-          () => {
-            item.style.transition = ''
-            item.style.transform = ''
-          },
-          { once: true },
-        )
-      }
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [])
 
   return (
     <div>
