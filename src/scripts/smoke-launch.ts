@@ -10,6 +10,7 @@ import {
   LAUNCH_PAGES,
   PUBLIC_WRITE_PATHS,
   checkLaunch,
+  launchResponseBody,
   type LaunchMode,
   type PageSnapshot,
 } from '../lib/launch/smoke'
@@ -41,7 +42,7 @@ async function fetchPage(urlPath: string, method = 'GET', body?: string): Promis
     headers[key.toLowerCase()] = value
   })
   const text = await response.text()
-  return { path: urlPath, status: response.status, headers, body: text.slice(0, 1_500_000) }
+  return { path: urlPath, status: response.status, headers, body: launchResponseBody(headers['content-type'] ?? '', text) }
 }
 
 function scriptSrcs(html: string): string[] {
@@ -128,17 +129,26 @@ async function main() {
 
   let headersFile: string | undefined
   const fileProblems: string[] = []
+  let exportedHtml: { label: string; body: string }[] | undefined
   if (staticDir) {
     const root = path.resolve(staticDir)
     const file = path.join(root, '_headers')
     headersFile = readFileSync(file, 'utf8')
+    const htmlFiles = walkFiles(root, '.html')
+    exportedHtml = htmlFiles.map((entry) => ({
+      label: path.relative(root, entry),
+      body: readFileSync(entry, 'utf8'),
+    }))
+    console.log(`checking robots meta on ${exportedHtml.length} exported html files`)
     if (requirePublicOrigin) {
       if (!existsSync(path.join(root, '404.html'))) fileProblems.push('404.html')
-      const files = walkText(root)
+      const seen = new Set(htmlFiles)
+      for (const entry of exportedHtml) scanned.push(entry)
+      const files = walkText(root).filter((entry) => !seen.has(entry))
       for (const entry of files) {
         scanned.push({ label: path.relative(process.cwd(), entry), body: readFileSync(entry, 'utf8') })
       }
-      console.log(`scanned ${files.length} export files for loopback URLs`)
+      console.log(`scanned ${htmlFiles.length + files.length} export files for loopback URLs`)
     }
   }
 
@@ -149,6 +159,7 @@ async function main() {
     forbidden,
     scanned,
     forbidLocalUrls: requirePublicOrigin,
+    exportedHtml,
     writes: mode === 'server' ? await Promise.all([...PUBLIC_WRITE_PATHS, ...ADMIN_WRITE_PATHS].map((urlPath) => fetchPage(urlPath, 'POST', '{}'))) : undefined,
     forecastReads: mode === 'server' ? await Promise.all(FORECAST_READ_PATHS.map((urlPath) => fetchPage(urlPath))) : undefined,
     graphql:
