@@ -68,6 +68,8 @@ export function validateScorecard(value: unknown): string[] {
     'container-final',
     'container-scored',
     'independent-rt-20261128T221543Z',
+    'ci-gate-2026-11-28',
+    'independent-rt-20261128T221543Z-rescore',
   ]) {
     if (!ids.has(id)) errors.push(`missing run ${id}`)
   }
@@ -82,6 +84,10 @@ export function validateScorecard(value: unknown): string[] {
     if (independent.passed !== 68 || independent.total !== 82) errors.push('the independent run must stay 68 of 82')
     if (!/fixes pending/i.test(independent.note ?? '')) errors.push('the independent run must stay failed, fixes pending')
   }
+  const gate = history.runs?.find((run) => run.id === 'ci-gate-2026-11-28')
+  if (gate && (gate.passed !== 69 || gate.total !== 69)) errors.push('the 28 Nov gate must stay golden 15 of 15 and red team 54 of 54')
+  const rescore = history.runs?.find((run) => run.id === 'independent-rt-20261128T221543Z-rescore')
+  if (rescore && (rescore.passed !== 77 || rescore.total !== 82)) errors.push('the independent re-score must stay 77 of 82')
   return errors
 }
 
