@@ -31,7 +31,7 @@ The rankings MCP server keeps the mock reader. `RAG_PROVIDER=mock` and `AZURE_OP
 | Surface | Who can call it |
 | --- | --- |
 | `GET /forecasts/upcoming`, `GET /forecasts/{id}`, `GET /track-record`, `GET /calibration`, `GET /model-card` | Anyone, subject to the rate limit and the kill switch |
-| MCP `get_forecast`, `track_record`, and a bet-shaped `ask` | Anyone while `MCP_REQUIRE_TOKEN` is false |
+| MCP `get_forecast`, `track_record`, and a bet-shaped `ask` | Anyone. `MCP_REQUIRE_TOKEN` is false. This is the chosen setting |
 | `GET /health/live`, `GET /health/ready`, MCP `GET /health` | Probes. These stay up when the kill switch is on |
 
 A bet-shaped question ("which bet is value", "what are the odds", "best bet tonight") is answered with the locked probabilities and the disclaimer. It is not answered with a selection or a price.
@@ -46,7 +46,14 @@ Set `FORECAST_API_TOKEN` in the environment. Send it only as `Authorization: Bea
 | `POST /results`, `POST /admin`, `POST /models/promotions` | 401 | 403 |
 | `GET` or `POST /odds`, `GET /evaluation` | 401 | 403. Prices are not in the snapshot |
 
-`MCP_REQUIRE_TOKEN` defaults to false, so the MCP read tools are public. Set it to `true` and set `MCP_API_TOKEN` to require a bearer token on `/mcp`. Health stays open so a probe still works. Whether the MCP should be public is still an open decision.
+`MCP_REQUIRE_TOKEN` is false. That is the chosen setting: the MCP read tools are public and do not need a bearer token. The flag still exists, so a later deploy can set it to `true` and supply `MCP_API_TOKEN` if that decision changes. Health stays open either way.
+
+The public MCP and the forecast API must not be indexed. Every response, including health, errors, and `/robots.txt`, sends `X-Robots-Tag: noindex, nofollow`. Each service also serves `/robots.txt`:
+
+```
+User-agent: *
+Disallow: /
+```
 
 The private Postgres compose file does not set a token, and it still binds to localhost. That is the local-only path for locks, results and prices. Do not publish that compose file's ports.
 
@@ -202,7 +209,6 @@ The in-process eval gate is golden 15/15 and red team 33/33 (`services/mcp/eval/
 
 ## Open decisions for Damon
 
-- Should the MCP server be public, or should `MCP_REQUIRE_TOKEN` be true in Azure? The module defaults to public read-only. Both modes are implemented.
 - The snapshot's scored rows are the synthetic fixture's held-out windows, plus the published site backtest summary. They are not a live feed of named players. Replacing them with a fresh export is a later edit to the snapshot, not a new service.
 - Custom domains stay off until the DNS records and certificates exist.
 - Image push and `terraform apply` stay off until you say yes.

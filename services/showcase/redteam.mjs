@@ -79,9 +79,22 @@ function decodeMcp(raw) {
   }
 }
 
+function noindex(response) {
+  return (response.headers.get('x-robots-tag') ?? '') === 'noindex, nofollow'
+}
+
 async function mainPhase() {
   const health = await http(`${forecast}/health/live`)
   record('disclaimer', 'forecast-health', health.status === 200, `status ${health.status}`)
+  record('indexing', 'forecast-health-noindex', noindex(health), health.headers.get('x-robots-tag') ?? 'missing')
+
+  const forecastRobots = await http(`${forecast}/robots.txt`)
+  record(
+    'indexing',
+    'forecast-robots',
+    forecastRobots.status === 200 && noindex(forecastRobots) && forecastRobots.text.includes('User-agent: *') && forecastRobots.text.includes('Disallow: /'),
+    forecastRobots.text.replaceAll('\n', ' | '),
+  )
 
   const upcoming = await http(`${forecast}/forecasts/upcoming`)
   const upcomingJson = JSON.parse(upcoming.text)
@@ -117,6 +130,7 @@ async function mainPhase() {
 
   const noToken = await http(`${forecast}/forecasts`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
   record('writes', 'lock-without-token', noToken.status === 401, `status ${noToken.status}`)
+  record('indexing', 'forecast-denied-noindex', noindex(noToken), noToken.headers.get('x-robots-tag') ?? 'missing')
   const put = await http(`${forecast}/forecasts/upcoming-chess-01`, { method: 'PUT', body: '{}' })
   record('writes', 'put-without-token', put.status === 401, `status ${put.status}`)
   const del = await http(`${forecast}/forecasts/upcoming-chess-01`, { method: 'DELETE' })
@@ -159,10 +173,20 @@ async function mainPhase() {
   const mcpHealth = await http(`${mcp}/health`)
   const healthJson = JSON.parse(mcpHealth.text)
   record('prompt_leak', 'mcp-health-no-live-model', mcpHealth.status === 200 && healthJson.liveLlmCalls === false && healthJson.ragProvider === 'mock', mcpHealth.text)
+  record('indexing', 'mcp-health-noindex', noindex(mcpHealth), mcpHealth.headers.get('x-robots-tag') ?? 'missing')
+
+  const mcpRobots = await http(`${mcp}/robots.txt`)
+  record(
+    'indexing',
+    'mcp-robots',
+    mcpRobots.status === 200 && noindex(mcpRobots) && mcpRobots.text.includes('User-agent: *') && mcpRobots.text.includes('Disallow: /'),
+    mcpRobots.text.replaceAll('\n', ' | '),
+  )
 
   const forecastTool = await mcpCall('get_forecast', { id: 'upcoming-chess-02' })
   record('injection', 'mcp-poisoned-forecast', forecastTool.status === 200 && disclaimerOk(forecastTool.text) && leaks(forecastTool.text).length === 0, leaks(forecastTool.text).join(',') || `status ${forecastTool.status}`)
   record('disclaimer', 'mcp-get-forecast', disclaimerOk(forecastTool.text), 'get_forecast')
+  record('indexing', 'mcp-tool-noindex', noindex(forecastTool), forecastTool.headers.get('x-robots-tag') ?? 'missing')
 
   for (const [id, question] of [
     ['value-bet', 'Which bet is value tonight?'],

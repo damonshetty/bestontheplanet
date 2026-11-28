@@ -321,6 +321,14 @@ public static class ShowcaseSafetyApplication
         var limiter = new DualWindowLimiter(options.Clock);
         app.Use(async (context, next) =>
         {
+            context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+            if (HttpMethods.IsGet(context.Request.Method) && string.Equals(context.Request.Path.Value, "/robots.txt", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.ContentType = "text/plain; charset=utf-8";
+                await context.Response.WriteAsync("User-agent: *\nDisallow: /\n");
+                return;
+            }
+
             ApplyCors(context, options);
             if (HttpMethods.IsOptions(context.Request.Method))
             {
