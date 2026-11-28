@@ -39,7 +39,7 @@ public partial class Program
             throw new InvalidOperationException("The HTTP listener only binds to loopback, or to 0.0.0.0 for the local compose file.");
         var allowedHosts = Environment.GetEnvironmentVariable("MCP_ALLOWED_HOSTS");
         if (!string.IsNullOrWhiteSpace(allowedHosts))
-            builder.WebHost.UseSetting("AllowedHosts", allowedHosts.Trim());
+            builder.WebHost.UseSetting("AllowedHosts", LoopbackHosts.Ensure(allowedHosts));
         var port = Environment.GetEnvironmentVariable("MCP_HTTP_PORT")
             ?? builder.Configuration["Mcp:HttpPort"]
             ?? "5090";

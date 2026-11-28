@@ -38,7 +38,7 @@ dotnet run --project src/BestOnThePlanet.Mcp.Server -- --http
 curl -s http://127.0.0.1:5090/health
 ```
 
-The MCP endpoint is `http://127.0.0.1:5090/mcp`. `AllowedHosts` is `localhost`, `127.0.0.1`, and `[::1]`.
+The MCP endpoint is `http://127.0.0.1:5090/mcp`. `AllowedHosts` is `localhost`, `127.0.0.1`, and `[::1]`. `MCP_ALLOWED_HOSTS` can add a public name such as `mcp.bestontheplanet.org`. Loopback is kept as well, so the container healthcheck on `127.0.0.1` still succeeds.
 
 Docker Compose publishes the same port on `127.0.0.1` only:
 
