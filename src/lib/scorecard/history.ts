@@ -62,13 +62,26 @@ export function validateScorecard(value: unknown): string[] {
       if (!item.pass && !item.why) errors.push(`${item.id} failed without a reason`)
     }
   }
-  for (const id of ['ci-gate-2026-11-27', 'container-first', 'container-scored', 'independent-pending']) {
+  for (const id of [
+    'ci-gate-2026-11-27',
+    'container-first',
+    'container-final',
+    'container-scored',
+    'independent-rt-20261128T221543Z',
+  ]) {
     if (!ids.has(id)) errors.push(`missing run ${id}`)
   }
   const first = history.runs?.find((run) => run.id === 'container-first')
   if (first && (first.passed !== 58 || first.total !== 66)) errors.push('the first container run must stay 58 of 66')
+  const middle = history.runs?.find((run) => run.id === 'container-final')
+  if (middle && (middle.passed !== 59 || middle.total !== 66)) errors.push('the 19:44 container run must stay 59 of 66')
   const scored = history.runs?.find((run) => run.id === 'container-scored')
   if (scored && (scored.passed !== 66 || scored.total !== 66)) errors.push('the scored container run must stay 66 of 66')
+  const independent = history.runs?.find((run) => run.id === 'independent-rt-20261128T221543Z')
+  if (independent && independent.status === 'recorded') {
+    if (independent.passed !== 68 || independent.total !== 82) errors.push('the independent run must stay 68 of 82')
+    if (!/fixes pending/i.test(independent.note ?? '')) errors.push('the independent run must stay failed, fixes pending')
+  }
   return errors
 }
 
