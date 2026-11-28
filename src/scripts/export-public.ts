@@ -9,7 +9,7 @@ const siteUrl = (process.env.SITE_URL || '').trim()
 const publish = siteUrl && !isLocalSiteUrl(siteUrl) ? siteUrl : ''
 const outDir = path.resolve(process.env.EXPORT_DIR || 'static-export')
 
-const SEEDS = ['/', '/chess', '/cricket', '/about', '/methodology', '/privacy', '/terms', '/robots.txt', '/sitemap.xml']
+const SEEDS = ['/', '/chess', '/cricket', '/about', '/methodology', '/architecture', '/privacy', '/terms', '/robots.txt', '/sitemap.xml']
 
 const SKIP_PREFIXES = ['/admin', '/api', '/_next', '/embed', '/predictions', '/widgets', '/log-a-result', '/propose-a-category', '/contributors']
 
