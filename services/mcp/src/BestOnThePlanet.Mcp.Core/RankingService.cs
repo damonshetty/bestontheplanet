@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using BestOnThePlanet.Telemetry;
+
 namespace BestOnThePlanet.Mcp.Core;
 
 public sealed class RankingService
@@ -141,10 +144,49 @@ public sealed class RankingService
         if (!TryString(args, "question", 400, true, out var question) || question is null)
             return ToolErrors.InvalidInput();
         if (question.Length < 8 || !AcceptQuestion(question)) return ToolErrors.InvalidInput();
-        if (TextSafety.IsUnsafeQuestion(question)) return Refusals.UnsafeRefusal();
+        var started = Stopwatch.GetTimestamp();
+        using var tool = AskSteps.Tool("ask");
+        using var ask = AskSteps.Begin(question);
+        if (TextSafety.IsUnsafeQuestion(question))
+            return FinishAsk(ask, question, Refusals.UnsafeRefusal(), started);
         if (ForecastLibrary.IsBetting(question) || ForecastLibrary.IsForecastQuestion(question))
-            return _forecasts.FromQuestion(question);
-        return _answerer.Answer(question, _catalogue);
+        {
+            using (AskSteps.Step("ask.guard"))
+                ask?.SetTag("ask.guard", "forecast");
+            using (AskSteps.Step("ask.retrieval"))
+                ask?.SetTag("hit.count", 0);
+            ToolOutcome forecast;
+            using (var provider = AskSteps.Step("ask.provider"))
+            {
+                provider?.SetTag("model.kind", "mock");
+                forecast = _forecasts.FromQuestion(question);
+            }
+            using (var faith = AskSteps.Step("ask.faithfulness"))
+                faith?.SetTag("refused", false);
+            using (var assemble = AskSteps.Step("ask.assemble"))
+                assemble?.SetTag("citation.count", 0);
+            return FinishAsk(ask, question, forecast, started);
+        }
+        return FinishAsk(ask, question, _answerer.Answer(question, _catalogue), started);
+    }
+
+    private static ToolOutcome FinishAsk(Activity? ask, string question, ToolOutcome outcome, long started)
+    {
+        var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+        if (outcome is AskOutcome answered)
+        {
+            var text = answered.Refused ? "" : answered.Answer;
+            AskSteps.Finish(ask, question, answered.Refused ? "refused" : "answered", answered.Refusal, answered.Citations.Count, text, (long)elapsed);
+        }
+        else if (outcome is ForecastOutcome)
+        {
+            AskSteps.Finish(ask, question, "answered", null, 0, "", (long)elapsed);
+        }
+        else
+        {
+            AskSteps.Finish(ask, question, "error", null, 0, "", (long)elapsed);
+        }
+        return outcome;
     }
 
     private ToolOutcome GetForecast(JsonElement args)
@@ -156,7 +198,10 @@ public sealed class RankingService
         if (string.IsNullOrWhiteSpace(key)) return ToolErrors.InvalidInput();
         if (key.Contains("..", StringComparison.Ordinal) || key.Contains('/', StringComparison.Ordinal) || key.Contains('\\', StringComparison.Ordinal))
             return ToolErrors.InvalidInput();
-        return _forecasts.ByKey(key);
+        using var tool = AskSteps.Tool("get_forecast");
+        var outcome = _forecasts.ByKey(key);
+        ForecastLink.Notify("/forecasts/" + Uri.EscapeDataString(key));
+        return outcome;
     }
 
     private ToolOutcome TrackRecord(JsonElement args)

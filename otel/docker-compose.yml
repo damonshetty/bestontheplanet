@@ -1,0 +1,27 @@
+# Local timeline viewer. This is the standalone .NET Aspire dashboard.
+# It runs on this computer only. There is no account, no key, and nothing is sent to Azure.
+#
+# The forecast service and the MCP server do not talk to it unless
+# OTEL_EXPORTER_OTLP_ENDPOINT names this machine. Leave that unset and they behave as before.
+#
+# Start:  docker compose --profile otel -f otel/docker-compose.yml up
+# Stop:   docker compose --profile otel -f otel/docker-compose.yml down
+# Page:   http://127.0.0.1:18888
+# Traces arrive at http://127.0.0.1:18890
+#
+# Port 4317 is left alone. The site already uses that port.
+name: bestontheplanet-otel
+
+services:
+  aspire-dashboard:
+    profiles: ["otel"]
+    image: mcr.microsoft.com/aspire/dashboard@sha256:69b9b095610997cc2b5a3c265acd5c9f8d6b6b5040ef8cfdccc8a66efff0252d
+    ports:
+      - "127.0.0.1:18888:18888"
+      - "127.0.0.1:18890:18890"
+    environment:
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+      DASHBOARD__OTLP__AUTHMODE: Unsecured
+      DASHBOARD__FRONTEND__AUTHMODE: Unsecured
+      ASPNETCORE_URLS: http://+:18888
+      ASPIRE_DASHBOARD_OTLP_HTTP_ENDPOINT_URL: http://+:18890

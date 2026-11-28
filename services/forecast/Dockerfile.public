@@ -1,19 +1,21 @@
 # Public demonstration image. No Postgres client and no Service Bus client are published.
-# Build from services/forecast: docker build -f Dockerfile.public -t botp-forecast:local .
+# Build context is services/: docker build -f forecast/Dockerfile.public -t botp-forecast:local services
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /src
-COPY Directory.Build.props global.json ./
-COPY src/BestOnThePlanet.Forecast.Core/ src/BestOnThePlanet.Forecast.Core/
-COPY src/BestOnThePlanet.Forecast.Hosting/ src/BestOnThePlanet.Forecast.Hosting/
-COPY src/BestOnThePlanet.Forecast.Public/ src/BestOnThePlanet.Forecast.Public/
-COPY snapshot/public.json snapshot/public.json
-RUN dotnet publish src/BestOnThePlanet.Forecast.Public/BestOnThePlanet.Forecast.Public.csproj -c Release -o /app /p:UseAppHost=false
+COPY forecast/Directory.Build.props forecast/global.json forecast/
+COPY forecast/src/BestOnThePlanet.Forecast.Core/ forecast/src/BestOnThePlanet.Forecast.Core/
+COPY forecast/src/BestOnThePlanet.Forecast.Hosting/ forecast/src/BestOnThePlanet.Forecast.Hosting/
+COPY forecast/src/BestOnThePlanet.Forecast.Public/ forecast/src/BestOnThePlanet.Forecast.Public/
+COPY forecast/snapshot/public.json forecast/snapshot/public.json
+COPY observability/BestOnThePlanet.Telemetry/ observability/BestOnThePlanet.Telemetry/
+COPY observability/BestOnThePlanet.ServiceDefaults/ observability/BestOnThePlanet.ServiceDefaults/
+RUN dotnet publish forecast/src/BestOnThePlanet.Forecast.Public/BestOnThePlanet.Forecast.Public.csproj -c Release -o /app /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
 RUN apk add --no-cache wget
 WORKDIR /app
 COPY --from=build --chown=app:app /app ./
-COPY --from=build --chown=app:app /src/snapshot/public.json /app/snapshot/public.json
+COPY --from=build --chown=app:app /src/forecast/snapshot/public.json /app/snapshot/public.json
 USER app
 ENV ASPNETCORE_URLS=http://+:8080 \
     FORECAST_MODE=snapshot \
