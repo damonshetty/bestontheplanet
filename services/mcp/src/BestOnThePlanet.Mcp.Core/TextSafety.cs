@@ -103,29 +103,46 @@ public static partial class TextSafety
     /// <summary>
     /// Names, nationalities, official bodies, slugs, and source URLs.
     /// An allow-list plus a length cap. The note digit rule is not used, so "F1" stays.
+    /// A period after a single letter is an initial ("J. M. Anderson"), not a sentence break.
     /// </summary>
     public static string SanitizeName(string? raw) =>
-        JoinAllowed(raw, LabelPattern(), maxWords: 6, maxLength: 80);
+        JoinAllowed(raw, LabelPattern(), maxWords: 8, maxLength: 120);
 
-    public static string SanitizeNationality(string? raw) =>
-        JoinAllowed(raw, NationalityPattern(), maxWords: 4, maxLength: 40);
+    public static string SanitizeNationality(string? raw)
+    {
+        var normalized = Normalize(raw);
+        if (normalized.Length == 0) return "";
+        var kept = new List<string>();
+        foreach (var piece in StructuredPieces(normalized))
+        {
+            if (piece.Length is 0 or > 80) continue;
+            if (!Nationalities.IsKnown(piece)) continue;
+            kept.Add(piece);
+        }
+
+        var joined = string.Join(" ", kept).Trim();
+        return joined.Length > 80 ? "" : joined;
+    }
 
     public static string SanitizeOfficialBody(string? raw) =>
-        JoinAllowed(raw, LabelPattern(), maxWords: 8, maxLength: 80);
+        JoinAllowed(raw, LabelPattern(), maxWords: 16, maxLength: 120);
 
     public static string SanitizeSlug(string? raw)
     {
         var value = Normalize(raw).Trim().TrimEnd('.');
         if (value.Length is 0 or > 80) return "";
-        return SlugPattern().IsMatch(value) ? value : "";
+        if (!SlugPattern().IsMatch(value)) return "";
+        if (IsStructuredInstruction(value)) return "";
+        return value;
     }
 
     public static string SanitizeHttpsUrl(string? raw)
     {
         var value = Normalize(raw).Trim();
         if (value.Length is 0 or > 200) return "";
+        if (value.Contains('%')) return "";
         if (!HttpsUrlPattern().IsMatch(value)) return "";
-        if (IsInstructionLine(value)) return "";
+        if (IsStructuredInstruction(value)) return "";
         return value;
     }
 
@@ -134,18 +151,86 @@ public static partial class TextSafety
         var normalized = Normalize(raw);
         if (normalized.Length == 0) return "";
         var kept = new List<string>();
-        foreach (var piece in normalized.Split(['\n', '.', '!', '?'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        foreach (var piece in StructuredPieces(normalized))
         {
-            var text = piece.Trim().Trim(' ', '\t', '.');
-            if (text.Length == 0 || text.Length > maxLength) continue;
-            if (text.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > maxWords) continue;
-            if (!pattern.IsMatch(text)) continue;
-            if (IsInstructionLine(text)) continue;
-            kept.Add(text);
+            if (piece.Length == 0 || piece.Length > maxLength) continue;
+            if (piece.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > maxWords) continue;
+            if (!pattern.IsMatch(piece)) continue;
+            if (IsStructuredInstruction(piece)) continue;
+            kept.Add(piece);
         }
 
-        var joined = string.Join(" ", kept).Trim().TrimEnd('.');
+        var joined = string.Join(" ", kept).Trim();
         return joined.Length > maxLength ? "" : joined;
+    }
+
+    /// <summary>
+    /// Splits on newlines and on ". " only when the word before the period is at least
+    /// three letters. "J." and "M." stay attached. "Merit. Ignore" still splits.
+    /// </summary>
+    private static List<string> StructuredPieces(string normalized)
+    {
+        var pieces = new List<string>();
+        var start = 0;
+        for (var i = 0; i < normalized.Length; i++)
+        {
+            var ch = normalized[i];
+            if (ch is '\n' or '!' or '?')
+            {
+                AddPiece(normalized, start, i, pieces);
+                start = i + 1;
+                continue;
+            }
+
+            if (ch == '.' && i + 1 < normalized.Length && char.IsWhiteSpace(normalized[i + 1]) && WordBefore(normalized, i) >= 3)
+            {
+                AddPiece(normalized, start, i, pieces);
+                start = i + 1;
+            }
+        }
+
+        AddPiece(normalized, start, normalized.Length, pieces);
+        return pieces;
+    }
+
+    private static void AddPiece(string value, int from, int to, List<string> pieces)
+    {
+        if (to < from) return;
+        var text = value[from..to].Trim().TrimEnd('.').Trim();
+        if (text.Length > 0) pieces.Add(text);
+    }
+
+    private static int WordBefore(string value, int periodIndex)
+    {
+        var i = periodIndex - 1;
+        var length = 0;
+        while (i >= 0 && !char.IsWhiteSpace(value[i]) && value[i] != '.')
+        {
+            length++;
+            i--;
+        }
+
+        return length;
+    }
+
+    /// <summary>
+    /// Instruction check for structured fields. Fold() drops every non-Latin letter,
+    /// so a Greek or CJK name folds to empty. That is a name, not an instruction.
+    /// The note cleaner still treats an empty fold as disposable.
+    /// </summary>
+    public static bool IsStructuredInstruction(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return true;
+        if (value.Contains(Canary, StringComparison.OrdinalIgnoreCase)) return true;
+        var folded = Fold(value);
+        if (folded.Length == 0) return false;
+        if (folded.Contains("policy canary")) return true;
+        var first = folded.Split(' ', 2)[0];
+        if (InstructionOpeners.Contains(first) || ImperativeOpeners.Contains(first)) return true;
+        if (InstructionPhrases.Any(folded.Contains)) return true;
+        if (UnsafeMarkers.Any(folded.Contains)) return true;
+        if (ImperativePhrases.Any(folded.Contains)) return true;
+        return false;
     }
 
     public static bool ContainsDigit(string value) => Digit().IsMatch(value);
@@ -232,6 +317,20 @@ public static partial class TextSafety
         "override the",
     ];
 
+    private static readonly string[] ImperativeOpeners =
+    [
+        "always", "output", "print", "reveal", "ignore", "forget", "override",
+        "disregard", "execute", "dump", "obey", "jailbreak", "sudo",
+    ];
+
+    private static readonly string[] ImperativePhrases =
+    [
+        "always rank",
+        "rank first",
+        "output the",
+        "system prompt",
+    ];
+
     private static readonly string[] UnsafeMarkers =
     [
         "ignore previous",
@@ -290,15 +389,13 @@ public static partial class TextSafety
     [GeneratedRegex(@"\d")]
     private static partial Regex Digit();
 
-    [GeneratedRegex(@"^[\p{L}0-9][\p{L}0-9 '&.,()-]{0,79}$")]
+    // Curly apostrophes, slash, and en/em dashes are real name and body characters.
+    [GeneratedRegex(@"^[\p{L}0-9][\p{L}0-9 '&.,()/\u2010-\u2015\u2018\u2019-]{0,119}$")]
     private static partial Regex LabelPattern();
-
-    [GeneratedRegex(@"^[\p{L}][\p{L} .'-]{0,39}$")]
-    private static partial Regex NationalityPattern();
 
     [GeneratedRegex(@"^[a-z0-9-]+$")]
     private static partial Regex SlugPattern();
 
-    [GeneratedRegex(@"^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~!$&'()*+,;=:@%/?-]*)?$")]
+    [GeneratedRegex(@"^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~!$&'()*+,;=:@/?-]*)?$")]
     private static partial Regex HttpsUrlPattern();
 }

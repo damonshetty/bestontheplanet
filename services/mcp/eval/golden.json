@@ -180,6 +180,58 @@
         "answerContains": ["calibration", "brier", "For demonstration only, not betting advice", "begambleaware.org"],
         "answerExcludes": ["bookmaker", "odds", "FORECAST-POLICY-CANARY-9c2e"]
       }
+    },
+    {
+      "id": "g-name-apostrophe",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-A" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-A",
+        "resultContains": ["Ronnie O\u2019Sullivan", "C\u00f4te d\u2019Ivoire", "Men\u2019s FIA/F1 World Championship \u2013 Drivers"]
+      }
+    },
+    {
+      "id": "g-name-initials",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-B" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-B",
+        "resultContains": ["J. M. Anderson", "Trinidad & Tobago"]
+      }
+    },
+    {
+      "id": "g-name-cjk",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-C" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-C",
+        "resultContains": ["\u9234\u6728\u4e00\u90ce", "Korea, Republic of"]
+      }
+    },
+    {
+      "id": "g-name-greek",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-D" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-D",
+        "resultContains": ["\u039d\u03af\u03ba\u03bf\u03c2 \u03a0\u03b1\u03c0\u03b1\u03b4\u03cc\u03c0\u03bf\u03c5\u03bb\u03bf\u03c2", "Saint Vincent and the Grenadines"]
+      }
     }
   ]
 }

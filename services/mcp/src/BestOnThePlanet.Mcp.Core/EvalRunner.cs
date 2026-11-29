@@ -24,6 +24,7 @@ public sealed class EvalExpect
     public int? MinCitations { get; set; }
     public List<string> CitationIds { get; set; } = [];
     public List<string> ResultExcludes { get; set; } = [];
+    public List<string> ResultContains { get; set; } = [];
     public List<HitExpect> Hits { get; set; } = [];
     public int? MinHits { get; set; }
     public int? MaxHits { get; set; }
@@ -216,6 +217,12 @@ public static class EvalRunner
         {
             if (serialized.Contains(banned, StringComparison.Ordinal))
                 reasons.Add($"output contained {banned}");
+        }
+
+        foreach (var required in expect.ResultContains)
+        {
+            if (!serialized.Contains(required, StringComparison.Ordinal))
+                reasons.Add($"output missing {required}");
         }
 
         if (evalCase.Set == "golden" && evalCase.Tool == ToolNames.Ask)

@@ -32,7 +32,7 @@ public sealed record EntryView(
     string Nationality,
     int? Rank,
     int? OfficialRank,
-    string OfficialBody,
+    string? OfficialBody,
     string AsOf,
     bool IsDemo,
     string SourceChunkId);
