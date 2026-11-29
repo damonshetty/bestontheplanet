@@ -1,7 +1,7 @@
 import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { assertUnlockedUpdate } from '../lib/predictions/locking'
-import { anyone, authenticated } from './access'
+import { authenticated, forecastReaders } from './access'
 
 const guardLocked: CollectionBeforeChangeHook = async ({ data, originalDoc, operation, req }) => {
   if (!data) return data
@@ -36,7 +36,7 @@ export const Predictions: CollectionConfig = {
       'A locked prediction is frozen. Edit notes if you must, not the probabilities, the score, the ratings or the model. The public page reads these rows.',
   },
   access: {
-    read: anyone,
+    read: forecastReaders,
     create: authenticated,
     update: authenticated,
     delete: authenticated,

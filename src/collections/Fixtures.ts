@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { slugify } from '../lib/text'
-import { anyone, authenticated } from './access'
+import { authenticated, forecastReaders } from './access'
 
 export const Fixtures: CollectionConfig = {
   slug: 'fixtures',
@@ -13,7 +13,7 @@ export const Fixtures: CollectionConfig = {
       'A fixture the forecast can lock a prediction against. Demonstration rows are fictional. Linking an event lets a verified result evaluate the prediction.',
   },
   access: {
-    read: anyone,
+    read: forecastReaders,
     create: authenticated,
     update: authenticated,
     delete: authenticated,

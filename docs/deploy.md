@@ -56,6 +56,7 @@ Copy `.env.example`. Required on a host:
 | `BOTP_PUBLIC_RESULTS` | `off`. |
 | `BOTP_PUBLIC_WIDGET` | `off`. |
 | `BOTP_REVIEWER_CREDIT` | `off`. |
+| `BOTP_PUBLIC_FORECASTS` | `off`. Hides `/predictions` and anonymous reads of forecast rows. |
 | `OPERATOR_NAME` | Real name, only when a public build is intended. |
 | `OPERATOR_EMAIL` | Real contact email, only when a public build is intended. |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | For `npm run seed` on a fresh database. |
@@ -95,12 +96,14 @@ GoDaddy is on Railway's list of providers that do **not** support CNAME flatteni
 
 Do not change nameservers or forwarding until Damon has said yes.
 
+A local Docker Desktop preview of this same v1 setup, including the licensed import, is in [local-preview.md](local-preview.md). That preview is not a deploy.
+
 ## Staging first
 
 1. Take a backup (below).
 2. Create a staging service and a staging database (Supabase Free is fine here).
 3. Set the environment from the table above, with a staging `SITE_URL`, `SITE_NOINDEX=true`, and `BOTP_READONLY=on`.
-4. Run `npm ci`, `npm run build`, and `npm start` on the host, or let the host do that from `main`.
+4. Run `npm ci`, `npm run build`, and `npm start` on the host, or let the host do that from `main`. Next.js is pinned to 16.4.6 so a vulnerable 16.4.3 release does not stop the build. The security check stays on (`experimental.agentUpgrade` is `security`).
 5. Restore a copy of the local rankings database, or run `npm run seed`, `npm run clear-demo`, `npm run import:licensed -- --enable --commit`, then `npm run recompute -- --category chess` and `npm run recompute -- --category cricket`.
 6. Check the staging URL by hand: home, `/chess`, `/cricket`, `/about`, `/methodology`, `/privacy`, `/terms`. Confirm `/snooker`, `/darts` and `/formula-1` are 404, forecasts are not public, and every page still asks search engines not to index.
 7. Only after that review, and an explicit yes, point DNS and put a live service in front of a database that will not pause.
@@ -123,3 +126,7 @@ Keep at least the latest good dump on the PC before any live change.
 4. Tell Damon what was rolled back and which backup was used.
 
 A failed staging deploy should be rolled back or discarded without touching the live domain.
+
+## Static snapshot
+
+This runbook's host path is the Node server (`npm start`) plus Postgres. A separate trial of publishing the public pages as files, with no server or database at request time, is written up in [static-export.md](static-export.md). That trial is not the v1 deploy. Do not point DNS at it until Damon has said yes.

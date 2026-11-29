@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useLayoutEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { AGE_BANDS, type AgeBandId } from '@/lib/age'
 import type { BoardRow } from '@/lib/data'
@@ -11,6 +11,14 @@ import { previousRankFromMovement } from '@/lib/scoring/movement'
 import { ConfidenceMeter } from './confidence-meter'
 import { MoveChip } from './move-chip'
 import { Sparkline } from './motion'
+
+function listStatus(shown: number, onPage: number, listTotal: number | undefined, fromPlace: number): string {
+  if (listTotal != null && listTotal > onPage) {
+    const toPlace = onPage === 0 ? fromPlace : fromPlace + onPage - 1
+    return `Showing ${shown} of ${onPage} on this page, places ${fromPlace}–${toPlace} of ${listTotal}. Filters apply to this page only.`
+  }
+  return `Showing ${shown} of ${onPage}. The number one card above stays the unfiltered leader.`
+}
 
 function shiftsFor(rows: BoardRow[]): Map<string, number> {
   const placed = rows.map((row, index) => ({
@@ -34,7 +42,19 @@ function shiftsFor(rows: BoardRow[]): Map<string, number> {
   return shifts
 }
 
-export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: string }) {
+export function RankingBoard({
+  rows,
+  category,
+  listTotal,
+  fromPlace,
+}: {
+  rows: BoardRow[]
+  category: string
+  /** Full ranking length when this board is one page of it. */
+  listTotal?: number
+  /** First place number on this page. Defaults to the first row's rank. */
+  fromPlace?: number
+}) {
   const [country, setCountry] = useState('')
   const [band, setBand] = useState<'' | AgeBandId>('')
   const [form, setForm] = useState<'' | FormFilterId>('')
@@ -46,29 +66,11 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
   const shown = applyRankingFilters(rows, filters)
   const shifts = useMemo(() => shiftsFor(rows), [rows])
 
-  useLayoutEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
-    const items = [...document.querySelectorAll<HTMLElement>('[data-shift]')]
-    const moving = items.filter((item) => Number(item.dataset.shift || 0) !== 0)
-    for (const item of moving) {
-      const shift = Number(item.dataset.shift || 0)
-      item.style.transform = `translate3d(0, ${shift * item.offsetHeight}px, 0)`
-    }
-    const frame = requestAnimationFrame(() => {
-      for (const item of moving) {
-        item.style.transition = 'transform 720ms cubic-bezier(.16, 1, .3, 1)'
-        item.style.transform = 'translate3d(0, 0, 0)'
-      }
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [])
-
   return (
     <div>
       <form className="filters">
         <fieldset>
-          <legend>Filter this ranking</legend>
+          <legend>{listTotal != null && listTotal > rows.length ? 'Filter this page' : 'Filter this ranking'}</legend>
           <label>
             Country
             <select value={country} onChange={(event) => setCountry(event.target.value)}>
@@ -117,7 +119,7 @@ export function RankingBoard({ rows, category }: { rows: BoardRow[]; category: s
         </fieldset>
       </form>
       <p className="meta" aria-live="polite">
-        Showing {shown.length} of {rows.length}. The number one card above stays the unfiltered leader.
+        {listStatus(shown.length, rows.length, listTotal, fromPlace ?? rows[0]?.rank ?? 1)}
       </p>
       {shown.length === 0 ? (
         <p className="empty">Nobody in this ranking matches those filters.</p>
