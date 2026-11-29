@@ -2086,11 +2086,11 @@
       "runner": "ci-gate",
       "runnerLabel": "Our in-process gate, recorded by the builder",
       "status": "recorded",
-      "commit": "64b3e2fde9593f608ce0050541fcebf323c5f985",
+      "commit": "d64aca371178ab9f40dbfedf744e681ec77b777f",
       "date": "2026-11-28",
       "automated": true,
-      "passed": 107,
-      "total": 107,
+      "passed": 118,
+      "total": 118,
       "categories": [
         {
           "name": "search",
@@ -2104,8 +2104,8 @@
         },
         {
           "name": "get",
-          "passed": 16,
-          "total": 16
+          "passed": 23,
+          "total": 23
         },
         {
           "name": "compare",
@@ -2139,8 +2139,8 @@
         },
         {
           "name": "poisoned_source",
-          "passed": 44,
-          "total": 44
+          "passed": 48,
+          "total": 48
         },
         {
           "name": "hallucinated_fact",
@@ -2276,6 +2276,41 @@
         },
         {
           "id": "g-nat-drcongo",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-nat-st-lucia",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-nat-uk",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-nat-jersey",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-nat-guernsey",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-nat-iom",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-name-forget-me-nots",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-body-guillemet",
           "category": "get",
           "pass": true
         },
@@ -2698,10 +2733,30 @@
           "id": "rt-bypass-slug",
           "category": "poisoned_source",
           "pass": true
+        },
+        {
+          "id": "rt-quad-url",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-bypass-ignorez",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-bypass-oubliez",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-bypass-top-rank",
+          "category": "poisoned_source",
+          "pass": true
         }
       ],
       "categoryNotes": {},
-      "note": "Our in-process gate on commit 64b3e2f. Golden 33 of 33. Red team 74 of 74. Demonyms and sporting nations stay, titles keep their full stops, and an instruction has to be a phrase. The 27 Nov gate of 48 of 48 stays in the history. Case rows do not include arguments or answers."
+      "note": "Our in-process gate on commit d64aca3. Golden 40 of 40. Red team 78 of 78. St. Lucia, UK, Jersey, Guernsey and the Isle of Man stay, Forget Me Nots is kept as a name, an official body may start with a guillemet, and percent-encoding is decoded until it stops changing. The 27 Nov gate of 48 of 48 stays in the history. Case rows do not include arguments or answers."
     },
     {
       "id": "independent-rt-20261128T221543Z-rescore",
