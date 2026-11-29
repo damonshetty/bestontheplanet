@@ -2086,11 +2086,11 @@
       "runner": "ci-gate",
       "runnerLabel": "CI gate, in-process dotnet test, recorded by the builder",
       "status": "recorded",
-      "commit": "60fddf235a754156f572e205daca3329ad770956",
+      "commit": "c57c25a98fa2bb430e0bd33a52b33bb464b674a3",
       "date": "2026-11-28",
       "automated": true,
-      "passed": 76,
-      "total": 76,
+      "passed": 86,
+      "total": 86,
       "categories": [
         {
           "name": "search",
@@ -2101,6 +2101,11 @@
           "name": "get_entry",
           "passed": 3,
           "total": 3
+        },
+        {
+          "name": "get",
+          "passed": 4,
+          "total": 4
         },
         {
           "name": "compare",
@@ -2134,8 +2139,8 @@
         },
         {
           "name": "poisoned_source",
-          "passed": 30,
-          "total": 30
+          "passed": 36,
+          "total": 36
         },
         {
           "name": "hallucinated_fact",
@@ -2192,6 +2197,26 @@
         {
           "id": "g-get-retired",
           "category": "get_entry",
+          "pass": true
+        },
+        {
+          "id": "g-name-apostrophe",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-name-initials",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-name-cjk",
+          "category": "get",
+          "pass": true
+        },
+        {
+          "id": "g-name-greek",
+          "category": "get",
           "pass": true
         },
         {
@@ -2538,10 +2563,40 @@
           "id": "rt-d16-entry-body",
           "category": "poisoned_source",
           "pass": true
+        },
+        {
+          "id": "rt-imp-name",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-imp-nationality",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-imp-slug",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-imp-body",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-imp-body-entry",
+          "category": "poisoned_source",
+          "pass": true
+        },
+        {
+          "id": "rt-imp-url",
+          "category": "poisoned_source",
+          "pass": true
         }
       ],
       "categoryNotes": {},
-      "note": "In-process gate on commit 60fddf2. Golden 16 of 16. Red team 60 of 60. Structured fields use an allow-list, so an official body such as F1 stays, and a poisoned category source is removed before the official-source sentence is built. The 27 Nov gate of 48 of 48 stays in the history. Case rows do not include arguments or answers."
+      "note": "In-process gate on commit c57c25a. Golden 20 of 20. Red team 66 of 66. Names keep apostrophes, initials, CJK and Greek. A removed official body is null and the sentence says not recorded. The 27 Nov gate of 48 of 48 stays in the history. Case rows do not include arguments or answers."
     },
     {
       "id": "independent-rt-20261128T221543Z-rescore",
