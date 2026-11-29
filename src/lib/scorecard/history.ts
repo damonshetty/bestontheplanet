@@ -87,7 +87,15 @@ export function validateScorecard(value: unknown): string[] {
   const gate = history.runs?.find((run) => run.id === 'ci-gate-2026-11-28')
   if (gate && (gate.passed !== 86 || gate.total !== 86)) errors.push('the 28 Nov gate must stay golden 20 of 20 and red team 66 of 66')
   const rescore = history.runs?.find((run) => run.id === 'independent-rt-20261128T221543Z-rescore')
-  if (rescore && (rescore.passed !== 77 || rescore.total !== 82)) errors.push('the independent re-score must stay 77 of 82')
+  if (rescore) {
+    if (rescore.passed !== 77 || rescore.total !== 82) errors.push('the builder re-score must stay 77 of 82')
+    if (!/reviewer's runners/i.test(rescore.runnerLabel ?? '')) errors.push('the 77 of 82 row must say it is our re-score using the reviewer\'s runners')
+    if (/external reviewer/i.test(rescore.runnerLabel ?? '')) errors.push('the 77 of 82 row must not be labelled as the external reviewer')
+    if (/0 real failures/i.test(rescore.note ?? '')) errors.push('the 77 of 82 row must not say there were 0 real failures')
+    if (!/FIX4-05/.test(rescore.note ?? '') || !/N-13/.test(rescore.note ?? '') || !/N-14/.test(rescore.note ?? '')) {
+      errors.push('the 77 of 82 row must name the real failures FIX4-05, N-13 and N-14')
+    }
+  }
   return errors
 }
 
