@@ -76,6 +76,10 @@ public class AskTraceTests
             Environment.SetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT", "http://collector:18890");
             Assert.False(OtlpGate.ExportEnabled());
             Assert.False(OtlpGate.IsLocalHost("collector"));
+            Assert.False(OtlpGate.IsLocalHost("10.1.2.3"));
+            Assert.False(OtlpGate.IsLocalHost("192.168.1.1"));
+            Assert.False(OtlpGate.IsLocalHost("172.16.0.1"));
+            Assert.True(OtlpGate.IsLocalHost("127.0.0.1"));
             var unsalted = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(AskSteps.Tidy(Question)))).ToLowerInvariant();
             Assert.NotEqual(unsalted, AskSteps.Sha256(AskSteps.Tidy(Question)));
             Environment.SetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT", "http://127.0.0.1:18890");
