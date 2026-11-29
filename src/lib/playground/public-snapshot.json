@@ -31,9 +31,26 @@
       "name": "Chess",
       "officialBody": "FIDE standard ratings list",
       "asOf": "2026-10-01"
+    },
+    {
+      "slug": "blank-body",
+      "name": "Blank body",
+      "officialBody": "",
+      "asOf": "2026-10-24"
     }
   ],
   "people": [
+    {
+      "personCode": "BOTP-DEMO-BLANK",
+      "name": "Demo Player Blank",
+      "slug": "demo-player-blank",
+      "sport": "blank-body",
+      "aliases": [],
+      "nationality": "England",
+      "status": "active",
+      "officialRank": 1,
+      "isDemo": true
+    },
     {
       "personCode": "BOTP-DEMO-SNK-A",
       "name": "Demo Player A",

@@ -157,7 +157,7 @@ function entry(person: PersonRow) {
     slug: person.slug,
     status: person.status,
     nationality: person.nationality,
-    officialBody: person.officialBody,
+    officialBody: person.officialBody.trim() ? person.officialBody : null,
     asOf: person.asOf,
     sourceChunkId: `${person.id}:structured`,
   }
