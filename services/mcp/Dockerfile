@@ -1,0 +1,25 @@
+# Production image for the local public demo. The process listens on 0.0.0.0 inside the
+# container. Compose publishes that port on 127.0.0.1 only. The Azure OpenAI switch stays off.
+FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish src/BestOnThePlanet.Mcp.Server/BestOnThePlanet.Mcp.Server.csproj -c Release -o /app /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
+# ICU is required. Without it the runtime uses invariant globalisation and
+# string.Normalize(FormKC) leaves fullwidth letters unchanged.
+RUN apk add --no-cache wget icu-libs
+WORKDIR /app
+COPY --from=build --chown=app:app /app ./
+USER app
+ENV RAG_PROVIDER=mock \
+    AZURE_OPENAI_ENABLED=false \
+    MCP_HTTP_BIND=0.0.0.0 \
+    MCP_HTTP_PORT=5090 \
+    FORECAST_SNAPSHOT_PATH=/app/fixtures/forecast-snapshot.json \
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false \
+    DOTNET_CLI_TELEMETRY_OPTOUT=1
+EXPOSE 5090
+HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
+    CMD wget -qO- http://127.0.0.1:5090/health || exit 1
+ENTRYPOINT ["dotnet", "BestOnThePlanet.Mcp.Server.dll", "--http"]

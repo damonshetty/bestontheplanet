@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BestOnThePlanet.Forecast.Hosting</RootNamespace>
+    <AssemblyName>BestOnThePlanet.Forecast.Hosting</AssemblyName>
+    <Description>Public snapshot HTTP surface and request guards for the forecast demonstration.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BestOnThePlanet.Forecast.Core\BestOnThePlanet.Forecast.Core.csproj" />
+  </ItemGroup>
+</Project>

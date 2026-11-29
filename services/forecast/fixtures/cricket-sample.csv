@@ -1,0 +1,9 @@
+matchId,sport,startsAt,sideAId,ratingA,rdA,sigmaA,formA,sideBId,ratingB,rdB,sigmaB,formB,home,white,outcome
+cricket-001,cricket,2023-01-03T09:00:00.0000000+00:00,cricket-p01,1680,55,0.06,0.5,cricket-p02,1620,70,0.06,0.5,neutral,not_applicable,side_a
+cricket-002,cricket,2023-01-04T09:00:00.0000000+00:00,cricket-p02,1620,70,0.06,0.4167,cricket-p05,1490,64,0.06,0.5,side_b,not_applicable,side_a
+cricket-003,cricket,2023-01-05T09:00:00.0000000+00:00,cricket-p03,1575,48,0.06,0.5,cricket-p08,1395,130,0.06,0.5,side_a,not_applicable,side_b
+cricket-004,cricket,2023-01-06T09:00:00.0000000+00:00,cricket-p04,1530,90,0.06,0.5,cricket-p03,1575,48,0.06,0.4167,side_b,not_applicable,side_b
+cricket-005,cricket,2023-01-07T09:00:00.0000000+00:00,cricket-p05,1490,64,0.06,0.4167,cricket-p06,1440,110,0.06,0.5,side_a,not_applicable,side_a
+cricket-006,cricket,2023-01-08T09:00:00.0000000+00:00,cricket-p06,1440,110,0.06,0.4167,cricket-p01,1680,55,0.06,0.5833,neutral,not_applicable,side_b
+cricket-007,cricket,2023-01-09T09:00:00.0000000+00:00,cricket-p07,1710,42,0.06,0.5,cricket-p04,1530,90,0.06,0.4167,side_a,not_applicable,side_b
+cricket-008,cricket,2023-01-10T09:00:00.0000000+00:00,cricket-p08,1395,130,0.06,0.5833,cricket-p07,1710,42,0.06,0.4167,side_b,not_applicable,side_b

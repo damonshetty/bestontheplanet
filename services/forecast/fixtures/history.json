@@ -1,0 +1,4231 @@
+{
+  "publication": "synthetic-fixture",
+  "publicSite": false,
+  "note": "Fictional players and results for the local forecast prototype. Not a Lichess or Cricsheet dump.",
+  "matches": [
+    {
+      "matchId": "chess-001",
+      "sport": "chess",
+      "startsAt": "2023-01-02T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-002",
+      "sport": "chess",
+      "startsAt": "2023-01-03T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-003",
+      "sport": "chess",
+      "startsAt": "2023-01-04T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-004",
+      "sport": "chess",
+      "startsAt": "2023-01-05T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.5833333333333334
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-005",
+      "sport": "chess",
+      "startsAt": "2023-01-06T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-006",
+      "sport": "chess",
+      "startsAt": "2023-01-07T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-007",
+      "sport": "chess",
+      "startsAt": "2023-01-08T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-008",
+      "sport": "chess",
+      "startsAt": "2023-01-09T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.5833333333333334
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-009",
+      "sport": "chess",
+      "startsAt": "2023-01-10T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5833333333333334
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-010",
+      "sport": "chess",
+      "startsAt": "2023-01-11T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.48611111111111116
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.4305555555555556
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-011",
+      "sport": "chess",
+      "startsAt": "2023-01-12T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.5694444444444445
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.34722222222222227
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-012",
+      "sport": "chess",
+      "startsAt": "2023-01-13T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6412037037037038
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-013",
+      "sport": "chess",
+      "startsAt": "2023-01-14T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.3587962962962963
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-014",
+      "sport": "chess",
+      "startsAt": "2023-01-15T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5833333333333334
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-015",
+      "sport": "chess",
+      "startsAt": "2023-01-16T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6527777777777778
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.34722222222222227
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-016",
+      "sport": "chess",
+      "startsAt": "2023-01-17T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.2893518518518519
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6273148148148148
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-017",
+      "sport": "chess",
+      "startsAt": "2023-01-18T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6527777777777778
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5717592592592593
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-018",
+      "sport": "chess",
+      "startsAt": "2023-01-19T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.47646604938271614
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.46566358024691357
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-019",
+      "sport": "chess",
+      "startsAt": "2023-01-20T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7010030864197532
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.2411265432098766
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-020",
+      "sport": "chess",
+      "startsAt": "2023-01-21T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.3726851851851853
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.667502572016461
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-021",
+      "sport": "chess",
+      "startsAt": "2023-01-22T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.471386316872428
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.34722222222222227
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-022",
+      "sport": "chess",
+      "startsAt": "2023-01-23T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.4560185185185186
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7106481481481483
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-023",
+      "sport": "chess",
+      "startsAt": "2023-01-24T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6894290123456791
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.39390432098765443
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-024",
+      "sport": "chess",
+      "startsAt": "2023-01-25T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.2842721193415638
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.7411908436213993
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-025",
+      "sport": "chess",
+      "startsAt": "2023-01-26T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7588734567901235
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.4803883744855968
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-026",
+      "sport": "chess",
+      "startsAt": "2023-01-27T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.48365697873799735
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.3928219307270233
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-027",
+      "sport": "chess",
+      "startsAt": "2023-01-28T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6395854766803842
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.2368934327846365
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-028",
+      "sport": "chess",
+      "startsAt": "2023-01-29T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.3282536008230454
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6996545639003203
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-029",
+      "sport": "chess",
+      "startsAt": "2023-01-30T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.3273516089391861
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3800154320987655
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-030",
+      "sport": "chess",
+      "startsAt": "2023-01-31T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3166795267489712
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7157278806584362
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-031",
+      "sport": "chess",
+      "startsAt": "2023-02-01T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.7843257030178328
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.27354466735253785
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-032",
+      "sport": "chess",
+      "startsAt": "2023-02-02T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.1974111939871971
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8202714191815274
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-033",
+      "sport": "chess",
+      "startsAt": "2023-02-03T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7631065672153635
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5697141489483312
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-034",
+      "sport": "chess",
+      "startsAt": "2023-02-04T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.474761790790276
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.4394596741159884
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-035",
+      "sport": "chess",
+      "startsAt": "2023-02-05T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7497121365836003
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.16450932832266424
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-036",
+      "sport": "chess",
+      "startsAt": "2023-02-06T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.22795388946044823
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7914267804863334
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-037",
+      "sport": "chess",
+      "startsAt": "2023-02-07T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.366216395096657
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.26389960562414266
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-038",
+      "sport": "chess",
+      "startsAt": "2023-02-08T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3865830046867855
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8025888060128029
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-039",
+      "sport": "chess",
+      "startsAt": "2023-02-09T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8502261826512728
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.18996157455037352
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-040",
+      "sport": "chess",
+      "startsAt": "2023-02-10T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.13709110693555351
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8751884855427273
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-041",
+      "sport": "chess",
+      "startsAt": "2023-02-11T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8354906716773357
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.56230149232523
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-042",
+      "sport": "chess",
+      "startsAt": "2023-02-12T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6352512436043584
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.30518032924721417
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-043",
+      "sport": "chess",
+      "startsAt": "2023-02-13T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.8261889837386112
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.11424258911296126
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-044",
+      "sport": "chess",
+      "startsAt": "2023-02-14T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.15830131212531126
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6884908197821759
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-045",
+      "sport": "chess",
+      "startsAt": "2023-02-15T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.25431694103934516
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3221525039056546
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-046",
+      "sport": "chess",
+      "startsAt": "2023-02-16T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3517937532547122
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6962422263977798
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-047",
+      "sport": "chess",
+      "startsAt": "2023-02-17T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8959904046189394
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.2985844267710927
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-048",
+      "sport": "chess",
+      "startsAt": "2023-02-18T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.26186882426080105
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9133253371824495
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-049",
+      "sport": "chess",
+      "startsAt": "2023-02-19T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7468685219981498
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6960427030036319
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-050",
+      "sport": "chess",
+      "startsAt": "2023-02-20T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6633689191696933
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.29526411753278764
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-051",
+      "sport": "chess",
+      "startsAt": "2023-02-21T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.5737423498184798
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.21822402021733422
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-052",
+      "sport": "chess",
+      "startsAt": "2023-02-22T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.24882035564257723
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.4781186248487332
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-053",
+      "sport": "chess",
+      "startsAt": "2023-02-23T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.24605343127732304
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2931614610455935
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-054",
+      "sport": "chess",
+      "startsAt": "2023-02-24T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.24430121753799458
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7057237683317915
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-055",
+      "sport": "chess",
+      "startsAt": "2023-02-25T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9277711143187078
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.20735029636881439
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-056",
+      "sport": "chess",
+      "startsAt": "2023-02-26T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.3485200168477785
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.7731425952655898
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-057",
+      "sport": "chess",
+      "startsAt": "2023-02-27T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5881031402764929
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.7194740993080778
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-058",
+      "sport": "chess",
+      "startsAt": "2023-02-28T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5995617494233981
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.37171119273110254
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-059",
+      "sport": "chess",
+      "startsAt": "2023-03-01T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.565098854040611
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.29043334737314874
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-060",
+      "sport": "chess",
+      "startsAt": "2023-03-02T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.3394585803073453
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6375823783671758
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-061",
+      "sport": "chess",
+      "startsAt": "2023-03-03T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.39309266060925213
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3702510146149955
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-062",
+      "sport": "chess",
+      "startsAt": "2023-03-04T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3085425121791629
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6567526168970774
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-063",
+      "sport": "chess",
+      "startsAt": "2023-03-05T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8109521627213248
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.36621548358945444
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-064",
+      "sport": "chess",
+      "startsAt": "2023-03-06T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.24202778947762393
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.842460135601104
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-065",
+      "sport": "chess",
+      "startsAt": "2023-03-07T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7139605140808979
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5829681245194984
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-066",
+      "sport": "chess",
+      "startsAt": "2023-03-08T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.48580677043291537
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.49424388384104345
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-067",
+      "sport": "chess",
+      "startsAt": "2023-03-09T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6146519819726465
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.20168982456468662
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-068",
+      "sport": "chess",
+      "startsAt": "2023-03-10T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.3051795696578787
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.678876651643872
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-069",
+      "sport": "chess",
+      "startsAt": "2023-03-11T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.4118699032008695
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2571187601493024
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-070",
+      "sport": "chess",
+      "startsAt": "2023-03-12T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.21426563345775199
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7616337617340815
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-071",
+      "sport": "chess",
+      "startsAt": "2023-03-13T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8687167796675866
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.25431630804823224
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-072",
+      "sport": "chess",
+      "startsAt": "2023-03-14T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.16807485380390552
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8905973163896556
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-073",
+      "sport": "chess",
+      "startsAt": "2023-03-15T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8013614681117346
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5715056420274295
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-074",
+      "sport": "chess",
+      "startsAt": "2023-03-16T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6429213683561913
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5098915860007246
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-075",
+      "sport": "chess",
+      "startsAt": "2023-03-17T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7323972097032266
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.14006237816992126
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-076",
+      "sport": "chess",
+      "startsAt": "2023-03-18T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.2119302567068602
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7769976747526889
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-077",
+      "sport": "chess",
+      "startsAt": "2023-03-19T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5915763216672705
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.17855469454812667
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-078",
+      "sport": "chess",
+      "startsAt": "2023-03-20T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3154622454567722
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6678012234264455
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-079",
+      "sport": "chess",
+      "startsAt": "2023-03-21T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9088310969913796
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.3432752139223835
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-080",
+      "sport": "chess",
+      "startsAt": "2023-03-22T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.11671864847493439
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9240259141594831
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-081",
+      "sport": "chess",
+      "startsAt": "2023-03-23T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7231676861887046
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5357678069634927
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-082",
+      "sport": "chess",
+      "startsAt": "2023-03-24T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6131398391362439
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.4929802680560587
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-083",
+      "sport": "chess",
+      "startsAt": "2023-03-25T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6474980622939074
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.09726554039577866
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-084",
+      "sport": "chess",
+      "startsAt": "2023-03-26T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.28606267826865295
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.706248385244923
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-085",
+      "sport": "chess",
+      "startsAt": "2023-03-27T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.41081689004671557
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2628852045473102
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "draw"
+    },
+    {
+      "matchId": "chess-086",
+      "sport": "chess",
+      "startsAt": "2023-03-28T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3024043371227585
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6026397384905872
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-087",
+      "sport": "chess",
+      "startsAt": "2023-03-29T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9366882617995692
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.23838556522387747
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-088",
+      "sport": "chess",
+      "startsAt": "2023-03-30T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.08105461699648221
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.780573551499641
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-089",
+      "sport": "chess",
+      "startsAt": "2023-03-31T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.668866448742156
+      },
+      "sideB": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6776165326135365
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-090",
+      "sport": "chess",
+      "startsAt": "2023-04-01T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5646804438446137
+      },
+      "sideB": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.42568074170559633
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-091",
+      "sport": "chess",
+      "startsAt": "2023-04-02T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7552069877041024
+      },
+      "sideB": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.06754551416373518
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-092",
+      "sport": "chess",
+      "startsAt": "2023-04-03T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.36532130435323124
+      },
+      "sideB": {
+        "id": "chess-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.796005823086752
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-093",
+      "sport": "chess",
+      "startsAt": "2023-04-04T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.3547339514213303
+      },
+      "sideB": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2520036142689654
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-094",
+      "sport": "chess",
+      "startsAt": "2023-04-05T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.3766696785574712
+      },
+      "sideB": {
+        "id": "chess-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7240553739517965
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "chess-095",
+      "sport": "chess",
+      "startsAt": "2023-04-06T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8171446262497009
+      },
+      "sideB": {
+        "id": "chess-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4711010869610261
+      },
+      "home": "neutral",
+      "white": "side_a",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "chess-096",
+      "sport": "chess",
+      "startsAt": "2023-04-07T15:00:00+00:00",
+      "sideA": {
+        "id": "chess-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.056287928469779314
+      },
+      "sideB": {
+        "id": "chess-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8476205218747507
+      },
+      "home": "neutral",
+      "white": "side_b",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-001",
+      "sport": "cricket",
+      "startsAt": "2023-01-03T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-002",
+      "sport": "cricket",
+      "startsAt": "2023-01-04T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-003",
+      "sport": "cricket",
+      "startsAt": "2023-01-05T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-004",
+      "sport": "cricket",
+      "startsAt": "2023-01-06T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-005",
+      "sport": "cricket",
+      "startsAt": "2023-01-07T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-006",
+      "sport": "cricket",
+      "startsAt": "2023-01-08T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5833333333333334
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-007",
+      "sport": "cricket",
+      "startsAt": "2023-01-09T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.5
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-008",
+      "sport": "cricket",
+      "startsAt": "2023-01-10T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.5833333333333334
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.4166666666666667
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-009",
+      "sport": "cricket",
+      "startsAt": "2023-01-11T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6527777777777778
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.513888888888889
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-010",
+      "sport": "cricket",
+      "startsAt": "2023-01-12T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5949074074074074
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.513888888888889
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-011",
+      "sport": "cricket",
+      "startsAt": "2023-01-13T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.513888888888889
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.48611111111111116
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-012",
+      "sport": "cricket",
+      "startsAt": "2023-01-14T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.513888888888889
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.42824074074074076
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-013",
+      "sport": "cricket",
+      "startsAt": "2023-01-15T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.42824074074074076
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.34722222222222227
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-014",
+      "sport": "cricket",
+      "startsAt": "2023-01-16T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2893518518518519
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.5439814814814815
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-015",
+      "sport": "cricket",
+      "startsAt": "2023-01-17T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.513888888888889
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.5949074074074074
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-016",
+      "sport": "cricket",
+      "startsAt": "2023-01-18T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.5717592592592593
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.5949074074074074
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-017",
+      "sport": "cricket",
+      "startsAt": "2023-01-19T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6199845679012346
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6624228395061729
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-018",
+      "sport": "cricket",
+      "startsAt": "2023-01-20T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5520190329218108
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5235339506172839
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-019",
+      "sport": "cricket",
+      "startsAt": "2023-01-21T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.3568672839506173
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.47646604938271614
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-020",
+      "sport": "cricket",
+      "startsAt": "2023-01-22T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4957561728395062
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.4640560699588477
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-021",
+      "sport": "cricket",
+      "startsAt": "2023-01-23T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.43627829218106995
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2411265432098766
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-022",
+      "sport": "cricket",
+      "startsAt": "2023-01-24T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.20093878600823048
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.6833204732510287
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-023",
+      "sport": "cricket",
+      "startsAt": "2023-01-25T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6624228395061729
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4131301440329218
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-024",
+      "sport": "cricket",
+      "startsAt": "2023-01-26T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.3970550411522635
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.7186856995884773
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-025",
+      "sport": "cricket",
+      "startsAt": "2023-01-27T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.7361003943758573
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.6266825274348423
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-026",
+      "sport": "cricket",
+      "startsAt": "2023-01-28T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5222354395290353
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5302319101508917
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-027",
+      "sport": "cricket",
+      "startsAt": "2023-01-29T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.5533800582990397
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.33087920096021955
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-028",
+      "sport": "cricket",
+      "startsAt": "2023-01-30T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.3442751200274348
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6278167152491997
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-029",
+      "sport": "cricket",
+      "startsAt": "2023-01-31T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.44185992512574307
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.16744898834019206
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-030",
+      "sport": "cricket",
+      "startsAt": "2023-02-01T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.1395408236168267
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.780083661979881
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-031",
+      "sport": "cricket",
+      "startsAt": "2023-02-02T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.765571416323731
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.2868959333561957
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-032",
+      "sport": "cricket",
+      "startsAt": "2023-02-03T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.2757326674668496
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6379761802697759
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-033",
+      "sport": "cricket",
+      "startsAt": "2023-02-04T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8167363849832342
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.601862866274196
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-034",
+      "sport": "cricket",
+      "startsAt": "2023-02-05T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.50155238856183
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5348832709381192
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-035",
+      "sport": "cricket",
+      "startsAt": "2023-02-06T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6898472627076663
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.22977722288904134
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-036",
+      "sport": "cricket",
+      "startsAt": "2023-02-07T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4057466111301631
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7415393855897219
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-037",
+      "sport": "cricket",
+      "startsAt": "2023-02-08T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.44573605911509934
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.11628401968068892
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-038",
+      "sport": "cricket",
+      "startsAt": "2023-02-09T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.09690334973390745
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8472803208193618
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-039",
+      "sport": "cricket",
+      "startsAt": "2023-02-10T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6983134835581466
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.33812217594180255
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-040",
+      "sport": "cricket",
+      "startsAt": "2023-02-11T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.19148101907420112
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.5819279029651222
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-041",
+      "sport": "cricket",
+      "startsAt": "2023-02-12T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8727336006828015
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5846269904681917
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-042",
+      "sport": "cricket",
+      "startsAt": "2023-02-13T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.48718915872349305
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5381133825959161
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-043",
+      "sport": "cricket",
+      "startsAt": "2023-02-14T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7846161546581015
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.1595675158951676
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-044",
+      "sport": "cricket",
+      "startsAt": "2023-02-15T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4484351466181688
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.8205134622150846
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-045",
+      "sport": "cricket",
+      "startsAt": "2023-02-16T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.44842781882993005
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.08075279144492288
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-046",
+      "sport": "cricket",
+      "startsAt": "2023-02-17T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.23396065953743572
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8939446672356679
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-047",
+      "sport": "cricket",
+      "startsAt": "2023-02-18T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6516065858042684
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.5403626221818073
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-048",
+      "sport": "cricket",
+      "startsAt": "2023-02-19T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.13297292991263968
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.5430054881702236
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-049",
+      "sport": "cricket",
+      "startsAt": "2023-02-20T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9116205560297233
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.5726576322695776
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-050",
+      "sport": "cricket",
+      "startsAt": "2023-02-21T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.4772146935579813
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.3736898490249417
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-051",
+      "sport": "cricket",
+      "startsAt": "2023-02-22T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.6837612185125704
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.11081077492719972
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-052",
+      "sport": "cricket",
+      "startsAt": "2023-02-23T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.6169688518181727
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7364676820938086
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-053",
+      "sport": "cricket",
+      "startsAt": "2023-02-24T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.47807487418745137
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.19496721628119643
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-054",
+      "sport": "cricket",
+      "startsAt": "2023-02-25T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.16247268023433034
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9263504633581027
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-055",
+      "sport": "cricket",
+      "startsAt": "2023-02-26T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6191712401418531
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.5141407098484773
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-056",
+      "sport": "cricket",
+      "startsAt": "2023-02-27T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.09234231243933311
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.6826427001182109
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-057",
+      "sport": "cricket",
+      "startsAt": "2023-02-28T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9386253861317523
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.3976789112983177
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-058",
+      "sport": "cricket",
+      "startsAt": "2023-03-01T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.3313990927485981
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5650623951562095
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-059",
+      "sport": "cricket",
+      "startsAt": "2023-03-02T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.7803897350781739
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.07695192703277759
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-060",
+      "sport": "cricket",
+      "startsAt": "2023-03-03T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.4284505915403977
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.8169914458984783
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-061",
+      "sport": "cricket",
+      "startsAt": "2023-03-04T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.4708853292968412
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.13539390019527528
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-062",
+      "sport": "cricket",
+      "startsAt": "2023-03-05T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2794949168293961
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9488544884431268
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-063",
+      "sport": "cricket",
+      "startsAt": "2023-03-06T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.7355355834318424
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.3570421596169981
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-064",
+      "sport": "cricket",
+      "startsAt": "2023-03-07T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.06412660586064799
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.779612986193202
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-065",
+      "sport": "cricket",
+      "startsAt": "2023-03-08T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9573787403692724
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.4428325772904984
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-066",
+      "sport": "cricket",
+      "startsAt": "2023-03-09T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.36902714774208195
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.392404441080701
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-067",
+      "sport": "cricket",
+      "startsAt": "2023-03-10T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.8474928715820652
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.05343883821720666
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-068",
+      "sport": "cricket",
+      "startsAt": "2023-03-11T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.29753513301416507
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.8729107263183877
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-069",
+      "sport": "cricket",
+      "startsAt": "2023-03-12T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.32700370090058417
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2329124306911634
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-070",
+      "sport": "cricket",
+      "startsAt": "2023-03-13T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.36076035890930286
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9644822836410603
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-071",
+      "sport": "cricket",
+      "startsAt": "2023-03-14T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8163441551610017
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.2479459441784709
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-072",
+      "sport": "cricket",
+      "startsAt": "2023-03-15T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.04453236518100554
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.846953462634168
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-073",
+      "sport": "cricket",
+      "startsAt": "2023-03-16T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9704019030342169
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.4741892897850683
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-074",
+      "sport": "cricket",
+      "startsAt": "2023-03-17T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.3951577414875569
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.2725030840838201
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-075",
+      "sport": "cricket",
+      "startsAt": "2023-03-18T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.8940922719319898
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.03711030431750462
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-076",
+      "sport": "cricket",
+      "startsAt": "2023-03-19T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.20662162014872576
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.9117435599433249
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-077",
+      "sport": "cricket",
+      "startsAt": "2023-03-20T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.3937525700698501
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.30063363242441904
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-078",
+      "sport": "cricket",
+      "startsAt": "2023-03-21T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.2505280270203492
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9753349191951807
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-079",
+      "sport": "cricket",
+      "startsAt": "2023-03-22T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.8724612188618067
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.17218468345727148
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-080",
+      "sport": "cricket",
+      "startsAt": "2023-03-23T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.030925253597920515
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.893717682384839
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-081",
+      "sport": "cricket",
+      "startsAt": "2023-03-24T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.979445765995984
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.3292981179062974
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-082",
+      "sport": "cricket",
+      "startsAt": "2023-03-25T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.27441509825524785
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.49479380839154175
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-083",
+      "sport": "cricket",
+      "startsAt": "2023-03-26T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.9264529666194373
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.025771044664933764
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-084",
+      "sport": "cricket",
+      "startsAt": "2023-03-27T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.14348723621439288
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.9387108055161978
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-085",
+      "sport": "cricket",
+      "startsAt": "2023-03-28T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5789948403262848
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.208773355850291
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-086",
+      "sport": "cricket",
+      "startsAt": "2023-03-29T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.17397779654190915
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9828714716633199
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-087",
+      "sport": "cricket",
+      "startsAt": "2023-03-30T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9114314019873658
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.1195726968453274
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-088",
+      "sport": "cricket",
+      "startsAt": "2023-03-31T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.02147587055411147
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9261928349894716
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-089",
+      "sport": "cricket",
+      "startsAt": "2023-04-01T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.9857262263860999
+      },
+      "sideB": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.22867924854603985
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-090",
+      "sport": "cricket",
+      "startsAt": "2023-04-02T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p02",
+        "rating": 1620,
+        "rd": 70,
+        "sigma": 0.06,
+        "form": 0.3572327071216999
+      },
+      "sideB": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.6491623669385707
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-091",
+      "sport": "cricket",
+      "startsAt": "2023-04-03T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.9489256712634981
+      },
+      "sideB": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.01789655879509289
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-092",
+      "sport": "cricket",
+      "startsAt": "2023-04-04T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.09964391403777284
+      },
+      "sideB": {
+        "id": "cricket-p03",
+        "rating": 1575,
+        "rd": 48,
+        "sigma": 0.06,
+        "form": 0.9574380593862485
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-093",
+      "sport": "cricket",
+      "startsAt": "2023-04-05T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p05",
+        "rating": 1490,
+        "rd": 64,
+        "sigma": 0.06,
+        "form": 0.5409686391154755
+      },
+      "sideB": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.1449814971182576
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-094",
+      "sport": "cricket",
+      "startsAt": "2023-04-06T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p06",
+        "rating": 1440,
+        "rd": 110,
+        "sigma": 0.06,
+        "form": 0.28748458093188134
+      },
+      "sideB": {
+        "id": "cricket-p01",
+        "rating": 1680,
+        "rd": 55,
+        "sigma": 0.06,
+        "form": 0.8214385219884166
+      },
+      "home": "side_b",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    },
+    {
+      "matchId": "cricket-095",
+      "sport": "cricket",
+      "startsAt": "2023-04-07T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.9384940291578929
+      },
+      "sideB": {
+        "id": "cricket-p04",
+        "rating": 1530,
+        "rd": 90,
+        "sigma": 0.06,
+        "form": 0.08303659503147737
+      },
+      "home": "side_a",
+      "white": "not_applicable",
+      "outcome": "side_a"
+    },
+    {
+      "matchId": "cricket-096",
+      "sport": "cricket",
+      "startsAt": "2023-04-08T09:00:00+00:00",
+      "sideA": {
+        "id": "cricket-p08",
+        "rating": 1395,
+        "rd": 130,
+        "sigma": 0.06,
+        "form": 0.014913798995910742
+      },
+      "sideB": {
+        "id": "cricket-p07",
+        "rating": 1710,
+        "rd": 42,
+        "sigma": 0.06,
+        "form": 0.948745024298244
+      },
+      "home": "neutral",
+      "white": "not_applicable",
+      "outcome": "side_b"
+    }
+  ]
+}

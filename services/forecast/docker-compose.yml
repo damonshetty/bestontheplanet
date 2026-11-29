@@ -1,0 +1,110 @@
+# Local prototype only. Postgres is a separate database from the Next.js site (host port 5433).
+# The Service Bus emulator and SQL Edge stay on this machine. Nothing here calls Azure.
+name: botp-forecast
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: forecast
+      POSTGRES_PASSWORD: forecast
+      POSTGRES_DB: forecast
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forecast -d forecast"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - forecast-pg:/var/lib/postgresql/data
+
+  sqledge:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    environment:
+      ACCEPT_EULA: "Y"
+      # Local emulator password only. It is not a cloud credential. Replace it before any real deploy.
+      MSSQL_SA_PASSWORD: "ForecastLocal1!"
+
+  servicebus-emulator:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    container_name: servicebus-emulator
+    depends_on:
+      - sqledge
+    ports:
+      - "5672:5672"
+      - "5300:5300"
+    environment:
+      SQL_SERVER: sqledge
+      MSSQL_SA_PASSWORD: "ForecastLocal1!"
+      ACCEPT_EULA: "Y"
+      SQL_WAIT_INTERVAL: "25"
+      EMULATOR_HTTP_PORT: "5300"
+    volumes:
+      - ./config/servicebus.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT: src/BestOnThePlanet.Forecast.Api/BestOnThePlanet.Forecast.Api.csproj
+        ASSEMBLY: BestOnThePlanet.Forecast.Api.dll
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "5080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      FORECAST_DATABASE_URL: Host=postgres;Port=5432;Database=forecast;Username=forecast;Password=forecast
+      History__Path: /app/fixtures/history.json
+      Ratings__Path: /app/fixtures/ratings.json
+      Models__Directory: /models
+    volumes:
+      - forecast-models:/models
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT: src/BestOnThePlanet.Forecast.Worker/BestOnThePlanet.Forecast.Worker.csproj
+        ASSEMBLY: BestOnThePlanet.Forecast.Worker.dll
+    depends_on:
+      postgres:
+        condition: service_healthy
+      servicebus-emulator:
+        condition: service_started
+    ports:
+      - "5081:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8081
+      FORECAST_DATABASE_URL: Host=postgres;Port=5432;Database=forecast;Username=forecast;Password=forecast
+      FORECAST_BUS_CONNECTION_STRING: Endpoint=sb://servicebus-emulator;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;
+      FORECAST_BUS_QUEUE: match-results
+      History__Path: /app/fixtures/history.json
+      Ratings__Path: /app/fixtures/ratings.json
+      Models__Directory: /models
+    volumes:
+      - forecast-models:/models
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  forecast-pg:
+  forecast-models:
