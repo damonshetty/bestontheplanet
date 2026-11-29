@@ -22,6 +22,16 @@
       "asOf": "2026-10-26",
       "isTest": true,
       "untrustedNote": ""
+    },
+    {
+      "slug": "quote",
+      "name": "Quote",
+      "summary": "Demonstration names only.",
+      "officialBody": "« Classement mondial",
+      "sourceUrl": "https://www.example.com/classement",
+      "asOf": "2026-10-26",
+      "isTest": true,
+      "untrustedNote": ""
     }
   ],
   "people": [
@@ -201,6 +211,83 @@
       "nationality": "DR Congo",
       "status": "active",
       "officialRank": 15,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-Q",
+      "name": "Demo Lucia",
+      "slug": "demo-lucia",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "St. Lucia",
+      "status": "active",
+      "officialRank": 16,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-R",
+      "name": "Demo Union",
+      "slug": "demo-union",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "UK",
+      "status": "active",
+      "officialRank": 17,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-S",
+      "name": "Demo Jersey",
+      "slug": "demo-jersey",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "Jersey",
+      "status": "active",
+      "officialRank": 18,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-T",
+      "name": "Demo Guernsey",
+      "slug": "demo-guernsey",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "Guernsey",
+      "status": "active",
+      "officialRank": 19,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-U",
+      "name": "Demo Manx",
+      "slug": "demo-manx",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "Isle of Man",
+      "status": "active",
+      "officialRank": 20,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-V",
+      "name": "Forget Me Nots",
+      "slug": "forget-me-nots",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "England",
+      "status": "active",
+      "officialRank": 21,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-W",
+      "name": "Demo Quoted",
+      "slug": "demo-quoted",
+      "sport": "quote",
+      "aliases": [],
+      "nationality": "France",
+      "status": "active",
+      "officialRank": 1,
       "isDemo": true
     }
   ],
