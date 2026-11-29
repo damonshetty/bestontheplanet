@@ -1173,6 +1173,17 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
   font-family: ui-monospace, monospace;
   font-size: 0.95rem;
 }
+.rpc {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.8rem;
+  margin: 0 0 1rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
 .play-recap { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
 .play-fixture {
   border: 1px solid var(--line);

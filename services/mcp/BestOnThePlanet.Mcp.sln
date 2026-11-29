@@ -13,6 +13,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D6CA20C8
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BestOnThePlanet.Mcp.Tests", "tests\BestOnThePlanet.Mcp.Tests\BestOnThePlanet.Mcp.Tests.csproj", "{DC300604-0623-411D-8D7D-D4B84C905C9F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BestOnThePlanet.Mcp.Capture", "src\BestOnThePlanet.Mcp.Capture\BestOnThePlanet.Mcp.Capture.csproj", "{C18CB055-CA26-4B75-AE79-23BF7E3A9773}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -34,10 +36,15 @@ Global
 		{DC300604-0623-411D-8D7D-D4B84C905C9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DC300604-0623-411D-8D7D-D4B84C905C9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DC300604-0623-411D-8D7D-D4B84C905C9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C18CB055-CA26-4B75-AE79-23BF7E3A9773}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C18CB055-CA26-4B75-AE79-23BF7E3A9773}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C18CB055-CA26-4B75-AE79-23BF7E3A9773}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C18CB055-CA26-4B75-AE79-23BF7E3A9773}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{ECEFE33A-079E-4923-BC9E-125BCB85A3DA} = {95AE5151-26A1-4EFB-8D4B-92557F48FA1F}
 		{9EF93C50-55B8-40F8-890B-F6B13978E2E7} = {95AE5151-26A1-4EFB-8D4B-92557F48FA1F}
 		{DC300604-0623-411D-8D7D-D4B84C905C9F} = {D6CA20C8-6E7C-424F-A1A3-D377EA284210}
+		{C18CB055-CA26-4B75-AE79-23BF7E3A9773} = {95AE5151-26A1-4EFB-8D4B-92557F48FA1F}
 	EndGlobalSection
 EndGlobal

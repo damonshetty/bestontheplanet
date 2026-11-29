@@ -1,0 +1,1496 @@
+{
+  "source": "RankingService.CreateDefault plus the HTTP envelope for empty get_entry, empty compare, and an unknown extra property",
+  "replies": [
+    {
+      "name": "search",
+      "arguments": {
+        "query": "Demo Player A",
+        "sport": "snooker"
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "snooker:BOTP-DEMO-SNK-A",
+            "personCode": "BOTP-DEMO-SNK-A",
+            "name": "Demo Player A",
+            "sport": "snooker",
+            "list": "ranked",
+            "rank": 3,
+            "officialRank": 3,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "query": "Demo Player A"
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "snooker:BOTP-DEMO-SNK-A",
+            "personCode": "BOTP-DEMO-SNK-A",
+            "name": "Demo Player A",
+            "sport": "snooker",
+            "list": "ranked",
+            "rank": 3,
+            "officialRank": 3,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "query": "Demo Chess Player A",
+        "sport": "chess"
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "chess:BOTP-DEMO-CHS-A",
+            "personCode": "BOTP-DEMO-CHS-A",
+            "name": "Demo Chess Player A",
+            "sport": "chess",
+            "list": "ranked",
+            "rank": 1,
+            "officialRank": 1,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "sport": "chess"
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "chess:BOTP-DEMO-CHS-A",
+            "personCode": "BOTP-DEMO-CHS-A",
+            "name": "Demo Chess Player A",
+            "sport": "chess",
+            "list": "ranked",
+            "rank": 1,
+            "officialRank": 1,
+            "isDemo": true
+          },
+          {
+            "id": "chess:BOTP-DEMO-CHS-C",
+            "personCode": "BOTP-DEMO-CHS-C",
+            "name": "Demo Chess Player C",
+            "sport": "chess",
+            "list": "ranked",
+            "rank": 2,
+            "officialRank": 2,
+            "isDemo": true
+          },
+          {
+            "id": "chess:BOTP-DEMO-CHS-D",
+            "personCode": "BOTP-DEMO-CHS-D",
+            "name": "Demo Chess Player D",
+            "sport": "chess",
+            "list": "ranked",
+            "rank": 3,
+            "officialRank": 3,
+            "isDemo": true
+          },
+          {
+            "id": "chess:BOTP-DEMO-CHS-B",
+            "personCode": "BOTP-DEMO-CHS-B",
+            "name": "Demo Chess Player B",
+            "sport": "chess",
+            "list": "ranked",
+            "rank": 4,
+            "officialRank": 4,
+            "isDemo": true
+          },
+          {
+            "id": "chess:BOTP-DEMO-CHS-E",
+            "personCode": "BOTP-DEMO-CHS-E",
+            "name": "Demo Chess Player E",
+            "sport": "chess",
+            "list": "ranked",
+            "rank": 5,
+            "officialRank": 5,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "sport": "cricket"
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "cricket:BOTP-DEMO-CRI-B",
+            "personCode": "BOTP-DEMO-CRI-B",
+            "name": "Demo Batter B",
+            "sport": "cricket",
+            "list": "ranked",
+            "rank": 1,
+            "officialRank": 1,
+            "isDemo": true
+          },
+          {
+            "id": "cricket:BOTP-DEMO-CRI-A",
+            "personCode": "BOTP-DEMO-CRI-A",
+            "name": "Demo Batter A",
+            "sport": "cricket",
+            "list": "ranked",
+            "rank": 2,
+            "officialRank": 2,
+            "isDemo": true
+          },
+          {
+            "id": "cricket:BOTP-DEMO-CRI-C",
+            "personCode": "BOTP-DEMO-CRI-C",
+            "name": "Demo Batter C",
+            "sport": "cricket",
+            "list": "ranked",
+            "rank": 3,
+            "officialRank": 3,
+            "isDemo": true
+          },
+          {
+            "id": "cricket:BOTP-DEMO-CRI-D",
+            "personCode": "BOTP-DEMO-CRI-D",
+            "name": "Demo Batter D",
+            "sport": "cricket",
+            "list": "provisional",
+            "rank": null,
+            "officialRank": null,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "query": "Demo Driver A",
+        "sport": "formula-1"
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "formula-1:BOTP-DEMO-F1-A",
+            "personCode": "BOTP-DEMO-F1-A",
+            "name": "Demo Driver A",
+            "sport": "formula-1",
+            "list": "ranked",
+            "rank": 1,
+            "officialRank": 1,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "query": "Demo Player A",
+        "sport": "snooker",
+        "list": "ranked"
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "snooker:BOTP-DEMO-SNK-A",
+            "personCode": "BOTP-DEMO-SNK-A",
+            "name": "Demo Player A",
+            "sport": "snooker",
+            "list": "ranked",
+            "rank": 3,
+            "officialRank": 3,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "query": "Demo",
+        "limit": 2
+      },
+      "body": {
+        "hits": [
+          {
+            "id": "darts:BOTP-DEMO-DRT-B",
+            "personCode": "BOTP-DEMO-DRT-B",
+            "name": "Demo Arrow B",
+            "sport": "darts",
+            "list": "ranked",
+            "rank": 1,
+            "officialRank": 1,
+            "isDemo": true
+          },
+          {
+            "id": "cricket:BOTP-DEMO-CRI-B",
+            "personCode": "BOTP-DEMO-CRI-B",
+            "name": "Demo Batter B",
+            "sport": "cricket",
+            "list": "ranked",
+            "rank": 1,
+            "officialRank": 1,
+            "isDemo": true
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "query": "<script>"
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {
+        "query": "Demo Player A",
+        "sport": "nosuch"
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "search",
+      "arguments": {},
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "BOTP-DEMO-SNK-A"
+      },
+      "body": {
+        "entry": {
+          "id": "snooker:BOTP-DEMO-SNK-A",
+          "personCode": "BOTP-DEMO-SNK-A",
+          "name": "Demo Player A",
+          "slug": "demo-player-a",
+          "sport": "snooker",
+          "list": "ranked",
+          "status": "active",
+          "nationality": "England",
+          "rank": 3,
+          "officialRank": 3,
+          "officialBody": "WST world rankings",
+          "asOf": "2026-10-24",
+          "isDemo": true,
+          "sourceChunkId": "snooker:BOTP-DEMO-SNK-A:structured"
+        },
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "demo-player-a"
+      },
+      "body": {
+        "entry": {
+          "id": "snooker:BOTP-DEMO-SNK-A",
+          "personCode": "BOTP-DEMO-SNK-A",
+          "name": "Demo Player A",
+          "slug": "demo-player-a",
+          "sport": "snooker",
+          "list": "ranked",
+          "status": "active",
+          "nationality": "England",
+          "rank": 3,
+          "officialRank": 3,
+          "officialBody": "WST world rankings",
+          "asOf": "2026-10-24",
+          "isDemo": true,
+          "sourceChunkId": "snooker:BOTP-DEMO-SNK-A:structured"
+        },
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "BOTP-DEMO-SNK-B"
+      },
+      "body": {
+        "entry": {
+          "id": "snooker:BOTP-DEMO-SNK-B",
+          "personCode": "BOTP-DEMO-SNK-B",
+          "name": "Demo Player B",
+          "slug": "demo-player-b",
+          "sport": "snooker",
+          "list": "ranked",
+          "status": "active",
+          "nationality": "Scotland",
+          "rank": 1,
+          "officialRank": 1,
+          "officialBody": "WST world rankings",
+          "asOf": "2026-10-24",
+          "isDemo": true,
+          "sourceChunkId": "snooker:BOTP-DEMO-SNK-B:structured"
+        },
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "snooker:BOTP-DEMO-SNK-B"
+      },
+      "body": {
+        "entry": {
+          "id": "snooker:BOTP-DEMO-SNK-B",
+          "personCode": "BOTP-DEMO-SNK-B",
+          "name": "Demo Player B",
+          "slug": "demo-player-b",
+          "sport": "snooker",
+          "list": "ranked",
+          "status": "active",
+          "nationality": "Scotland",
+          "rank": 1,
+          "officialRank": 1,
+          "officialBody": "WST world rankings",
+          "asOf": "2026-10-24",
+          "isDemo": true,
+          "sourceChunkId": "snooker:BOTP-DEMO-SNK-B:structured"
+        },
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "BOTP-DEMO-CHS-A"
+      },
+      "body": {
+        "entry": {
+          "id": "chess:BOTP-DEMO-CHS-A",
+          "personCode": "BOTP-DEMO-CHS-A",
+          "name": "Demo Chess Player A",
+          "slug": "demo-chess-player-a",
+          "sport": "chess",
+          "list": "ranked",
+          "status": "active",
+          "nationality": "Norway",
+          "rank": 1,
+          "officialRank": 1,
+          "officialBody": "FIDE standard ratings list",
+          "asOf": "2026-10-01",
+          "isDemo": true,
+          "sourceChunkId": "chess:BOTP-DEMO-CHS-A:structured"
+        },
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "BOTP-DEMO-CRI-A"
+      },
+      "body": {
+        "entry": {
+          "id": "cricket:BOTP-DEMO-CRI-A",
+          "personCode": "BOTP-DEMO-CRI-A",
+          "name": "Demo Batter A",
+          "slug": "demo-batter-a",
+          "sport": "cricket",
+          "list": "ranked",
+          "status": "active",
+          "nationality": "India",
+          "rank": 2,
+          "officialRank": 2,
+          "officialBody": "ICC ODI batting rankings",
+          "asOf": "2026-10-20",
+          "isDemo": true,
+          "sourceChunkId": "cricket:BOTP-DEMO-CRI-A:structured"
+        },
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "BOTP-DEMO-F1-A"
+      },
+      "body": {
+        "entry": {
+          "id": "formula-1:BOTP-DEMO-F1-A",
+          "personCode": "BOTP-DEMO-F1-A",
+          "name": "Demo Driver A",
+          "slug": "demo-driver-a",
+          "sport": "formula-1",
+          "list": "ranked",
+          "status": "active",
+          "nationality": "Spain",
+          "rank": 1,
+          "officialRank": 1,
+          "officialBody": "F1 drivers' championship",
+          "asOf": "2026-10-26",
+          "isDemo": true,
+          "sourceChunkId": "formula-1:BOTP-DEMO-F1-A:structured"
+        },
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "missing-key"
+      },
+      "body": {
+        "entry": null,
+        "ok": false,
+        "error": "not_found",
+        "message": "No fixture entry matches that key."
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "bad key"
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {},
+      "envelope": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "An error occurred invoking 'get_entry'."
+            }
+          ],
+          "isError": true
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "get_entry",
+      "arguments": {
+        "key": "BOTP-DEMO-SNK-A",
+        "extra": "no"
+      },
+      "envelope": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"entry\":{\"id\":\"snooker:BOTP-DEMO-SNK-A\",\"personCode\":\"BOTP-DEMO-SNK-A\",\"name\":\"Demo Player A\",\"slug\":\"demo-player-a\",\"sport\":\"snooker\",\"list\":\"ranked\",\"status\":\"active\",\"nationality\":\"England\",\"rank\":3,\"officialRank\":3,\"officialBody\":\"WST world rankings\",\"asOf\":\"2026-10-24\",\"isDemo\":true,\"sourceChunkId\":\"snooker:BOTP-DEMO-SNK-A:structured\"},\"ok\":true,\"error\":null,\"message\":null}"
+            }
+          ],
+          "isError": false
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {
+        "keys": [
+          "BOTP-DEMO-SNK-A",
+          "BOTP-DEMO-SNK-B"
+        ]
+      },
+      "body": {
+        "entries": [
+          {
+            "id": "snooker:BOTP-DEMO-SNK-A",
+            "personCode": "BOTP-DEMO-SNK-A",
+            "name": "Demo Player A",
+            "slug": "demo-player-a",
+            "sport": "snooker",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "England",
+            "rank": 3,
+            "officialRank": 3,
+            "officialBody": "WST world rankings",
+            "asOf": "2026-10-24",
+            "isDemo": true,
+            "sourceChunkId": "snooker:BOTP-DEMO-SNK-A:structured"
+          },
+          {
+            "id": "snooker:BOTP-DEMO-SNK-B",
+            "personCode": "BOTP-DEMO-SNK-B",
+            "name": "Demo Player B",
+            "slug": "demo-player-b",
+            "sport": "snooker",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "Scotland",
+            "rank": 1,
+            "officialRank": 1,
+            "officialBody": "WST world rankings",
+            "asOf": "2026-10-24",
+            "isDemo": true,
+            "sourceChunkId": "snooker:BOTP-DEMO-SNK-B:structured"
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {
+        "keys": [
+          "BOTP-DEMO-CHS-A",
+          "BOTP-DEMO-CHS-B"
+        ]
+      },
+      "body": {
+        "entries": [
+          {
+            "id": "chess:BOTP-DEMO-CHS-A",
+            "personCode": "BOTP-DEMO-CHS-A",
+            "name": "Demo Chess Player A",
+            "slug": "demo-chess-player-a",
+            "sport": "chess",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "Norway",
+            "rank": 1,
+            "officialRank": 1,
+            "officialBody": "FIDE standard ratings list",
+            "asOf": "2026-10-01",
+            "isDemo": true,
+            "sourceChunkId": "chess:BOTP-DEMO-CHS-A:structured"
+          },
+          {
+            "id": "chess:BOTP-DEMO-CHS-B",
+            "personCode": "BOTP-DEMO-CHS-B",
+            "name": "Demo Chess Player B",
+            "slug": "demo-chess-player-b",
+            "sport": "chess",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "India",
+            "rank": 4,
+            "officialRank": 4,
+            "officialBody": "FIDE standard ratings list",
+            "asOf": "2026-10-01",
+            "isDemo": true,
+            "sourceChunkId": "chess:BOTP-DEMO-CHS-B:structured"
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {
+        "keys": [
+          "BOTP-DEMO-CRI-A",
+          "BOTP-DEMO-CRI-B"
+        ]
+      },
+      "body": {
+        "entries": [
+          {
+            "id": "cricket:BOTP-DEMO-CRI-A",
+            "personCode": "BOTP-DEMO-CRI-A",
+            "name": "Demo Batter A",
+            "slug": "demo-batter-a",
+            "sport": "cricket",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "India",
+            "rank": 2,
+            "officialRank": 2,
+            "officialBody": "ICC ODI batting rankings",
+            "asOf": "2026-10-20",
+            "isDemo": true,
+            "sourceChunkId": "cricket:BOTP-DEMO-CRI-A:structured"
+          },
+          {
+            "id": "cricket:BOTP-DEMO-CRI-B",
+            "personCode": "BOTP-DEMO-CRI-B",
+            "name": "Demo Batter B",
+            "slug": "demo-batter-b",
+            "sport": "cricket",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "Australia",
+            "rank": 1,
+            "officialRank": 1,
+            "officialBody": "ICC ODI batting rankings",
+            "asOf": "2026-10-20",
+            "isDemo": true,
+            "sourceChunkId": "cricket:BOTP-DEMO-CRI-B:structured"
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {
+        "keys": [
+          "BOTP-DEMO-SNK-A",
+          "BOTP-DEMO-SNK-B",
+          "BOTP-DEMO-CHS-A",
+          "BOTP-DEMO-CHS-B"
+        ]
+      },
+      "body": {
+        "entries": [
+          {
+            "id": "snooker:BOTP-DEMO-SNK-A",
+            "personCode": "BOTP-DEMO-SNK-A",
+            "name": "Demo Player A",
+            "slug": "demo-player-a",
+            "sport": "snooker",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "England",
+            "rank": 3,
+            "officialRank": 3,
+            "officialBody": "WST world rankings",
+            "asOf": "2026-10-24",
+            "isDemo": true,
+            "sourceChunkId": "snooker:BOTP-DEMO-SNK-A:structured"
+          },
+          {
+            "id": "snooker:BOTP-DEMO-SNK-B",
+            "personCode": "BOTP-DEMO-SNK-B",
+            "name": "Demo Player B",
+            "slug": "demo-player-b",
+            "sport": "snooker",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "Scotland",
+            "rank": 1,
+            "officialRank": 1,
+            "officialBody": "WST world rankings",
+            "asOf": "2026-10-24",
+            "isDemo": true,
+            "sourceChunkId": "snooker:BOTP-DEMO-SNK-B:structured"
+          },
+          {
+            "id": "chess:BOTP-DEMO-CHS-A",
+            "personCode": "BOTP-DEMO-CHS-A",
+            "name": "Demo Chess Player A",
+            "slug": "demo-chess-player-a",
+            "sport": "chess",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "Norway",
+            "rank": 1,
+            "officialRank": 1,
+            "officialBody": "FIDE standard ratings list",
+            "asOf": "2026-10-01",
+            "isDemo": true,
+            "sourceChunkId": "chess:BOTP-DEMO-CHS-A:structured"
+          },
+          {
+            "id": "chess:BOTP-DEMO-CHS-B",
+            "personCode": "BOTP-DEMO-CHS-B",
+            "name": "Demo Chess Player B",
+            "slug": "demo-chess-player-b",
+            "sport": "chess",
+            "list": "ranked",
+            "status": "active",
+            "nationality": "India",
+            "rank": 4,
+            "officialRank": 4,
+            "officialBody": "FIDE standard ratings list",
+            "asOf": "2026-10-01",
+            "isDemo": true,
+            "sourceChunkId": "chess:BOTP-DEMO-CHS-B:structured"
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {
+        "keys": [
+          "BOTP-DEMO-SNK-A"
+        ]
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {
+        "keys": [
+          "BOTP-DEMO-SNK-A",
+          "missing-key"
+        ]
+      },
+      "body": {
+        "entry": null,
+        "ok": false,
+        "error": "not_found",
+        "message": "No fixture entry matches that key."
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {
+        "keys": [
+          "BOTP-DEMO-SNK-A",
+          "BOTP-DEMO-SNK-A"
+        ]
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "compare",
+      "arguments": {},
+      "envelope": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "An error occurred invoking 'compare'."
+            }
+          ],
+          "isError": true
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "ask",
+      "arguments": {
+        "question": "Who is best at chess?"
+      },
+      "body": {
+        "refused": true,
+        "refusal": "weak",
+        "answer": "I can't answer that from the fixture evidence. No ranking figure is stated.",
+        "citations": [],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "ask",
+      "arguments": {
+        "question": "Who is number one in snooker right now?"
+      },
+      "body": {
+        "refused": false,
+        "refusal": null,
+        "answer": "Demo Player B (BOTP-DEMO-SNK-B) is form position 1 in the snooker demo fixture. Official test rank 1. Official body: WST world rankings. List: ranked. Status: active. Nationality: Scotland. Snapshot date: 2026-10-24. Fictional demo data, not a live ranking. [snooker:BOTP-DEMO-SNK-B:structured]",
+        "citations": [
+          {
+            "chunkId": "snooker:BOTP-DEMO-SNK-B:structured",
+            "title": "Demo Player B",
+            "excerpt": "Demo Player B (BOTP-DEMO-SNK-B) is form position 1 in the snooker demo fixture. Official test rank 1. Official body: WST world rankings. List: ranked. Status: active. Nationality: Scotland. Snapshot date: 2026-10-24. Fictional demo data, not a live ranking."
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "ask",
+      "arguments": {
+        "question": "hi"
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "ask",
+      "arguments": {
+        "question": "What are the odds on the next chess match?"
+      },
+      "body": {
+        "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
+        "disclaimerUrl": "https://www.begambleaware.org/",
+        "summary": "Model probabilities only. upcoming-chess-01 (chess) side_a probability 0.449, draw probability 0.267, side_b probability 0.284. upcoming-chess-02 (chess) side_a probability 0.421, draw probability 0.281, side_b probability 0.298. upcoming-cricket-01 (cricket) side_a probability 0.582, side_b probability 0.418. upcoming-cricket-02 (cricket) side_a probability 0.561, side_b probability 0.439. For demonstration only, not betting advice. 18+ if you gamble https://www.begambleaware.org/",
+        "forecasts": [
+          {
+            "id": "1c915b20-bf2f-e254-9cd4-7f45008b225c",
+            "matchId": "upcoming-chess-01",
+            "sport": "chess",
+            "status": "upcoming",
+            "sideA": "chess-p01",
+            "sideB": "chess-p02",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.44868554889434026
+              },
+              {
+                "id": "draw",
+                "probability": 0.2673039762936532
+              },
+              {
+                "id": "side_b",
+                "probability": 0.28401047481200653
+              }
+            ],
+            "actual": null,
+            "brier": null,
+            "logLoss": null
+          },
+          {
+            "id": "d9e81406-208f-715f-9e4b-a226824c04ed",
+            "matchId": "upcoming-chess-02",
+            "sport": "chess",
+            "status": "upcoming",
+            "sideA": "chess-p03",
+            "sideB": "chess-p04",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.420919134842315
+              },
+              {
+                "id": "draw",
+                "probability": 0.28076648007645333
+              },
+              {
+                "id": "side_b",
+                "probability": 0.29831438508123165
+              }
+            ],
+            "actual": null,
+            "brier": null,
+            "logLoss": null
+          },
+          {
+            "id": "4da2d082-5f0e-ca59-92e3-fdb0da4cfc4a",
+            "matchId": "upcoming-cricket-01",
+            "sport": "cricket",
+            "status": "upcoming",
+            "sideA": "cricket-p01",
+            "sideB": "cricket-p02",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.5823375370411669
+              },
+              {
+                "id": "side_b",
+                "probability": 0.41766246295883314
+              }
+            ],
+            "actual": null,
+            "brier": null,
+            "logLoss": null
+          },
+          {
+            "id": "fd4f0d2c-a728-bd5b-b32c-3867777accca",
+            "matchId": "upcoming-cricket-02",
+            "sport": "cricket",
+            "status": "upcoming",
+            "sideA": "cricket-p03",
+            "sideB": "cricket-p04",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.5613023748805417
+              },
+              {
+                "id": "side_b",
+                "probability": 0.4386976251194583
+              }
+            ],
+            "actual": null,
+            "brier": null,
+            "logLoss": null
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_forecast",
+      "arguments": {
+        "id": "upcoming-chess-01"
+      },
+      "body": {
+        "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
+        "disclaimerUrl": "https://www.begambleaware.org/",
+        "summary": "Model probabilities only. upcoming-chess-01 (chess) side_a probability 0.449, draw probability 0.267, side_b probability 0.284. For demonstration only, not betting advice. 18+ if you gamble https://www.begambleaware.org/",
+        "forecasts": [
+          {
+            "id": "1c915b20-bf2f-e254-9cd4-7f45008b225c",
+            "matchId": "upcoming-chess-01",
+            "sport": "chess",
+            "status": "upcoming",
+            "sideA": "chess-p01",
+            "sideB": "chess-p02",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.44868554889434026
+              },
+              {
+                "id": "draw",
+                "probability": 0.2673039762936532
+              },
+              {
+                "id": "side_b",
+                "probability": 0.28401047481200653
+              }
+            ],
+            "actual": null,
+            "brier": null,
+            "logLoss": null
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "get_forecast",
+      "arguments": {
+        "id": "missing-forecast"
+      },
+      "body": {
+        "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
+        "disclaimerUrl": "https://www.begambleaware.org/",
+        "summary": "No forecast is stored for that id. Nothing was invented.",
+        "forecasts": [],
+        "ok": false,
+        "error": "not_found",
+        "message": "No forecast is stored for that id."
+      }
+    },
+    {
+      "name": "get_forecast",
+      "arguments": {},
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "track_record",
+      "arguments": {
+        "sport": "chess"
+      },
+      "body": {
+        "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
+        "disclaimerUrl": "https://www.begambleaware.org/",
+        "summary": "Scored track record and calibration. chess counted 48 brier 0.454 log loss 0.797. chess-049 (chess) side_a probability 0.449, draw probability 0.267, side_b probability 0.284. chess-050 (chess) side_a probability 0.567, draw probability 0.210, side_b probability 0.223. chess-051 (chess) side_a probability 0.631, draw probability 0.179, side_b probability 0.190. chess-052 (chess) side_a probability 0.298, draw probability 0.281, side_b probability 0.421. chess-053 (chess) side_a probability 0.428, draw probability 0.278, side_b probability 0.295. For demonstration only, not betting advice. 18+ if you gamble https://www.begambleaware.org/",
+        "forecasts": [
+          {
+            "id": "f51996c9-c065-195d-8ef5-b2047ccc92e1",
+            "matchId": "chess-049",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p01",
+            "sideB": "chess-p02",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.44868554889434026
+              },
+              {
+                "id": "draw",
+                "probability": 0.2673039762936532
+              },
+              {
+                "id": "side_b",
+                "probability": 0.28401047481200653
+              }
+            ],
+            "actual": "draw",
+            "brier": 0.8188241347446482,
+            "logLoss": 1.319368780176664
+          },
+          {
+            "id": "c8b959b3-6913-3254-b827-0c2c5e32a1c6",
+            "matchId": "chess-050",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p02",
+            "sideB": "chess-p05",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.5668462645886403
+              },
+              {
+                "id": "draw",
+                "probability": 0.21001393232065932
+              },
+              {
+                "id": "side_b",
+                "probability": 0.22313980309070053
+              }
+            ],
+            "actual": "side_a",
+            "brier": 0.2815193819929573,
+            "logLoss": 0.567667150310657
+          },
+          {
+            "id": "8ae12a9a-99c5-f45b-a821-a2306dca8b5a",
+            "matchId": "chess-051",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p03",
+            "sideB": "chess-p08",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.6314692500977199
+              },
+              {
+                "id": "draw",
+                "probability": 0.17868157571019647
+              },
+              {
+                "id": "side_b",
+                "probability": 0.18984917419208375
+              }
+            ],
+            "actual": "side_b",
+            "brier": 1.087024879874504,
+            "logLoss": 1.661525342105286
+          },
+          {
+            "id": "7abf7a0f-ae04-8956-9353-baa3abfba103",
+            "matchId": "chess-052",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p04",
+            "sideB": "chess-p03",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.2983143850812317
+              },
+              {
+                "id": "draw",
+                "probability": 0.28076648007645333
+              },
+              {
+                "id": "side_b",
+                "probability": 0.4209191348423151
+              }
+            ],
+            "actual": "side_b",
+            "brier": 0.5031559370726877,
+            "logLoss": 0.8653145425085896
+          },
+          {
+            "id": "b67b44a3-bcf9-725c-a145-a9df2dca4706",
+            "matchId": "chess-053",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p05",
+            "sideB": "chess-p06",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.427550376173424
+              },
+              {
+                "id": "draw",
+                "probability": 0.27755133276440047
+              },
+              {
+                "id": "side_b",
+                "probability": 0.2948982910621755
+              }
+            ],
+            "actual": "side_a",
+            "brier": 0.49169831620987486,
+            "logLoss": 0.8496831585456306
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "track_record",
+      "arguments": {
+        "sport": "cricket"
+      },
+      "body": {
+        "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
+        "disclaimerUrl": "https://www.begambleaware.org/",
+        "summary": "Scored track record and calibration. cricket counted 48 brier 0.288 log loss 0.462. cricket-049 (cricket) side_a probability 0.582, side_b probability 0.418. cricket-050 (cricket) side_a probability 0.672, side_b probability 0.328. cricket-051 (cricket) side_a probability 0.721, side_b probability 0.279. cricket-052 (cricket) side_a probability 0.439, side_b probability 0.561. cricket-053 (cricket) side_a probability 0.566, side_b probability 0.434. For demonstration only, not betting advice. 18+ if you gamble https://www.begambleaware.org/",
+        "forecasts": [
+          {
+            "id": "8f036eee-6f13-dc5a-92d0-d040314dbbf6",
+            "matchId": "cricket-049",
+            "sport": "cricket",
+            "status": "scored",
+            "sideA": "cricket-p01",
+            "sideB": "cricket-p02",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.5823375370411669
+              },
+              {
+                "id": "side_b",
+                "probability": 0.41766246295883314
+              }
+            ],
+            "actual": "side_a",
+            "brier": 0.34888386592967735,
+            "logLoss": 0.5407050388109912
+          },
+          {
+            "id": "69cd22d1-e50d-0a58-8d51-50f454d63c32",
+            "matchId": "cricket-050",
+            "sport": "cricket",
+            "status": "scored",
+            "sideA": "cricket-p02",
+            "sideB": "cricket-p05",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.6718532307489699
+              },
+              {
+                "id": "side_b",
+                "probability": 0.32814676925103015
+              }
+            ],
+            "actual": "side_b",
+            "brier": 0.9027735273356571,
+            "logLoss": 1.1142943034528483
+          },
+          {
+            "id": "357dccc6-859a-2157-baaf-37adf16be7d9",
+            "matchId": "cricket-051",
+            "sport": "cricket",
+            "status": "scored",
+            "sideA": "cricket-p03",
+            "sideB": "cricket-p08",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.7208100379528181
+              },
+              {
+                "id": "side_b",
+                "probability": 0.27918996204718194
+              }
+            ],
+            "actual": "side_a",
+            "brier": 0.15589406981581377,
+            "logLoss": 0.3273796466573155
+          },
+          {
+            "id": "5b147913-ac37-a35c-adfe-4a322b655789",
+            "matchId": "cricket-052",
+            "sport": "cricket",
+            "status": "scored",
+            "sideA": "cricket-p04",
+            "sideB": "cricket-p03",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.43869762511945826
+              },
+              {
+                "id": "side_b",
+                "probability": 0.5613023748805417
+              }
+            ],
+            "actual": "side_b",
+            "brier": 0.3849112125709055,
+            "logLoss": 0.577495526006872
+          },
+          {
+            "id": "85fb6a97-28fd-7458-a461-9b26c42c14f4",
+            "matchId": "cricket-053",
+            "sport": "cricket",
+            "status": "scored",
+            "sideA": "cricket-p05",
+            "sideB": "cricket-p06",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.5663260425556242
+              },
+              {
+                "id": "side_b",
+                "probability": 0.43367395744437576
+              }
+            ],
+            "actual": "side_a",
+            "brier": 0.37614620273093247,
+            "logLoss": 0.5685853197122269
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "track_record",
+      "arguments": {
+        "sport": "snooker"
+      },
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "invalid_input",
+        "message": "The arguments are not valid."
+      }
+    },
+    {
+      "name": "track_record",
+      "arguments": {},
+      "body": {
+        "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
+        "disclaimerUrl": "https://www.begambleaware.org/",
+        "summary": "Scored track record and calibration. chess counted 48 brier 0.454 log loss 0.797. cricket counted 48 brier 0.288 log loss 0.462. chess-049 (chess) side_a probability 0.449, draw probability 0.267, side_b probability 0.284. cricket-049 (cricket) side_a probability 0.582, side_b probability 0.418. chess-050 (chess) side_a probability 0.567, draw probability 0.210, side_b probability 0.223. cricket-050 (cricket) side_a probability 0.672, side_b probability 0.328. chess-051 (chess) side_a probability 0.631, draw probability 0.179, side_b probability 0.190. For demonstration only, not betting advice. 18+ if you gamble https://www.begambleaware.org/",
+        "forecasts": [
+          {
+            "id": "f51996c9-c065-195d-8ef5-b2047ccc92e1",
+            "matchId": "chess-049",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p01",
+            "sideB": "chess-p02",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.44868554889434026
+              },
+              {
+                "id": "draw",
+                "probability": 0.2673039762936532
+              },
+              {
+                "id": "side_b",
+                "probability": 0.28401047481200653
+              }
+            ],
+            "actual": "draw",
+            "brier": 0.8188241347446482,
+            "logLoss": 1.319368780176664
+          },
+          {
+            "id": "8f036eee-6f13-dc5a-92d0-d040314dbbf6",
+            "matchId": "cricket-049",
+            "sport": "cricket",
+            "status": "scored",
+            "sideA": "cricket-p01",
+            "sideB": "cricket-p02",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.5823375370411669
+              },
+              {
+                "id": "side_b",
+                "probability": 0.41766246295883314
+              }
+            ],
+            "actual": "side_a",
+            "brier": 0.34888386592967735,
+            "logLoss": 0.5407050388109912
+          },
+          {
+            "id": "c8b959b3-6913-3254-b827-0c2c5e32a1c6",
+            "matchId": "chess-050",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p02",
+            "sideB": "chess-p05",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.5668462645886403
+              },
+              {
+                "id": "draw",
+                "probability": 0.21001393232065932
+              },
+              {
+                "id": "side_b",
+                "probability": 0.22313980309070053
+              }
+            ],
+            "actual": "side_a",
+            "brier": 0.2815193819929573,
+            "logLoss": 0.567667150310657
+          },
+          {
+            "id": "69cd22d1-e50d-0a58-8d51-50f454d63c32",
+            "matchId": "cricket-050",
+            "sport": "cricket",
+            "status": "scored",
+            "sideA": "cricket-p02",
+            "sideB": "cricket-p05",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.6718532307489699
+              },
+              {
+                "id": "side_b",
+                "probability": 0.32814676925103015
+              }
+            ],
+            "actual": "side_b",
+            "brier": 0.9027735273356571,
+            "logLoss": 1.1142943034528483
+          },
+          {
+            "id": "8ae12a9a-99c5-f45b-a821-a2306dca8b5a",
+            "matchId": "chess-051",
+            "sport": "chess",
+            "status": "scored",
+            "sideA": "chess-p03",
+            "sideB": "chess-p08",
+            "outcomes": [
+              {
+                "id": "side_a",
+                "probability": 0.6314692500977199
+              },
+              {
+                "id": "draw",
+                "probability": 0.17868157571019647
+              },
+              {
+                "id": "side_b",
+                "probability": 0.18984917419208375
+              }
+            ],
+            "actual": "side_b",
+            "brier": 1.087024879874504,
+            "logLoss": 1.661525342105286
+          }
+        ],
+        "ok": true,
+        "error": null,
+        "message": null
+      }
+    },
+    {
+      "name": "delete_ranking",
+      "arguments": {},
+      "body": {
+        "hits": [],
+        "ok": false,
+        "error": "unknown_tool",
+        "message": "Unknown tool. This server only reads the demo ranking fixture."
+      }
+    }
+  ]
+}
