@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import { fidePlayer } from './official/fide'
+import { fidePlayer, logNameOnlyFideMatches } from './official/fide'
 import { pickFreshest } from './snapshots'
 import { fingerprint } from './scoring/fingerprint'
 import { parseScoringConfig } from './scoring/config'
@@ -107,6 +107,7 @@ async function findAll(payload: Payload, args: Parameters<Payload['find']>[0]): 
 }
 
 function chessOfficialRatings(people: { personCode: string; name: string }[]): Record<string, number> {
+  logNameOnlyFideMatches()
   const ratings: Record<string, number> = {}
   for (const person of people) {
     const row = fidePlayer(person.name)

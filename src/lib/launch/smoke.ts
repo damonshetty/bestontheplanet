@@ -28,7 +28,7 @@ export const FORECAST_READ_PATHS = [
   '/api/fixtures',
 ] as const
 
-export const DEMO_MARKERS = ['Demo Player', 'Demonstration data', 'BOTP-DEMO'] as const
+export const DEMO_MARKERS = ['Demo Player', 'Demo Chess Player', 'Demo Batter', 'Demo Arrow', 'Demo Driver', 'Demonstration data', 'BOTP-DEMO'] as const
 
 /**
  * Whole-document HTML cap for a public page, in UTF-8 bytes.

@@ -503,6 +503,52 @@ h2 { font-size: 1.7rem; margin: 0 0 0.4rem; }
 .hero-meta { color: var(--sport-ink); margin: 0.2rem 0 0.6rem; }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: end; }
 .hero-copy .kicker { color: var(--sport-ink); }
+.form-rank {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.official-rank {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.fide-rating-figure {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+@media (max-width: 480px) {
+  .hero-card {
+    padding-right: 0.85rem;
+  }
+  .hero-card::after { display: none; }
+  .hero-copy,
+  .hero-stats,
+  .hero-card .stat,
+  .hero-card .confidence {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero-stats { align-items: start; }
+  .hero-card .confidence,
+  .hero-card .confidence-stat {
+    justify-items: start;
+    align-items: flex-start;
+  }
+  .hero-card .confidence-label,
+  .hero-card .confidence-detail {
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .hero-name { overflow-wrap: anywhere; }
+  .hero-card .spark { max-width: 100%; }
+}
 
 .portrait {
   position: relative;

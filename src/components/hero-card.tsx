@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ageBandLabel } from '@/lib/age'
 import type { BoardRow } from '@/lib/data'
 import { formatUkDate } from '@/lib/format'
-import { chessLeaderKicker, type ChessLeaderOfficial } from '@/lib/official/fide'
+import { chessRankLabels, type ChessLeaderOfficial } from '@/lib/official/fide'
 import { sportTheme } from '@/lib/sports'
 
 import { ConfidenceMeter } from './confidence-meter'
@@ -24,19 +24,22 @@ export function HeroCard({
 }) {
   const theme = sportTheme(categorySlug)
   const band = ageBandLabel(leader.age)
-  const kicker =
-    categorySlug === 'chess'
-      ? chessLeaderKicker(leader.rank, official?.rank ?? null)
-      : `No. ${leader.rank ?? '—'} · ${theme.epithet} · ${categoryName}`
+  const chessLabels =
+    categorySlug === 'chess' ? chessRankLabels(leader.rank, official?.rank ?? null, official?.listLabel ?? 'November 2026') : null
   return (
     <article className={`hero-card ${theme.texture}`}>
-      <Portrait
-        name={leader.name}
-        texture={theme.texture}
-        caption={leader.isDemo ? 'Fictional plate' : 'Plate'}
-      />
+      <Portrait name={leader.name} texture={theme.texture} decorative />
       <div className="hero-copy">
-        <p className="kicker">{kicker}</p>
+        {chessLabels ? (
+          <>
+            <p className="form-rank">{chessLabels.form}</p>
+            <p className="official-rank">{chessLabels.official}</p>
+          </>
+        ) : (
+          <p className="kicker">
+            No. {leader.rank ?? '—'} · {theme.epithet} · {categoryName}
+          </p>
+        )}
         <h2 className="hero-name">
           <Link href={`/${categorySlug}/${leader.slug}`}>{leader.name}</Link>
         </h2>
@@ -48,10 +51,10 @@ export function HeroCard({
             {leader.score == null ? <b>–</b> : <CountUp value={leader.score} decimals={2} className="stat-num" />}
             <span>Form score</span>
           </div>
-          {categorySlug === 'chess' ? (
-            <div className="stat">
-              <b>{official ? `No. ${official.rank}` : '—'}</b>
-              <span>{official ? `FIDE standard ${official.rating}` : 'FIDE rank not on the fetched list'}</span>
+          {categorySlug === 'chess' && official ? (
+            <div className="stat fide-rating">
+              <span className="fide-rating-figure">{official.rating}</span>
+              <span>FIDE standard rating</span>
             </div>
           ) : null}
           <div className="stat">

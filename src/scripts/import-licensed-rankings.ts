@@ -7,7 +7,7 @@ import { promisify } from 'node:util'
 
 import { parseCricsheetMatch } from '../importers/cricsheet'
 import { assertCollectionAllowed, CRICSHEET_CREDIT, LICHESS_CREDIT } from '../importers/policy'
-import { fidePlayer } from '../lib/official/fide'
+import { fidePlayer, logNameOnlyFideMatches } from '../lib/official/fide'
 import { lastCurlHeaders, SNAPSHOT_USER_AGENT, zipDownloadProblem } from '../lib/licensed/zip-download'
 import { slugify } from '../lib/text'
 
@@ -49,6 +49,7 @@ async function main() {
   const to = flag('--to') ?? new Date().toISOString().slice(0, 10)
   const chessFile = flag('--chess-file') ?? CHESS_FILE
   const commit = process.argv.includes('--commit')
+  logNameOnlyFideMatches()
   const chessRecords = await loadChess(chessFile, from, to)
   const cricketRecords = await loadCricket(from, to)
   console.log(LICHESS_CREDIT)
