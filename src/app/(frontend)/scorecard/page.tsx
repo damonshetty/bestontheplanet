@@ -19,7 +19,7 @@ export default function ScorecardPage() {
       <h1 className="page-title">Eval scorecard</h1>
       <p className="flag">
         These are automated test results. The first independent red-team failed, with fixes pending, and
-        that run stays. The later 77 of 82 point is our re-score using the reviewer's runners, not a new
+        that run stays. The later 77 of 82 point is our re-score using the reviewer&apos;s runners, not a new
         independent run. At commit 9c9dacf that re-score still had three real failures, FIX4-05, N-13 and
         N-14. Those were fixed in 09ebc3c. A later score does not erase an earlier miss.
       </p>
