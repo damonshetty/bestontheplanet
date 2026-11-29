@@ -85,7 +85,10 @@ export function validateScorecard(value: unknown): string[] {
     if (!/fixes pending/i.test(independent.note ?? '')) errors.push('the independent run must stay failed, fixes pending')
   }
   const gate = history.runs?.find((run) => run.id === 'ci-gate-2026-11-28')
-  if (gate && (gate.passed !== 86 || gate.total !== 86)) errors.push('the 28 Nov gate must stay golden 20 of 20 and red team 66 of 66')
+  if (gate && (gate.passed !== 107 || gate.total !== 107)) errors.push('the 28 Nov gate must stay golden 33 of 33 and red team 74 of 74')
+  if (gate && !/our in-process gate/i.test(gate.runnerLabel ?? '') && !/our in-process gate/i.test(gate.note ?? '')) {
+    errors.push('the 28 Nov gate must be labelled as our in-process gate')
+  }
   const rescore = history.runs?.find((run) => run.id === 'independent-rt-20261128T221543Z-rescore')
   if (rescore) {
     if (rescore.passed !== 77 || rescore.total !== 82) errors.push('the builder re-score must stay 77 of 82')
