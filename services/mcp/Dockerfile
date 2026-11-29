@@ -1,9 +1,14 @@
 # Production image for the local public demo. The process listens on 0.0.0.0 inside the
 # container. Compose publishes that port on 127.0.0.1 only. The Azure OpenAI switch stays off.
+# Build context is services/ so the shared telemetry project is visible.
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /src
-COPY . .
-RUN dotnet publish src/BestOnThePlanet.Mcp.Server/BestOnThePlanet.Mcp.Server.csproj -c Release -o /app /p:UseAppHost=false
+COPY mcp/Directory.Build.props mcp/global.json mcp/
+COPY mcp/src/ mcp/src/
+COPY mcp/fixtures/ mcp/fixtures/
+COPY observability/BestOnThePlanet.Telemetry/ observability/BestOnThePlanet.Telemetry/
+COPY observability/BestOnThePlanet.ServiceDefaults/ observability/BestOnThePlanet.ServiceDefaults/
+RUN dotnet publish mcp/src/BestOnThePlanet.Mcp.Server/BestOnThePlanet.Mcp.Server.csproj -c Release -o /app /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
 # ICU is required. Without it the runtime uses invariant globalisation and
