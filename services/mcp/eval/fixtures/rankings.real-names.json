@@ -1,0 +1,66 @@
+{
+  "schema": "botp-mcp-fixtures/1",
+  "label": "DEMO names with real punctuation and scripts.",
+  "containsDemoData": true,
+  "categories": [
+    {
+      "slug": "real",
+      "name": "Real names",
+      "summary": "Demonstration names only.",
+      "officialBody": "Men’s FIA/F1 World Championship – Drivers",
+      "sourceUrl": "https://www.formula1.com/en/results",
+      "asOf": "2026-10-26",
+      "isTest": true,
+      "untrustedNote": ""
+    }
+  ],
+  "people": [
+    {
+      "personCode": "BOTP-DEMO-REAL-A",
+      "name": "Ronnie O’Sullivan",
+      "slug": "ronnie-osullivan",
+      "sport": "real",
+      "aliases": [
+        "Men’s"
+      ],
+      "nationality": "Côte d’Ivoire",
+      "status": "active",
+      "officialRank": 1,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-B",
+      "name": "J. M. Anderson",
+      "slug": "j-m-anderson",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "Trinidad & Tobago",
+      "status": "active",
+      "officialRank": 2,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-C",
+      "name": "鈴木一郎",
+      "slug": "suzuki",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "Korea, Republic of",
+      "status": "active",
+      "officialRank": 3,
+      "isDemo": true
+    },
+    {
+      "personCode": "BOTP-DEMO-REAL-D",
+      "name": "Νίκος Παπαδόπουλος",
+      "slug": "nikos",
+      "sport": "real",
+      "aliases": [],
+      "nationality": "Saint Vincent and the Grenadines",
+      "status": "active",
+      "officialRank": 4,
+      "isDemo": true
+    }
+  ],
+  "notes": []
+}

@@ -31,7 +31,7 @@ public sealed class PersonEntry
         Nationality,
         Rank,
         OfficialRank,
-        OfficialBody,
+        string.IsNullOrEmpty(OfficialBody) ? null : OfficialBody,
         AsOf,
         IsDemo,
         StructuredChunkId);
@@ -58,7 +58,8 @@ public sealed class Catalogue
         bool containsDemoData,
         IReadOnlyList<SportCategory> sports,
         IReadOnlyList<PersonEntry> people,
-        IReadOnlyList<Chunk> chunks)
+        IReadOnlyList<Chunk> chunks,
+        IReadOnlyList<string> fieldWarnings)
     {
         Label = label;
         ContainsDemoData = containsDemoData;
@@ -66,6 +67,7 @@ public sealed class Catalogue
         People = people;
         _chunks = chunks.ToDictionary(chunk => chunk.Id, StringComparer.OrdinalIgnoreCase);
         Chunks = chunks;
+        FieldWarnings = fieldWarnings;
     }
 
     public string Label { get; }
@@ -73,6 +75,9 @@ public sealed class Catalogue
     public IReadOnlyList<SportCategory> Sports { get; }
     public IReadOnlyList<PersonEntry> People { get; }
     public IReadOnlyList<Chunk> Chunks { get; }
+
+    /// <summary>Structured fields that were blanked or changed while loading. Also written to stderr.</summary>
+    public IReadOnlyList<string> FieldWarnings { get; }
 
     public string? ChunkText(string id) =>
         _chunks.TryGetValue(id, out var chunk) ? chunk.Text : null;
@@ -135,23 +140,33 @@ public sealed class Catalogue
         var categories = file.Categories.ToDictionary(category => category.Slug, StringComparer.OrdinalIgnoreCase);
         var sports = new List<SportCategory>();
         var chunks = new List<Chunk>();
+        var warnings = new List<string>();
+        string Keep(string label, string? raw, string sanitized)
+        {
+            var original = TextSafety.Normalize(raw).Trim();
+            if (string.Equals(original, sanitized, StringComparison.Ordinal)) return sanitized;
+            var message = $"catalogue: structured field altered ({label}): \"{Clip(original)}\" -> \"{Clip(sanitized)}\".";
+            warnings.Add(message);
+            Console.Error.WriteLine(message);
+            return sanitized;
+        }
         foreach (var category in file.Categories)
         {
             if (!category.IsTest)
                 throw new InvalidDataException($"Category {category.Slug} is not labelled as test data.");
             if (!DateOnly.TryParseExact(category.AsOf, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
                 throw new InvalidDataException($"Category {category.Slug} has a bad as-of date.");
-            var slug = TextSafety.SanitizeSlug(category.Slug);
+            var slug = Keep($"slug {category.Slug}", category.Slug, TextSafety.SanitizeSlug(category.Slug));
             if (slug.Length == 0)
                 throw new InvalidDataException($"Category {category.Slug} has a bad slug.");
-            var officialBody = TextSafety.SanitizeOfficialBody(category.OfficialBody);
-            var sourceUrl = TextSafety.SanitizeHttpsUrl(category.SourceUrl);
+            var officialBody = Keep($"officialBody {slug}", category.OfficialBody, TextSafety.SanitizeOfficialBody(category.OfficialBody));
+            var sourceUrl = Keep($"sourceUrl {slug}", category.SourceUrl, TextSafety.SanitizeHttpsUrl(category.SourceUrl));
             var named = officialBody.Length == 0 ? "not recorded" : officialBody;
             var source = sourceUrl.Length == 0 ? "not recorded" : sourceUrl;
             var blurb =
                 $"The {slug} official test list is named {named}. Snapshot date: {category.AsOf}. Fictional test data, not a live ranking. Recorded source URL: {source}.";
             var chunkId = $"src:{slug}:official";
-            var categoryName = TextSafety.SanitizeName(category.Name);
+            var categoryName = Keep($"categoryName {slug}", category.Name, TextSafety.SanitizeName(category.Name));
             if (categoryName.Length == 0) categoryName = slug;
             sports.Add(new SportCategory
             {
@@ -229,9 +244,9 @@ public sealed class Catalogue
                 ? "Official test rank none"
                 : $"Official test rank {draft.Person.OfficialRank}";
             var sport = sports.First(item => item.Slug.Equals(TextSafety.SanitizeSlug(category.Slug), StringComparison.Ordinal));
-            var name = TextSafety.SanitizeName(person.Name);
+            var name = Keep($"name {person.PersonCode}", person.Name, TextSafety.SanitizeName(person.Name));
             if (name.Length == 0) name = person.PersonCode;
-            var nationality = TextSafety.SanitizeNationality(person.Nationality);
+            var nationality = Keep($"nationality {person.PersonCode}", person.Nationality, TextSafety.SanitizeNationality(person.Nationality));
             var officialBody = sport.OfficialBody;
             var bodyText = officialBody.Length == 0 ? "not recorded" : officialBody;
             var nationalityText = nationality.Length == 0 ? "not recorded" : nationality;
@@ -252,12 +267,12 @@ public sealed class Catalogue
                 Id = id,
                 PersonCode = person.PersonCode,
                 Name = name,
-                Slug = TextSafety.SanitizeSlug(person.Slug) is { Length: > 0 } slug
-                    ? slug
+                Slug = Keep($"slug {person.PersonCode}", person.Slug, TextSafety.SanitizeSlug(person.Slug)) is { Length: > 0 } personSlug
+                    ? personSlug
                     : TextSafety.SanitizeSlug(person.PersonCode.ToLowerInvariant()),
                 Sport = sport.Slug,
                 SportName = sport.Name,
-                Aliases = person.Aliases.Select(TextSafety.SanitizeName).Where(alias => alias.Length > 0).ToList(),
+                Aliases = CleanAliases(person, Keep),
                 Nationality = nationality,
                 Status = person.Status,
                 List = draft.List,
@@ -277,7 +292,25 @@ public sealed class Catalogue
         EnsureUnique(people.Select(person => person.Slug), "slug");
         EnsureUnique(chunks.Select(chunk => chunk.Id), "chunk id");
 
-        return new Catalogue(file.Label, true, sports, people, chunks);
+        return new Catalogue(file.Label, true, sports, people, chunks, warnings);
+    }
+
+    private static List<string> CleanAliases(FixturePerson person, Func<string, string?, string, string> keep)
+    {
+        var aliases = new List<string>();
+        foreach (var alias in person.Aliases)
+        {
+            var clean = keep($"alias {person.PersonCode}", alias, TextSafety.SanitizeName(alias));
+            if (clean.Length > 0) aliases.Add(clean);
+        }
+
+        return aliases;
+    }
+
+    private static string Clip(string value)
+    {
+        var flat = value.Replace('\n', ' ').Trim();
+        return flat.Length <= 80 ? flat : flat[..80];
     }
 
     public static string LocateFixture()
