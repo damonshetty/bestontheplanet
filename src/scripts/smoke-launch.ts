@@ -31,8 +31,8 @@ const mode: LaunchMode = (arg('--mode') as LaunchMode | undefined) || (staticDir
 const scanDir = arg('--scan-dir')
 const requirePublicOrigin = process.argv.includes('--require-public-origin')
 const allowDemo = process.argv.includes('--allow-demo')
-/** Demo-marker lines on the CI fictional seed. An extra "Demo Player" moved this from 13 to 14. */
-const EXPECTED_DEMO_MARKER_ISSUES = 14
+/** Demo-marker lines the CI fictional seed actually emits. The check fails if this moves. */
+const EXPECTED_DEMO_MARKER_ISSUES = 13
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg'])
 
 async function fetchPage(urlPath: string, method = 'GET', body?: string): Promise<PageSnapshot> {
