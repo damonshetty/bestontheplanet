@@ -18,6 +18,7 @@ describe('demo guard', () => {
   })
   it('catches demo names even if the flag was lost', () => {
     expect(demoGuardProblems({ SITE_NOINDEX: 'false' }, [{ collection: 'people', name: 'Demo Player A', isDemo: false }])).toHaveLength(1)
+    expect(demoGuardProblems({ SITE_NOINDEX: 'false' }, [{ collection: 'people', name: 'Demo Chess Player A', isDemo: false }])).toHaveLength(1)
     expect(demoGuardProblems({ SITE_NOINDEX: 'false' }, [{ collection: 'people', name: 'Judd Trump', isDemo: false }])).toEqual([])
   })
 })

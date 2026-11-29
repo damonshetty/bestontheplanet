@@ -92,10 +92,21 @@ function marginOf(rows: EngineResult[]): number | null {
   return null
 }
 
+export function officialSample(
+  personId: string,
+  row: EngineResult | undefined,
+  officialByPerson?: Readonly<Record<string, number>>,
+): number | null {
+  const fromPerson = officialByPerson?.[personId]
+  if (fromPerson != null && Number.isFinite(fromPerson)) return fromPerson
+  return row?.officialPercentile ?? null
+}
+
 export function replayRatings(
   config: ScoringConfig,
   results: EngineResult[],
   asOf: string,
+  officialByPerson?: Readonly<Record<string, number>>,
 ): { byPerson: Map<string, ReplaySample[]>; elo: Map<string, number>; bands: Map<string, RatingBand> } {
   const windowDays = monthsToDays(config.windowMonths)
   const inWindow = results.filter((result) => counts(result, asOf) && daysBetween(result.eventDate, asOf) <= windowDays)
@@ -122,7 +133,7 @@ export function replayRatings(
     timeline.push({
       date: canonical.eventDate,
       key,
-      apply: () => applyHeadToHead(config, state, samples, rows, canonical, read),
+      apply: () => applyHeadToHead(config, state, samples, rows, canonical, read, officialByPerson),
     })
   }
   for (const [key, rows] of fields) {
@@ -130,7 +141,7 @@ export function replayRatings(
     timeline.push({
       date,
       key: `field|${key}`,
-      apply: () => applyField(config, state, samples, rows, read),
+      apply: () => applyField(config, state, samples, rows, read, officialByPerson),
     })
   }
   timeline.sort((a, b) => a.date.localeCompare(b.date) || a.key.localeCompare(b.key))
@@ -218,6 +229,7 @@ function applyHeadToHead(
   rows: EngineResult[],
   canonical: EngineResult,
   read: (id: string) => PlayerState,
+  officialByPerson?: Readonly<Record<string, number>>,
 ): void {
   const person = canonical.personId
   const opponent = canonical.opponentId as string
@@ -255,7 +267,7 @@ function applyHeadToHead(
       outcome: ownOutcome,
       opposition: otherRating / config.elo.initial,
       score: row?.score ?? null,
-      official: row?.officialPercentile ?? null,
+      official: officialSample(id, row, officialByPerson),
     })
   }
   push(person, outcome, right.rating)
@@ -281,6 +293,7 @@ function applyField(
   samples: ReplaySample[],
   rows: EngineResult[],
   read: (id: string) => PlayerState,
+  officialByPerson?: Readonly<Record<string, number>>,
 ): void {
   const list = uniqueRows(rows)
   const fieldSize = list.length
@@ -311,7 +324,7 @@ function applyField(
       outcome: positionOutcome(row.position, fieldSize),
       opposition: mean == null ? null : mean / config.elo.initial,
       score: row.score ?? null,
-      official: row.officialPercentile ?? null,
+      official: officialSample(row.personId, row, officialByPerson),
     })
     const player = next.get(row.personId)
     if (player) remember(state, row.personId, player)

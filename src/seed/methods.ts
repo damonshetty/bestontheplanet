@@ -130,7 +130,7 @@ export const methods = {
     [
       draftNote,
       'Open and women’s lists are not split in this draft.',
-      'An official rating percentile is excluded until it is logged. Lichess and Wikidata are CC0 leads only.',
+      'The official classical rating is the FIDE standard list for the month stored with the rating file. A player who is not on that list is left out of this input. Lichess and Wikidata are CC0 leads only.',
       'Time-control weights, draft: classical 1, rapid 0.55, blitz 0.3, bullet 0.15. A blank control stays at 1. Chess has no margin of victory.',
       'Forecasts use a Davidson draw term. Draft ν: classical 0.55, rapid 0.35, blitz 0.22, bullet 0.12. Snooker and darts do not use a draw.',
     ],
@@ -182,6 +182,6 @@ export const categoryCopy: Record<
     parent: 'mind-sports',
     objectivity: 'high',
     summary:
-      'Draft live form ranking for chess. Demonstration names only. Open and women’s lists are not split yet.',
+      'Draft live form ranking for chess. Open and women’s lists are not split yet.',
   },
 }
