@@ -242,5 +242,223 @@ public static class Nationalities
         Yemen
         Zambia
         Zimbabwe
+        # Territories and sporting entities that are not ISO short names.
+        Kosovo
+        Taiwan
+        Chinese Taipei
+        Hong Kong
+        Hong Kong, China
+        West Indies
+        Team GB
+        Saint Lucia
+        DR Congo
+        Democratic Republic of the Congo
+        Puerto Rico
+        Bermuda
+        Cayman Islands
+        Faroe Islands
+        Gibraltar
+        Macau
+        Macao
+        Cook Islands
+        American Samoa
+        Guam
+        Aruba
+        Curacao
+        Curaçao
+        Tahiti
+        New Caledonia
+        Greenland
+        # Demonyms. Adjectival forms are nationalities in fixture data.
+        Afghan
+        Albanian
+        Algerian
+        Andorran
+        Angolan
+        Argentine
+        Argentinian
+        Armenian
+        Australian
+        Austrian
+        Azerbaijani
+        Bahamian
+        Bahraini
+        Bangladeshi
+        Barbadian
+        Belarusian
+        Belgian
+        Belizean
+        Beninese
+        Bhutanese
+        Bolivian
+        Botswanan
+        Brazilian
+        Bruneian
+        Bulgarian
+        Burkinabe
+        Burundian
+        Cambodian
+        Cameroonian
+        Canadian
+        Chadian
+        Chilean
+        Chinese
+        Colombian
+        Comorian
+        Congolese
+        Croatian
+        Cuban
+        Cypriot
+        Czech
+        Danish
+        Djiboutian
+        Dominican
+        Ecuadorian
+        Egyptian
+        Salvadoran
+        Eritrean
+        Estonian
+        Ethiopian
+        Fijian
+        Finnish
+        French
+        Gabonese
+        Gambian
+        Georgian
+        German
+        Ghanaian
+        Greek
+        Grenadian
+        Guatemalan
+        Guinean
+        Guyanese
+        Haitian
+        Honduran
+        Hungarian
+        Icelander
+        Indian
+        Indonesian
+        Iranian
+        Iraqi
+        Israeli
+        Italian
+        Ivorian
+        Ivoirian
+        Jamaican
+        Japanese
+        Jordanian
+        Kazakh
+        Kenyan
+        Kuwaiti
+        Kyrgyz
+        Laotian
+        Latvian
+        Lebanese
+        Liberian
+        Libyan
+        Liechtensteiner
+        Lithuanian
+        Luxembourger
+        Malagasy
+        Malawian
+        Malaysian
+        Maldivian
+        Malian
+        Maltese
+        Marshallese
+        Mauritanian
+        Mauritian
+        Mexican
+        Micronesian
+        Moldovan
+        Monegasque
+        Mongolian
+        Montenegrin
+        Moroccan
+        Mozambican
+        Burmese
+        Namibian
+        Nauruan
+        Nepali
+        Dutch
+        Nicaraguan
+        Nigerien
+        Nigerian
+        Macedonian
+        Norwegian
+        Omani
+        Pakistani
+        Palauan
+        Palestinian
+        Panamanian
+        Paraguayan
+        Peruvian
+        Filipino
+        Polish
+        Portuguese
+        Qatari
+        Romanian
+        Russian
+        Rwandan
+        Samoan
+        Saudi
+        Senegalese
+        Serbian
+        Seychellois
+        Singaporean
+        Slovak
+        Slovenian
+        Somali
+        Spanish
+        Sudanese
+        Surinamese
+        Swedish
+        Swiss
+        Syrian
+        Tajik
+        Tanzanian
+        Thai
+        Togolese
+        Tongan
+        Tunisian
+        Turkish
+        Turkmen
+        Tuvaluan
+        Ugandan
+        Ukrainian
+        Emirati
+        Uruguayan
+        Uzbek
+        Venezuelan
+        Vietnamese
+        Yemeni
+        Zambian
+        Zimbabwean
+        British
+        English
+        Scottish
+        Welsh
+        Irish
+        American
+        Kosovar
+        Taiwanese
+        Hong Konger
+        West Indian
+        Saint Lucian
+        Bermudian
+        Puerto Rican
+        Greenlandic
+        Costa Rican
+        Sri Lankan
+        New Zealander
+        South African
+        South Sudanese
+        Sierra Leonean
+        Equatorial Guinean
+        Papua New Guinean
+        Solomon Islander
+        Cape Verdean
+        Central African
+        Northern Irish
         """;
 }
