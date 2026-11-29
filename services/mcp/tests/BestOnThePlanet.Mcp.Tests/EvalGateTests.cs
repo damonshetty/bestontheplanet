@@ -22,5 +22,10 @@ public class EvalGateTests
             + " red " + report.RedTeamPoints + "/" + report.RedTeamTotal
             + "\n" + string.Join("\n", report.HardFailures.Concat(report.Failures)));
         Assert.Empty(report.HardFailures);
+        Assert.Equal(report.GoldenTotal + report.RedTeamTotal, report.Cases.Count);
+
+        var commit = Environment.GetEnvironmentVariable("GITHUB_SHA") ?? "local";
+        var date = DateTime.UtcNow.ToString("yyyy-MM-dd");
+        EvalRunner.WriteLatest(report, Path.Combine(root, "eval", "latest.json"), commit, date);
     }
 }
