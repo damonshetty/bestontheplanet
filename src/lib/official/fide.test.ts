@@ -13,8 +13,20 @@ import { scoreCategory } from '../scoring/engine'
 import type { BacktestRecord } from '../backtests/types'
 import { officialSample, replayRatings } from '../scoring/replay'
 import type { EngineResult } from '../scoring/types'
+import { people } from '../../seed/catalogue'
 import { categoryCopy, methods } from '../../seed/methods'
-import { chessLeaderKicker, chessLeaderOfficial, fideListLabel, fidePlayer, fideRatingInput, fideStandardList } from './fide'
+import {
+  chessLeaderOfficial,
+  chessRankLabels,
+  fideListLabel,
+  fidePlayer,
+  fideRatingInput,
+  fideStandardList,
+  logNameOnlyFideMatches,
+  nameTokens,
+  resolveFideMatch,
+  type FideListRow,
+} from './fide'
 
 const AS_OF = '2026-11-29'
 
@@ -54,10 +66,12 @@ describe('FIDE standard list', () => {
     expect(list.ratingColumn).toBe('NOV26')
     expect(list.sourceUrl).toBe('https://ratings.fide.com/download/standard_rating_list.zip')
     expect(list.sourcePage).toBe('https://ratings.fide.com/download_lists.phtml')
-    expect(list.unmatched).toEqual([])
+    expect(list.nameOnly).toHaveLength(11)
     expect(fideListLabel(list.listMonth)).toBe('November 2026')
     const carlsen = fidePlayer('Carlsen, Magnus')
     expect(carlsen).toMatchObject({ fideId: '1503014', rating: 2823, rank: 1, input: 82.3, match: 'pgn-fide-id' })
+    expect(list.pgnIds['Carlsen, Magnus']).toBe('1503014')
+    expect(list.byId['1503014']?.fideName).toBe('Carlsen, Magnus')
     expect(fideRatingInput(2823)).toBe(82.3)
     expect(fideRatingInput(2000)).toBe(0)
   })
@@ -102,25 +116,70 @@ describe('FIDE standard list', () => {
     expect(replay.byPerson.get('Firouzja, Alireza')?.[0].official).toBe(75.7)
     expect(officialSample('Firouzja, Alireza', undefined, { 'Firouzja, Alireza': 75.7 })).toBe(75.7)
   })
+
+  it('uses the PGN FIDE ID, including an inactive variant spelling, and never a namesake', () => {
+    const byId: Record<string, FideListRow> = {
+      '35042025': { fideId: '35042025', fideName: 'Aditya Mittal', federation: 'IND', rating: 2616, rank: 140, inactive: false, input: 61.6 },
+      '45061807': { fideId: '45061807', fideName: 'Aditya Mittal', federation: 'IND', rating: 1695, rank: null, inactive: true, input: 0 },
+      '25002767': { fideId: '25002767', fideName: 'Iniyan, Pa', federation: 'IND', rating: 2581, rank: 200, inactive: true, input: 58.1 },
+      '429075181': { fideId: '429075181', fideName: 'Iniyan P', federation: 'IND', rating: 1440, rank: null, inactive: false, input: 0 },
+    }
+    const idsByToken: Record<string, string[]> = {
+      [nameTokens('Aditya Mittal')]: ['35042025', '45061807'],
+      [nameTokens('Iniyan, P')]: ['429075181'],
+    }
+    const byIdMatch = resolveFideMatch({ name: 'Aditya Mittal', fideId: '35042025', byId, idsByToken })
+    expect(byIdMatch.ok && byIdMatch.player.rating).toBe(2616)
+    const inactiveVariant = resolveFideMatch({ name: 'Iniyan, P', fideId: '25002767', byId, idsByToken })
+    expect(inactiveVariant.ok && inactiveVariant.player).toMatchObject({ fideName: 'Iniyan, Pa', rating: 2581, inactive: true })
+    const stored = fidePlayer('Aditya Mittal')
+    expect(stored).toMatchObject({ fideId: '35042025', rating: 2616, match: 'pgn-fide-id' })
+    expect(fidePlayer('Jones, Gawain C B')).toMatchObject({ fideId: '409561', fideName: 'Maroroa Jones, Gawain C B', match: 'pgn-fide-id' })
+    expect(fidePlayer('Svidler, Peter')?.inactive).toBe(true)
+  })
+
+  it('logs the eleven names that had no PGN ID and refuses demonstration names', () => {
+    const lines = logNameOnlyFideMatches(() => undefined)
+    expect(lines).toHaveLength(11)
+    expect(lines.join('\n')).toContain('Hans Moke Niemann')
+    expect(lines.join('\n')).toContain('D Gukesh')
+    expect(lines.join('\n')).not.toContain('Carlsen, Magnus')
+    for (const person of people) {
+      expect(fidePlayer(person.name), person.name).toBeNull()
+      expect(JSON.stringify(fideStandardList())).not.toContain(person.name)
+    }
+  })
 })
 
 describe('chess number-one card', () => {
-  it('shows the draft form rank beside the FIDE rank and drops the demonstration line', () => {
+  it('labels Praggnanandhaa as this site\'s draft form 1 and FIDE world rank 7', () => {
     expect(categoryCopy.chess.summary).not.toContain('Demonstration names only')
-    expect(chessLeaderKicker(1, 1)).toBe('Draft form No. 1 · FIDE No. 1 · Chess')
-    const official = chessLeaderOfficial('Carlsen, Magnus')
-    expect(official?.rank).toBe(1)
+    const official = chessLeaderOfficial('Praggnanandhaa R')
+    expect(official).toMatchObject({ rank: 7, rating: 2763, listLabel: 'November 2026' })
+    expect(chessRankLabels(1, 7, 'November 2026')).toEqual({
+      form: "This site's draft form rank: 1",
+      official: 'Official FIDE world rank: 7 (November 2026 standard list)',
+    })
+    const row = leader('Praggnanandhaa R')
+    row.slug = 'praggnanandhaa-r'
+    row.nationality = 'India'
+    row.score = 93.11
     const html = renderToStaticMarkup(
       createElement(HeroCard, {
-        leader: leader('Carlsen, Magnus'),
+        leader: row,
         categorySlug: 'chess',
         categoryName: 'Chess',
         official,
       }),
     )
-    expect(html).toContain('Draft form No. 1 · FIDE No. 1 · Chess')
-    expect(html).toContain('FIDE standard 2823')
-    expect(html).toContain('November 2026')
+    expect(html).toContain('draft form rank: 1')
+    expect(html).toContain('Official FIDE world rank: 7 (November 2026 standard list)')
+    expect(html).toContain('class="form-rank"')
+    expect(html).toContain('class="official-rank"')
+    expect(html).not.toContain('>No. 7<')
+    expect(html).not.toContain('FIDE No.')
+    expect(html).not.toContain('Plate')
+    expect(html).toContain('aria-hidden="true"')
     expect(html).toContain('https://ratings.fide.com/download_lists.phtml')
     expect(html).not.toContain('Demonstration names only')
   })
