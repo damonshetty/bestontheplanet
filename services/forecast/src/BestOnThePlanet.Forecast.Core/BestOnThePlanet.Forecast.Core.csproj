@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BestOnThePlanet.Forecast.Core</RootNamespace>
+    <AssemblyName>BestOnThePlanet.Forecast.Core</AssemblyName>
+    <Description>Domain, Glicko-2 features, scoring, locking and evaluation for the local forecast prototype.</Description>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>BestOnThePlanet.Forecast.Worker</RootNamespace>
+    <AssemblyName>BestOnThePlanet.Forecast.Worker</AssemblyName>
+    <Description>Consumes match results from the local Service Bus emulator and scores locked forecasts.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BestOnThePlanet.Forecast.Infrastructure\BestOnThePlanet.Forecast.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Messaging.ServiceBus" Version="7.18.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\fixtures\**\*" CopyToOutputDirectory="PreserveNewest" Link="fixtures\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

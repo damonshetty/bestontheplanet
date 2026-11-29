@@ -1,0 +1,46 @@
+# Local public demonstration. Both ports are bound to 127.0.0.1.
+# No Postgres, no Service Bus, no registry push, no live model call.
+# FORECAST_API_TOKEN below is a local placeholder. Do not reuse it in Azure.
+# MCP_REQUIRE_TOKEN stays false: Damon chose a public MCP server. Both services send noindex.
+name: botp-public-demo
+
+services:
+  forecast:
+    build:
+      context: ./services/forecast
+      dockerfile: Dockerfile.public
+    ports:
+      - "127.0.0.1:5080:8080"
+    environment:
+      FORECAST_MODE: snapshot
+      FORECAST_API_TOKEN: ${FORECAST_API_TOKEN:-local-showcase-token}
+      FORECAST_KILL_SWITCH: ${FORECAST_KILL_SWITCH:-false}
+      PUBLIC_KILL_SWITCH: ${PUBLIC_KILL_SWITCH:-false}
+      FORECAST_TRUST_INGRESS: ${FORECAST_TRUST_INGRESS:-false}
+      FORECAST_RATE_PER_IP: ${FORECAST_RATE_PER_IP:-60}
+      FORECAST_RATE_GLOBAL: ${FORECAST_RATE_GLOBAL:-600}
+      FORECAST_RATE_WINDOW_SECONDS: ${FORECAST_RATE_WINDOW_SECONDS:-60}
+      FORECAST_SNAPSHOT_PATH: /app/snapshot/public.json
+    restart: "no"
+
+  mcp:
+    build:
+      context: ./services/mcp
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5090:5090"
+    environment:
+      RAG_PROVIDER: mock
+      AZURE_OPENAI_ENABLED: "false"
+      MCP_REQUIRE_TOKEN: ${MCP_REQUIRE_TOKEN:-false}
+      MCP_API_TOKEN: ${MCP_API_TOKEN:-local-showcase-token}
+      MCP_KILL_SWITCH: ${MCP_KILL_SWITCH:-false}
+      PUBLIC_KILL_SWITCH: ${PUBLIC_KILL_SWITCH:-false}
+      MCP_TRUST_INGRESS: ${MCP_TRUST_INGRESS:-false}
+      MCP_HTTP_BIND: 0.0.0.0
+      MCP_HTTP_PORT: "5090"
+      MCP_HTTP_RATE_PER_IP: ${MCP_HTTP_RATE_PER_IP:-60}
+      MCP_HTTP_RATE_GLOBAL: ${MCP_HTTP_RATE_GLOBAL:-600}
+      MCP_HTTP_RATE_WINDOW_SECONDS: ${MCP_HTTP_RATE_WINDOW_SECONDS:-60}
+      FORECAST_SNAPSHOT_PATH: /app/fixtures/forecast-snapshot.json
+    restart: "no"

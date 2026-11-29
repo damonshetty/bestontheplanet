@@ -1,0 +1,9 @@
+matchId,sport,bookmaker,source,capturedAt,startsAt,method,outcome,decimalOdds
+cricket-001,cricket,fixture-book,synthetic-fixture,2023-01-03T03:00:00.0000000+00:00,2023-01-03T09:00:00.0000000+00:00,proportional,side_a,1.62
+cricket-001,cricket,fixture-book,synthetic-fixture,2023-01-03T03:00:00.0000000+00:00,2023-01-03T09:00:00.0000000+00:00,proportional,side_b,2.2588
+cricket-002,cricket,fixture-book,synthetic-fixture,2023-01-04T03:00:00.0000000+00:00,2023-01-04T09:00:00.0000000+00:00,proportional,side_a,1.4042
+cricket-002,cricket,fixture-book,synthetic-fixture,2023-01-04T03:00:00.0000000+00:00,2023-01-04T09:00:00.0000000+00:00,proportional,side_b,2.8749
+cricket-003,cricket,fixture-book,synthetic-fixture,2023-01-05T03:00:00.0000000+00:00,2023-01-05T09:00:00.0000000+00:00,proportional,side_a,1.3088
+cricket-003,cricket,fixture-book,synthetic-fixture,2023-01-05T03:00:00.0000000+00:00,2023-01-05T09:00:00.0000000+00:00,proportional,side_b,3.379
+cricket-004,cricket,fixture-book,synthetic-fixture,2023-01-06T03:00:00.0000000+00:00,2023-01-06T09:00:00.0000000+00:00,proportional,side_a,2.1504
+cricket-004,cricket,fixture-book,synthetic-fixture,2023-01-06T03:00:00.0000000+00:00,2023-01-06T09:00:00.0000000+00:00,proportional,side_b,1.6807
