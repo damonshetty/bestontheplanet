@@ -175,7 +175,7 @@ CI builds both images and does not push them. The `showcase-push` job is `if: fa
 
 ## Browser simulation
 
-`/try-the-mcp` runs in the browser over a saved snapshot copied from the MCP fixtures. It is not the live MCP server, it does not call a model, and it holds no key. `search`, `get_entry`, and `compare` read that snapshot. `ask` is refused with `simulation_limited`. `get_forecast` and `track_record` appear only when `BOTP_PUBLIC_FORECASTS` is exactly `on`, and every forecast result keeps the line "For demonstration only, not betting advice. 18+ if you gamble" plus the BeGambleAware link. The page shows the JSON-RPC request and response, a coming-soon client config for `https://mcp.bestontheplanet.org/mcp`, and the local docker compose URL `http://127.0.0.1:5090/mcp`.
+`/try-the-mcp` shows replies captured from `RankingService` by `services/mcp/src/BestOnThePlanet.Mcp.Capture`. It is not the live MCP server, it does not call a model at page time, and it holds no key. CI re-runs that capture with `--check` and fails if `src/lib/playground/replies.json` drifts. `get_forecast` and `track_record` appear only when `BOTP_PUBLIC_FORECASTS` is exactly `on`, and every forecast result keeps the line "For demonstration only, not betting advice. 18+ if you gamble" plus the BeGambleAware link. The page shows the JSON-RPC request and response, a coming-soon client config for `https://mcp.bestontheplanet.org/mcp`, and the local docker compose URL `http://127.0.0.1:5090/mcp`. The MCP simulation link is omitted from the footer on a public or static launch.
 
 ## What draft PR #32 needs
 

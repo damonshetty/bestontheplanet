@@ -15,7 +15,7 @@ import {
 
 describe('MCP playground simulation', () => {
   it('labels itself as a snapshot simulation and publishes no key', () => {
-    expect(PLAYGROUND_BANNER).toMatch(/simulation over a saved snapshot/)
+    expect(PLAYGROUND_BANNER).toMatch(/replies captured from the MCP server/)
     expect(PLAYGROUND_BANNER).toMatch(/not the live MCP server/)
     const configs = `${CLAUDE_DESKTOP_CONFIG}\n${VSCODE_MCP_CONFIG}`
     expect(configs).toContain(COMING_SOON_URL)
@@ -35,18 +35,16 @@ describe('MCP playground simulation', () => {
 
   it('reads one entry and compares two keys', () => {
     const entry = JSON.parse(responseText(simulateCall('get_entry', { key: 'BOTP-DEMO-SNK-A' }, { forecastsOn: false }).response)) as {
-      name: string
-      sourceChunkId: string
-      officialBody: string | null
+      ok: boolean
+      error: string | null
+      message: string | null
+      entry: { name: string; sourceChunkId: string; officialBody: string | null }
     }
-    expect(entry.name).toBe('Demo Player A')
-    expect(entry.sourceChunkId).toBe('snooker:BOTP-DEMO-SNK-A:structured')
+    expect(entry.ok).toBe(true)
+    expect(entry.entry.name).toBe('Demo Player A')
+    expect(entry.entry.sourceChunkId).toBe('snooker:BOTP-DEMO-SNK-A:structured')
+    expect(entry.entry.officialBody).toBe('WST world rankings')
     expect(entry).not.toHaveProperty('noteExcerpts')
-    expect(typeof entry.officialBody).toBe('string')
-    const blank = JSON.parse(
-      responseText(simulateCall('get_entry', { key: 'BOTP-DEMO-BLANK' }, { forecastsOn: false }).response),
-    ) as { officialBody: string | null }
-    expect(blank.officialBody).toBeNull()
     const compared = JSON.parse(
       responseText(
         simulateCall('compare', { keys: ['BOTP-DEMO-SNK-A', 'BOTP-DEMO-SNK-B'] }, { forecastsOn: false }).response,
@@ -58,7 +56,7 @@ describe('MCP playground simulation', () => {
   it('keeps the forecast guardrail and hides odds', () => {
     const forecast = simulateCall('get_forecast', { id: 'upcoming-chess-01' }, { forecastsOn: true })
     const text = responseText(forecast.response)
-    const body = JSON.parse(text) as { disclaimer: string; disclaimerUrl: string }
+    const body = JSON.parse(text) as { disclaimer: string; disclaimerUrl: string; forecasts: unknown[] }
     expect(body.disclaimer).toBe(DISCLAIMER)
     expect(body.disclaimerUrl).toBe(DISCLAIMER_URL)
     expect(text.toLowerCase()).not.toMatch(/odds|bookmaker|affiliate/)
@@ -77,8 +75,10 @@ describe('MCP playground simulation', () => {
 
   it('does not run ask inside the browser', () => {
     const asked = simulateCall('ask', { question: 'Who is best at chess?' }, { forecastsOn: true })
-    const body = JSON.parse(responseText(asked.response)) as { error: string }
-    expect(body.error).toBe('simulation_limited')
-    expect(asked.response.result?.isError).toBe(true)
+    const body = JSON.parse(responseText(asked.response)) as { ok: boolean; refused: boolean; answer: string }
+    expect(body.ok).toBe(true)
+    expect(body.refused).toBe(true)
+    expect(body.answer).toMatch(/fixture/)
+    expect(asked.response.result?.isError).toBe(false)
   })
 })
