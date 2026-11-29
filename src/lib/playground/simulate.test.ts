@@ -37,10 +37,16 @@ describe('MCP playground simulation', () => {
     const entry = JSON.parse(responseText(simulateCall('get_entry', { key: 'BOTP-DEMO-SNK-A' }, { forecastsOn: false }).response)) as {
       name: string
       sourceChunkId: string
+      officialBody: string | null
     }
     expect(entry.name).toBe('Demo Player A')
     expect(entry.sourceChunkId).toBe('snooker:BOTP-DEMO-SNK-A:structured')
     expect(entry).not.toHaveProperty('noteExcerpts')
+    expect(typeof entry.officialBody).toBe('string')
+    const blank = JSON.parse(
+      responseText(simulateCall('get_entry', { key: 'BOTP-DEMO-BLANK' }, { forecastsOn: false }).response),
+    ) as { officialBody: string | null }
+    expect(blank.officialBody).toBeNull()
     const compared = JSON.parse(
       responseText(
         simulateCall('compare', { keys: ['BOTP-DEMO-SNK-A', 'BOTP-DEMO-SNK-B'] }, { forecastsOn: false }).response,
