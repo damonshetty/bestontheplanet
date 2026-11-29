@@ -6,6 +6,7 @@ import { ukDateISO } from '@/lib/play/clock'
 import { PLAY_COPY } from '@/lib/play/copy'
 import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
+import { forecastsPublic } from '@/lib/settings'
 
 export const metadata = pageMetadata({
   title: 'Weekly calls',
@@ -21,8 +22,12 @@ export default async function PicksPage() {
     <article>
       <p className="crumbs">
         <Link href="/games">Games</Link>
-        <span aria-hidden="true"> / </span>
-        <Link href="/predictions">Predictions</Link>
+        {forecastsPublic() ? (
+          <>
+            <span aria-hidden="true"> / </span>
+            <Link href="/predictions">Predictions</Link>
+          </>
+        ) : null}
       </p>
       <p className="kicker">Week · {formatUkDate(today)}</p>
       <h1 className="page-title">Weekly calls</h1>

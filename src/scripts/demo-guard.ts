@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 import { demoGuardProblems, isPublicBuild, testRankProblems, type GuardRecord, type RankFile } from '../lib/guards/demo-guard'
+import { loadNextBuildEnv } from '../lib/guards/load-env'
 import { operatorGuardProblems } from '../lib/operator'
 
 function rankFiles(): RankFile[] {
@@ -26,6 +27,9 @@ function rankFiles(): RankFile[] {
  * on a public build, it also stops: we fail closed.
  */
 async function main() {
+  // `next build` reads .env itself. This process does not, unless we load the
+  // same files. Otherwise SITE_NOINDEX=false only in .env would publish demo data.
+  loadNextBuildEnv()
   if (!isPublicBuild(process.env)) {
     console.log('demo-guard: site is noindex, demo data allowed.')
     return

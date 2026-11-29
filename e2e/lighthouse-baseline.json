@@ -1,0 +1,42 @@
+{
+  "measuredOn": "2026-11-28",
+  "server": "production",
+  "data": "Lighthouse ran with licensed cricket and chess plus leftover demonstration rows (1027 ranked). The first HTML lengths were after clear-demo (1124 ranked, 872 provisional). The 28 Nov evening re-measure is UTF-8 bytes on the production server against 2034 cricket people and 181 chess people.",
+  "formFactor": "mobile",
+  "screen": { "width": 412, "height": 823, "deviceScaleFactor": 1.75 },
+  "throttling": "lighthouse simulated slow 4G",
+  "htmlBytesUncompressed": {
+    "/": 294420,
+    "/cricket": 423111,
+    "/cricket/places/2": 385558,
+    "/cricket/places/26": 386207,
+    "/cricket/lists/provisional": 313097,
+    "/chess": 344187,
+    "/about": 291864,
+    "/methodology": 291467,
+    "/privacy": 290531,
+    "/terms": 291025,
+    "/compare": 289382
+  },
+  "runs": [
+    { "path": "/", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 344477 },
+    { "path": "/cricket", "performance": 0.99, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 361035, "note": "first pass, before the paired runs" },
+    { "path": "/cricket", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 361034 },
+    { "path": "/cricket/places/2", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 395996 },
+    { "path": "/chess", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 353556 },
+    { "path": "/about", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 333403 },
+    { "path": "/methodology", "performance": 1, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 333127 },
+    { "path": "/compare", "performance": 0.99, "accessibility": 1, "bestPractices": 1, "totalByteWeight": 476946 }
+  ],
+  "budgets": {
+    "performanceMin": 0.9,
+    "performanceMinSource": "The 0.90 floor rests on medians of 3 printed in the CI log. Audit job 141163272462 (run 46204286283, head 460533f) scored home 0.74, 1.00 and 1.00, median 1.00. The paired audit job 141163287708 scored home 0.97, 0.99 and 0.99, median 0.99, and chess median 0.97. The logged 0.74 home sample is why the floor is not the median. A median that falls to 0.74 still fails.",
+    "numberOfRuns": 3,
+    "aggregationMethod": "median",
+    "accessibilityMin": 1,
+    "bestPracticesMin": 1,
+    "totalByteWeightMax": 476946,
+    "launchHtmlMax": 528808,
+    "launchHtmlMaxSource": "25% above the earlier cricket document of 423046 JavaScript characters. Re-measured UTF-8 bytes the same evening on a local production server against the licensed database, not in CI: /cricket 423111, /compare 289382 after the catalogue was sent once. Both stay under 528808. The smoke check counts UTF-8 bytes and fetches /compare."
+  }
+}

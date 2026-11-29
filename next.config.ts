@@ -7,6 +7,10 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 const noindex = process.env.SITE_NOINDEX !== 'false'
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Keep the security-advisory check on. 16.4.6 is the patched release.
+    agentUpgrade: 'security',
+  },
   poweredByHeader: false,
   // The dev server is bound to 0.0.0.0 and opened at 127.0.0.1. Next blocks
   // that host unless it is listed, which also breaks the admin client.
