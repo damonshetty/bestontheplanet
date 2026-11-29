@@ -1,0 +1,3393 @@
+{
+  "listMonth": "2026-11",
+  "publishedOn": "2026-11-28",
+  "ratingColumn": "NOV26",
+  "body": "FIDE standard ratings list",
+  "sourceUrl": "https://ratings.fide.com/download/standard_rating_list.zip",
+  "sourcePage": "https://ratings.fide.com/download_lists.phtml",
+  "activePlayers": 223909,
+  "scale": "The official-rating input is (standard rating - 2000) / 10, clamped to 0-100. Rank is 1 plus the number of active players on this list with a higher standard rating. Equal ratings share a rank.",
+  "players": {
+    "Abasov, Nijat": {
+      "fideId": "13402960",
+      "fideName": "Abasov, Nijat",
+      "federation": "AZE",
+      "rating": 2585,
+      "rank": 186,
+      "inactive": false,
+      "input": 58.5,
+      "match": "pgn-fide-id"
+    },
+    "Abdisalimov, Abdimalik": {
+      "fideId": "14206323",
+      "fideName": "Abdisalimov, Abdimalik",
+      "federation": "UZB",
+      "rating": 2562,
+      "rank": 244,
+      "inactive": false,
+      "input": 56.2,
+      "match": "pgn-fide-id"
+    },
+    "Abdusattorov, Nodirbek": {
+      "fideId": "14204118",
+      "fideName": "Abdusattorov, Nodirbek",
+      "federation": "UZB",
+      "rating": 2772,
+      "rank": 5,
+      "inactive": false,
+      "input": 77.2,
+      "match": "pgn-fide-id"
+    },
+    "Adams, Michael": {
+      "fideId": "400041",
+      "fideName": "Adams, Michael",
+      "federation": "ENG",
+      "rating": 2597,
+      "rank": 155,
+      "inactive": false,
+      "input": 59.7,
+      "match": "pgn-fide-id"
+    },
+    "Adhiban, B.": {
+      "fideId": "5018471",
+      "fideName": "Adhiban, B.",
+      "federation": "IND",
+      "rating": 2573,
+      "rank": 215,
+      "inactive": false,
+      "input": 57.3,
+      "match": "pgn-fide-id"
+    },
+    "Aditya Mittal": {
+      "fideId": "35042025",
+      "fideName": "Aditya Mittal",
+      "federation": "IND",
+      "rating": 2616,
+      "rank": 115,
+      "inactive": false,
+      "input": 61.6,
+      "match": "pgn-fide-id"
+    },
+    "Adly, Ahmed": {
+      "fideId": "10601619",
+      "fideName": "Adly, Ahmed",
+      "federation": "EGY",
+      "rating": 2582,
+      "rank": 191,
+      "inactive": false,
+      "input": 58.2,
+      "match": "pgn-fide-id"
+    },
+    "Ahmadzada, Ahmad": {
+      "fideId": "13413007",
+      "fideName": "Ahmadzada, Ahmad",
+      "federation": "AZE",
+      "rating": 2552,
+      "rank": 292,
+      "inactive": false,
+      "input": 55.2,
+      "match": "pgn-fide-id"
+    },
+    "Albornoz Cabrera, Carlos Daniel": {
+      "fideId": "3518736",
+      "fideName": "Albornoz Cabrera, Carlos Daniel",
+      "federation": "CUB",
+      "rating": 2604,
+      "rank": 145,
+      "inactive": false,
+      "input": 60.4,
+      "match": "pgn-fide-id"
+    },
+    "Alekseenko, Kirill": {
+      "fideId": "4135539",
+      "fideName": "Alekseenko, Kirill",
+      "federation": "AUT",
+      "rating": 2637,
+      "rank": 82,
+      "inactive": false,
+      "input": 63.7,
+      "match": "pgn-fide-id"
+    },
+    "Amar, Elham": {
+      "fideId": "1533533",
+      "fideName": "Amar, Elham",
+      "federation": "NOR",
+      "rating": 2552,
+      "rank": 292,
+      "inactive": false,
+      "input": 55.2,
+      "match": "pgn-fide-id"
+    },
+    "Amin, Bassem": {
+      "fideId": "10601457",
+      "fideName": "Amin, Bassem",
+      "federation": "EGY",
+      "rating": 2606,
+      "rank": 139,
+      "inactive": false,
+      "input": 60.6,
+      "match": "pgn-fide-id"
+    },
+    "Andersen, Mads": {
+      "fideId": "1413864",
+      "fideName": "Andersen, Mads",
+      "federation": "DEN",
+      "rating": 2530,
+      "rank": 391,
+      "inactive": false,
+      "input": 53.0,
+      "match": "pgn-fide-id"
+    },
+    "Andrei Volokitin": {
+      "fideId": "14107090",
+      "fideName": "Volokitin, Andrei",
+      "federation": "UKR",
+      "rating": 2610,
+      "rank": 128,
+      "inactive": false,
+      "input": 61.0,
+      "match": "unique-name"
+    },
+    "Anton Guijarro, David": {
+      "fideId": "2285525",
+      "fideName": "Anton Guijarro, David",
+      "federation": "ESP",
+      "rating": 2661,
+      "rank": 55,
+      "inactive": false,
+      "input": 66.1,
+      "match": "pgn-fide-id"
+    },
+    "Aravindh, Chithambaram VR.": {
+      "fideId": "5072786",
+      "fideName": "Aravindh, Chithambaram VR.",
+      "federation": "IND",
+      "rating": 2673,
+      "rank": 44,
+      "inactive": false,
+      "input": 67.3,
+      "match": "pgn-fide-id"
+    },
+    "Aronian, Levon": {
+      "fideId": "13300474",
+      "fideName": "Aronian, Levon",
+      "federation": "USA",
+      "rating": 2719,
+      "rank": 20,
+      "inactive": false,
+      "input": 71.9,
+      "match": "pgn-fide-id"
+    },
+    "Aronyak Ghosh": {
+      "fideId": "25072846",
+      "fideName": "Aronyak Ghosh",
+      "federation": "IND",
+      "rating": 2546,
+      "rank": 319,
+      "inactive": false,
+      "input": 54.6,
+      "match": "pgn-fide-id"
+    },
+    "Artemiev, Vladislav": {
+      "fideId": "24101605",
+      "fideName": "Artemiev, Vladislav",
+      "federation": "RUS",
+      "rating": 2653,
+      "rank": 66,
+      "inactive": false,
+      "input": 65.3,
+      "match": "pgn-fide-id"
+    },
+    "Aryan Chopra": {
+      "fideId": "5084423",
+      "fideName": "Aryan Chopra",
+      "federation": "IND",
+      "rating": 2646,
+      "rank": 74,
+      "inactive": false,
+      "input": 64.6,
+      "match": "pgn-fide-id"
+    },
+    "Assaubayeva, Bibisara": {
+      "fideId": "13708694",
+      "fideName": "Assaubayeva, Bibisara",
+      "federation": "KAZ",
+      "rating": 2532,
+      "rank": 381,
+      "inactive": false,
+      "input": 53.2,
+      "match": "pgn-fide-id"
+    },
+    "Atabayev, Saparmyrat": {
+      "fideId": "14000571",
+      "fideName": "Atabayev, Saparmyrat",
+      "federation": "TKM",
+      "rating": 2505,
+      "rank": 539,
+      "inactive": false,
+      "input": 50.5,
+      "match": "pgn-fide-id"
+    },
+    "Avila Pavas, Santiago": {
+      "fideId": "4437128",
+      "fideName": "Avila Pavas, Santiago",
+      "federation": "COL",
+      "rating": 2498,
+      "rank": 593,
+      "inactive": false,
+      "input": 49.8,
+      "match": "pgn-fide-id"
+    },
+    "Bachmann, Axel": {
+      "fideId": "3700488",
+      "fideName": "Bachmann, Axel",
+      "federation": "PAR",
+      "rating": 2587,
+      "rank": 178,
+      "inactive": false,
+      "input": 58.7,
+      "match": "pgn-fide-id"
+    },
+    "Bacrot, Etienne": {
+      "fideId": "605506",
+      "fideName": "Bacrot, Etienne",
+      "federation": "FRA",
+      "rating": 2616,
+      "rank": 115,
+      "inactive": false,
+      "input": 61.6,
+      "match": "pgn-fide-id"
+    },
+    "Bai, Jinshi": {
+      "fideId": "8602280",
+      "fideName": "Bai, Jinshi",
+      "federation": "CHN",
+      "rating": 2600,
+      "rank": 147,
+      "inactive": false,
+      "input": 60.0,
+      "match": "pgn-fide-id"
+    },
+    "Baidetskyi, Valentin": {
+      "fideId": "14142317",
+      "fideName": "Baidetskyi, Valentin",
+      "federation": "AUT",
+      "rating": 2484,
+      "rank": 689,
+      "inactive": false,
+      "input": 48.4,
+      "match": "pgn-fide-id"
+    },
+    "Banusz, Tamas": {
+      "fideId": "722413",
+      "fideName": "Banusz, Tamas",
+      "federation": "HUN",
+      "rating": 2572,
+      "rank": 220,
+      "inactive": false,
+      "input": 57.2,
+      "match": "pgn-fide-id"
+    },
+    "Bartel, Mateusz": {
+      "fideId": "1112635",
+      "fideName": "Bartel, Mateusz",
+      "federation": "POL",
+      "rating": 2551,
+      "rank": 296,
+      "inactive": false,
+      "input": 55.1,
+      "match": "pgn-fide-id"
+    },
+    "Bellahcene, Bilel": {
+      "fideId": "696358",
+      "fideName": "Bellahcene, Bilel",
+      "federation": "ALG",
+      "rating": 2502,
+      "rank": 560,
+      "inactive": false,
+      "input": 50.2,
+      "match": "pgn-fide-id"
+    },
+    "Berkes, Ferenc": {
+      "fideId": "718572",
+      "fideName": "Berkes, Ferenc",
+      "federation": "HUN",
+      "rating": 2605,
+      "rank": 142,
+      "inactive": false,
+      "input": 60.5,
+      "match": "pgn-fide-id"
+    },
+    "Bharath Subramaniyam H": {
+      "fideId": "46634827",
+      "fideName": "Bharath Subramaniyam H",
+      "federation": "IND",
+      "rating": 2595,
+      "rank": 163,
+      "inactive": false,
+      "input": 59.5,
+      "match": "pgn-fide-id"
+    },
+    "Bjerre, Jonas Buhl": {
+      "fideId": "1444948",
+      "fideName": "Bjerre, Jonas Buhl",
+      "federation": "DEN",
+      "rating": 2621,
+      "rank": 107,
+      "inactive": false,
+      "input": 62.1,
+      "match": "pgn-fide-id"
+    },
+    "Blohberger, Felix": {
+      "fideId": "1632051",
+      "fideName": "Blohberger, Felix",
+      "federation": "AUT",
+      "rating": 2553,
+      "rank": 284,
+      "inactive": false,
+      "input": 55.3,
+      "match": "pgn-fide-id"
+    },
+    "Bluebaum, Matthias": {
+      "fideId": "24651516",
+      "fideName": "Bluebaum, Matthias",
+      "federation": "GER",
+      "rating": 2671,
+      "rank": 46,
+      "inactive": false,
+      "input": 67.1,
+      "match": "pgn-fide-id"
+    },
+    "Bogner, Sebastian": {
+      "fideId": "4692055",
+      "fideName": "Bogner, Sebastian",
+      "federation": "SUI",
+      "rating": 2546,
+      "rank": 319,
+      "inactive": false,
+      "input": 54.6,
+      "match": "pgn-fide-id"
+    },
+    "Bok, Benjamin": {
+      "fideId": "1017063",
+      "fideName": "Bok, Benjamin",
+      "federation": "NED",
+      "rating": 2560,
+      "rank": 253,
+      "inactive": false,
+      "input": 56.0,
+      "match": "pgn-fide-id"
+    },
+    "Bologan, Victor": {
+      "fideId": "13900048",
+      "fideName": "Bologan, Victor",
+      "federation": "MDA",
+      "rating": 2591,
+      "rank": 168,
+      "inactive": false,
+      "input": 59.1,
+      "match": "pgn-fide-id"
+    },
+    "Brkic, Ante": {
+      "fideId": "14506688",
+      "fideName": "Brkic, Ante",
+      "federation": "CRO",
+      "rating": 2605,
+      "rank": 142,
+      "inactive": false,
+      "input": 60.5,
+      "match": "pgn-fide-id"
+    },
+    "Brunello, Sabino": {
+      "fideId": "813613",
+      "fideName": "Brunello, Sabino",
+      "federation": "ITA",
+      "rating": 2524,
+      "rank": 420,
+      "inactive": false,
+      "input": 52.4,
+      "match": "pgn-fide-id"
+    },
+    "Bu, Xiangzhi": {
+      "fideId": "8601445",
+      "fideName": "Bu, Xiangzhi",
+      "federation": "CHN",
+      "rating": 2651,
+      "rank": 67,
+      "inactive": false,
+      "input": 65.1,
+      "match": "pgn-fide-id"
+    },
+    "Can, Emre": {
+      "fideId": "6302181",
+      "fideName": "Can, Emre",
+      "federation": "TUR",
+      "rating": 2528,
+      "rank": 404,
+      "inactive": false,
+      "input": 52.8,
+      "match": "pgn-fide-id"
+    },
+    "Cardoso Cardoso, Jose Gabriel": {
+      "fideId": "4430492",
+      "fideName": "Cardoso Cardoso, Jose Gabriel",
+      "federation": "COL",
+      "rating": 2504,
+      "rank": 545,
+      "inactive": false,
+      "input": 50.4,
+      "match": "pgn-fide-id"
+    },
+    "Carlsen, Magnus": {
+      "fideId": "1503014",
+      "fideName": "Carlsen, Magnus",
+      "federation": "NOR",
+      "rating": 2823,
+      "rank": 1,
+      "inactive": false,
+      "input": 82.3,
+      "match": "pgn-fide-id"
+    },
+    "Caruana, Fabiano": {
+      "fideId": "2020009",
+      "fideName": "Caruana, Fabiano",
+      "federation": "USA",
+      "rating": 2783,
+      "rank": 3,
+      "inactive": false,
+      "input": 78.3,
+      "match": "pgn-fide-id"
+    },
+    "Chasin, Nico": {
+      "fideId": "30908477",
+      "fideName": "Chasin, Nico",
+      "federation": "USA",
+      "rating": 2481,
+      "rank": 722,
+      "inactive": false,
+      "input": 48.1,
+      "match": "pgn-fide-id"
+    },
+    "Cheng, Bobby": {
+      "fideId": "4300033",
+      "fideName": "Cheng, Bobby",
+      "federation": "AUS",
+      "rating": 2573,
+      "rank": 215,
+      "inactive": false,
+      "input": 57.3,
+      "match": "pgn-fide-id"
+    },
+    "Cheparinov, Ivan": {
+      "fideId": "2905540",
+      "fideName": "Cheparinov, Ivan",
+      "federation": "BUL",
+      "rating": 2609,
+      "rank": 132,
+      "inactive": false,
+      "input": 60.9,
+      "match": "pgn-fide-id"
+    },
+    "Chigaev, Maksim": {
+      "fideId": "4108116",
+      "fideName": "Chigaev, Maksim",
+      "federation": "ESP",
+      "rating": 2622,
+      "rank": 104,
+      "inactive": false,
+      "input": 62.2,
+      "match": "pgn-fide-id"
+    },
+    "Christiansen, Johan-Sebastian": {
+      "fideId": "1512668",
+      "fideName": "Christiansen, Johan-Sebastian",
+      "federation": "NOR",
+      "rating": 2633,
+      "rank": 88,
+      "inactive": false,
+      "input": 63.3,
+      "match": "pgn-fide-id"
+    },
+    "Cori, Jorge": {
+      "fideId": "3802272",
+      "fideName": "Cori, Jorge",
+      "federation": "PER",
+      "rating": 2572,
+      "rank": 220,
+      "inactive": false,
+      "input": 57.2,
+      "match": "pgn-fide-id"
+    },
+    "Cornette, Matthieu": {
+      "fideId": "620084",
+      "fideName": "Cornette, Matthieu",
+      "federation": "FRA",
+      "rating": 2536,
+      "rank": 358,
+      "inactive": false,
+      "input": 53.6,
+      "match": "pgn-fide-id"
+    },
+    "D Gukesh": {
+      "fideId": "46616543",
+      "fideName": "Gukesh D",
+      "federation": "IND",
+      "rating": 2710,
+      "rank": 26,
+      "inactive": false,
+      "input": 71.0,
+      "match": "unique-name"
+    },
+    "Dai, Changren": {
+      "fideId": "8608156",
+      "fideName": "Dai, Changren",
+      "federation": "CHN",
+      "rating": 2500,
+      "rank": 574,
+      "inactive": false,
+      "input": 50.0,
+      "match": "pgn-fide-id"
+    },
+    "Daneshvar, Bardiya": {
+      "fideId": "12576468",
+      "fideName": "Daneshvar, Bardiya",
+      "federation": "IRI",
+      "rating": 2563,
+      "rank": 243,
+      "inactive": false,
+      "input": 56.3,
+      "match": "pgn-fide-id"
+    },
+    "Dardha, Daniel": {
+      "fideId": "240990",
+      "fideName": "Dardha, Daniel",
+      "federation": "BEL",
+      "rating": 2623,
+      "rank": 101,
+      "inactive": false,
+      "input": 62.3,
+      "match": "pgn-fide-id"
+    },
+    "Deac, Bogdan-Daniel": {
+      "fideId": "1226380",
+      "fideName": "Deac, Bogdan-Daniel",
+      "federation": "ROU",
+      "rating": 2661,
+      "rank": 55,
+      "inactive": false,
+      "input": 66.1,
+      "match": "pgn-fide-id"
+    },
+    "Demchenko, Anton": {
+      "fideId": "4160258",
+      "fideName": "Demchenko, Anton",
+      "federation": "SLO",
+      "rating": 2579,
+      "rank": 200,
+      "inactive": false,
+      "input": 57.9,
+      "match": "pgn-fide-id"
+    },
+    "Ding, Liren": {
+      "fideId": "8603677",
+      "fideName": "Ding, Liren",
+      "federation": "CHN",
+      "rating": 2723,
+      "rank": 17,
+      "inactive": false,
+      "input": 72.3,
+      "match": "pgn-fide-id"
+    },
+    "Divya Deshmukh": {
+      "fideId": "35006916",
+      "fideName": "Divya Deshmukh",
+      "federation": "IND",
+      "rating": 2488,
+      "rank": 660,
+      "inactive": false,
+      "input": 48.8,
+      "match": "pgn-fide-id"
+    },
+    "Djukic, Nikola": {
+      "fideId": "922412",
+      "fideName": "Djukic, Nikola",
+      "federation": "MNE",
+      "rating": 2463,
+      "rank": 873,
+      "inactive": false,
+      "input": 46.3,
+      "match": "pgn-fide-id"
+    },
+    "Dominguez Perez, Leinier": {
+      "fideId": "3503240",
+      "fideName": "Dominguez Perez, Leinier",
+      "federation": "USA",
+      "rating": 2732,
+      "rank": 15,
+      "inactive": false,
+      "input": 73.2,
+      "match": "pgn-fide-id"
+    },
+    "Donchenko, Alexander": {
+      "fideId": "24603295",
+      "fideName": "Donchenko, Alexander",
+      "federation": "GER",
+      "rating": 2611,
+      "rank": 126,
+      "inactive": false,
+      "input": 61.1,
+      "match": "pgn-fide-id"
+    },
+    "Dragnev, Valentin": {
+      "fideId": "1634852",
+      "fideName": "Dragnev, Valentin",
+      "federation": "AUT",
+      "rating": 2545,
+      "rank": 328,
+      "inactive": false,
+      "input": 54.5,
+      "match": "pgn-fide-id"
+    },
+    "Dronavalli, Harika": {
+      "fideId": "5015197",
+      "fideName": "Dronavalli, Harika",
+      "federation": "IND",
+      "rating": 2444,
+      "rank": 1074,
+      "inactive": false,
+      "input": 44.4,
+      "match": "unique-name"
+    },
+    "Dubov, Daniil": {
+      "fideId": "24126055",
+      "fideName": "Dubov, Daniil",
+      "federation": "RUS",
+      "rating": 2654,
+      "rank": 62,
+      "inactive": false,
+      "input": 65.4,
+      "match": "pgn-fide-id"
+    },
+    "Duda, Jan-Krzysztof": {
+      "fideId": "1170546",
+      "fideName": "Duda, Jan-Krzysztof",
+      "federation": "POL",
+      "rating": 2741,
+      "rank": 13,
+      "inactive": false,
+      "input": 74.1,
+      "match": "pgn-fide-id"
+    },
+    "Dzagnidze, Nana": {
+      "fideId": "13601903",
+      "fideName": "Dzagnidze, Nana",
+      "federation": "GEO",
+      "rating": 2467,
+      "rank": 835,
+      "inactive": false,
+      "input": 46.7,
+      "match": "unique-name"
+    },
+    "Eljanov, Pavel": {
+      "fideId": "14102951",
+      "fideName": "Eljanov, Pavel",
+      "federation": "UKR",
+      "rating": 2665,
+      "rank": 49,
+      "inactive": false,
+      "input": 66.5,
+      "match": "pgn-fide-id"
+    },
+    "Engel, Luis": {
+      "fideId": "12961523",
+      "fideName": "Engel, Luis",
+      "federation": "GER",
+      "rating": 2591,
+      "rank": 168,
+      "inactive": false,
+      "input": 59.1,
+      "match": "pgn-fide-id"
+    },
+    "Erdogmus, Yagiz Kaan": {
+      "fideId": "44599790",
+      "fideName": "Erdogmus, Yagiz Kaan",
+      "federation": "TUR",
+      "rating": 2719,
+      "rank": 20,
+      "inactive": false,
+      "input": 71.9,
+      "match": "pgn-fide-id"
+    },
+    "Erigaisi Arjun": {
+      "fideId": "35009192",
+      "fideName": "Erigaisi Arjun",
+      "federation": "IND",
+      "rating": 2746,
+      "rank": 12,
+      "inactive": false,
+      "input": 74.6,
+      "match": "pgn-fide-id"
+    },
+    "Esipenko, Andrey": {
+      "fideId": "24175439",
+      "fideName": "Esipenko, Andrey",
+      "federation": "RUS",
+      "rating": 2683,
+      "rank": 41,
+      "inactive": false,
+      "input": 68.3,
+      "match": "pgn-fide-id"
+    },
+    "Fawzy, Adham": {
+      "fideId": "10613129",
+      "fideName": "Fawzy, Adham",
+      "federation": "EGY",
+      "rating": 2474,
+      "rank": 778,
+      "inactive": false,
+      "input": 47.4,
+      "match": "pgn-fide-id"
+    },
+    "Fedoseev, Vladimir": {
+      "fideId": "24130737",
+      "fideName": "Fedoseev, Vladimir",
+      "federation": "SLO",
+      "rating": 2691,
+      "rank": 37,
+      "inactive": false,
+      "input": 69.1,
+      "match": "pgn-fide-id"
+    },
+    "Felgaer, Ruben": {
+      "fideId": "107069",
+      "fideName": "Felgaer, Ruben",
+      "federation": "ARG",
+      "rating": 2557,
+      "rank": 265,
+      "inactive": false,
+      "input": 55.7,
+      "match": "pgn-fide-id"
+    },
+    "Fernandez, Daniel Howard": {
+      "fideId": "5801605",
+      "fideName": "Fernandez, Daniel Howard",
+      "federation": "ENG",
+      "rating": 2526,
+      "rank": 411,
+      "inactive": false,
+      "input": 52.6,
+      "match": "pgn-fide-id"
+    },
+    "Ferreira, Jorge Viterbo": {
+      "fideId": "1910850",
+      "fideName": "Ferreira, Jorge Viterbo",
+      "federation": "POR",
+      "rating": 2519,
+      "rank": 441,
+      "inactive": false,
+      "input": 51.9,
+      "match": "pgn-fide-id"
+    },
+    "Fier, Alexandr": {
+      "fideId": "2107139",
+      "fideName": "Fier, Alexandr",
+      "federation": "BRA",
+      "rating": 2512,
+      "rank": 487,
+      "inactive": false,
+      "input": 51.2,
+      "match": "pgn-fide-id"
+    },
+    "Firouzja, Alireza": {
+      "fideId": "12573981",
+      "fideName": "Firouzja, Alireza",
+      "federation": "FRA",
+      "rating": 2757,
+      "rank": 10,
+      "inactive": false,
+      "input": 75.7,
+      "match": "pgn-fide-id"
+    },
+    "Flores, Diego": {
+      "fideId": "108049",
+      "fideName": "Flores, Diego",
+      "federation": "ARG",
+      "rating": 2558,
+      "rank": 258,
+      "inactive": false,
+      "input": 55.8,
+      "match": "pgn-fide-id"
+    },
+    "Fodor, Tamas Jr.": {
+      "fideId": "723762",
+      "fideName": "Fodor, Tamas Jr.",
+      "federation": "HUN",
+      "rating": 2481,
+      "rank": 722,
+      "inactive": false,
+      "input": 48.1,
+      "match": "pgn-fide-id"
+    },
+    "Fressinet, Laurent": {
+      "fideId": "608742",
+      "fideName": "Fressinet, Laurent",
+      "federation": "FRA",
+      "rating": 2610,
+      "rank": 128,
+      "inactive": false,
+      "input": 61.0,
+      "match": "pgn-fide-id"
+    },
+    "Galaviz Medina, Sion Radamantys": {
+      "fideId": "5123119",
+      "fideName": "Galaviz Medina, Sion Radamantys",
+      "federation": "MEX",
+      "rating": 2538,
+      "rank": 349,
+      "inactive": false,
+      "input": 53.8,
+      "match": "pgn-fide-id"
+    },
+    "Ganguly, Surya Shekhar": {
+      "fideId": "5002150",
+      "fideName": "Ganguly, Surya Shekhar",
+      "federation": "IND",
+      "rating": 2562,
+      "rank": 244,
+      "inactive": false,
+      "input": 56.2,
+      "match": "pgn-fide-id"
+    },
+    "Garcia Pantoja, Roberto": {
+      "fideId": "3509265",
+      "fideName": "Garcia Pantoja, Roberto",
+      "federation": "COL",
+      "rating": 2459,
+      "rank": 918,
+      "inactive": false,
+      "input": 45.9,
+      "match": "pgn-fide-id"
+    },
+    "Gavrilescu, David": {
+      "fideId": "1227190",
+      "fideName": "Gavrilescu, David",
+      "federation": "ROU",
+      "rating": 2502,
+      "rank": 560,
+      "inactive": false,
+      "input": 50.2,
+      "match": "pgn-fide-id"
+    },
+    "Gazik, Viktor": {
+      "fideId": "14928752",
+      "fideName": "Gazik, Viktor",
+      "federation": "SVK",
+      "rating": 2549,
+      "rank": 306,
+      "inactive": false,
+      "input": 54.9,
+      "match": "pgn-fide-id"
+    },
+    "Gelfand, Boris": {
+      "fideId": "2805677",
+      "fideName": "Gelfand, Boris",
+      "federation": "ISR",
+      "rating": 2640,
+      "rank": 79,
+      "inactive": false,
+      "input": 64.0,
+      "match": "pgn-fide-id"
+    },
+    "Georgiadis, Nico": {
+      "fideId": "1300113",
+      "fideName": "Georgiadis, Nico",
+      "federation": "SUI",
+      "rating": 2522,
+      "rank": 429,
+      "inactive": false,
+      "input": 52.2,
+      "match": "pgn-fide-id"
+    },
+    "Ghasi, Ameet K": {
+      "fideId": "409200",
+      "fideName": "Ghasi, Ameet K",
+      "federation": "ENG",
+      "rating": 2491,
+      "rank": 638,
+      "inactive": false,
+      "input": 49.1,
+      "match": "pgn-fide-id"
+    },
+    "Ghazarian, Kirk": {
+      "fideId": "30908604",
+      "fideName": "Ghazarian, Kirk",
+      "federation": "USA",
+      "rating": 2543,
+      "rank": 334,
+      "inactive": false,
+      "input": 54.3,
+      "match": "pgn-fide-id"
+    },
+    "Ghosh, Diptayan": {
+      "fideId": "5045207",
+      "fideName": "Ghosh, Diptayan",
+      "federation": "IND",
+      "rating": 2551,
+      "rank": 296,
+      "inactive": false,
+      "input": 55.1,
+      "match": "pgn-fide-id"
+    },
+    "Giri, Anish": {
+      "fideId": "24116068",
+      "fideName": "Giri, Anish",
+      "federation": "NED",
+      "rating": 2747,
+      "rank": 11,
+      "inactive": false,
+      "input": 74.7,
+      "match": "pgn-fide-id"
+    },
+    "Gledura, Benjamin": {
+      "fideId": "712779",
+      "fideName": "Gledura, Benjamin",
+      "federation": "HUN",
+      "rating": 2622,
+      "rank": 104,
+      "inactive": false,
+      "input": 62.2,
+      "match": "pgn-fide-id"
+    },
+    "Gorshtein, Ido": {
+      "fideId": "2815532",
+      "fideName": "Gorshtein, Ido",
+      "federation": "ISR",
+      "rating": 2555,
+      "rank": 275,
+      "inactive": false,
+      "input": 55.5,
+      "match": "pgn-fide-id"
+    },
+    "Goryachkina, Aleksandra": {
+      "fideId": "4147103",
+      "fideName": "Goryachkina, Aleksandra",
+      "federation": "FID",
+      "rating": 2540,
+      "rank": 343,
+      "inactive": false,
+      "input": 54.0,
+      "match": "pgn-fide-id"
+    },
+    "Grandelius, Nils": {
+      "fideId": "1710400",
+      "fideName": "Grandelius, Nils",
+      "federation": "SWE",
+      "rating": 2596,
+      "rank": 160,
+      "inactive": false,
+      "input": 59.6,
+      "match": "pgn-fide-id"
+    },
+    "Grebnev, Aleksey": {
+      "fideId": "34189030",
+      "fideName": "Grebnev, Aleksey",
+      "federation": "FID",
+      "rating": 2608,
+      "rank": 136,
+      "inactive": false,
+      "input": 60.8,
+      "match": "pgn-fide-id"
+    },
+    "Grigoryan, Karen H.": {
+      "fideId": "13301004",
+      "fideName": "Grigoryan, Karen H.",
+      "federation": "ARM",
+      "rating": 2464,
+      "rank": 865,
+      "inactive": false,
+      "input": 46.4,
+      "match": "pgn-fide-id"
+    },
+    "Grischuk, Alexander": {
+      "fideId": "4126025",
+      "fideName": "Grischuk, Alexander",
+      "federation": "RUS",
+      "rating": 2628,
+      "rank": 93,
+      "inactive": false,
+      "input": 62.8,
+      "match": "pgn-fide-id"
+    },
+    "Gukesh D": {
+      "fideId": "46616543",
+      "fideName": "Gukesh D",
+      "federation": "IND",
+      "rating": 2710,
+      "rank": 26,
+      "inactive": false,
+      "input": 71.0,
+      "match": "pgn-fide-id"
+    },
+    "Gukesh, D": {
+      "fideId": "46616543",
+      "fideName": "Gukesh D",
+      "federation": "IND",
+      "rating": 2710,
+      "rank": 26,
+      "inactive": false,
+      "input": 71.0,
+      "match": "pgn-fide-id"
+    },
+    "Gumularz, Szymon": {
+      "fideId": "1188062",
+      "fideName": "Gumularz, Szymon",
+      "federation": "POL",
+      "rating": 2608,
+      "rank": 136,
+      "inactive": false,
+      "input": 60.8,
+      "match": "pgn-fide-id"
+    },
+    "Gupta, Abhijeet": {
+      "fideId": "5010608",
+      "fideName": "Gupta, Abhijeet",
+      "federation": "IND",
+      "rating": 2549,
+      "rank": 306,
+      "inactive": false,
+      "input": 54.9,
+      "match": "pgn-fide-id"
+    },
+    "Gurel, Ediz": {
+      "fideId": "44507356",
+      "fideName": "Gurel, Ediz",
+      "federation": "TUR",
+      "rating": 2649,
+      "rank": 69,
+      "inactive": false,
+      "input": 64.9,
+      "match": "pgn-fide-id"
+    },
+    "Hakobyan, Aram": {
+      "fideId": "13306677",
+      "fideName": "Hakobyan, Aram",
+      "federation": "ARM",
+      "rating": 2644,
+      "rank": 76,
+      "inactive": false,
+      "input": 64.4,
+      "match": "pgn-fide-id"
+    },
+    "Hammer, Jon Ludvig": {
+      "fideId": "1503707",
+      "fideName": "Hammer, Jon Ludvig",
+      "federation": "NOR",
+      "rating": 2573,
+      "rank": 215,
+      "inactive": false,
+      "input": 57.3,
+      "match": "pgn-fide-id"
+    },
+    "Hans Moke Niemann": {
+      "fideId": "2093596",
+      "fideName": "Niemann, Hans Moke",
+      "federation": "USA",
+      "rating": 2697,
+      "rank": 32,
+      "inactive": false,
+      "input": 69.7,
+      "match": "unique-name"
+    },
+    "Harikrishna, Pentala": {
+      "fideId": "5007003",
+      "fideName": "Harikrishna, Pentala",
+      "federation": "IND",
+      "rating": 2659,
+      "rank": 57,
+      "inactive": false,
+      "input": 65.9,
+      "match": "pgn-fide-id"
+    },
+    "Haring, Filip": {
+      "fideId": "14933080",
+      "fideName": "Haring, Filip",
+      "federation": "SVK",
+      "rating": 2462,
+      "rank": 887,
+      "inactive": false,
+      "input": 46.2,
+      "match": "pgn-fide-id"
+    },
+    "Henderson de La Fuente, Lance": {
+      "fideId": "32096585",
+      "fideName": "Henderson de La Fuente, Lance",
+      "federation": "AND",
+      "rating": 2510,
+      "rank": null,
+      "inactive": true,
+      "input": 51.0,
+      "match": "pgn-fide-id"
+    },
+    "Henriquez Villagra, Cristobal": {
+      "fideId": "3409350",
+      "fideName": "Henriquez Villagra, Cristobal",
+      "federation": "CHI",
+      "rating": 2570,
+      "rank": 228,
+      "inactive": false,
+      "input": 57.0,
+      "match": "pgn-fide-id"
+    },
+    "Horvath, Dominik": {
+      "fideId": "1642561",
+      "fideName": "Horvath, Dominik",
+      "federation": "AUT",
+      "rating": 2566,
+      "rank": 233,
+      "inactive": false,
+      "input": 56.6,
+      "match": "pgn-fide-id"
+    },
+    "Hovhannisyan, Robert": {
+      "fideId": "13302507",
+      "fideName": "Hovhannisyan, Robert",
+      "federation": "ARM",
+      "rating": 2637,
+      "rank": 82,
+      "inactive": false,
+      "input": 63.7,
+      "match": "pgn-fide-id"
+    },
+    "Howell, David W L": {
+      "fideId": "410608",
+      "fideName": "Howell, David W L",
+      "federation": "ENG",
+      "rating": 2665,
+      "rank": 49,
+      "inactive": false,
+      "input": 66.5,
+      "match": "pgn-fide-id"
+    },
+    "Huschenbeth, Niclas": {
+      "fideId": "24604747",
+      "fideName": "Huschenbeth, Niclas",
+      "federation": "GER",
+      "rating": 2580,
+      "rank": 196,
+      "inactive": false,
+      "input": 58.0,
+      "match": "pgn-fide-id"
+    },
+    "Idani, Pouya": {
+      "fideId": "12510130",
+      "fideName": "Idani, Pouya",
+      "federation": "FRA",
+      "rating": 2616,
+      "rank": 115,
+      "inactive": false,
+      "input": 61.6,
+      "match": "pgn-fide-id"
+    },
+    "Indjic, Aleksandar": {
+      "fideId": "911925",
+      "fideName": "Indjic, Aleksandar",
+      "federation": "SRB",
+      "rating": 2588,
+      "rank": 176,
+      "inactive": false,
+      "input": 58.8,
+      "match": "pgn-fide-id"
+    },
+    "Iniyan, P": {
+      "fideId": "25002767",
+      "fideName": "Iniyan, Pa",
+      "federation": "IND",
+      "rating": 2581,
+      "rank": 193,
+      "inactive": false,
+      "input": 58.1,
+      "match": "pgn-fide-id"
+    },
+    "Iniyan, Pa": {
+      "fideId": "25002767",
+      "fideName": "Iniyan, Pa",
+      "federation": "IND",
+      "rating": 2581,
+      "rank": 193,
+      "inactive": false,
+      "input": 58.1,
+      "match": "pgn-fide-id"
+    },
+    "Iordachescu, Viorel": {
+      "fideId": "13900200",
+      "fideName": "Iordachescu, Viorel",
+      "federation": "MDA",
+      "rating": 2558,
+      "rank": null,
+      "inactive": true,
+      "input": 55.8,
+      "match": "pgn-fide-id"
+    },
+    "Ivanchuk, Vasyl": {
+      "fideId": "14100010",
+      "fideName": "Ivanchuk, Vasyl",
+      "federation": "UKR",
+      "rating": 2635,
+      "rank": 86,
+      "inactive": false,
+      "input": 63.5,
+      "match": "pgn-fide-id"
+    },
+    "Ivic, Velimir": {
+      "fideId": "950122",
+      "fideName": "Ivic, Velimir",
+      "federation": "SRB",
+      "rating": 2587,
+      "rank": 178,
+      "inactive": false,
+      "input": 58.7,
+      "match": "pgn-fide-id"
+    },
+    "Jobava, Baadur": {
+      "fideId": "13601520",
+      "fideName": "Jobava, Baadur",
+      "federation": "GEO",
+      "rating": 2580,
+      "rank": 196,
+      "inactive": false,
+      "input": 58.0,
+      "match": "pgn-fide-id"
+    },
+    "Jones, Gawain C B": {
+      "fideId": "409561",
+      "fideName": "Maroroa Jones, Gawain C B",
+      "federation": "ENG",
+      "rating": 2630,
+      "rank": 91,
+      "inactive": false,
+      "input": 63.0,
+      "match": "pgn-fide-id"
+    },
+    "Ju, Wenjun": {
+      "fideId": "8603006",
+      "fideName": "Ju, Wenjun",
+      "federation": "CHN",
+      "rating": 2553,
+      "rank": 284,
+      "inactive": false,
+      "input": 55.3,
+      "match": "pgn-fide-id"
+    },
+    "Jules Moussard": {
+      "fideId": "642908",
+      "fideName": "Moussard, Jules",
+      "federation": "FRA",
+      "rating": 2620,
+      "rank": 109,
+      "inactive": false,
+      "input": 62.0,
+      "match": "unique-name"
+    },
+    "Jumabayev, Rinat": {
+      "fideId": "13702661",
+      "fideName": "Jumabayev, Rinat",
+      "federation": "KAZ",
+      "rating": 2574,
+      "rank": 211,
+      "inactive": false,
+      "input": 57.4,
+      "match": "pgn-fide-id"
+    },
+    "Kacharava, Nikolozi": {
+      "fideId": "13611860",
+      "fideName": "Kacharava, Nikolozi",
+      "federation": "GEO",
+      "rating": 2526,
+      "rank": 411,
+      "inactive": false,
+      "input": 52.6,
+      "match": "pgn-fide-id"
+    },
+    "Kadric, Denis": {
+      "fideId": "14403803",
+      "fideName": "Kadric, Denis",
+      "federation": "MNE",
+      "rating": 2535,
+      "rank": 364,
+      "inactive": false,
+      "input": 53.5,
+      "match": "pgn-fide-id"
+    },
+    "Kaidanov, Gregory": {
+      "fideId": "2008564",
+      "fideName": "Kaidanov, Gregory",
+      "federation": "USA",
+      "rating": 2480,
+      "rank": 727,
+      "inactive": false,
+      "input": 48.0,
+      "match": "pgn-fide-id"
+    },
+    "Kantor, Gergely": {
+      "fideId": "751499",
+      "fideName": "Kantor, Gergely",
+      "federation": "HUN",
+      "rating": 2532,
+      "rank": 381,
+      "inactive": false,
+      "input": 53.2,
+      "match": "pgn-fide-id"
+    },
+    "Karthik Venkataraman": {
+      "fideId": "25006479",
+      "fideName": "Karthik Venkataraman",
+      "federation": "IND",
+      "rating": 2542,
+      "rank": 339,
+      "inactive": false,
+      "input": 54.2,
+      "match": "pgn-fide-id"
+    },
+    "Karthikeyan, Murali": {
+      "fideId": "5074452",
+      "fideName": "Karthikeyan, Murali",
+      "federation": "IND",
+      "rating": 2658,
+      "rank": 58,
+      "inactive": false,
+      "input": 65.8,
+      "match": "pgn-fide-id"
+    },
+    "Kazakouski, Valery": {
+      "fideId": "13507443",
+      "fideName": "Kazakouski, Valery",
+      "federation": "LTU",
+      "rating": 2555,
+      "rank": 275,
+      "inactive": false,
+      "input": 55.5,
+      "match": "pgn-fide-id"
+    },
+    "Keinanen, Toivo": {
+      "fideId": "509825",
+      "fideName": "Keinanen, Toivo",
+      "federation": "FIN",
+      "rating": 2508,
+      "rank": 516,
+      "inactive": false,
+      "input": 50.8,
+      "match": "pgn-fide-id"
+    },
+    "Kelires, Andreas": {
+      "fideId": "5900727",
+      "fideName": "Kelires, Andreas",
+      "federation": "CYP",
+      "rating": 2531,
+      "rank": 388,
+      "inactive": false,
+      "input": 53.1,
+      "match": "pgn-fide-id"
+    },
+    "Kevlishvili, Robby": {
+      "fideId": "1040634",
+      "fideName": "Kevlishvili, Robby",
+      "federation": "NED",
+      "rating": 2516,
+      "rank": 457,
+      "inactive": false,
+      "input": 51.6,
+      "match": "pgn-fide-id"
+    },
+    "Keymer, Vincent": {
+      "fideId": "12940690",
+      "fideName": "Keymer, Vincent",
+      "federation": "GER",
+      "rating": 2761,
+      "rank": 8,
+      "inactive": false,
+      "input": 76.1,
+      "match": "pgn-fide-id"
+    },
+    "Klimkowski, Jan": {
+      "fideId": "21856222",
+      "fideName": "Klimkowski, Jan",
+      "federation": "POL",
+      "rating": 2513,
+      "rank": 477,
+      "inactive": false,
+      "input": 51.3,
+      "match": "pgn-fide-id"
+    },
+    "Kollars, Dmitrij": {
+      "fideId": "12909572",
+      "fideName": "Kollars, Dmitrij",
+      "federation": "GER",
+      "rating": 2623,
+      "rank": 101,
+      "inactive": false,
+      "input": 62.3,
+      "match": "pgn-fide-id"
+    },
+    "Koneru, Humpy": {
+      "fideId": "5008123",
+      "fideName": "Koneru, Humpy",
+      "federation": "IND",
+      "rating": 2520,
+      "rank": 437,
+      "inactive": false,
+      "input": 52.0,
+      "match": "pgn-fide-id"
+    },
+    "Korobov, Anton": {
+      "fideId": "14105730",
+      "fideName": "Korobov, Anton",
+      "federation": "UKR",
+      "rating": 2621,
+      "rank": 107,
+      "inactive": false,
+      "input": 62.1,
+      "match": "pgn-fide-id"
+    },
+    "Kourkoulos-Arditis, Stamatis": {
+      "fideId": "4221990",
+      "fideName": "Kourkoulos-Arditis, Stamatis",
+      "federation": "GRE",
+      "rating": 2530,
+      "rank": 391,
+      "inactive": false,
+      "input": 53.0,
+      "match": "pgn-fide-id"
+    },
+    "Kovalev, Vladislav": {
+      "fideId": "13504398",
+      "fideName": "Kovalev, Vladislav",
+      "federation": "FID",
+      "rating": 2565,
+      "rank": 238,
+      "inactive": false,
+      "input": 56.5,
+      "match": "pgn-fide-id"
+    },
+    "Kozak, Adam": {
+      "fideId": "753246",
+      "fideName": "Kozak, Adam",
+      "federation": "HUN",
+      "rating": 2524,
+      "rank": 420,
+      "inactive": false,
+      "input": 52.4,
+      "match": "pgn-fide-id"
+    },
+    "Kozul, Zdenko": {
+      "fideId": "14502879",
+      "fideName": "Kozul, Zdenko",
+      "federation": "CRO",
+      "rating": 2483,
+      "rank": 703,
+      "inactive": false,
+      "input": 48.3,
+      "match": "pgn-fide-id"
+    },
+    "Kraemer, Martin": {
+      "fideId": "4671910",
+      "fideName": "Kraemer, Martin",
+      "federation": "GER",
+      "rating": 2557,
+      "rank": 265,
+      "inactive": false,
+      "input": 55.7,
+      "match": "pgn-fide-id"
+    },
+    "Krejci, Jan": {
+      "fideId": "322156",
+      "fideName": "Krejci, Jan",
+      "federation": "CZE",
+      "rating": 2504,
+      "rank": 545,
+      "inactive": false,
+      "input": 50.4,
+      "match": "pgn-fide-id"
+    },
+    "Kulaots, Kaido": {
+      "fideId": "4500261",
+      "fideName": "Kulaots, Kaido",
+      "federation": "EST",
+      "rating": 2461,
+      "rank": 896,
+      "inactive": false,
+      "input": 46.1,
+      "match": "pgn-fide-id"
+    },
+    "Kuybokarov, Temur": {
+      "fideId": "14203049",
+      "fideName": "Kuybokarov, Temur",
+      "federation": "AUS",
+      "rating": 2534,
+      "rank": 372,
+      "inactive": false,
+      "input": 53.4,
+      "match": "pgn-fide-id"
+    },
+    "Kuzubov, Yuriy": {
+      "fideId": "14112906",
+      "fideName": "Kuzubov, Yuriy",
+      "federation": "UKR",
+      "rating": 2571,
+      "rank": 225,
+      "inactive": false,
+      "input": 57.1,
+      "match": "pgn-fide-id"
+    },
+    "L'Ami, Erwin": {
+      "fideId": "1007998",
+      "fideName": "L'Ami, Erwin",
+      "federation": "NED",
+      "rating": 2578,
+      "rank": 201,
+      "inactive": false,
+      "input": 57.8,
+      "match": "pgn-fide-id"
+    },
+    "Lagarde, Maxime": {
+      "fideId": "662399",
+      "fideName": "Lagarde, Maxime",
+      "federation": "FRA",
+      "rating": 2597,
+      "rank": 155,
+      "inactive": false,
+      "input": 59.7,
+      "match": "pgn-fide-id"
+    },
+    "Lagno, Kateryna": {
+      "fideId": "14109336",
+      "fideName": "Lagno, Kateryna",
+      "federation": "RUS",
+      "rating": 2506,
+      "rank": 532,
+      "inactive": false,
+      "input": 50.6,
+      "match": "pgn-fide-id"
+    },
+    "Lalit Babu M R": {
+      "fideId": "5024595",
+      "fideName": "Lalit Babu M R",
+      "federation": "IND",
+      "rating": 2495,
+      "rank": 612,
+      "inactive": false,
+      "input": 49.5,
+      "match": "pgn-fide-id"
+    },
+    "Laurusas, Tomas": {
+      "fideId": "12803731",
+      "fideName": "Laurusas, Tomas",
+      "federation": "LTU",
+      "rating": 2535,
+      "rank": 364,
+      "inactive": false,
+      "input": 53.5,
+      "match": "pgn-fide-id"
+    },
+    "Le, Quang Liem": {
+      "fideId": "12401137",
+      "fideName": "Le, Quang Liem",
+      "federation": "VIE",
+      "rating": 2732,
+      "rank": 15,
+      "inactive": false,
+      "input": 73.2,
+      "match": "pgn-fide-id"
+    },
+    "Le, Tuan Minh": {
+      "fideId": "12401153",
+      "fideName": "Le, Tuan Minh",
+      "federation": "VIE",
+      "rating": 2585,
+      "rank": 186,
+      "inactive": false,
+      "input": 58.5,
+      "match": "pgn-fide-id"
+    },
+    "Lei, Tingjie": {
+      "fideId": "8605114",
+      "fideName": "Lei, Tingjie",
+      "federation": "CHN",
+      "rating": 2552,
+      "rank": 292,
+      "inactive": false,
+      "input": 55.2,
+      "match": "pgn-fide-id"
+    },
+    "Leko, Peter": {
+      "fideId": "703303",
+      "fideName": "Leko, Peter",
+      "federation": "HUN",
+      "rating": 2663,
+      "rank": 51,
+      "inactive": false,
+      "input": 66.3,
+      "match": "pgn-fide-id"
+    },
+    "Liang, Awonder": {
+      "fideId": "2056437",
+      "fideName": "Liang, Awonder",
+      "federation": "USA",
+      "rating": 2685,
+      "rank": 39,
+      "inactive": false,
+      "input": 68.5,
+      "match": "pgn-fide-id"
+    },
+    "Livaic, Leon": {
+      "fideId": "14531534",
+      "fideName": "Livaic, Leon",
+      "federation": "CRO",
+      "rating": 2540,
+      "rank": 343,
+      "inactive": false,
+      "input": 54.0,
+      "match": "pgn-fide-id"
+    },
+    "Lobanov, Sergei": {
+      "fideId": "24183750",
+      "fideName": "Lobanov, Sergei",
+      "federation": "FID",
+      "rating": 2522,
+      "rank": 429,
+      "inactive": false,
+      "input": 52.2,
+      "match": "pgn-fide-id"
+    },
+    "Lodici, Lorenzo": {
+      "fideId": "884189",
+      "fideName": "Lodici, Lorenzo",
+      "federation": "ITA",
+      "rating": 2565,
+      "rank": 238,
+      "inactive": false,
+      "input": 56.5,
+      "match": "pgn-fide-id"
+    },
+    "Lu, Shanglei": {
+      "fideId": "8603332",
+      "fideName": "Lu, Shanglei",
+      "federation": "CHN",
+      "rating": 2637,
+      "rank": 82,
+      "inactive": false,
+      "input": 63.7,
+      "match": "pgn-fide-id"
+    },
+    "Luke J McShane": {
+      "fideId": "404853",
+      "fideName": "McShane, Luke J",
+      "federation": "ENG",
+      "rating": 2606,
+      "rank": 139,
+      "inactive": false,
+      "input": 60.6,
+      "match": "unique-name"
+    },
+    "Lupulescu, Constantin": {
+      "fideId": "1207822",
+      "fideName": "Lupulescu, Constantin",
+      "federation": "ROU",
+      "rating": 2574,
+      "rank": 211,
+      "inactive": false,
+      "input": 57.4,
+      "match": "pgn-fide-id"
+    },
+    "M. Amin Tabatabaei": {
+      "fideId": "12521213",
+      "fideName": "Tabatabaei, M. Amin",
+      "federation": "IRI",
+      "rating": 2720,
+      "rank": 18,
+      "inactive": false,
+      "input": 72.0,
+      "match": "unique-name"
+    },
+    "Madaminov, Mukhiddin": {
+      "fideId": "14210703",
+      "fideName": "Madaminov, Mukhiddin",
+      "federation": "UZB",
+      "rating": 2612,
+      "rank": 125,
+      "inactive": false,
+      "input": 61.2,
+      "match": "pgn-fide-id"
+    },
+    "Maghsoodloo, Parham": {
+      "fideId": "12539929",
+      "fideName": "Maghsoodloo, Parham",
+      "federation": "IRI",
+      "rating": 2705,
+      "rank": 29,
+      "inactive": false,
+      "input": 70.5,
+      "match": "pgn-fide-id"
+    },
+    "Makarian, Rudik": {
+      "fideId": "44105681",
+      "fideName": "Makarian, Rudik",
+      "federation": "FID",
+      "rating": 2544,
+      "rank": 332,
+      "inactive": false,
+      "input": 54.4,
+      "match": "pgn-fide-id"
+    },
+    "Makhnev, Denis": {
+      "fideId": "13707647",
+      "fideName": "Makhnev, Denis",
+      "federation": "KAZ",
+      "rating": 2581,
+      "rank": 193,
+      "inactive": false,
+      "input": 58.1,
+      "match": "pgn-fide-id"
+    },
+    "Maksimovic, Bojan": {
+      "fideId": "14408120",
+      "fideName": "Maksimovic, Bojan",
+      "federation": "SRB",
+      "rating": 2524,
+      "rank": 420,
+      "inactive": false,
+      "input": 52.4,
+      "match": "pgn-fide-id"
+    },
+    "Mamedov, Rauf": {
+      "fideId": "13401653",
+      "fideName": "Mamedov, Rauf",
+      "federation": "AZE",
+      "rating": 2632,
+      "rank": 90,
+      "inactive": false,
+      "input": 63.2,
+      "match": "pgn-fide-id"
+    },
+    "Mamedyarov, Shakhriyar": {
+      "fideId": "13401319",
+      "fideName": "Mamedyarov, Shakhriyar",
+      "federation": "AZE",
+      "rating": 2709,
+      "rank": 27,
+      "inactive": false,
+      "input": 70.9,
+      "match": "pgn-fide-id"
+    },
+    "Markus, Robert": {
+      "fideId": "921637",
+      "fideName": "Markus, Robert",
+      "federation": "SRB",
+      "rating": 2531,
+      "rank": 388,
+      "inactive": false,
+      "input": 53.1,
+      "match": "pgn-fide-id"
+    },
+    "Maroroa Jones, Gawain C B": {
+      "fideId": "409561",
+      "fideName": "Maroroa Jones, Gawain C B",
+      "federation": "ENG",
+      "rating": 2630,
+      "rank": 91,
+      "inactive": false,
+      "input": 63.0,
+      "match": "pgn-fide-id"
+    },
+    "Martinez Alcantara, Jose Eduardo": {
+      "fideId": "3805662",
+      "fideName": "Martinez Alcantara, Jose Eduardo",
+      "federation": "MEX",
+      "rating": 2654,
+      "rank": 62,
+      "inactive": false,
+      "input": 65.4,
+      "match": "pgn-fide-id"
+    },
+    "Martinovic, Sasa": {
+      "fideId": "14509792",
+      "fideName": "Martinovic, Sasa",
+      "federation": "CRO",
+      "rating": 2547,
+      "rank": 312,
+      "inactive": false,
+      "input": 54.7,
+      "match": "pgn-fide-id"
+    },
+    "Martirosyan, Haik M.": {
+      "fideId": "13306553",
+      "fideName": "Martirosyan, Haik M.",
+      "federation": "ARM",
+      "rating": 2669,
+      "rank": 48,
+      "inactive": false,
+      "input": 66.9,
+      "match": "pgn-fide-id"
+    },
+    "Mastrovasilis, Dimitrios": {
+      "fideId": "4202694",
+      "fideName": "Mastrovasilis, Dimitrios",
+      "federation": "GRE",
+      "rating": 2524,
+      "rank": 420,
+      "inactive": false,
+      "input": 52.4,
+      "match": "pgn-fide-id"
+    },
+    "Mateusz Bartel": {
+      "fideId": "1112635",
+      "fideName": "Bartel, Mateusz",
+      "federation": "POL",
+      "rating": 2551,
+      "rank": 296,
+      "inactive": false,
+      "input": 55.1,
+      "match": "unique-name"
+    },
+    "Matlakov, Maxim": {
+      "fideId": "4168003",
+      "fideName": "Matlakov, Maxim",
+      "federation": "RUS",
+      "rating": 2592,
+      "rank": 166,
+      "inactive": false,
+      "input": 59.2,
+      "match": "pgn-fide-id"
+    },
+    "Maurizzi, MarcAndria": {
+      "fideId": "36083534",
+      "fideName": "Maurizzi, MarcAndria",
+      "federation": "FRA",
+      "rating": 2641,
+      "rank": 78,
+      "inactive": false,
+      "input": 64.1,
+      "match": "pgn-fide-id"
+    },
+    "Maurizzi, Marc`Andria": {
+      "fideId": "36083534",
+      "fideName": "Maurizzi, MarcAndria",
+      "federation": "FRA",
+      "rating": 2641,
+      "rank": 78,
+      "inactive": false,
+      "input": 64.1,
+      "match": "pgn-fide-id"
+    },
+    "Mayank Chakraborty": {
+      "fideId": "25659766",
+      "fideName": "Mayank Chakraborty",
+      "federation": "IND",
+      "rating": 2521,
+      "rank": 433,
+      "inactive": false,
+      "input": 52.1,
+      "match": "pgn-fide-id"
+    },
+    "Maze, Sebastien": {
+      "fideId": "613762",
+      "fideName": "Maze, Sebastien",
+      "federation": "FRA",
+      "rating": 2483,
+      "rank": 703,
+      "inactive": false,
+      "input": 48.3,
+      "match": "pgn-fide-id"
+    },
+    "McShane, Luke J": {
+      "fideId": "404853",
+      "fideName": "McShane, Luke J",
+      "federation": "ENG",
+      "rating": 2606,
+      "rank": 139,
+      "inactive": false,
+      "input": 60.6,
+      "match": "pgn-fide-id"
+    },
+    "Mchedlishvili, Mikheil": {
+      "fideId": "13600966",
+      "fideName": "Mchedlishvili, Mikheil",
+      "federation": "GEO",
+      "rating": 2546,
+      "rank": 319,
+      "inactive": false,
+      "input": 54.6,
+      "match": "pgn-fide-id"
+    },
+    "Meier, Georg": {
+      "fideId": "4675789",
+      "fideName": "Meier, Georg",
+      "federation": "URU",
+      "rating": 2625,
+      "rank": 99,
+      "inactive": false,
+      "input": 62.5,
+      "match": "pgn-fide-id"
+    },
+    "Mekhitarian, Krikor Sevag": {
+      "fideId": "2107660",
+      "fideName": "Mekhitarian, Krikor Sevag",
+      "federation": "BRA",
+      "rating": 2543,
+      "rank": 334,
+      "inactive": false,
+      "input": 54.3,
+      "match": "pgn-fide-id"
+    },
+    "Mendonca, Leon Luke": {
+      "fideId": "35028561",
+      "fideName": "Mendonca, Leon Luke",
+      "federation": "IND",
+      "rating": 2617,
+      "rank": 112,
+      "inactive": false,
+      "input": 61.7,
+      "match": "pgn-fide-id"
+    },
+    "Meshkovs, Nikita": {
+      "fideId": "11602740",
+      "fideName": "Meshkovs, Nikita",
+      "federation": "LAT",
+      "rating": 2518,
+      "rank": 447,
+      "inactive": false,
+      "input": 51.8,
+      "match": "pgn-fide-id"
+    },
+    "Michael Adams": {
+      "fideId": "400041",
+      "fideName": "Adams, Michael",
+      "federation": "ENG",
+      "rating": 2597,
+      "rank": 155,
+      "inactive": false,
+      "input": 59.7,
+      "match": "unique-name"
+    },
+    "Mikhalevski, Victor": {
+      "fideId": "2801914",
+      "fideName": "Mikhalevski, Victor",
+      "federation": "ISR",
+      "rating": 2466,
+      "rank": 846,
+      "inactive": false,
+      "input": 46.6,
+      "match": "pgn-fide-id"
+    },
+    "Miranda Mesa, Elier": {
+      "fideId": "3510697",
+      "fideName": "Miranda Mesa, Elier",
+      "federation": "CUB",
+      "rating": 2461,
+      "rank": 896,
+      "inactive": false,
+      "input": 46.1,
+      "match": "pgn-fide-id"
+    },
+    "Mishra, Abhimanyu": {
+      "fideId": "30920019",
+      "fideName": "Mishra, Abhimanyu",
+      "federation": "USA",
+      "rating": 2644,
+      "rank": 76,
+      "inactive": false,
+      "input": 64.4,
+      "match": "pgn-fide-id"
+    },
+    "Moiseenko, Alexander": {
+      "fideId": "14102560",
+      "fideName": "Moiseenko, Alexander",
+      "federation": "UKR",
+      "rating": 2561,
+      "rank": 247,
+      "inactive": false,
+      "input": 56.1,
+      "match": "pgn-fide-id"
+    },
+    "Moroni, Luca Jr": {
+      "fideId": "865834",
+      "fideName": "Moroni, Luca Jr",
+      "federation": "ITA",
+      "rating": 2551,
+      "rank": 296,
+      "inactive": false,
+      "input": 55.1,
+      "match": "pgn-fide-id"
+    },
+    "Motylev, Alexander": {
+      "fideId": "4121830",
+      "fideName": "Motylev, Alexander",
+      "federation": "ROU",
+      "rating": 2550,
+      "rank": 304,
+      "inactive": false,
+      "input": 55.0,
+      "match": "pgn-fide-id"
+    },
+    "Moussard, Jules": {
+      "fideId": "642908",
+      "fideName": "Moussard, Jules",
+      "federation": "FRA",
+      "rating": 2620,
+      "rank": 109,
+      "inactive": false,
+      "input": 62.0,
+      "match": "pgn-fide-id"
+    },
+    "Movahed, Sina": {
+      "fideId": "42520835",
+      "fideName": "Movahed, Sina",
+      "federation": "IRI",
+      "rating": 2576,
+      "rank": 206,
+      "inactive": false,
+      "input": 57.6,
+      "match": "pgn-fide-id"
+    },
+    "Muradli, Mahammad": {
+      "fideId": "13409301",
+      "fideName": "Muradli, Mahammad",
+      "federation": "AZE",
+      "rating": 2662,
+      "rank": 54,
+      "inactive": false,
+      "input": 66.2,
+      "match": "pgn-fide-id"
+    },
+    "Murzin, Volodar": {
+      "fideId": "44155573",
+      "fideName": "Murzin, Volodar",
+      "federation": "FID",
+      "rating": 2663,
+      "rank": 51,
+      "inactive": false,
+      "input": 66.3,
+      "match": "pgn-fide-id"
+    },
+    "Muzychuk, Anna": {
+      "fideId": "14111330",
+      "fideName": "Muzychuk, Anna",
+      "federation": "UKR",
+      "rating": 2524,
+      "rank": 420,
+      "inactive": false,
+      "input": 52.4,
+      "match": "pgn-fide-id"
+    },
+    "Nabaty, Tamir": {
+      "fideId": "2809052",
+      "fideName": "Nabaty, Tamir",
+      "federation": "ISR",
+      "rating": 2613,
+      "rank": null,
+      "inactive": true,
+      "input": 61.3,
+      "match": "pgn-fide-id"
+    },
+    "Naiditsch, Arkadij": {
+      "fideId": "4650891",
+      "fideName": "Naiditsch, Arkadij",
+      "federation": "BUL",
+      "rating": 2572,
+      "rank": 220,
+      "inactive": false,
+      "input": 57.2,
+      "match": "pgn-fide-id"
+    },
+    "Najer, Evgeniy": {
+      "fideId": "4118987",
+      "fideName": "Najer, Evgeniy",
+      "federation": "FID",
+      "rating": 2584,
+      "rank": 189,
+      "inactive": false,
+      "input": 58.4,
+      "match": "pgn-fide-id"
+    },
+    "Nakamura, Hikaru": {
+      "fideId": "2016192",
+      "fideName": "Nakamura, Hikaru",
+      "federation": "USA",
+      "rating": 2792,
+      "rank": 2,
+      "inactive": false,
+      "input": 79.2,
+      "match": "pgn-fide-id"
+    },
+    "Narayanan S L": {
+      "fideId": "5058422",
+      "fideName": "Narayanan S L",
+      "federation": "IND",
+      "rating": 2561,
+      "rank": 247,
+      "inactive": false,
+      "input": 56.1,
+      "match": "pgn-fide-id"
+    },
+    "Narayanan.S.L": {
+      "fideId": "5058422",
+      "fideName": "Narayanan S L",
+      "federation": "IND",
+      "rating": 2561,
+      "rank": 247,
+      "inactive": false,
+      "input": 56.1,
+      "match": "pgn-fide-id"
+    },
+    "Navara, David": {
+      "fideId": "309095",
+      "fideName": "Navara, David",
+      "federation": "CZE",
+      "rating": 2619,
+      "rank": 110,
+      "inactive": false,
+      "input": 61.9,
+      "match": "pgn-fide-id"
+    },
+    "Neiksans, Arturs": {
+      "fideId": "11601388",
+      "fideName": "Neiksans, Arturs",
+      "federation": "LAT",
+      "rating": 2557,
+      "rank": 265,
+      "inactive": false,
+      "input": 55.7,
+      "match": "pgn-fide-id"
+    },
+    "Nepomniachtchi, Ian": {
+      "fideId": "4168119",
+      "fideName": "Nepomniachtchi, Ian",
+      "federation": "RUS",
+      "rating": 2719,
+      "rank": 20,
+      "inactive": false,
+      "input": 71.9,
+      "match": "pgn-fide-id"
+    },
+    "Nesterov, Arseniy": {
+      "fideId": "24198455",
+      "fideName": "Nesterov, Arseniy",
+      "federation": "FID",
+      "rating": 2588,
+      "rank": 176,
+      "inactive": false,
+      "input": 58.8,
+      "match": "pgn-fide-id"
+    },
+    "Nguyen, Ngoc Truong Son": {
+      "fideId": "12401110",
+      "fideName": "Nguyen, Ngoc Truong Son",
+      "federation": "VIE",
+      "rating": 2600,
+      "rank": null,
+      "inactive": true,
+      "input": 60.0,
+      "match": "pgn-fide-id"
+    },
+    "Nguyen, Thai Dai Van": {
+      "fideId": "358878",
+      "fideName": "Nguyen, Thai Dai Van",
+      "federation": "CZE",
+      "rating": 2623,
+      "rank": 101,
+      "inactive": false,
+      "input": 62.3,
+      "match": "pgn-fide-id"
+    },
+    "Niemann, Hans Moke": {
+      "fideId": "2093596",
+      "fideName": "Niemann, Hans Moke",
+      "federation": "USA",
+      "rating": 2697,
+      "rank": 32,
+      "inactive": false,
+      "input": 69.7,
+      "match": "pgn-fide-id"
+    },
+    "Nihal Sarin": {
+      "fideId": "25092340",
+      "fideName": "Nihal Sarin",
+      "federation": "IND",
+      "rating": 2720,
+      "rank": 18,
+      "inactive": false,
+      "input": 72.0,
+      "match": "pgn-fide-id"
+    },
+    "Nikita Vitiugov": {
+      "fideId": "4152956",
+      "fideName": "Vitiugov, Nikita",
+      "federation": "ENG",
+      "rating": 2663,
+      "rank": 51,
+      "inactive": false,
+      "input": 66.3,
+      "match": "unique-name"
+    },
+    "Nisipeanu, Liviu-Dieter": {
+      "fideId": "1202758",
+      "fideName": "Nisipeanu, Liviu-Dieter",
+      "federation": "ROU",
+      "rating": 2582,
+      "rank": 191,
+      "inactive": false,
+      "input": 58.2,
+      "match": "pgn-fide-id"
+    },
+    "Nogerbek, Kazybek": {
+      "fideId": "13710427",
+      "fideName": "Nogerbek, Kazybek",
+      "federation": "KAZ",
+      "rating": 2503,
+      "rank": 553,
+      "inactive": false,
+      "input": 50.3,
+      "match": "pgn-fide-id"
+    },
+    "Onyshchuk, Volodymyr": {
+      "fideId": "14114038",
+      "fideName": "Onyshchuk, Volodymyr",
+      "federation": "UKR",
+      "rating": 2617,
+      "rank": 112,
+      "inactive": false,
+      "input": 61.7,
+      "match": "pgn-fide-id"
+    },
+    "Oparin, Grigoriy": {
+      "fideId": "24125890",
+      "fideName": "Oparin, Grigoriy",
+      "federation": "USA",
+      "rating": 2656,
+      "rank": 60,
+      "inactive": false,
+      "input": 65.6,
+      "match": "pgn-fide-id"
+    },
+    "Paichadze, Luka": {
+      "fideId": "13602934",
+      "fideName": "Paichadze, Luka",
+      "federation": "GEO",
+      "rating": 2471,
+      "rank": 802,
+      "inactive": false,
+      "input": 47.1,
+      "match": "pgn-fide-id"
+    },
+    "Pantsulaia, Levan": {
+      "fideId": "13602071",
+      "fideName": "Pantsulaia, Levan",
+      "federation": "GEO",
+      "rating": 2498,
+      "rank": 593,
+      "inactive": false,
+      "input": 49.8,
+      "match": "pgn-fide-id"
+    },
+    "Papaioannou, Ioannis": {
+      "fideId": "4201345",
+      "fideName": "Papaioannou, Ioannis",
+      "federation": "GRE",
+      "rating": 2605,
+      "rank": 142,
+      "inactive": false,
+      "input": 60.5,
+      "match": "pgn-fide-id"
+    },
+    "Papp, Gabor": {
+      "fideId": "718602",
+      "fideName": "Papp, Gabor",
+      "federation": "HUN",
+      "rating": 2512,
+      "rank": 487,
+      "inactive": false,
+      "input": 51.2,
+      "match": "pgn-fide-id"
+    },
+    "Paravyan, David": {
+      "fideId": "4194985",
+      "fideName": "Paravyan, David",
+      "federation": "FID",
+      "rating": 2590,
+      "rank": 171,
+      "inactive": false,
+      "input": 59.0,
+      "match": "pgn-fide-id"
+    },
+    "Parligras, Mircea-Emilian": {
+      "fideId": "1204297",
+      "fideName": "Parligras, Mircea-Emilian",
+      "federation": "ROU",
+      "rating": 2515,
+      "rank": 463,
+      "inactive": false,
+      "input": 51.5,
+      "match": "pgn-fide-id"
+    },
+    "Pelletier, Yannick": {
+      "fideId": "1301837",
+      "fideName": "Pelletier, Yannick",
+      "federation": "SUI",
+      "rating": 2519,
+      "rank": 441,
+      "inactive": false,
+      "input": 51.9,
+      "match": "pgn-fide-id"
+    },
+    "Peng, Li Min": {
+      "fideId": "14112620",
+      "fideName": "Peng, Li Min",
+      "federation": "SUI",
+      "rating": 2566,
+      "rank": 233,
+      "inactive": false,
+      "input": 56.6,
+      "match": "pgn-fide-id"
+    },
+    "Peng, Xiongjian": {
+      "fideId": "8610550",
+      "fideName": "Peng, Xiongjian",
+      "federation": "CHN",
+      "rating": 2501,
+      "rank": 568,
+      "inactive": false,
+      "input": 50.1,
+      "match": "pgn-fide-id"
+    },
+    "Peralta, Fernando": {
+      "fideId": "105309",
+      "fideName": "Peralta, Fernando",
+      "federation": "ARG",
+      "rating": 2546,
+      "rank": 319,
+      "inactive": false,
+      "input": 54.6,
+      "match": "pgn-fide-id"
+    },
+    "Petkov, Momchil": {
+      "fideId": "2921642",
+      "fideName": "Petkov, Momchil",
+      "federation": "BUL",
+      "rating": 2535,
+      "rank": 364,
+      "inactive": false,
+      "input": 53.5,
+      "match": "pgn-fide-id"
+    },
+    "Petrov, Martin": {
+      "fideId": "2911086",
+      "fideName": "Petrov, Martin",
+      "federation": "BUL",
+      "rating": 2533,
+      "rank": 377,
+      "inactive": false,
+      "input": 53.3,
+      "match": "pgn-fide-id"
+    },
+    "Petrov, Nikita": {
+      "fideId": "4101286",
+      "fideName": "Petrov, Nikita",
+      "federation": "MNE",
+      "rating": 2574,
+      "rank": 211,
+      "inactive": false,
+      "input": 57.4,
+      "match": "pgn-fide-id"
+    },
+    "Pichot, Alan": {
+      "fideId": "110973",
+      "fideName": "Pichot, Alan",
+      "federation": "ESP",
+      "rating": 2560,
+      "rank": 253,
+      "inactive": false,
+      "input": 56.0,
+      "match": "pgn-fide-id"
+    },
+    "Piorun, Kacper": {
+      "fideId": "1130420",
+      "fideName": "Piorun, Kacper",
+      "federation": "POL",
+      "rating": 2532,
+      "rank": 381,
+      "inactive": false,
+      "input": 53.2,
+      "match": "pgn-fide-id"
+    },
+    "Ponomariov, Ruslan": {
+      "fideId": "14103320",
+      "fideName": "Ponomariov, Ruslan",
+      "federation": "UKR",
+      "rating": 2625,
+      "rank": 99,
+      "inactive": false,
+      "input": 62.5,
+      "match": "pgn-fide-id"
+    },
+    "Praggnanandhaa R": {
+      "fideId": "25059530",
+      "fideName": "Praggnanandhaa R",
+      "federation": "IND",
+      "rating": 2763,
+      "rank": 7,
+      "inactive": false,
+      "input": 76.3,
+      "match": "pgn-fide-id"
+    },
+    "Praggnanandhaa, R": {
+      "fideId": "25059530",
+      "fideName": "Praggnanandhaa R",
+      "federation": "IND",
+      "rating": 2763,
+      "rank": 7,
+      "inactive": false,
+      "input": 76.3,
+      "match": "pgn-fide-id"
+    },
+    "Pranav Anand": {
+      "fideId": "46626786",
+      "fideName": "Pranav Anand",
+      "federation": "IND",
+      "rating": 2607,
+      "rank": 138,
+      "inactive": false,
+      "input": 60.7,
+      "match": "pgn-fide-id"
+    },
+    "Pranav, V": {
+      "fideId": "25060783",
+      "fideName": "Pranav, V",
+      "federation": "IND",
+      "rating": 2679,
+      "rank": 42,
+      "inactive": false,
+      "input": 67.9,
+      "match": "pgn-fide-id"
+    },
+    "Pranesh M": {
+      "fideId": "35028600",
+      "fideName": "Pranesh M",
+      "federation": "IND",
+      "rating": 2673,
+      "rank": 44,
+      "inactive": false,
+      "input": 67.3,
+      "match": "pgn-fide-id"
+    },
+    "Predke, Alexandr": {
+      "fideId": "24107581",
+      "fideName": "Predke, Alexandr",
+      "federation": "SRB",
+      "rating": 2615,
+      "rank": 120,
+      "inactive": false,
+      "input": 61.5,
+      "match": "pgn-fide-id"
+    },
+    "Prohaszka, Peter": {
+      "fideId": "726265",
+      "fideName": "Prohaszka, Peter",
+      "federation": "HUN",
+      "rating": 2555,
+      "rank": 275,
+      "inactive": false,
+      "input": 55.5,
+      "match": "pgn-fide-id"
+    },
+    "Prraneeth Vuppala": {
+      "fideId": "46622373",
+      "fideName": "Prraneeth Vuppala",
+      "federation": "IND",
+      "rating": 2472,
+      "rank": 796,
+      "inactive": false,
+      "input": 47.2,
+      "match": "pgn-fide-id"
+    },
+    "Pultinevicius, Paulius": {
+      "fideId": "12809390",
+      "fideName": "Pultinevicius, Paulius",
+      "federation": "LTU",
+      "rating": 2540,
+      "rank": 343,
+      "inactive": false,
+      "input": 54.0,
+      "match": "pgn-fide-id"
+    },
+    "Puranik, Abhimanyu": {
+      "fideId": "5061245",
+      "fideName": "Puranik, Abhimanyu",
+      "federation": "IND",
+      "rating": 2616,
+      "rank": 115,
+      "inactive": false,
+      "input": 61.6,
+      "match": "pgn-fide-id"
+    },
+    "Quesada Perez, Luis Ernesto": {
+      "fideId": "3520773",
+      "fideName": "Quesada Perez, Luis Ernesto",
+      "federation": "MEX",
+      "rating": 2549,
+      "rank": 306,
+      "inactive": false,
+      "input": 54.9,
+      "match": "pgn-fide-id"
+    },
+    "Ragger, Markus": {
+      "fideId": "1610856",
+      "fideName": "Ragger, Markus",
+      "federation": "AUT",
+      "rating": 2569,
+      "rank": 230,
+      "inactive": false,
+      "input": 56.9,
+      "match": "pgn-fide-id"
+    },
+    "Raja Rithvik R": {
+      "fideId": "35007394",
+      "fideName": "Raja Rithvik R",
+      "federation": "IND",
+      "rating": 2519,
+      "rank": 441,
+      "inactive": false,
+      "input": 51.9,
+      "match": "pgn-fide-id"
+    },
+    "Rapport, Richard": {
+      "fideId": "738590",
+      "fideName": "Rapport, Richard",
+      "federation": "HUN",
+      "rating": 2718,
+      "rank": 23,
+      "inactive": false,
+      "input": 71.8,
+      "match": "pgn-fide-id"
+    },
+    "Rasulov, Vugar": {
+      "fideId": "13402390",
+      "fideName": "Rasulov, Vugar",
+      "federation": "AZE",
+      "rating": 2572,
+      "rank": 220,
+      "inactive": false,
+      "input": 57.2,
+      "match": "pgn-fide-id"
+    },
+    "Robson, Ray": {
+      "fideId": "2023970",
+      "fideName": "Robson, Ray",
+      "federation": "USA",
+      "rating": 2649,
+      "rank": 69,
+      "inactive": false,
+      "input": 64.9,
+      "match": "pgn-fide-id"
+    },
+    "Rodrigue-Lemieux, Shawn": {
+      "fideId": "2620049",
+      "fideName": "Rodrigue-Lemieux, Shawn",
+      "federation": "CAN",
+      "rating": 2520,
+      "rank": 437,
+      "inactive": false,
+      "input": 52.0,
+      "match": "pgn-fide-id"
+    },
+    "Rodshtein, Maxim": {
+      "fideId": "2806851",
+      "fideName": "Rodshtein, Maxim",
+      "federation": "ISR",
+      "rating": 2578,
+      "rank": 201,
+      "inactive": false,
+      "input": 57.8,
+      "match": "pgn-fide-id"
+    },
+    "Romanov, Evgeny": {
+      "fideId": "4148843",
+      "fideName": "Romanov, Evgeny",
+      "federation": "MKD",
+      "rating": 2547,
+      "rank": 312,
+      "inactive": false,
+      "input": 54.7,
+      "match": "pgn-fide-id"
+    },
+    "Rozen, Eytan": {
+      "fideId": "2816750",
+      "fideName": "Rozen, Eytan",
+      "federation": "ISR",
+      "rating": 2512,
+      "rank": 487,
+      "inactive": false,
+      "input": 51.2,
+      "match": "pgn-fide-id"
+    },
+    "Sadhwani, Raunak": {
+      "fideId": "35093487",
+      "fideName": "Sadhwani, Raunak",
+      "federation": "IND",
+      "rating": 2645,
+      "rank": 75,
+      "inactive": false,
+      "input": 64.5,
+      "match": "pgn-fide-id"
+    },
+    "Sadorra, Julio Catalino": {
+      "fideId": "5201268",
+      "fideName": "Sadorra, Julio Catalino",
+      "federation": "PHI",
+      "rating": 2546,
+      "rank": 319,
+      "inactive": false,
+      "input": 54.6,
+      "match": "pgn-fide-id"
+    },
+    "Salem, A.R. Saleh": {
+      "fideId": "9301348",
+      "fideName": "Salem, A.R. Saleh",
+      "federation": "UAE",
+      "rating": 2616,
+      "rank": 115,
+      "inactive": false,
+      "input": 61.6,
+      "match": "pgn-fide-id"
+    },
+    "Samadov, Read": {
+      "fideId": "13417444",
+      "fideName": "Samadov, Read",
+      "federation": "AZE",
+      "rating": 2529,
+      "rank": 401,
+      "inactive": false,
+      "input": 52.9,
+      "match": "pgn-fide-id"
+    },
+    "Samant Aditya S": {
+      "fideId": "35080580",
+      "fideName": "Samant Aditya S",
+      "federation": "IND",
+      "rating": 2559,
+      "rank": 256,
+      "inactive": false,
+      "input": 55.9,
+      "match": "pgn-fide-id"
+    },
+    "Samunenkov, Ihor": {
+      "fideId": "14187086",
+      "fideName": "Samunenkov, Ihor",
+      "federation": "UKR",
+      "rating": 2610,
+      "rank": 128,
+      "inactive": false,
+      "input": 61.0,
+      "match": "pgn-fide-id"
+    },
+    "Sanal, Vahap": {
+      "fideId": "6300545",
+      "fideName": "Sanal, Vahap",
+      "federation": "TUR",
+      "rating": 2554,
+      "rank": 282,
+      "inactive": false,
+      "input": 55.4,
+      "match": "pgn-fide-id"
+    },
+    "Sankalp Gupta": {
+      "fideId": "5097010",
+      "fideName": "Sankalp Gupta",
+      "federation": "IND",
+      "rating": 2536,
+      "rank": 358,
+      "inactive": false,
+      "input": 53.6,
+      "match": "pgn-fide-id"
+    },
+    "Santos Latasa, Jaime": {
+      "fideId": "2293307",
+      "fideName": "Santos Latasa, Jaime",
+      "federation": "ESP",
+      "rating": 2626,
+      "rank": 97,
+      "inactive": false,
+      "input": 62.6,
+      "match": "pgn-fide-id"
+    },
+    "Sarana, Alexey": {
+      "fideId": "24133795",
+      "fideName": "Sarana, Alexey",
+      "federation": "SRB",
+      "rating": 2679,
+      "rank": 42,
+      "inactive": false,
+      "input": 67.9,
+      "match": "pgn-fide-id"
+    },
+    "Sargissian, Gabriel": {
+      "fideId": "13300881",
+      "fideName": "Sargissian, Gabriel",
+      "federation": "ARM",
+      "rating": 2614,
+      "rank": 122,
+      "inactive": false,
+      "input": 61.4,
+      "match": "pgn-fide-id"
+    },
+    "Sargsyan, Shant": {
+      "fideId": "13306766",
+      "fideName": "Sargsyan, Shant",
+      "federation": "ARM",
+      "rating": 2648,
+      "rank": 71,
+      "inactive": false,
+      "input": 64.8,
+      "match": "pgn-fide-id"
+    },
+    "Saric, Ivan": {
+      "fideId": "14508150",
+      "fideName": "Saric, Ivan",
+      "federation": "CRO",
+      "rating": 2630,
+      "rank": 91,
+      "inactive": false,
+      "input": 63.0,
+      "match": "pgn-fide-id"
+    },
+    "Schitco, Ivan": {
+      "fideId": "13905465",
+      "fideName": "Schitco, Ivan",
+      "federation": "MDA",
+      "rating": 2496,
+      "rank": 607,
+      "inactive": false,
+      "input": 49.6,
+      "match": "pgn-fide-id"
+    },
+    "Sebenik, Matej": {
+      "fideId": "14602296",
+      "fideName": "Sebenik, Matej",
+      "federation": "SLO",
+      "rating": 2484,
+      "rank": 689,
+      "inactive": false,
+      "input": 48.4,
+      "match": "pgn-fide-id"
+    },
+    "Sethuraman, S.P.": {
+      "fideId": "5021596",
+      "fideName": "Sethuraman, S.P.",
+      "federation": "IND",
+      "rating": 2556,
+      "rank": 272,
+      "inactive": false,
+      "input": 55.6,
+      "match": "pgn-fide-id"
+    },
+    "Sevian, Samuel": {
+      "fideId": "2040506",
+      "fideName": "Sevian, Samuel",
+      "federation": "USA",
+      "rating": 2684,
+      "rank": 40,
+      "inactive": false,
+      "input": 68.4,
+      "match": "pgn-fide-id"
+    },
+    "Shankland, Sam": {
+      "fideId": "2004887",
+      "fideName": "Shankland, Sam",
+      "federation": "USA",
+      "rating": 2648,
+      "rank": 71,
+      "inactive": false,
+      "input": 64.8,
+      "match": "pgn-fide-id"
+    },
+    "Shevchenko, Kirill": {
+      "fideId": "14129574",
+      "fideName": "Shevchenko, Kirill",
+      "federation": "ROU",
+      "rating": 2653,
+      "rank": null,
+      "inactive": true,
+      "input": 65.3,
+      "match": "pgn-fide-id"
+    },
+    "Shimanov, Aleksandr": {
+      "fideId": "4198603",
+      "fideName": "Shimanov, Aleksandr",
+      "federation": "RUS",
+      "rating": 2578,
+      "rank": 201,
+      "inactive": false,
+      "input": 57.8,
+      "match": "pgn-fide-id"
+    },
+    "Shirov, Alexei": {
+      "fideId": "2209390",
+      "fideName": "Shirov, Alexei",
+      "federation": "ESP",
+      "rating": 2597,
+      "rank": 155,
+      "inactive": false,
+      "input": 59.7,
+      "match": "pgn-fide-id"
+    },
+    "Siddharth, Jagadeesh": {
+      "fideId": "5818320",
+      "fideName": "Siddharth, Jagadeesh",
+      "federation": "SGP",
+      "rating": 2504,
+      "rank": 545,
+      "inactive": false,
+      "input": 50.4,
+      "match": "pgn-fide-id"
+    },
+    "Sindarov, Javokhir": {
+      "fideId": "14205483",
+      "fideName": "Sindarov, Javokhir",
+      "federation": "UZB",
+      "rating": 2782,
+      "rank": 4,
+      "inactive": false,
+      "input": 78.2,
+      "match": "pgn-fide-id"
+    },
+    "Sjugirov, Sanan": {
+      "fideId": "4189302",
+      "fideName": "Sjugirov, Sanan",
+      "federation": "HUN",
+      "rating": 2547,
+      "rank": 312,
+      "inactive": false,
+      "input": 54.7,
+      "match": "pgn-fide-id"
+    },
+    "Smirin, Ilia": {
+      "fideId": "2801990",
+      "fideName": "Smirin, Ilia",
+      "federation": "ISR",
+      "rating": 2566,
+      "rank": 233,
+      "inactive": false,
+      "input": 56.6,
+      "match": "pgn-fide-id"
+    },
+    "So, Wesley": {
+      "fideId": "5202213",
+      "fideName": "So, Wesley",
+      "federation": "USA",
+      "rating": 2771,
+      "rank": 6,
+      "inactive": false,
+      "input": 77.1,
+      "match": "pgn-fide-id"
+    },
+    "Song, Raymond": {
+      "fideId": "3203824",
+      "fideName": "Song, Raymond",
+      "federation": "TPE",
+      "rating": 2497,
+      "rank": 602,
+      "inactive": false,
+      "input": 49.7,
+      "match": "pgn-fide-id"
+    },
+    "Sonis, Francesco": {
+      "fideId": "895733",
+      "fideName": "Sonis, Francesco",
+      "federation": "ITA",
+      "rating": 2547,
+      "rank": 312,
+      "inactive": false,
+      "input": 54.7,
+      "match": "pgn-fide-id"
+    },
+    "Sosa, Tomas": {
+      "fideId": "121576",
+      "fideName": "Sosa, Tomas",
+      "federation": "ARG",
+      "rating": 2551,
+      "rank": 296,
+      "inactive": false,
+      "input": 55.1,
+      "match": "pgn-fide-id"
+    },
+    "Stefansson, Vignir Vatnar": {
+      "fideId": "2308649",
+      "fideName": "Stefansson, Vignir Vatnar",
+      "federation": "ISL",
+      "rating": 2510,
+      "rank": 502,
+      "inactive": false,
+      "input": 51.0,
+      "match": "pgn-fide-id"
+    },
+    "Stevic, Hrvoje": {
+      "fideId": "14502569",
+      "fideName": "Stevic, Hrvoje",
+      "federation": "CRO",
+      "rating": 2509,
+      "rank": 507,
+      "inactive": false,
+      "input": 50.9,
+      "match": "pgn-fide-id"
+    },
+    "Stremavicius, Titas": {
+      "fideId": "12804444",
+      "fideName": "Stremavicius, Titas",
+      "federation": "LTU",
+      "rating": 2558,
+      "rank": 258,
+      "inactive": false,
+      "input": 55.8,
+      "match": "pgn-fide-id"
+    },
+    "Subelj, Jan": {
+      "fideId": "14618583",
+      "fideName": "Subelj, Jan",
+      "federation": "SLO",
+      "rating": 2526,
+      "rank": 411,
+      "inactive": false,
+      "input": 52.6,
+      "match": "pgn-fide-id"
+    },
+    "Suleymanli, Aydin": {
+      "fideId": "13413937",
+      "fideName": "Suleymanli, Aydin",
+      "federation": "AZE",
+      "rating": 2692,
+      "rank": 36,
+      "inactive": false,
+      "input": 69.2,
+      "match": "pgn-fide-id"
+    },
+    "Suleymenov, Alisher": {
+      "fideId": "13707833",
+      "fideName": "Suleymenov, Alisher",
+      "federation": "KAZ",
+      "rating": 2508,
+      "rank": 516,
+      "inactive": false,
+      "input": 50.8,
+      "match": "pgn-fide-id"
+    },
+    "Supi, Luis Paulo": {
+      "fideId": "2106388",
+      "fideName": "Supi, Luis Paulo",
+      "federation": "BRA",
+      "rating": 2583,
+      "rank": 190,
+      "inactive": false,
+      "input": 58.3,
+      "match": "pgn-fide-id"
+    },
+    "Svane, Frederik": {
+      "fideId": "12923044",
+      "fideName": "Svane, Frederik",
+      "federation": "GER",
+      "rating": 2657,
+      "rank": 59,
+      "inactive": false,
+      "input": 65.7,
+      "match": "pgn-fide-id"
+    },
+    "Svane, Rasmus": {
+      "fideId": "4657101",
+      "fideName": "Svane, Rasmus",
+      "federation": "GER",
+      "rating": 2622,
+      "rank": 104,
+      "inactive": false,
+      "input": 62.2,
+      "match": "pgn-fide-id"
+    },
+    "Svidler, Peter": {
+      "fideId": "4102142",
+      "fideName": "Svidler, Peter",
+      "federation": "FID",
+      "rating": 2682,
+      "rank": null,
+      "inactive": true,
+      "input": 68.2,
+      "match": "pgn-fide-id"
+    },
+    "Tabatabaei, M. Amin": {
+      "fideId": "12521213",
+      "fideName": "Tabatabaei, M. Amin",
+      "federation": "IRI",
+      "rating": 2720,
+      "rank": 18,
+      "inactive": false,
+      "input": 72.0,
+      "match": "pgn-fide-id"
+    },
+    "Tan, Zhongyi": {
+      "fideId": "8603642",
+      "fideName": "Tan, Zhongyi",
+      "federation": "CHN",
+      "rating": 2536,
+      "rank": 358,
+      "inactive": false,
+      "input": 53.6,
+      "match": "pgn-fide-id"
+    },
+    "Tari, Aryan": {
+      "fideId": "1510045",
+      "fideName": "Tari, Aryan",
+      "federation": "NOR",
+      "rating": 2647,
+      "rank": 73,
+      "inactive": false,
+      "input": 64.7,
+      "match": "pgn-fide-id"
+    },
+    "Theodorou, Nikolas": {
+      "fideId": "4262875",
+      "fideName": "Theodorou, Nikolas",
+      "federation": "GRE",
+      "rating": 2639,
+      "rank": 80,
+      "inactive": false,
+      "input": 63.9,
+      "match": "pgn-fide-id"
+    },
+    "Thybo, Jesper Sondergaard": {
+      "fideId": "1438832",
+      "fideName": "Thybo, Jesper Sondergaard",
+      "federation": "DEN",
+      "rating": 2569,
+      "rank": 230,
+      "inactive": false,
+      "input": 56.9,
+      "match": "pgn-fide-id"
+    },
+    "Tin, Jingyao": {
+      "fideId": "5804418",
+      "fideName": "Tin, Jingyao",
+      "federation": "SGP",
+      "rating": 2598,
+      "rank": 150,
+      "inactive": false,
+      "input": 59.8,
+      "match": "pgn-fide-id"
+    },
+    "Urkedal, Frode Olav Olsen": {
+      "fideId": "1506102",
+      "fideName": "Urkedal, Frode Olav Olsen",
+      "federation": "NOR",
+      "rating": 2547,
+      "rank": 312,
+      "inactive": false,
+      "input": 54.7,
+      "match": "pgn-fide-id"
+    },
+    "Vachier-Lagrave, Maxime": {
+      "fideId": "623539",
+      "fideName": "Vachier-Lagrave, Maxime",
+      "federation": "FRA",
+      "rating": 2707,
+      "rank": 28,
+      "inactive": false,
+      "input": 70.7,
+      "match": "pgn-fide-id"
+    },
+    "Vakhidov, Jakhongir": {
+      "fideId": "14201801",
+      "fideName": "Vakhidov, Jakhongir",
+      "federation": "UZB",
+      "rating": 2533,
+      "rank": 377,
+      "inactive": false,
+      "input": 53.3,
+      "match": "pgn-fide-id"
+    },
+    "Vallejo Pons, Francisco": {
+      "fideId": "2205530",
+      "fideName": "Vallejo Pons, Francisco",
+      "federation": "ESP",
+      "rating": 2644,
+      "rank": null,
+      "inactive": true,
+      "input": 64.4,
+      "match": "pgn-fide-id"
+    },
+    "Van Foreest, Jorden": {
+      "fideId": "1039784",
+      "fideName": "Van Foreest, Jorden",
+      "federation": "NED",
+      "rating": 2715,
+      "rank": 24,
+      "inactive": false,
+      "input": 71.5,
+      "match": "pgn-fide-id"
+    },
+    "Velten, Paul": {
+      "fideId": "681091",
+      "fideName": "Velten, Paul",
+      "federation": "FRA",
+      "rating": 2482,
+      "rank": 713,
+      "inactive": false,
+      "input": 48.2,
+      "match": "pgn-fide-id"
+    },
+    "Vidit, Santosh Gujrathi": {
+      "fideId": "5029465",
+      "fideName": "Vidit, Santosh Gujrathi",
+      "federation": "IND",
+      "rating": 2693,
+      "rank": 35,
+      "inactive": false,
+      "input": 69.3,
+      "match": "pgn-fide-id"
+    },
+    "Vignesh N R": {
+      "fideId": "25012215",
+      "fideName": "Vignesh N R",
+      "federation": "IND",
+      "rating": 2513,
+      "rank": 477,
+      "inactive": false,
+      "input": 51.3,
+      "match": "pgn-fide-id"
+    },
+    "Visakh N R": {
+      "fideId": "25012223",
+      "fideName": "Visakh N R",
+      "federation": "IND",
+      "rating": 2514,
+      "rank": 469,
+      "inactive": false,
+      "input": 51.4,
+      "match": "pgn-fide-id"
+    },
+    "Vitiugov, Nikita": {
+      "fideId": "4152956",
+      "fideName": "Vitiugov, Nikita",
+      "federation": "ENG",
+      "rating": 2663,
+      "rank": 51,
+      "inactive": false,
+      "input": 66.3,
+      "match": "pgn-fide-id"
+    },
+    "Vocaturo, Daniele": {
+      "fideId": "813192",
+      "fideName": "Vocaturo, Daniele",
+      "federation": "ITA",
+      "rating": 2561,
+      "rank": null,
+      "inactive": true,
+      "input": 56.1,
+      "match": "pgn-fide-id"
+    },
+    "Vokhidov, Shamsiddin": {
+      "fideId": "14204223",
+      "fideName": "Vokhidov, Shamsiddin",
+      "federation": "UZB",
+      "rating": 2627,
+      "rank": 95,
+      "inactive": false,
+      "input": 62.7,
+      "match": "pgn-fide-id"
+    },
+    "Volokitin, Andrei": {
+      "fideId": "14107090",
+      "fideName": "Volokitin, Andrei",
+      "federation": "UKR",
+      "rating": 2610,
+      "rank": 128,
+      "inactive": false,
+      "input": 61.0,
+      "match": "pgn-fide-id"
+    },
+    "Wagner, Dennis": {
+      "fideId": "24650684",
+      "fideName": "Wagner, Dennis",
+      "federation": "GER",
+      "rating": 2577,
+      "rank": 204,
+      "inactive": false,
+      "input": 57.7,
+      "match": "pgn-fide-id"
+    },
+    "Wang, Yue": {
+      "fideId": "8601429",
+      "fideName": "Wang, Yue",
+      "federation": "CHN",
+      "rating": 2619,
+      "rank": 110,
+      "inactive": false,
+      "input": 61.9,
+      "match": "pgn-fide-id"
+    },
+    "Warmerdam, Max": {
+      "fideId": "1048104",
+      "fideName": "Warmerdam, Max",
+      "federation": "NED",
+      "rating": 2553,
+      "rank": 284,
+      "inactive": false,
+      "input": 55.3,
+      "match": "pgn-fide-id"
+    },
+    "Wei, Yi": {
+      "fideId": "8603405",
+      "fideName": "Wei, Yi",
+      "federation": "CHN",
+      "rating": 2761,
+      "rank": 8,
+      "inactive": false,
+      "input": 76.1,
+      "match": "pgn-fide-id"
+    },
+    "Wojtaszek, Radoslaw": {
+      "fideId": "1118358",
+      "fideName": "Wojtaszek, Radoslaw",
+      "federation": "POL",
+      "rating": 2654,
+      "rank": 62,
+      "inactive": false,
+      "input": 65.4,
+      "match": "pgn-fide-id"
+    },
+    "Woodward, Andy": {
+      "fideId": "30953499",
+      "fideName": "Woodward, Andy",
+      "federation": "USA",
+      "rating": 2635,
+      "rank": 86,
+      "inactive": false,
+      "input": 63.5,
+      "match": "pgn-fide-id"
+    },
+    "Xiao, Tong(QD)": {
+      "fideId": "8622388",
+      "fideName": "Xiao, Tong(QD)",
+      "federation": "CHN",
+      "rating": 2598,
+      "rank": 150,
+      "inactive": false,
+      "input": 59.8,
+      "match": "pgn-fide-id"
+    },
+    "Xiong, Jeffery": {
+      "fideId": "2047640",
+      "fideName": "Xiong, Jeffery",
+      "federation": "USA",
+      "rating": 2671,
+      "rank": 46,
+      "inactive": false,
+      "input": 67.1,
+      "match": "pgn-fide-id"
+    },
+    "Xu, Xiangyu": {
+      "fideId": "8608288",
+      "fideName": "Xu, Xiangyu",
+      "federation": "CHN",
+      "rating": 2628,
+      "rank": 93,
+      "inactive": false,
+      "input": 62.8,
+      "match": "pgn-fide-id"
+    },
+    "Yakubboev, Nodirbek": {
+      "fideId": "14203987",
+      "fideName": "Yakubboev, Nodirbek",
+      "federation": "UZB",
+      "rating": 2701,
+      "rank": 31,
+      "inactive": false,
+      "input": 70.1,
+      "match": "pgn-fide-id"
+    },
+    "Yilmaz, Mustafa": {
+      "fideId": "6302718",
+      "fideName": "Yilmaz, Mustafa",
+      "federation": "TUR",
+      "rating": 2555,
+      "rank": 275,
+      "inactive": false,
+      "input": 55.5,
+      "match": "pgn-fide-id"
+    },
+    "Yilmazyerli, Mert": {
+      "fideId": "6305962",
+      "fideName": "Yilmazyerli, Mert",
+      "federation": "TUR",
+      "rating": 2480,
+      "rank": 727,
+      "inactive": false,
+      "input": 48.0,
+      "match": "pgn-fide-id"
+    },
+    "Yu, Yangyi": {
+      "fideId": "8603820",
+      "fideName": "Yu, Yangyi",
+      "federation": "CHN",
+      "rating": 2705,
+      "rank": 29,
+      "inactive": false,
+      "input": 70.5,
+      "match": "pgn-fide-id"
+    },
+    "Yuffa, Daniil": {
+      "fideId": "24131423",
+      "fideName": "Yuffa, Daniil",
+      "federation": "ESP",
+      "rating": 2576,
+      "rank": 206,
+      "inactive": false,
+      "input": 57.6,
+      "match": "pgn-fide-id"
+    },
+    "Zemlyanskii, Ivan": {
+      "fideId": "24249971",
+      "fideName": "Zemlyanskii, Ivan",
+      "federation": "RUS",
+      "rating": 2571,
+      "rank": 225,
+      "inactive": false,
+      "input": 57.1,
+      "match": "pgn-fide-id"
+    },
+    "Zhu, Jiner": {
+      "fideId": "8608059",
+      "fideName": "Zhu, Jiner",
+      "federation": "CHN",
+      "rating": 2559,
+      "rank": 256,
+      "inactive": false,
+      "input": 55.9,
+      "match": "pgn-fide-id"
+    },
+    "Zilka, Stepan": {
+      "fideId": "315303",
+      "fideName": "Zilka, Stepan",
+      "federation": "CZE",
+      "rating": 2528,
+      "rank": 404,
+      "inactive": false,
+      "input": 52.8,
+      "match": "pgn-fide-id"
+    },
+    "Ziska, Helgi Dam": {
+      "fideId": "7200595",
+      "fideName": "Ziska, Helgi Dam",
+      "federation": "FAI",
+      "rating": 2542,
+      "rank": 339,
+      "inactive": false,
+      "input": 54.2,
+      "match": "pgn-fide-id"
+    }
+  },
+  "unmatched": []
+}

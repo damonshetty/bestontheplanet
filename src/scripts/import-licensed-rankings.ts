@@ -7,6 +7,7 @@ import { promisify } from 'node:util'
 
 import { parseCricsheetMatch } from '../importers/cricsheet'
 import { assertCollectionAllowed, CRICSHEET_CREDIT, LICHESS_CREDIT } from '../importers/policy'
+import { fidePlayer } from '../lib/official/fide'
 import { lastCurlHeaders, SNAPSHOT_USER_AGENT, zipDownloadProblem } from '../lib/licensed/zip-download'
 import { slugify } from '../lib/text'
 
@@ -90,6 +91,7 @@ type ResultRow = {
   role: 'batting' | null
   timeControl: 'classical' | 'rapid' | 'blitz' | 'bullet' | null
   notes: string
+  officialPercentile: number | null
 }
 
 async function loadChess(file: string, from: string, to: string): Promise<Prepared> {
@@ -138,6 +140,7 @@ async function loadChess(file: string, from: string, to: string): Promise<Prepar
       role: null,
       timeControl: record.timeControl ?? 'classical',
       notes: `${record.credit ?? LICHESS_CREDIT} ${SINGLE_SOURCE_NOTE}`,
+      officialPercentile: fidePlayer(record.personId)?.input ?? null,
     })
     min = earlier(min, record.eventDate)
     max = later(max, record.eventDate)
@@ -204,6 +207,7 @@ async function loadCricket(from: string, to: string): Promise<Prepared> {
           role: 'batting',
           timeControl: null,
           notes: `${draft.credit} ${SINGLE_SOURCE_NOTE}`,
+          officialPercentile: null,
         })
       }
       min = earlier(min, eventDate)
@@ -421,7 +425,7 @@ async function insertAll(chess: Prepared, cricket: Prepared) {
       if (person == null || event == null) throw new Error(`Missing person or event for result ${id}`)
       const label = lit('imported licensed result')
       sql.push(
-        `INSERT INTO results (id, label, category_id, event_id, person_id, opponent_id, outcome, position, score, source_url, second_source_url, checked_on, status, cricket_format, cricket_role, time_control, is_demo, notes, updated_at, created_at) VALUES (${id}, ${label}, ${categoryId}, ${event}, ${person}, ${opponent ?? 'NULL'}, ${row.outcome ? lit(row.outcome) : 'NULL'}, ${row.position ?? 'NULL'}, ${row.score ?? 'NULL'}, ${lit(row.sourceUrl)}, ${lit(row.secondSourceUrl)}, ${lit(row.checkedOn)}::timestamptz, 'verified', ${row.format ? lit(row.format) : 'NULL'}, ${row.role ? lit(row.role) : 'NULL'}, ${row.timeControl ? lit(row.timeControl) : 'NULL'}, false, ${lit(row.notes)}, ${lit(now)}::timestamptz, ${lit(now)}::timestamptz);`,
+        `INSERT INTO results (id, label, category_id, event_id, person_id, opponent_id, outcome, position, score, official_percentile, source_url, second_source_url, checked_on, status, cricket_format, cricket_role, time_control, is_demo, notes, updated_at, created_at) VALUES (${id}, ${label}, ${categoryId}, ${event}, ${person}, ${opponent ?? 'NULL'}, ${row.outcome ? lit(row.outcome) : 'NULL'}, ${row.position ?? 'NULL'}, ${row.score ?? 'NULL'}, ${row.officialPercentile ?? 'NULL'}, ${lit(row.sourceUrl)}, ${lit(row.secondSourceUrl)}, ${lit(row.checkedOn)}::timestamptz, 'verified', ${row.format ? lit(row.format) : 'NULL'}, ${row.role ? lit(row.role) : 'NULL'}, ${row.timeControl ? lit(row.timeControl) : 'NULL'}, false, ${lit(row.notes)}, ${lit(now)}::timestamptz, ${lit(now)}::timestamptz);`,
       )
     }
   }

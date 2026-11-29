@@ -18,6 +18,7 @@ import { categoryPageIsIndexable } from '@/lib/indexing-pages'
 import { RANK_PAGE_SIZE, rankPageHref, rankWindow } from '@/lib/rank-pages'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
+import { chessLeaderOfficial } from '@/lib/official/fide'
 import { sportTheme } from '@/lib/sports'
 
 export async function sportMetadata(slug: string, rankedPage: number) {
@@ -169,7 +170,12 @@ export async function SportRanking({ slug, rankedPage }: { slug: string; rankedP
       <DraftFlag status={category.status} />
       <DemoFlag on={demo} />
       {rankedPage === 1 && snapshot && snapshot.ranked[0] ? (
-        <HeroCard leader={snapshot.ranked[0]} categorySlug={category.slug} categoryName={category.name} />
+        <HeroCard
+          leader={snapshot.ranked[0]}
+          categorySlug={category.slug}
+          categoryName={category.name}
+          official={category.slug === 'chess' ? chessLeaderOfficial(snapshot.ranked[0].name) : null}
+        />
       ) : null}
       {rankedPage === 1 ? <p className="dek">{category.summary}</p> : null}
       {rankedPage > 1 && slice ? (

@@ -1,7 +1,7 @@
 import { usesExtensions } from './config'
 import { daysBetween, monthsToDays, recencyWeight } from './dates'
 import { calculateMovement } from './movement'
-import { replayRatings, type ReplaySample } from './replay'
+import { officialSample, replayRatings, type ReplaySample } from './replay'
 import type { EnginePerson, EngineResult, EngineRow, ScoreInput, ScoreOutput, ScoringConfig, ScoringInput } from './types'
 
 /**
@@ -64,7 +64,12 @@ function pairKey(result: EngineResult): string {
   return `${result.eventId}|${first}|${second}`
 }
 
-function buildSamples(config: ScoringConfig, results: EngineResult[], asOf: string): Map<string, Sample[]> {
+function buildSamples(
+  config: ScoringConfig,
+  results: EngineResult[],
+  asOf: string,
+  officialByPerson?: Readonly<Record<string, number>>,
+): Map<string, Sample[]> {
   const windowDays = monthsToDays(config.windowMonths)
   const inWindow = results.filter((result) => {
     if (!countsForScoring(result, asOf)) return false
@@ -128,7 +133,7 @@ function buildSamples(config: ScoringConfig, results: EngineResult[], asOf: stri
           outcome: ownOutcome,
           opposition: otherElo / config.elo.initial,
           score: row?.score ?? null,
-          official: row?.officialPercentile ?? null,
+          official: officialSample(id, row, officialByPerson),
         })
       }
       push(person, outcome, opponentBefore)
@@ -164,7 +169,7 @@ function buildSamples(config: ScoringConfig, results: EngineResult[], asOf: stri
           outcome,
           opposition: mean == null ? null : mean / config.elo.initial,
           score: row.score ?? null,
-          official: row.officialPercentile ?? null,
+          official: officialSample(row.personId, row, officialByPerson),
         })
       }
     }
@@ -336,8 +341,8 @@ function classify(config: ScoringConfig, person: EnginePerson, facts: PersonFact
 function scoreOnce(input: ScoreInput): EngineRow[] {
   const { config, asOf } = input
   const halfLifeDays = monthsToDays(config.decayHalfLifeMonths)
-  const extended = usesExtensions(config) ? replayRatings(config, input.results, asOf) : null
-  const sampleMap = extended ? extended.byPerson : buildSamples(config, input.results, asOf)
+  const extended = usesExtensions(config) ? replayRatings(config, input.results, asOf, input.officialByPerson) : null
+  const sampleMap = extended ? extended.byPerson : buildSamples(config, input.results, asOf, input.officialByPerson)
   const elo = extended ? extended.elo : finishElo(config, input.results, asOf)
 
   const workings: Working[] = []
