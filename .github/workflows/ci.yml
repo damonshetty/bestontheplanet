@@ -36,3 +36,80 @@ jobs:
         run: npm run lint
       - name: Test
         run: npm test
+
+  # Phone-width journey, axe, and Lighthouse. Uses the fictional seed, which is
+  # what this job can build without downloading Cricsheet. The HTML byte cap in
+  # src/lib/launch/smoke.ts was measured on a local licensed run. CI runs the
+  # full launch smoke with --allow-demo, which drops only the demo-marker lines.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      ADMIN_EMAIL: ci@example.com
+      ADMIN_PASSWORD: ci-dummy-admin-password
+      BOTP_READONLY: 'on'
+      BOTP_ENABLED_SPORTS: chess,cricket
+      BOTP_PUBLIC_FORECASTS: 'off'
+      BOTP_STATIC_EXPORT: 'on'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Migrate and seed the demonstration
+        run: |
+          npm run payload migrate
+          npm run seed
+      - name: Build
+        run: npm run build
+      - name: Start the site
+        run: |
+          npm start > /tmp/audit-server.log 2>&1 &
+          echo $! > /tmp/audit-server.pid
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4317/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "site did not start"
+          tail -40 /tmp/audit-server.log || true
+          exit 1
+      - name: Accessibility and recruiter path
+        run: npm run test:e2e
+      - name: Launch smoke
+        run: npm run smoke:launch -- --allow-demo
+      - name: Lighthouse budgets
+        run: npm run audit:lighthouse
+      - name: Print Lighthouse medians
+        if: always()
+        run: node scripts/print-lighthouse-medians.mjs
+      - name: Upload Lighthouse reports
+        if: always()
+        run: rm -rf lighthouse-reports-upload && mkdir -p lighthouse-reports-upload && cp -a .lighthouseci/. lighthouse-reports-upload/ || true
+      - name: Store Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports-upload
+          if-no-files-found: ignore

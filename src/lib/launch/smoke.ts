@@ -1,3 +1,4 @@
+import { continuationPaths } from '../rank-pages'
 import { headersForPath } from './headers'
 import { localUrlKinds } from './origins'
 
@@ -28,6 +29,57 @@ export const FORECAST_READ_PATHS = [
 ] as const
 
 export const DEMO_MARKERS = ['Demo Player', 'Demonstration data', 'BOTP-DEMO'] as const
+
+/**
+ * Whole-document HTML cap for a public page, in UTF-8 bytes.
+ *
+ * Measured 28 Nov 2026 from the production server after clear-demo and a
+ * licensed recompute (cricket: 1,124 ranked, 872 provisional). The first
+ * figures were JavaScript string lengths: /cricket 423046, /cricket/places/2
+ * 385493, / 294355, /chess 344122. /compare was 831514 because the search
+ * catalogue was serialised twice.
+ *
+ * Re-measured the same evening as UTF-8 bytes on the production server against
+ * the licensed database (2,034 cricket people, 181 chess). The finder now
+ * reads the catalogue the shell already sends, so /compare is 289382.
+ * /cricket is 423111, / is 294420, /chess is 344187. getCatalogue still asks
+ * for 500 people, which is the payload these pages actually carry.
+ *
+ * The cap stays 25% above the earlier cricket document of 423046 (the same
+ * headroom the board weight test uses). 423111 still fits. The check uses
+ * UTF-8 byte length, so an accented name counts for more than one. smoke:launch
+ * fetches /compare and every ranking continuation those pages link to.
+ */
+export const MEASURED_CRICKET_HTML_CHARS = 423_046
+export const MAX_PUBLIC_HTML_BYTES = Math.ceil(MEASURED_CRICKET_HTML_CHARS * 1.25)
+
+export function htmlByteLength(body: string): number {
+  return Buffer.byteLength(body, 'utf8')
+}
+
+/** Fetched by smoke:launch and checked against the HTML byte cap. Not a launch page. */
+export const SIZED_PAGES = ['/compare'] as const
+
+const LAUNCH_PAGE_SET = new Set<string>(LAUNCH_PAGES)
+const SIZED_PAGE_SET = new Set<string>([...LAUNCH_PAGES, ...SIZED_PAGES])
+
+/** Catalogue rows as Next serialises them into the page. */
+const PLAYER_KIND_ESCAPED = '\\"kind\\":\\"player\\"'
+const PLAYER_KIND_PLAIN = '"kind":"player"'
+
+export function playerEntryCount(body: string): number {
+  return occurrences(body, PLAYER_KIND_ESCAPED) + occurrences(body, PLAYER_KIND_PLAIN)
+}
+
+function occurrences(body: string, token: string): number {
+  return body.split(token).length - 1
+}
+
+export function htmlSizeLine(path: string, status: number, body: string): string {
+  const bytes = htmlByteLength(body)
+  const share = ((100 * bytes) / MAX_PUBLIC_HTML_BYTES).toFixed(1)
+  return `${path} status ${status}, ${bytes} bytes, ${share}% of ${MAX_PUBLIC_HTML_BYTES}`
+}
 
 const PLACEHOLDER_MARKERS = [/placeholder@/i, /\bOPERATOR_NAME\b/, /\bOPERATOR_EMAIL\b/, /you@example\.com/i, /\bYour Name\b/]
 
@@ -282,6 +334,48 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
 
   for (const file of input.exportedHtml ?? []) {
     if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
+  }
+
+  for (const path of SIZED_PAGES) requirePage(issues, pages, path)
+
+  const about = pages.get('/about')
+  const compare = pages.get('/compare')
+  if (about && compare) {
+    const aboutPlayers = playerEntryCount(about.body)
+    const comparePlayers = playerEntryCount(compare.body)
+    if (aboutPlayers === 0 || comparePlayers === 0 || aboutPlayers !== comparePlayers) {
+      issue(
+        issues,
+        '/compare',
+        `player entries ${comparePlayers}, /about has ${aboutPlayers}; both must match and be above zero`,
+      )
+    }
+  }
+
+  const linkedContinuations = new Set<string>()
+  for (const page of input.pages) {
+    if (page.status === 200) {
+      for (const path of continuationPaths(page.body)) linkedContinuations.add(path)
+    }
+    if (!SIZED_PAGE_SET.has(page.path)) continue
+    if (page.status !== 200 && !LAUNCH_PAGE_SET.has(page.path)) {
+      issue(issues, page.path, `expected 200, got ${page.status}`)
+    }
+    if (htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
+      issue(issues, page.path, `html is ${htmlByteLength(page.body)} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
+    }
+  }
+  for (const path of linkedContinuations) {
+    const page = pages.get(path)
+    if (!page) {
+      issue(issues, path, 'ranking continuation linked from a fetched page was not fetched')
+      continue
+    }
+    if (page.status !== 200) issue(issues, path, `expected 200, got ${page.status}`)
+    else checkNoindex(issues, page, input)
+    if (htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
+      issue(issues, path, `html is ${htmlByteLength(page.body)} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
+    }
   }
 
   checkSecrets(issues, input)
