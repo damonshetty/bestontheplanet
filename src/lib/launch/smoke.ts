@@ -343,11 +343,11 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   if (about && compare) {
     const aboutPlayers = playerEntryCount(about.body)
     const comparePlayers = playerEntryCount(compare.body)
-    if (aboutPlayers !== comparePlayers) {
+    if (aboutPlayers === 0 || comparePlayers === 0 || aboutPlayers !== comparePlayers) {
       issue(
         issues,
         '/compare',
-        `player entries ${comparePlayers}, /about has ${aboutPlayers}`,
+        `player entries ${comparePlayers}, /about has ${aboutPlayers}; both must match and be above zero`,
       )
     }
   }
@@ -372,11 +372,9 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
       continue
     }
     if (page.status !== 200) issue(issues, path, `expected 200, got ${page.status}`)
-    else {
-      checkNoindex(issues, page, input)
-      if (htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
-        issue(issues, path, `html is ${htmlByteLength(page.body)} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
-      }
+    else checkNoindex(issues, page, input)
+    if (htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
+      issue(issues, path, `html is ${htmlByteLength(page.body)} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
     }
   }
 

@@ -51,6 +51,8 @@ function passing(mode: 'server' | 'static'): LaunchInput {
   pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft'), noindex))
   for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) pages.push(page(path, 404, 'missing', noindex))
   pages.push(page('/compare', 200, html('Compare players'), noindex))
+  const player = String.raw`\"kind\":\"player\"`
+  for (const path of ['/about', '/compare']) pages.find((entry) => entry.path === path)!.body += player
   pages.push(page('/robots.txt', 200, 'User-agent: *\nDisallow: /\n'))
   pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'))
   const input: LaunchInput = { mode, pages }
@@ -252,9 +254,17 @@ describe('page weight', () => {
     const compare = input.pages.find((entry) => entry.path === '/compare')!
     about.body += token
     compare.body += token + token
-    expect(playerEntryCount(about.body)).toBe(1)
-    expect(playerEntryCount(compare.body)).toBe(2)
-    expect(checkLaunch(input).issues.some((item) => item.path === '/compare' && item.message.includes('player entries 2'))).toBe(true)
+    expect(playerEntryCount(compare.body)).toBe(playerEntryCount(about.body) + 1)
+    expect(checkLaunch(input).issues.some((item) => item.path === '/compare' && item.message.includes('above zero'))).toBe(true)
+  })
+
+  it('fails when a page has no player entries', () => {
+    const input = passing('server')
+    const about = input.pages.find((entry) => entry.path === '/about')!
+    const compare = input.pages.find((entry) => entry.path === '/compare')!
+    about.body = html('About this ranking')
+    compare.body = html('Compare players')
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('above zero'))).toBe(true)
   })
 
   it('prints a page size as a share of the cap', () => {
@@ -287,6 +297,11 @@ describe('page weight', () => {
     const places = input.pages.find((entry) => entry.path === '/cricket/places/2')!
     places.body += 'x'.repeat(MAX_PUBLIC_HTML_BYTES)
     expect(checkLaunch(input).issues.some((item) => item.path === '/cricket/places/2' && item.message.includes('byte budget'))).toBe(true)
+
+    places.status = 500
+    const failed = checkLaunch(input)
+    expect(failed.issues.some((item) => item.path === '/cricket/places/2' && item.message.includes('expected 200'))).toBe(true)
+    expect(failed.issues.some((item) => item.path === '/cricket/places/2' && item.message.includes('byte budget'))).toBe(true)
   })
 })
 
