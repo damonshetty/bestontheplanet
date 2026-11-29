@@ -21,7 +21,8 @@ export default function ScorecardPage() {
         These are automated test results. The first independent red-team failed, with fixes pending, and
         that run stays. The later 77 of 82 point is our re-score using the reviewer&apos;s earlier runner, run by us, not a new
         independent run. At commit 9c9dacf that re-score still had three real failures, FIX4-05, N-13 and
-        N-14. Those were fixed in 09ebc3c. A later score does not erase an earlier miss.
+        N-14. Those were fixed in 09ebc3c. A later score does not erase an earlier miss. Later independent
+        reviewer runs are on the reviewer chart: 106 of 109, 120 of 130, 133 of 150 and 175 of 186.
       </p>
       <p>
         The assistant itself is in draft pull request #33 and is not merged. This page publishes the runs that
@@ -154,17 +155,26 @@ function CategoryTable({ run }: { run: ScorecardRun }) {
 
 function Failures({ run }: { run: ScorecardRun }) {
   const failed = failuresOf(run)
-  if (failed.length === 0) return <p>No failed cases in this run.</p>
+  const unpublished = (run.total ?? 0) - (run.passed ?? 0) - failed.length
+  if (failed.length === 0 && unpublished <= 0) return <p>No failed cases in this run.</p>
   return (
     <>
       <h3>Failed cases</h3>
-      <ul>
-        {failed.map((item) => (
-          <li key={item.id}>
-            <strong>{item.id}</strong> ({item.category.replaceAll('_', ' ')}). {item.why}
-          </li>
-        ))}
-      </ul>
+      {failed.length === 0 ? <p>The summary copied here did not name the {unpublished} misses.</p> : null}
+      {failed.length > 0 ? (
+        <ul>
+          {failed.map((item) => (
+            <li key={item.id}>
+              <strong>{item.id}</strong> ({item.category.replaceAll('_', ' ')}). {item.why}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {failed.length > 0 && unpublished > 0 ? (
+        <p>
+          {unpublished} other {unpublished === 1 ? 'miss was' : 'misses were'} not named in the summary copied here.
+        </p>
+      ) : null}
     </>
   )
 }

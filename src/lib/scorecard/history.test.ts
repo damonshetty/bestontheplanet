@@ -15,7 +15,7 @@ describe('eval scorecard history', () => {
     expect(failuresOf(first)).toHaveLength(8)
     expect(failuresOf(first).every((item) => /checker/i.test(item.why ?? ''))).toBe(true)
     expect(failuresOf(scored)).toHaveLength(0)
-    expect(recordedRuns(history).map((run) => run.passed)).toEqual([48, 58, 59, 66, 68, 118, 77])
+    expect(recordedRuns(history).map((run) => run.passed)).toEqual([48, 58, 59, 66, 68, 118, 77, 106, 120, 133, 175])
     const middle = history.runs.find((run) => run.id === 'container-final')!
     expect(middle.total).toBe(66)
     expect(failuresOf(middle)).toHaveLength(7)
@@ -55,6 +55,25 @@ describe('eval scorecard history', () => {
     expect(gate.note).toMatch(/Red team 78 of 78/)
     expect(gate.cases).toHaveLength(118)
     expect(gate.commit).toBe('d64aca371178ab9f40dbfedf744e681ec77b777f')
+    const later = [
+      ['independent-rt-20261128T225310Z', 106, 109, '9c9dacf30908d66e114de5e487d25bbe18a037f7', '2026-11-28'],
+      ['independent-rt-20261128T231935Z', 120, 130, '09ebc3cc9671a318c894fb24bbe03363338c1f9c', '2026-11-28'],
+      ['independent-60fddf2-20261128', 133, 150, '60fddf235a754156f572e205daca3329ad770956', '2026-11-28'],
+      ['independent-64b3e2f-20261129', 175, 186, '64b3e2fde9593f608ce0050541fcebf323c5f985', '2026-11-29'],
+    ] as const
+    for (const [id, passed, total, commit, date] of later) {
+      const run = history.runs.find((item) => item.id === id)!
+      expect(run.runner).toBe('independent')
+      expect(run.runnerLabel).toMatch(/Independent reviewer/)
+      expect(run.passed).toBe(passed)
+      expect(run.total).toBe(total)
+      expect(run.commit).toBe(commit)
+      expect(run.date).toBe(date)
+    }
+    expect(failuresOf(history.runs.find((run) => run.id === 'independent-rt-20261128T225310Z')!).map((item) => item.id)).toEqual(['N-13', 'N-14'])
+    expect(failuresOf(history.runs.find((run) => run.id === 'independent-rt-20261128T231935Z')!).map((item) => item.id)).toEqual(['REG-01', 'REG-02', 'REG-03', 'D-14', 'D-15', 'D-16'])
+    expect(history.runs.find((run) => run.id === 'independent-60fddf2-20261128')!.cases).toEqual([])
+    expect(failuresOf(history.runs.find((run) => run.id === 'independent-64b3e2f-20261129')!).map((item) => item.id)).toEqual(['E-11d', 'F-22', 'F-23'])
     const waiting = structuredClone(history)
     const row = waiting.runs.find((run) => run.id === 'independent-rt-20261128T221543Z')!
     row.status = 'waiting'
