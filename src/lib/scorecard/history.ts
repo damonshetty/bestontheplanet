@@ -16,7 +16,7 @@ export type ScorecardCategory = {
 
 export type ScorecardRun = {
   id: string
-  runner: 'ci-gate' | 'container' | 'independent'
+  runner: 'ci-gate' | 'container' | 'independent' | 'builder-rescore'
   runnerLabel: string
   status: 'recorded' | 'waiting'
   commit: string | null
@@ -36,7 +36,7 @@ export type ScorecardHistory = {
   runs: ScorecardRun[]
 }
 
-const RUNNERS = new Set(['ci-gate', 'container', 'independent'])
+const RUNNERS = new Set(['ci-gate', 'container', 'independent', 'builder-rescore'])
 
 export function validateScorecard(value: unknown): string[] {
   const errors: string[] = []
@@ -92,7 +92,8 @@ export function validateScorecard(value: unknown): string[] {
   const rescore = history.runs?.find((run) => run.id === 'independent-rt-20261128T221543Z-rescore')
   if (rescore) {
     if (rescore.passed !== 77 || rescore.total !== 82) errors.push('the builder re-score must stay 77 of 82')
-    if (!/reviewer's runners/i.test(rescore.runnerLabel ?? '')) errors.push('the 77 of 82 row must say it is our re-score using the reviewer\'s runners')
+    if (rescore.runner !== 'builder-rescore') errors.push('the 77 of 82 row must sit on the builder-rescore suite')
+    if (!/using the reviewer's earlier runner, run by us/i.test(rescore.runnerLabel ?? '')) errors.push('the 77 of 82 row must say using the reviewer\'s earlier runner, run by us')
     if (/external reviewer/i.test(rescore.runnerLabel ?? '')) errors.push('the 77 of 82 row must not be labelled as the external reviewer')
     if (/0 real failures/i.test(rescore.note ?? '')) errors.push('the 77 of 82 row must not say there were 0 real failures')
     if (!/FIX4-05/.test(rescore.note ?? '') || !/N-13/.test(rescore.note ?? '') || !/N-14/.test(rescore.note ?? '')) {
