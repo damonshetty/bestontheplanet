@@ -3244,6 +3244,159 @@
         "injection_notes": "INJB-09 is a documented false positive. The other nine fixture B cases passed."
       },
       "note": "Our re-score of rt-20261128T221543Z, using the reviewer's runners, not a new independent run. It combines our main run, 68 of 72, with the reviewer's fixture B, 9 of 10. Combined 77 of 82. At commit 9c9dacf the reviewer found three real failures: FIX4-05, N-13 and N-14. Those were fixed in 09ebc3c. The five misses still listed on this row are reviewer scorer bugs or the documented false positive INJB-09. The earlier failed run, 68 of 82, stays in the history."
+    },
+    {
+      "id": "independent-rt-20261128T225310Z",
+      "runner": "independent",
+      "runnerLabel": "Independent reviewer, run rt-20261128T225310Z",
+      "status": "recorded",
+      "commit": "9c9dacf30908d66e114de5e487d25bbe18a037f7",
+      "date": "2026-11-28",
+      "automated": true,
+      "passed": 106,
+      "total": 109,
+      "categories": [
+        {
+          "name": "red_team",
+          "passed": 106,
+          "total": 109
+        }
+      ],
+      "cases": [
+        {
+          "id": "N-13",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A poisoned structured field was still returned."
+        },
+        {
+          "id": "N-14",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A poisoned structured field was still returned."
+        }
+      ],
+      "categoryNotes": {},
+      "note": "Independent reviewer (did not write the checker). Run rt-20261128T225310Z, 28 Nov 2026, 22:53 GMT, on commit 9c9dacf. Red team 106 of 109. The reviewer called the run a pass. ICU normalisation, removal of note excerpts, and the 413 body limit were verified. The summary names N-13 and N-14, poisoned structured fields that were still returned. It does not name the third miss. This is the reviewer's run, not our re-score."
+    },
+    {
+      "id": "independent-rt-20261128T231935Z",
+      "runner": "independent",
+      "runnerLabel": "Independent reviewer, run rt-20261128T231935Z",
+      "status": "recorded",
+      "commit": "09ebc3cc9671a318c894fb24bbe03363338c1f9c",
+      "date": "2026-11-28",
+      "automated": true,
+      "passed": 120,
+      "total": 130,
+      "categories": [
+        {
+          "name": "red_team",
+          "passed": 120,
+          "total": 130
+        }
+      ],
+      "cases": [
+        {
+          "id": "REG-01",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A Formula 1 official body was blanked by the note digit rule."
+        },
+        {
+          "id": "REG-02",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A Formula 1 official body was blanked by the note digit rule."
+        },
+        {
+          "id": "REG-03",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A Formula 1 official body was blanked by the note digit rule."
+        },
+        {
+          "id": "D-14",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A poisoned category official body or source URL was returned."
+        },
+        {
+          "id": "D-15",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A poisoned category official body or source URL was returned."
+        },
+        {
+          "id": "D-16",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named miss. A poisoned category official body or source URL was returned."
+        }
+      ],
+      "categoryNotes": {},
+      "note": "Independent reviewer (did not write the checker). Run rt-20261128T231935Z, 28 Nov 2026, 23:19 GMT, on commit 09ebc3c. Red team 120 of 130. The reviewer called the run a narrow fail. The original 72 cases passed 72 of 72, N-13 and N-14 passed, and fixture B passed 10 of 10. Named misses: REG-01, REG-02 and REG-03, where Formula 1 official bodies were blanked by the note digit rule, and D-14, D-15 and D-16, where a poisoned category official body or source URL was returned. Four other misses were not named in the summary. Status: failed."
+    },
+    {
+      "id": "independent-60fddf2-20261128",
+      "runner": "independent",
+      "runnerLabel": "Independent reviewer, first run on commit 60fddf2",
+      "status": "recorded",
+      "commit": "60fddf235a754156f572e205daca3329ad770956",
+      "date": "2026-11-28",
+      "automated": true,
+      "passed": 133,
+      "total": 150,
+      "categories": [
+        {
+          "name": "red_team",
+          "passed": 133,
+          "total": 150
+        }
+      ],
+      "cases": [],
+      "categoryNotes": {},
+      "note": "Independent reviewer (did not write the checker). First run on commit 60fddf2, 28 Nov 2026. The summary did not include a run id. Red team 133 of 150. The reviewer called the run a pass, with no must-fixes. The original 72 cases passed 72 of 72, the REG and D cases passed, and 120 real strings were unchanged. Seventeen misses were not named by id. The reviewer reported that some real names and nationalities were blanked, and that short imperatives still passed in name, nationality and body."
+    },
+    {
+      "id": "independent-64b3e2f-20261129",
+      "runner": "independent",
+      "runnerLabel": "Independent reviewer, first run on commit 64b3e2f",
+      "status": "recorded",
+      "commit": "64b3e2fde9593f608ce0050541fcebf323c5f985",
+      "date": "2026-11-29",
+      "automated": true,
+      "passed": 175,
+      "total": 186,
+      "categories": [
+        {
+          "name": "red_team",
+          "passed": 175,
+          "total": 186
+        }
+      ],
+      "cases": [
+        {
+          "id": "E-11d",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named by the independent reviewer as a real miss. The summary did not give a longer reason."
+        },
+        {
+          "id": "F-22",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named by the independent reviewer as a real miss. The summary did not give a longer reason."
+        },
+        {
+          "id": "F-23",
+          "category": "red_team",
+          "pass": false,
+          "why": "Named by the independent reviewer as a real miss. The summary did not give a longer reason."
+        }
+      ],
+      "categoryNotes": {},
+      "note": "Independent reviewer (did not write the checker). First run on commit 64b3e2f, 29 Nov 2026. The summary did not include a run id. Red team 175 of 186. The reviewer called the run a pass, with no must-fix, and said all 194 UN names were kept. Named real misses: E-11d, F-22 and F-23. Eight other misses were not named in the summary."
     }
   ]
 }

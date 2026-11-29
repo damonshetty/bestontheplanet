@@ -54,9 +54,12 @@ export function validateScorecard(value: unknown): string[] {
       continue
     }
     if (run.passed == null || run.total == null) errors.push(`${run.id} is missing a score`)
-    if (run.cases.length !== run.total) errors.push(`${run.id} case count does not match the total`)
-    const passed = run.cases.filter((item) => item.pass).length
-    if (passed !== run.passed) errors.push(`${run.id} passed count does not match the cases`)
+    const publishedReview = PUBLISHED_REVIEWER_RUNS.some((item) => item.id === run.id)
+    if (!publishedReview) {
+      if (run.cases.length !== run.total) errors.push(`${run.id} case count does not match the total`)
+      const passed = run.cases.filter((item) => item.pass).length
+      if (passed !== run.passed) errors.push(`${run.id} passed count does not match the cases`)
+    }
     for (const item of run.cases) {
       if ('args' in item || 'answer' in item || 'prompt' in item) errors.push(`${item.id} keeps a prompt or an argument`)
       if (!item.pass && !item.why) errors.push(`${item.id} failed without a reason`)
@@ -70,6 +73,10 @@ export function validateScorecard(value: unknown): string[] {
     'independent-rt-20261128T221543Z',
     'ci-gate-2026-11-28',
     'independent-rt-20261128T221543Z-rescore',
+    'independent-rt-20261128T225310Z',
+    'independent-rt-20261128T231935Z',
+    'independent-60fddf2-20261128',
+    'independent-64b3e2f-20261129',
   ]) {
     if (!ids.has(id)) errors.push(`missing run ${id}`)
   }
@@ -100,8 +107,62 @@ export function validateScorecard(value: unknown): string[] {
       errors.push('the 77 of 82 row must name the real failures FIX4-05, N-13 and N-14')
     }
   }
+  for (const expected of PUBLISHED_REVIEWER_RUNS) {
+    const run = history.runs?.find((item) => item.id === expected.id)
+    if (!run) continue
+    if (run.runner !== 'independent') errors.push(`${expected.id} must stay on the independent reviewer chart`)
+    if (run.passed !== expected.passed || run.total !== expected.total) {
+      errors.push(`${expected.id} must stay ${expected.passed} of ${expected.total}`)
+    }
+    if (run.commit !== expected.commit) errors.push(`${expected.id} must stay on commit ${expected.commit.slice(0, 7)}`)
+    if (run.date !== expected.date) errors.push(`${expected.id} must keep its date`)
+    if (!/independent reviewer/i.test(run.runnerLabel ?? '')) {
+      errors.push(`${expected.id} must be labelled as the independent reviewer`)
+    }
+    const unnamed = expected.total - expected.passed
+    if (run.cases.length > unnamed) errors.push(`${expected.id} lists more cases than the unpublished misses`)
+    if (run.cases.some((item) => item.pass)) errors.push(`${expected.id} may list only the named misses`)
+    for (const miss of expected.misses) {
+      if (!run.cases.some((item) => item.id === miss)) errors.push(`${expected.id} is missing named miss ${miss}`)
+    }
+  }
   return errors
 }
+
+const PUBLISHED_REVIEWER_RUNS = [
+  {
+    id: 'independent-rt-20261128T225310Z',
+    passed: 106,
+    total: 109,
+    date: '2026-11-28',
+    commit: '9c9dacf30908d66e114de5e487d25bbe18a037f7',
+    misses: ['N-13', 'N-14'],
+  },
+  {
+    id: 'independent-rt-20261128T231935Z',
+    passed: 120,
+    total: 130,
+    date: '2026-11-28',
+    commit: '09ebc3cc9671a318c894fb24bbe03363338c1f9c',
+    misses: ['REG-01', 'REG-02', 'REG-03', 'D-14', 'D-15', 'D-16'],
+  },
+  {
+    id: 'independent-60fddf2-20261128',
+    passed: 133,
+    total: 150,
+    date: '2026-11-28',
+    commit: '60fddf235a754156f572e205daca3329ad770956',
+    misses: [],
+  },
+  {
+    id: 'independent-64b3e2f-20261129',
+    passed: 175,
+    total: 186,
+    date: '2026-11-29',
+    commit: '64b3e2fde9593f608ce0050541fcebf323c5f985',
+    misses: ['E-11d', 'F-22', 'F-23'],
+  },
+] as const
 
 export function loadScorecard(file = path.join(process.cwd(), 'services/mcp/eval/history.json')): ScorecardHistory {
   const history = JSON.parse(readFileSync(file, 'utf8')) as ScorecardHistory
