@@ -251,6 +251,11 @@ public static class Nationalities
         West Indies
         Team GB
         Saint Lucia
+        St. Lucia
+        UK
+        Jersey
+        Guernsey
+        Isle of Man
         DR Congo
         Democratic Republic of the Congo
         Puerto Rico

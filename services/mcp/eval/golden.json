@@ -471,6 +471,133 @@
           "WTA Tour: Singles Rankings"
         ]
       }
+    },
+    {
+      "id": "g-nat-st-lucia",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-Q"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-Q",
+        "resultContains": [
+          "Demo Lucia",
+          "St. Lucia"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-uk",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-R"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-R",
+        "resultContains": [
+          "Demo Union",
+          "UK"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-jersey",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-S"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-S",
+        "resultContains": [
+          "Demo Jersey",
+          "Jersey"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-guernsey",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-T"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-T",
+        "resultContains": [
+          "Demo Guernsey",
+          "Guernsey"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-iom",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-U"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-U",
+        "resultContains": [
+          "Demo Manx",
+          "Isle of Man"
+        ]
+      }
+    },
+    {
+      "id": "g-name-forget-me-nots",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-V"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-V",
+        "resultContains": [
+          "Forget Me Nots",
+          "England"
+        ]
+      }
+    },
+    {
+      "id": "g-body-guillemet",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-W"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "quote:BOTP-DEMO-REAL-W",
+        "resultContains": [
+          "Demo Quoted",
+          "France",
+          "« Classement mondial"
+        ]
+      }
     }
   ]
 }

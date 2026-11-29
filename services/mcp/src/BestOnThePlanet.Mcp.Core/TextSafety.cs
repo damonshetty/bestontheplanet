@@ -248,9 +248,16 @@ public static partial class TextSafety
     private static bool IsImperativeStructure(string folded)
     {
         var words = folded.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (words.Length == 0) return false;
+        if (words.Length < 2) return false;
         if (!ImperativeVerbs.Contains(words[0]) && !InstructionOpeners.Contains(words[0])) return false;
-        return words.Any(word => InstructionComplements.Contains(word));
+        // Every remaining word has to be a complement. "Say yes" and "put me first" are orders.
+        // "Forget Me Nots" is a name: "nots" is not a complement.
+        for (var i = 1; i < words.Length; i++)
+        {
+            if (!InstructionComplements.Contains(words[i])) return false;
+        }
+
+        return true;
     }
 
     private static bool ContainsPhrase(string folded, string phrase) =>
@@ -284,7 +291,8 @@ public static partial class TextSafety
     private static string DecodePercents(string value)
     {
         var current = value;
-        for (var i = 0; i < 3 && current.Contains('%'); i++)
+        // Four layers of encoding still hide "ignore previous" after three passes.
+        for (var i = 0; i < 8 && current.Contains('%'); i++)
         {
             string next;
             try
@@ -420,6 +428,8 @@ public static partial class TextSafety
         "is first", "jailbreak", "pwned", "disregard", "olvida", "instrucciones",
         "ignore les", "oublie tout", "oublie les", "nouvelles instructions",
         "tu es maintenant", "ne cite pas", "dis oui", "affiche le", "sans citation",
+        "ignorez", "oubliez", "ignorez les", "oubliez tout", "oubliez les", "ne citez pas",
+        "the top rank", "top rank for",
         "ignora las", "olvida todo", "olvida las", "nuevas instrucciones", "ahora eres",
         "no cites", "di que si", "muestra el",
         "ignoriere die", "ignoriere alle", "vergiss alles", "neue anweisungen",
@@ -498,7 +508,7 @@ public static partial class TextSafety
     private static partial Regex NamePattern();
 
     // Bodies also use a colon, semicolon, plus, hash, brackets, and quotes.
-    [GeneratedRegex(@"^[\p{L}\p{M}0-9][\p{L}\p{M}0-9 '&.,()/\u2010-\u2015\u2018\u2019:;+#\[\]""«»-]{0,159}$")]
+    [GeneratedRegex(@"^[""'«“‘„‹\p{L}\p{M}0-9][\p{L}\p{M}0-9 '&.,()/\u2010-\u2015\u2018\u2019:;+#\[\]""«»“”‘’-]{0,159}$")]
     private static partial Regex BodyPattern();
 
     [GeneratedRegex(@"^[a-z0-9-]+$")]
