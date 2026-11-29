@@ -73,7 +73,24 @@ describe('MCP playground simulation', () => {
     expect(hidden.response.result).toBeUndefined()
   })
 
-  it('does not run ask inside the browser', () => {
+  it('uses the HTTP envelope for empty calls and an unknown extra property', () => {
+    const emptyEntry = simulateCall('get_entry', {}, { forecastsOn: false })
+    expect(emptyEntry.response.result?.isError).toBe(true)
+    expect(responseText(emptyEntry.response)).toBe("An error occurred invoking 'get_entry'.")
+    expect(responseText(emptyEntry.response)).not.toMatch(/"hits"/)
+
+    const emptyCompare = simulateCall('compare', {}, { forecastsOn: false })
+    expect(emptyCompare.response.result?.isError).toBe(true)
+    expect(responseText(emptyCompare.response)).toBe("An error occurred invoking 'compare'.")
+
+    const extra = JSON.parse(
+      responseText(simulateCall('get_entry', { key: 'BOTP-DEMO-SNK-A', extra: 'no' }, { forecastsOn: false }).response),
+    ) as { ok: boolean; entry: { name: string } }
+    expect(extra.ok).toBe(true)
+    expect(extra.entry.name).toBe('Demo Player A')
+  })
+
+  it('returns the captured ask refusal from the server', () => {
     const asked = simulateCall('ask', { question: 'Who is best at chess?' }, { forecastsOn: true })
     const body = JSON.parse(responseText(asked.response)) as { ok: boolean; refused: boolean; answer: string }
     expect(body.ok).toBe(true)

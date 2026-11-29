@@ -40,7 +40,8 @@ export type ToolName = (typeof ALWAYS_TOOLS)[number] | (typeof FORECAST_TOOLS)[n
 type SavedReply = {
   name: string
   arguments: Record<string, unknown>
-  body: { ok?: boolean }
+  body?: { ok?: boolean }
+  envelope?: RpcResponse
 }
 
 const saved = (replies as { replies: SavedReply[] }).replies
@@ -107,6 +108,9 @@ export function simulateCall(
       },
     }
   }
+  if (reply.envelope) {
+    return { request, response: { ...reply.envelope, id } }
+  }
   return {
     request,
     response: {
@@ -114,7 +118,7 @@ export function simulateCall(
       id,
       result: {
         content: [{ type: 'text', text: JSON.stringify(reply.body) }],
-        isError: reply.body.ok === false,
+        isError: reply.body?.ok === false,
       },
     },
   }
