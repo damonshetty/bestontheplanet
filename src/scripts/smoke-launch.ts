@@ -31,8 +31,18 @@ const mode: LaunchMode = (arg('--mode') as LaunchMode | undefined) || (staticDir
 const scanDir = arg('--scan-dir')
 const requirePublicOrigin = process.argv.includes('--require-public-origin')
 const allowDemo = process.argv.includes('--allow-demo')
-/** Demo-marker lines the CI fictional seed actually emits. The check fails if this moves. */
-const EXPECTED_DEMO_MARKER_ISSUES = 13
+/**
+ * Demo-marker hits on the CI seed (chess and cricket only, demonstration names).
+ * The check fails if this moves. A real export does not pass --allow-demo, so any marker there still fails.
+ *
+ * Seven launch pages carry BOTP-DEMO in the player catalogue.
+ * Home, /chess and /cricket also carry the demo flag: "Demonstration data" and the example "Demo Player A" (6).
+ * Those same seven pages carry "Demo Chess Player" and "Demo Batter", because the seeded names sit in the catalogue (14).
+ * "Demo Arrow" and "Demo Driver" are markers too, but darts and Formula 1 are not in this seed.
+ * 7 + 6 + 14 = 27.
+ * The initials caption repeats a name that is already on the page, so it does not add a hit.
+ */
+const EXPECTED_DEMO_MARKER_ISSUES = 27
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg'])
 
 async function fetchPage(urlPath: string, method = 'GET', body?: string): Promise<PageSnapshot> {
@@ -204,6 +214,7 @@ async function main() {
     report.issues = report.issues.filter((item) => !item.message.startsWith('demo marker still visible'))
     console.log(`allowed ${dropped.length} demo-marker issues`)
     if (dropped.length !== EXPECTED_DEMO_MARKER_ISSUES) {
+      for (const item of dropped) console.error(`  ${item.path}: ${item.message}`)
       report.issues.push({
         path: 'demo-markers',
         message: `expected ${EXPECTED_DEMO_MARKER_ISSUES} demo-marker issues on the CI seed, got ${dropped.length}`,

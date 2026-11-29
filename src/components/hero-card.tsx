@@ -28,7 +28,7 @@ export function HeroCard({
     categorySlug === 'chess' ? chessRankLabels(leader.rank, official?.rank ?? null, official?.listLabel ?? 'November 2026') : null
   return (
     <article className={`hero-card ${theme.texture}`}>
-      <Portrait name={leader.name} texture={theme.texture} decorative />
+      <Portrait name={leader.name} texture={theme.texture} />
       <div className="hero-copy">
         {chessLabels ? (
           <>
