@@ -30,13 +30,13 @@
   ],
   "budgets": {
     "performanceMin": 0.9,
-    "performanceMinSource": "The 0.90 floor rests on 6 medians of 3 samples from the green GitHub audit on ceaa8f3 (run 46198652843, ubuntu-latest, fictional seed). Those medians are / 0.99 (samples 0.76, 0.99, 1.00), /about 1.00, /chess 1.00, /compare 1.00, /cricket 0.99 (samples 0.93, 1.00, 0.99), /methodology 1.00. The lowest of the six is 0.99, so 0.90 is 0.09 under it. An earlier single sample (run 46194403069, job 141132246520) scored home at 0.82, and one sample inside the home median above was 0.76, which is why the floor is not the median itself. A median that falls to 0.82 still fails.",
+    "performanceMinSource": "The 0.90 floor rests on 6 medians of 3 printed by audit job 141155550206 (run 46201821211, head c8ff023, fictional seed). Those medians are / 1.00 (samples 1.00, 1.00, 1.00), /about 1.00 (1.00, 1.00, 0.99), /chess 1.00, /compare 1.00, /cricket 0.99 (samples 0.94, 0.99, 1.00), /methodology 1.00. The lowest of the six is 0.99, so 0.90 is 0.09 under it. An earlier single sample (run 46194403069, job 141132246520) scored home at 0.82. A median that falls to 0.82 still fails.",
     "numberOfRuns": 3,
     "aggregationMethod": "median",
     "accessibilityMin": 1,
     "bestPracticesMin": 1,
     "totalByteWeightMax": 476946,
     "launchHtmlMax": 528808,
-    "launchHtmlMaxSource": "25% above the earlier cricket document of 423046 JavaScript characters. Re-measured UTF-8 bytes the same evening: /cricket 423111, /compare 289382 after the catalogue was sent once. Both stay under 528808. The smoke check counts UTF-8 bytes and fetches /compare."
+    "launchHtmlMaxSource": "25% above the earlier cricket document of 423046 JavaScript characters. Re-measured UTF-8 bytes the same evening on a local production server against the licensed database, not in CI: /cricket 423111, /compare 289382 after the catalogue was sent once. Both stay under 528808. The smoke check counts UTF-8 bytes and fetches /compare."
   }
 }

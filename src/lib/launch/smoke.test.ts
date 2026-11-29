@@ -13,6 +13,8 @@ import {
   MAX_PUBLIC_HTML_BYTES,
   checkLaunch,
   htmlByteLength,
+  htmlSizeLine,
+  playerEntryCount,
   credentialLeakKinds,
   graphqlExposesDocs,
   launchResponseBody,
@@ -48,6 +50,7 @@ function passing(mode: 'server' | 'static'): LaunchInput {
   })
   pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft'), noindex))
   for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) pages.push(page(path, 404, 'missing', noindex))
+  pages.push(page('/compare', 200, html('Compare players'), noindex))
   pages.push(page('/robots.txt', 200, 'User-agent: *\nDisallow: /\n'))
   pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'))
   const input: LaunchInput = { mode, pages }
@@ -224,6 +227,38 @@ describe('page weight', () => {
     cricket.body += 'é'.repeat(Math.floor(room / 2) + 1)
     expect(cricket.body.length).toBeLessThan(MAX_PUBLIC_HTML_BYTES)
     expect(checkLaunch(input).issues.some((item) => item.path === '/cricket' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('fails a sized page that is not 200, including a large error body', () => {
+    const input = passing('static')
+    const compare = input.pages.find((entry) => entry.path === '/compare')!
+    compare.status = 500
+    compare.body = 'x'.repeat(700_000)
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.path === '/compare' && item.message.includes('expected 200'))).toBe(true)
+    expect(report.issues.some((item) => item.path === '/compare' && item.message.includes('byte budget'))).toBe(true)
+
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.status = 500
+    cricket.body += 'x'.repeat(MAX_PUBLIC_HTML_BYTES)
+    const again = checkLaunch(input)
+    expect(again.issues.some((item) => item.path === '/cricket' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('fails when /compare carries more player entries than /about', () => {
+    const input = passing('server')
+    const token = String.raw`\"kind\":\"player\"`
+    const about = input.pages.find((entry) => entry.path === '/about')!
+    const compare = input.pages.find((entry) => entry.path === '/compare')!
+    about.body += token
+    compare.body += token + token
+    expect(playerEntryCount(about.body)).toBe(1)
+    expect(playerEntryCount(compare.body)).toBe(2)
+    expect(checkLaunch(input).issues.some((item) => item.path === '/compare' && item.message.includes('player entries 2'))).toBe(true)
+  })
+
+  it('prints a page size as a share of the cap', () => {
+    expect(htmlSizeLine('/compare', 200, 'x'.repeat(264404))).toBe('/compare status 200, 264404 bytes, 50.0% of 528808')
   })
 
   it('fails /compare when its html is over the same byte cap', () => {
