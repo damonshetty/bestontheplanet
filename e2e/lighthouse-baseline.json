@@ -30,7 +30,7 @@
   ],
   "budgets": {
     "performanceMin": 0.9,
-    "performanceMinSource": "The 0.90 floor rests on 6 medians of 3 printed by audit job 141155550206 (run 46201821211, head c8ff023, fictional seed). Those medians are / 1.00 (samples 1.00, 1.00, 1.00), /about 1.00 (1.00, 1.00, 0.99), /chess 1.00, /compare 1.00, /cricket 0.99 (samples 0.94, 0.99, 1.00), /methodology 1.00. The lowest of the six is 0.99, so 0.90 is 0.09 under it. An earlier single sample (run 46194403069, job 141132246520) scored home at 0.82. A median that falls to 0.82 still fails.",
+    "performanceMinSource": "The 0.90 floor rests on medians of 3 printed in the CI log. Audit job 141163272462 (run 46204286283, head 460533f) scored home 0.74, 1.00 and 1.00, median 1.00. The paired audit job 141163287708 scored home 0.97, 0.99 and 0.99, median 0.99, and chess median 0.97. The logged 0.74 home sample is why the floor is not the median. A median that falls to 0.74 still fails.",
     "numberOfRuns": 3,
     "aggregationMethod": "median",
     "accessibilityMin": 1,
