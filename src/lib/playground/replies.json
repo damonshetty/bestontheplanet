@@ -1,5 +1,5 @@
 {
-  "source": "RankingService.CreateDefault",
+  "source": "RankingService.CreateDefault plus the HTTP envelope for empty get_entry, empty compare, and an unknown extra property",
   "replies": [
     {
       "name": "search",
@@ -534,11 +534,18 @@
     {
       "name": "get_entry",
       "arguments": {},
-      "body": {
-        "hits": [],
-        "ok": false,
-        "error": "invalid_input",
-        "message": "The arguments are not valid."
+      "envelope": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "An error occurred invoking 'get_entry'."
+            }
+          ],
+          "isError": true
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
       }
     },
     {
@@ -547,11 +554,18 @@
         "key": "BOTP-DEMO-SNK-A",
         "extra": "no"
       },
-      "body": {
-        "hits": [],
-        "ok": false,
-        "error": "invalid_input",
-        "message": "The arguments are not valid."
+      "envelope": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"entry\":{\"id\":\"snooker:BOTP-DEMO-SNK-A\",\"personCode\":\"BOTP-DEMO-SNK-A\",\"name\":\"Demo Player A\",\"slug\":\"demo-player-a\",\"sport\":\"snooker\",\"list\":\"ranked\",\"status\":\"active\",\"nationality\":\"England\",\"rank\":3,\"officialRank\":3,\"officialBody\":\"WST world rankings\",\"asOf\":\"2026-10-24\",\"isDemo\":true,\"sourceChunkId\":\"snooker:BOTP-DEMO-SNK-A:structured\"},\"ok\":true,\"error\":null,\"message\":null}"
+            }
+          ],
+          "isError": false
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
       }
     },
     {
@@ -827,11 +841,18 @@
     {
       "name": "compare",
       "arguments": {},
-      "body": {
-        "hits": [],
-        "ok": false,
-        "error": "invalid_input",
-        "message": "The arguments are not valid."
+      "envelope": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "An error occurred invoking 'compare'."
+            }
+          ],
+          "isError": true
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
       }
     },
     {

@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\BestOnThePlanet.Mcp.Core\BestOnThePlanet.Mcp.Core.csproj" />
+    <ProjectReference Include="..\BestOnThePlanet.Mcp.Server\BestOnThePlanet.Mcp.Server.csproj" />
   </ItemGroup>
 </Project>
