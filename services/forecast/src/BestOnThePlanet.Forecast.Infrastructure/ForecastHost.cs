@@ -2,6 +2,8 @@ using Azure.Monitor.OpenTelemetry.AspNetCore;
 using BestOnThePlanet.Forecast.Core;
 using BestOnThePlanet.Forecast.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
+using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -39,7 +41,8 @@ public static class ForecastHost
             .WithTracing(tracing => tracing
                 .AddSource(ForecastTelemetry.ActivitySourceName)
                 .AddAspNetCoreInstrumentation()
-                .AddHttpClientInstrumentation())
+                .AddHttpClientInstrumentation()
+                .AddProcessor(new DropUserAgentProcessor()))
             .WithMetrics(metrics => metrics
                 .AddMeter(ForecastTelemetry.MeterName)
                 .AddAspNetCoreInstrumentation()
@@ -302,4 +305,9 @@ public sealed class ModelBootstrap(
             await db.SaveChangesAsync(cancellationToken);
         }
     }
+}
+
+file sealed class DropUserAgentProcessor : BaseProcessor<Activity>
+{
+    public override void OnEnd(Activity data) => data.SetTag("user_agent.original", null);
 }

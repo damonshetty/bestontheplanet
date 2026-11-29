@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\BestOnThePlanet.Forecast.Hosting\BestOnThePlanet.Forecast.Hosting.csproj" />
+    <ProjectReference Include="..\..\..\observability\BestOnThePlanet.ServiceDefaults\BestOnThePlanet.ServiceDefaults.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="..\..\snapshot\public.json" CopyToOutputDirectory="PreserveNewest" Link="snapshot\public.json" Condition="Exists('..\..\snapshot\public.json')" />
