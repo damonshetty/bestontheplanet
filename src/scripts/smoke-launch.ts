@@ -2,14 +2,17 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 import { loadNextBuildEnv } from '../lib/guards/load-env'
+import { continuationPaths } from '../lib/rank-pages'
 import {
   ADMIN_WRITE_PATHS,
   DISABLED_SPORTS,
   FORECAST_READ_PATHS,
   HIDDEN_ROUTES,
   LAUNCH_PAGES,
+  SIZED_PAGES,
   PUBLIC_WRITE_PATHS,
   checkLaunch,
+  htmlSizeLine,
   launchResponseBody,
   type LaunchMode,
   type PageSnapshot,
@@ -27,6 +30,9 @@ const staticDir = arg('--static-dir')
 const mode: LaunchMode = (arg('--mode') as LaunchMode | undefined) || (staticDir ? 'static' : 'server')
 const scanDir = arg('--scan-dir')
 const requirePublicOrigin = process.argv.includes('--require-public-origin')
+const allowDemo = process.argv.includes('--allow-demo')
+/** Demo-marker lines the CI fictional seed actually emits. The check fails if this moves. */
+const EXPECTED_DEMO_MARKER_ISSUES = 13
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg'])
 
 async function fetchPage(urlPath: string, method = 'GET', body?: string): Promise<PageSnapshot> {
@@ -87,6 +93,7 @@ function walkText(dir: string, found: string[] = []): string[] {
 async function main() {
   const paths = [
     ...LAUNCH_PAGES,
+    ...SIZED_PAGES,
     ...DISABLED_SPORTS,
     ...HIDDEN_ROUTES,
     '/robots.txt',
@@ -94,6 +101,21 @@ async function main() {
     ...(mode === 'static' ? ['/admin', '/api', '/api/people'] : []),
   ]
   const pages = await Promise.all(paths.map((urlPath) => fetchPage(urlPath)))
+  const seen = new Set(pages.map((entry) => entry.path))
+  let pending = [
+    ...new Set(pages.filter((entry) => entry.status === 200).flatMap((entry) => continuationPaths(entry.body))),
+  ].filter((urlPath) => !seen.has(urlPath))
+  let guard = 0
+  while (pending.length > 0 && guard < 8) {
+    console.log(`checking ${pending.length} ranking continuation pages`)
+    const fetched = await Promise.all(pending.map((urlPath) => fetchPage(urlPath)))
+    pages.push(...fetched)
+    for (const urlPath of pending) seen.add(urlPath)
+    pending = [
+      ...new Set(fetched.filter((entry) => entry.status === 200).flatMap((entry) => continuationPaths(entry.body))),
+    ].filter((urlPath) => !seen.has(urlPath))
+    guard += 1
+  }
   const methodology = pages.find((entry) => entry.path === '/methodology')
   if (methodology && methodology.status === 200) {
     const extra = methodLinks(methodology.body).slice(0, 8)
@@ -168,8 +190,26 @@ async function main() {
         : undefined,
   }
 
+  const sized = new Set<string>([...LAUNCH_PAGES, ...SIZED_PAGES])
+  for (const page of pages) {
+    if (sized.has(page.path) || page.path.includes('/places/') || page.path.includes('/lists/')) {
+      console.log(htmlSizeLine(page.path, page.status, page.body))
+    }
+  }
+
   const report = checkLaunch(input)
   for (const name of fileProblems) report.issues.push({ path: name, message: 'missing from the static export' })
+  if (allowDemo) {
+    const dropped = report.issues.filter((item) => item.message.startsWith('demo marker still visible'))
+    report.issues = report.issues.filter((item) => !item.message.startsWith('demo marker still visible'))
+    console.log(`allowed ${dropped.length} demo-marker issues`)
+    if (dropped.length !== EXPECTED_DEMO_MARKER_ISSUES) {
+      report.issues.push({
+        path: 'demo-markers',
+        message: `expected ${EXPECTED_DEMO_MARKER_ISSUES} demo-marker issues on the CI seed, got ${dropped.length}`,
+      })
+    }
+  }
   report.ok = report.issues.length === 0
   if (report.ok) {
     console.log(`launch smoke passed (${mode}) against ${base}`)

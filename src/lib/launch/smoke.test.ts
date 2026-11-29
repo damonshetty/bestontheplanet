@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import baseline from '../../../e2e/lighthouse-baseline.json'
 import { NOINDEX_HEADERS_FILE, headersForPath } from './headers'
 import {
   ADMIN_WRITE_PATHS,
@@ -9,7 +10,11 @@ import {
   LAUNCH_PAGES,
   LEGAL_PAGES,
   PUBLIC_WRITE_PATHS,
+  MAX_PUBLIC_HTML_BYTES,
   checkLaunch,
+  htmlByteLength,
+  htmlSizeLine,
+  playerEntryCount,
   credentialLeakKinds,
   graphqlExposesDocs,
   launchResponseBody,
@@ -45,6 +50,9 @@ function passing(mode: 'server' | 'static'): LaunchInput {
   })
   pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft'), noindex))
   for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) pages.push(page(path, 404, 'missing', noindex))
+  pages.push(page('/compare', 200, html('Compare players'), noindex))
+  const player = String.raw`\"kind\":\"player\"`
+  for (const path of ['/about', '/compare']) pages.find((entry) => entry.path === path)!.body += player
   pages.push(page('/robots.txt', 200, 'User-agent: *\nDisallow: /\n'))
   pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'))
   const input: LaunchInput = { mode, pages }
@@ -195,6 +203,105 @@ describe('launch smoke', () => {
   it('treats graphql errors as not exposing docs', () => {
     expect(graphqlExposesDocs('{"errors":[{"message":"nope"}]}')).toBe(false)
     expect(graphqlExposesDocs('{"data":{"Predictions":{"docs":[{"id":1}]}}}')).toBe(true)
+  })
+})
+
+describe('page weight', () => {
+  it('keeps the html cap on the measured cricket document', () => {
+    expect(baseline.htmlBytesUncompressed['/cricket']).toBe(423111)
+    expect(baseline.htmlBytesUncompressed['/compare']).toBe(289382)
+    expect(baseline.htmlBytesUncompressed['/cricket']).toBeLessThan(MAX_PUBLIC_HTML_BYTES)
+    expect(baseline.htmlBytesUncompressed['/compare']).toBeLessThan(MAX_PUBLIC_HTML_BYTES)
+    expect(MAX_PUBLIC_HTML_BYTES).toBe(baseline.budgets.launchHtmlMax)
+    expect(baseline.budgets.totalByteWeightMax).toBe(476946)
+    expect(baseline.budgets.performanceMin).toBe(0.9)
+    expect(MAX_PUBLIC_HTML_BYTES).toBe(Math.ceil(423046 * 1.25))
+    expect(baseline.budgets.numberOfRuns).toBe(3)
+    expect(baseline.budgets.aggregationMethod).toBe('median')
+  })
+
+  it('counts utf-8 bytes, so an accented name is larger than its string length', () => {
+    expect(htmlByteLength('é')).toBe(2)
+    expect('é'.length).toBe(1)
+    const input = passing('static')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    const room = MAX_PUBLIC_HTML_BYTES - htmlByteLength(cricket.body)
+    cricket.body += 'é'.repeat(Math.floor(room / 2) + 1)
+    expect(cricket.body.length).toBeLessThan(MAX_PUBLIC_HTML_BYTES)
+    expect(checkLaunch(input).issues.some((item) => item.path === '/cricket' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('fails a sized page that is not 200, including a large error body', () => {
+    const input = passing('static')
+    const compare = input.pages.find((entry) => entry.path === '/compare')!
+    compare.status = 500
+    compare.body = 'x'.repeat(700_000)
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.path === '/compare' && item.message.includes('expected 200'))).toBe(true)
+    expect(report.issues.some((item) => item.path === '/compare' && item.message.includes('byte budget'))).toBe(true)
+
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.status = 500
+    cricket.body += 'x'.repeat(MAX_PUBLIC_HTML_BYTES)
+    const again = checkLaunch(input)
+    expect(again.issues.some((item) => item.path === '/cricket' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('fails when /compare carries more player entries than /about', () => {
+    const input = passing('server')
+    const token = String.raw`\"kind\":\"player\"`
+    const about = input.pages.find((entry) => entry.path === '/about')!
+    const compare = input.pages.find((entry) => entry.path === '/compare')!
+    about.body += token
+    compare.body += token + token
+    expect(playerEntryCount(compare.body)).toBe(playerEntryCount(about.body) + 1)
+    expect(checkLaunch(input).issues.some((item) => item.path === '/compare' && item.message.includes('above zero'))).toBe(true)
+  })
+
+  it('fails when a page has no player entries', () => {
+    const input = passing('server')
+    const about = input.pages.find((entry) => entry.path === '/about')!
+    const compare = input.pages.find((entry) => entry.path === '/compare')!
+    about.body = html('About this ranking')
+    compare.body = html('Compare players')
+    expect(checkLaunch(input).issues.some((item) => item.message.includes('above zero'))).toBe(true)
+  })
+
+  it('prints a page size as a share of the cap', () => {
+    expect(htmlSizeLine('/compare', 200, 'x'.repeat(264404))).toBe('/compare status 200, 264404 bytes, 50.0% of 528808')
+  })
+
+  it('fails /compare when its html is over the same byte cap', () => {
+    const input = passing('static')
+    input.pages.push(page('/compare', 200, html('Compare players') + 'x'.repeat(MAX_PUBLIC_HTML_BYTES)))
+    expect(checkLaunch(input).issues.some((item) => item.path === '/compare' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('fails a launch page over the html budget', () => {
+    const input = passing('static')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.body += 'x'.repeat(MAX_PUBLIC_HTML_BYTES)
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.path === '/cricket' && item.message.includes('byte budget'))).toBe(true)
+  })
+
+  it('requires a fetched continuation page to stay under the same budget', () => {
+    const input = passing('static')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.body += '<a href="/cricket/places/2">Next</a>'
+    expect(checkLaunch(input).issues.some((item) => item.path === '/cricket/places/2')).toBe(true)
+
+    input.pages.push(page('/cricket/places/2', 200, html('Cricket places 41 to 80'), { 'x-robots-tag': 'noindex, nofollow' }))
+    expect(checkLaunch(input).ok).toBe(true)
+
+    const places = input.pages.find((entry) => entry.path === '/cricket/places/2')!
+    places.body += 'x'.repeat(MAX_PUBLIC_HTML_BYTES)
+    expect(checkLaunch(input).issues.some((item) => item.path === '/cricket/places/2' && item.message.includes('byte budget'))).toBe(true)
+
+    places.status = 500
+    const failed = checkLaunch(input)
+    expect(failed.issues.some((item) => item.path === '/cricket/places/2' && item.message.includes('expected 200'))).toBe(true)
+    expect(failed.issues.some((item) => item.path === '/cricket/places/2' && item.message.includes('byte budget'))).toBe(true)
   })
 })
 

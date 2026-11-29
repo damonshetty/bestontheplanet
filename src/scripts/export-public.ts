@@ -1,6 +1,7 @@
 import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { enqueueCrawl, EXPORT_PAGE_CAP } from '../lib/launch/crawl'
 import { NOINDEX_HEADERS_FILE } from '../lib/launch/headers'
 import { isLocalSiteUrl, stripAdminLink, toPublicOrigin } from '../lib/launch/origins'
 
@@ -101,7 +102,7 @@ async function main() {
   const assetQueue: string[] = []
   const savedAssets = new Set<string>()
 
-  while (queued.length > 0 && seen.size < 400) {
+  while (queued.length > 0 && seen.size < EXPORT_PAGE_CAP) {
     const urlPath = queued.shift()!
     if (seen.has(urlPath)) continue
     seen.add(urlPath)
@@ -121,10 +122,12 @@ async function main() {
     if (!isHtml && !isText) continue
     const text = fetched.body.toString('utf8')
     const refs = localPaths(text)
+    const allowed: string[] = []
     for (const page of refs.pages) {
-      if (!seen.has(page) && allowedPage(page)) queued.push(page)
-      else if (!allowedPage(page)) skipped.push(page)
+      if (allowedPage(page)) allowed.push(page)
+      else skipped.push(page)
     }
+    enqueueCrawl(queued, seen, allowed)
     assetQueue.push(...refs.assets)
   }
 
