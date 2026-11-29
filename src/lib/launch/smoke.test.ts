@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import baseline from '../../../e2e/lighthouse-baseline.json'
+import { people } from '../../seed/catalogue'
 import { NOINDEX_HEADERS_FILE, headersForPath } from './headers'
 import {
   ADMIN_WRITE_PATHS,
@@ -137,6 +138,17 @@ describe('launch smoke', () => {
     const chess = input.pages.find((entry) => entry.path === '/chess')!
     chess.body += '<p>Demo Player A</p>'
     expect(checkLaunch(input).issues.some((item) => item.message.includes('Demo Player'))).toBe(true)
+  })
+
+  it('fails the export check for every seed demonstration name, including chess', () => {
+    for (const person of people) {
+      const input = passing('static')
+      const chess = input.pages.find((entry) => entry.path === '/chess')!
+      chess.body += `<p>${person.name}</p>`
+      const report = checkLaunch(input)
+      expect(report.ok, person.name).toBe(false)
+      expect(report.issues.some((item) => item.message.includes('demo marker')), person.name).toBe(true)
+    }
   })
 
   it('fails when a disabled sport is served', () => {

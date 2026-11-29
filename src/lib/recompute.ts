@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 
+import { fidePlayer, logNameOnlyFideMatches } from './official/fide'
 import { pickFreshest } from './snapshots'
 import { fingerprint } from './scoring/fingerprint'
 import { parseScoringConfig } from './scoring/config'
@@ -103,6 +104,16 @@ async function findAll(payload: Payload, args: Parameters<Payload['find']>[0]): 
     page += 1
   }
   throw new Error(`Too many ${String(args.collection)} rows to recompute in one pass.`)
+}
+
+function chessOfficialRatings(people: { personCode: string; name: string }[]): Record<string, number> {
+  logNameOnlyFideMatches()
+  const ratings: Record<string, number> = {}
+  for (const person of people) {
+    const row = fidePlayer(person.name)
+    if (row) ratings[person.personCode] = row.input
+  }
+  return ratings
 }
 
 export async function recomputeCategory(
@@ -213,12 +224,15 @@ export async function recomputeCategory(
     })),
   )?.doc
 
+  const officialByPerson =
+    options.categorySlug === 'chess' ? chessOfficialRatings(people.map((person) => ({ personCode: String(person.personCode), name: String(person.name) }))) : undefined
   const output = scoreCategory({
     config,
     people: enginePeople,
     results: engineResults,
     asOf: options.asOf,
     previousRanks: previousRanks(priorDoc?.ranked),
+    officialByPerson,
   })
 
   const publicOf = (rows: EngineRow[]) =>
@@ -236,6 +250,7 @@ export async function recomputeCategory(
     versionLabel: version.versionLabel,
     config,
     asOf: options.asOf,
+    officialByPerson: officialByPerson ?? {},
     people: enginePeople.map((person) => ({ id: person.id, status: person.status })).sort((a, b) => a.id.localeCompare(b.id)),
     results: engineResults
       .map((result) => ({

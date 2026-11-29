@@ -1,0 +1,1232 @@
+{
+  "checkedOn": "2026-11-29",
+  "method": "Lichess broadcast round startsAt (UTC date) when [Date]/[UTCDate] is an event stamp or falls outside the broadcast range. Otherwise the game keeps [UTCDate], or [Date] when UTCDate is absent. Round PGNs: https://lichess.org/api/broadcast/round/{roundId}.pgn. Tour dates and startsAt: https://lichess.org/api/broadcast/{tourId}.",
+  "events": [
+    {
+      "slug": "2023-london-chess-classic",
+      "name": "2023 London Chess Classic",
+      "eventNames": [
+        "Round 1: D Gukesh - Mateusz Bartel",
+        "Round 1: Jules Moussard - Hans Moke Niemann",
+        "Round 1: Michael Adams - M. Amin Tabatabaei",
+        "Round 1: Nikita Vitiugov - Andrei Volokitin",
+        "Round 2: Hans Moke Niemann - Michael Adams",
+        "Round 2: M. Amin Tabatabaei - Luke J Mcshane",
+        "Round 2: Mateusz Bartel - Jules Moussard",
+        "Round 2: Nikita Vitiugov - D Gukesh",
+        "Round 3: D Gukesh - Andrei Volokitin",
+        "Round 3: Jules Moussard - Nikita Vitiugov",
+        "Round 3: Luke J McShane - Hans Moke Niemann",
+        "Round 3: Michael Adams - Mateusz Bartel",
+        "Round 4: Andrei Volokitin - M. Amin Tabatabaei",
+        "Round 4: D Gukesh - Jules Moussard",
+        "Round 4: Mateusz Bartel - Luke J McShane",
+        "Round 4: Nikita Vitiugov - Michael Adams",
+        "Round 5: Jules Moussard - Andrei Volokitin",
+        "Round 5: Luke J McShane - Nikita Vitiugov",
+        "Round 5: M. Amin Tabatabaei - Hans Moke Niemann",
+        "Round 5: Michael Adams - D Gukesh",
+        "Round 6: Andrei Volokitin - Hans Moke Niemann",
+        "Round 6: D Gukesh - Luke J McShane",
+        "Round 6: Jules Moussard - Michael Adams",
+        "Round 6: Mateusz Bartel - M. Amin Tabatabaei",
+        "Round 7: Hans Moke Niemann - Mateusz Bartel",
+        "Round 7: Luke J McShane - Jules Moussard",
+        "Round 7: M. Amin Tabatabaei - Nikita Vitiugov",
+        "Round 7: Michael Adams - Andrei Volokitin",
+        "Round 8: Andrei Volokitin - Mateusz Bartel",
+        "Round 8: D Gukesh - M. Amin Tabatabaei",
+        "Round 8: Michael Adams - Luke J McShane",
+        "Round 8: Nikita Vitiugov - Hans Moke Niemann",
+        "Round 9: Hans Moke Niemann - D Gukesh",
+        "Round 9: Luke J McShane - Andrei Volokitin",
+        "Round 9: M. Amin Tabatabaei - Jules Moussard",
+        "Round 9: Mateusz Bartel - Nikita Vitiugov"
+      ],
+      "games": 36,
+      "from": "2023-12-01",
+      "to": "2023-12-10",
+      "broadcastUrl": "https://lichess.org/broadcast/2023-london-chess-classic/R2SveyWi",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2023-12-01",
+        "2023-12-02",
+        "2023-12-03",
+        "2023-12-04",
+        "2023-12-05",
+        "2023-12-07",
+        "2023-12-08",
+        "2023-12-09",
+        "2023-12-10"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/hwWeSaKj.pgn",
+      "rounds": 9
+    },
+    {
+      "slug": "2025-london-chess-classic-elite",
+      "name": "2025 London Chess Classic | Elite",
+      "eventNames": [
+        "Round 1: Eljanov, Pavel - Theodorou, Nikolas",
+        "Round 1: Firouzja, Alireza - Shankland, Sam",
+        "Round 1: Maroroa Jones, Gawain C B - Abdusattorov, Nodirbek",
+        "Round 1: McShane, Luke J - Adams, Michael",
+        "Round 1: Mishra, Abhimanyu - Vitiugov, Nikita",
+        "Round 2: Abdusattorov, Nodirbek - Mishra, Abhimanyu",
+        "Round 2: Adams, Michael - Vitiugov, Nikita",
+        "Round 2: McShane, Luke J - Firouzja, Alireza",
+        "Round 2: Shankland, Sam - Eljanov, Pavel",
+        "Round 2: Theodorou, Nikolas - Maroroa Jones, Gawain C B",
+        "Round 3: Eljanov, Pavel - McShane, Luke J",
+        "Round 3: Firouzja, Alireza - Adams, Michael",
+        "Round 3: Maroroa Jones, Gawain C B - Shankland, Sam",
+        "Round 3: Mishra, Abhimanyu - Theodorou, Nikolas",
+        "Round 3: Vitiugov, Nikita - Abdusattorov, Nodirbek",
+        "Round 4: Adams, Michael - Abdusattorov, Nodirbek",
+        "Round 4: Firouzja, Alireza - Eljanov, Pavel",
+        "Round 4: McShane, Luke J - Maroroa Jones, Gawain C B",
+        "Round 4: Shankland, Sam - Mishra, Abhimanyu",
+        "Round 4: Theodorou, Nikolas - Vitiugov, Nikita",
+        "Round 5: Abdusattorov, Nodirbek - Theodorou, Nikolas",
+        "Round 5: Eljanov, Pavel - Adams, Michael",
+        "Round 5: Maroroa Jones, Gawain C B - Firouzja, Alireza",
+        "Round 5: Mishra, Abhimanyu - McShane, Luke J",
+        "Round 5: Vitiugov, Nikita - Shankland, Sam",
+        "Round 6: Adams, Michael - Theodorou, Nikolas",
+        "Round 6: Eljanov, Pavel - Maroroa Jones, Gawain C B",
+        "Round 6: Firouzja, Alireza - Mishra, Abhimanyu",
+        "Round 6: McShane, Luke J - Vitiugov, Nikita",
+        "Round 6: Shankland, Sam - Abdusattorov, Nodirbek",
+        "Round 7: Abdusattorov, Nodirbek - McShane, Luke J",
+        "Round 7: Maroroa Jones, Gawain C B - Adams, Michael",
+        "Round 7: Mishra, Abhimanyu - Eljanov, Pavel",
+        "Round 7: Theodorou, Nikolas - Shankland, Sam",
+        "Round 7: Vitiugov, Nikita - Firouzja, Alireza",
+        "Round 8: Adams, Michael - Shankland, Sam",
+        "Round 8: Eljanov, Pavel - Vitiugov, Nikita",
+        "Round 8: Firouzja, Alireza - Abdusattorov, Nodirbek",
+        "Round 8: Maroroa Jones, Gawain C B - Mishra, Abhimanyu",
+        "Round 8: McShane, Luke J - Theodorou, Nikolas",
+        "Round 9: Abdusattorov, Nodirbek - Eljanov, Pavel",
+        "Round 9: Mishra, Abhimanyu - Adams, Michael",
+        "Round 9: Shankland, Sam - McShane, Luke J",
+        "Round 9: Theodorou, Nikolas - Firouzja, Alireza",
+        "Round 9: Vitiugov, Nikita - Maroroa Jones, Gawain C B"
+      ],
+      "games": 45,
+      "from": "2025-11-26",
+      "to": "2025-12-05",
+      "broadcastUrl": "https://lichess.org/broadcast/2025-london-chess-classic-elite/VGXtuWXw",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-26",
+        "2025-11-27",
+        "2025-11-28",
+        "2025-11-29",
+        "2025-11-30",
+        "2025-12-01",
+        "2025-12-02",
+        "2025-12-04",
+        "2025-12-05"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/2025-london-chess-classic-elite/VGXtuWXw",
+      "rounds": 9
+    },
+    {
+      "slug": "2025-london-chess-classic-fide-open",
+      "name": "2025 London Chess Classic | FIDE Open",
+      "eventNames": [
+        "Round 3: Chasin, Nico - Praggnanandhaa R",
+        "Round 3: Fernandez, Daniel Howard - Yuffa, Daniil",
+        "Round 4: Fernandez, Daniel Howard - Iniyan, Pa",
+        "Round 4: Mikhalevski, Victor - Ivic, Velimir",
+        "Round 4: Praggnanandhaa R - Pranav Anand",
+        "Round 5: Fodor, Tamas Jr. - Praggnanandhaa R",
+        "Round 5: Ivic, Velimir - Sanal, Vahap",
+        "Round 5: Pranav Anand - Yuffa, Daniil",
+        "Round 6: Fernandez, Daniel Howard - Gavrilescu, David",
+        "Round 6: Maze, Sebastien - Iniyan, Pa",
+        "Round 6: Praggnanandhaa R - Rozen, Eytan",
+        "Round 6: Pranav Anand - Ivic, Velimir",
+        "Round 6: Sanal, Vahap - Fodor, Tamas Jr.",
+        "Round 6: Smirin, Ilia - Chasin, Nico",
+        "Round 7: Chasin, Nico - Pranav Anand",
+        "Round 7: Fodor, Tamas Jr. - Smirin, Ilia",
+        "Round 7: Iniyan, Pa - Ghasi, Ameet K",
+        "Round 7: Ivic, Velimir - Praggnanandhaa R",
+        "Round 7: Kraemer, Martin - Maze, Sebastien",
+        "Round 7: Sanal, Vahap - Fernandez, Daniel Howard",
+        "Round 8: Cornette, Matthieu - Kraemer, Martin",
+        "Round 8: Ghasi, Ameet K - Ivic, Velimir",
+        "Round 8: Maze, Sebastien - Fodor, Tamas Jr.",
+        "Round 8: Praggnanandhaa R - Gavrilescu, David",
+        "Round 8: Pranav Anand - Fernandez, Daniel Howard",
+        "Round 8: Smirin, Ilia - Rozen, Eytan",
+        "Round 9: Chasin, Nico - Yuffa, Daniil",
+        "Round 9: Fernandez, Daniel Howard - Ghasi, Ameet K",
+        "Round 9: Fodor, Tamas Jr. - Jumabayev, Rinat",
+        "Round 9: Iniyan, Pa - Pranav Anand",
+        "Round 9: Ivic, Velimir - Cornette, Matthieu",
+        "Round 9: Sanal, Vahap - Mikhalevski, Victor",
+        "Round 9: Smirin, Ilia - Praggnanandhaa R"
+      ],
+      "games": 33,
+      "from": "2025-11-27",
+      "to": "2025-12-03",
+      "broadcastUrl": "https://lichess.org/broadcast/2025-london-chess-classic-fide-open/zmBPA1F2",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-28",
+        "2025-11-29",
+        "2025-11-30",
+        "2025-12-01",
+        "2025-12-02",
+        "2025-12-03"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/2025-london-chess-classic-fide-open/zmBPA1F2",
+      "rounds": 7
+    },
+    {
+      "slug": "45th-chess-olympiad-budapest-2024-open-i",
+      "name": "45th Chess Olympiad Budapest 2024 | Open I",
+      "eventNames": [
+        "45th FIDE Chess Olympiad"
+      ],
+      "games": 447,
+      "from": "2024-09-11",
+      "to": "2024-09-22",
+      "broadcastUrl": "https://lichess.org/broadcast/45th-chess-olympiad-budapest-2024-open-i/wYigbpXq",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2024-09-11",
+        "2024-09-12",
+        "2024-09-13",
+        "2024-09-14",
+        "2024-09-15",
+        "2024-09-16",
+        "2024-09-18",
+        "2024-09-19",
+        "2024-09-20",
+        "2024-09-21",
+        "2024-09-22"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/XJ8g9CkA.pgn",
+      "rounds": 11
+    },
+    {
+      "slug": "american-cup-2026-open-champions-final",
+      "name": "American Cup 2026 | Open | Champions Final",
+      "eventNames": [
+        "American Cup Upper Bracket"
+      ],
+      "games": 2,
+      "from": "2026-03-07",
+      "to": "2026-03-08",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-champions-final/SNPBNfyV",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2026-03-03",
+      "gameDates": [
+        "2026-03-07",
+        "2026-03-08"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/american-cup-2026-open-champions-final/SNPBNfyV",
+      "rounds": 2
+    },
+    {
+      "slug": "american-cup-2026-open-champions-quarterfinals",
+      "name": "American Cup 2026 | Open | Champions Quarterfinals",
+      "eventNames": [
+        "American Cup Upper Bracket"
+      ],
+      "games": 8,
+      "from": "2026-03-03",
+      "to": "2026-03-04",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-champions-quarterfinals/qgiTu4CZ",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2026-03-03",
+      "gameDates": [
+        "2026-03-03",
+        "2026-03-04"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/american-cup-2026-open-champions-quarterfinals/qgiTu4CZ",
+      "rounds": 2
+    },
+    {
+      "slug": "american-cup-2026-open-champions-semifinals",
+      "name": "American Cup 2026 | Open | Champions Semifinals",
+      "eventNames": [
+        "American Cup Upper Bracket"
+      ],
+      "games": 4,
+      "from": "2026-03-05",
+      "to": "2026-03-06",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-champions-semifinals/yPat3Tfw",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-03-05",
+        "2026-03-06"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/f8UNLkox.pgn",
+      "rounds": 2
+    },
+    {
+      "slug": "american-cup-2026-open-elimination-final",
+      "name": "American Cup 2026 | Open | Elimination Final",
+      "eventNames": [
+        "American Cup Lower Bracket"
+      ],
+      "games": 2,
+      "from": "2026-03-09",
+      "to": "2026-03-09",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-elimination-final/I1umgR58",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": "2026-03-03",
+      "gameDates": [
+        "2026-03-09"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/ZNfhvnQm.pgn",
+      "rounds": 2
+    },
+    {
+      "slug": "american-cup-2026-open-elimination-round-1",
+      "name": "American Cup 2026 | Open | Elimination Round 1",
+      "eventNames": [
+        "American Cup Lower Bracket"
+      ],
+      "games": 4,
+      "from": "2026-03-05",
+      "to": "2026-03-05",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-elimination-round-1/x5VXxA6U",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-03-05"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/V8FNv4DA.pgn",
+      "rounds": 2
+    },
+    {
+      "slug": "american-cup-2026-open-elimination-round-2",
+      "name": "American Cup 2026 | Open | Elimination Round 2",
+      "eventNames": [
+        "American Cup Lower Bracket"
+      ],
+      "games": 4,
+      "from": "2026-03-07",
+      "to": "2026-03-07",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-elimination-round-2/y7m55Rr7",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-03-07"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/GLwzUFJD.pgn",
+      "rounds": 2
+    },
+    {
+      "slug": "american-cup-2026-open-elimination-round-3",
+      "name": "American Cup 2026 | Open | Elimination Round 3",
+      "eventNames": [
+        "American Cup Lower Bracket"
+      ],
+      "games": 2,
+      "from": "2026-03-08",
+      "to": "2026-03-08",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-elimination-round-3/vzMKMYeL",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": "2026-03-03",
+      "gameDates": [
+        "2026-03-08"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/h41wHd3a.pgn",
+      "rounds": 2
+    },
+    {
+      "slug": "american-cup-2026-open-grand-final",
+      "name": "American Cup 2026 | Open | Grand Final",
+      "eventNames": [
+        "American Cup Upper Bracket"
+      ],
+      "games": 2,
+      "from": "2026-03-10",
+      "to": "2026-03-11",
+      "broadcastUrl": "https://lichess.org/broadcast/american-cup-2026-open-grand-final/R74mhGr1",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2026-03-03",
+      "gameDates": [
+        "2026-03-10",
+        "2026-03-11"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/american-cup-2026-open-grand-final/R74mhGr1",
+      "rounds": 2
+    },
+    {
+      "slug": "fide-candidates-2024-open",
+      "name": "FIDE Candidates 2024 | Open",
+      "eventNames": [
+        "FIDE Candidates 2024"
+      ],
+      "games": 56,
+      "from": "2024-04-04",
+      "to": "2024-04-21",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-candidates-2024-open/wEuVhT9c",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2024-04-04",
+        "2024-04-05",
+        "2024-04-06",
+        "2024-04-07",
+        "2024-04-09",
+        "2024-04-10",
+        "2024-04-11",
+        "2024-04-13",
+        "2024-04-14",
+        "2024-04-15",
+        "2024-04-17",
+        "2024-04-18",
+        "2024-04-20",
+        "2024-04-21"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-candidates-2024-open/wEuVhT9c",
+      "rounds": 14
+    },
+    {
+      "slug": "fide-candidates-2024-women",
+      "name": "FIDE Candidates 2024 | Women",
+      "eventNames": [
+        "FIDE Women's Candidates 2024"
+      ],
+      "games": 28,
+      "from": "2024-04-04",
+      "to": "2024-04-21",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-candidates-2024-women/PqLAYX1D",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2024-04-05",
+        "2024-04-06",
+        "2024-04-07",
+        "2024-04-09",
+        "2024-04-10",
+        "2024-04-11",
+        "2024-04-13",
+        "2024-04-14",
+        "2024-04-15",
+        "2024-04-17",
+        "2024-04-18",
+        "2024-04-20",
+        "2024-04-21"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/NLIyyGNj.pgn",
+      "rounds": 13
+    },
+    {
+      "slug": "fide-candidates-2026-open",
+      "name": "FIDE Candidates 2026: Open",
+      "eventNames": [
+        "FIDE Candidates Tournament 2026"
+      ],
+      "games": 56,
+      "from": "2026-03-29",
+      "to": "2026-04-15",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-candidates-2026-open/BLA70Vds",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-03-29",
+        "2026-03-30",
+        "2026-03-31",
+        "2026-04-01",
+        "2026-04-03",
+        "2026-04-04",
+        "2026-04-05",
+        "2026-04-07",
+        "2026-04-08",
+        "2026-04-09",
+        "2026-04-11",
+        "2026-04-12",
+        "2026-04-14",
+        "2026-04-15"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-candidates-2026-open/BLA70Vds",
+      "rounds": 14
+    },
+    {
+      "slug": "fide-candidates-2026-women",
+      "name": "FIDE Candidates 2026: Women",
+      "eventNames": [
+        "FIDE Women’s Candidates Tournament 2026"
+      ],
+      "games": 30,
+      "from": "2026-03-29",
+      "to": "2026-04-15",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-candidates-2026-women/xj4qM8Nw",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-03-29",
+        "2026-03-30",
+        "2026-03-31",
+        "2026-04-01",
+        "2026-04-03",
+        "2026-04-04",
+        "2026-04-05",
+        "2026-04-07",
+        "2026-04-08",
+        "2026-04-09",
+        "2026-04-11",
+        "2026-04-12",
+        "2026-04-14",
+        "2026-04-15"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-candidates-2026-women/xj4qM8Nw",
+      "rounds": 14
+    },
+    {
+      "slug": "fide-grand-swiss-2025-open",
+      "name": "FIDE Grand Swiss 2025 | Open",
+      "eventNames": [
+        "FIDE Grand Swiss 2025"
+      ],
+      "games": 586,
+      "from": "2025-09-04",
+      "to": "2025-09-15",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-grand-swiss-2025-open/vSyxclHS",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-09-04",
+        "2025-09-05",
+        "2025-09-06",
+        "2025-09-07",
+        "2025-09-08",
+        "2025-09-09",
+        "2025-09-11",
+        "2025-09-12",
+        "2025-09-13",
+        "2025-09-14",
+        "2025-09-15"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-grand-swiss-2025-open/vSyxclHS",
+      "rounds": 11
+    },
+    {
+      "slug": "fide-grand-swiss-2025-women",
+      "name": "FIDE Grand Swiss 2025 | Women",
+      "eventNames": [
+        "FIDE Women's Grand Swiss 2025"
+      ],
+      "games": 3,
+      "from": "2025-09-04",
+      "to": "2025-09-15",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-grand-swiss-2025-women/NPYDsod4",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-09-13",
+        "2025-09-14",
+        "2025-09-15"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-grand-swiss-2025-women/NPYDsod4",
+      "rounds": 3
+    },
+    {
+      "slug": "fide-womens-world-chess-championship-2025",
+      "name": "FIDE Women’s World Chess Championship 2025",
+      "eventNames": [
+        "FIDE Women's World Championship Match 2025"
+      ],
+      "games": 9,
+      "from": "2025-04-03",
+      "to": "2025-04-16",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-womens-world-chess-championship-2025/238ze7J9",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-04-03",
+        "2025-04-04",
+        "2025-04-06",
+        "2025-04-07",
+        "2025-04-09",
+        "2025-04-10",
+        "2025-04-13",
+        "2025-04-14",
+        "2025-04-16"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-womens-world-chess-championship-2025/238ze7J9",
+      "rounds": 9
+    },
+    {
+      "slug": "fide-world-championship-2024",
+      "name": "FIDE World Championship 2024",
+      "eventNames": [
+        "FIDE World Championship Match 2024"
+      ],
+      "games": 14,
+      "from": "2024-11-25",
+      "to": "2024-12-12",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-championship-2024/n3yHJI5Y",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2024-11-25",
+        "2024-11-26",
+        "2024-11-27",
+        "2024-11-29",
+        "2024-11-30",
+        "2024-12-01",
+        "2024-12-03",
+        "2024-12-04",
+        "2024-12-05",
+        "2024-12-07",
+        "2024-12-08",
+        "2024-12-09",
+        "2024-12-11",
+        "2024-12-12"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/G2R2lPcA.pgn",
+      "rounds": 14
+    },
+    {
+      "slug": "fide-world-cup-2025-finals",
+      "name": "FIDE World Cup 2025 | Finals",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 4,
+      "from": "2025-11-24",
+      "to": "2025-11-26",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-finals/DqmmnYSq",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-24",
+        "2025-11-25"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-world-cup-2025-finals/DqmmnYSq",
+      "rounds": 2
+    },
+    {
+      "slug": "fide-world-cup-2025-quarterfinals",
+      "name": "FIDE World Cup 2025 | Quarterfinals",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 8,
+      "from": "2025-11-17",
+      "to": "2025-11-19",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-quarterfinals/4Zfj97D4",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-17",
+        "2025-11-18"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-world-cup-2025-quarterfinals/4Zfj97D4",
+      "rounds": 2
+    },
+    {
+      "slug": "fide-world-cup-2025-round-1",
+      "name": "FIDE World Cup 2025 | Round 1",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 44,
+      "from": "2025-11-01",
+      "to": "2025-11-03",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-1/CBWLKDSY",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-01",
+        "2025-11-02"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/t8DzIZPc.pgn",
+      "rounds": 2
+    },
+    {
+      "slug": "fide-world-cup-2025-round-2",
+      "name": "FIDE World Cup 2025 | Round 2",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 123,
+      "from": "2025-11-04",
+      "to": "2025-11-06",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-2/C8xGMEpX",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-04",
+        "2025-11-05",
+        "2025-11-06"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-2/C8xGMEpX",
+      "rounds": 3
+    },
+    {
+      "slug": "fide-world-cup-2025-round-3",
+      "name": "FIDE World Cup 2025 | Round 3",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 65,
+      "from": "2025-11-07",
+      "to": "2025-11-09",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-3/sOK6GBCf",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-07",
+        "2025-11-08",
+        "2025-11-09"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-3/sOK6GBCf",
+      "rounds": 3
+    },
+    {
+      "slug": "fide-world-cup-2025-round-4",
+      "name": "FIDE World Cup 2025 | Round 4",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 33,
+      "from": "2025-11-11",
+      "to": "2025-11-13",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-4/xLyRWYPA",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-11",
+        "2025-11-12",
+        "2025-11-13"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-4/xLyRWYPA",
+      "rounds": 3
+    },
+    {
+      "slug": "fide-world-cup-2025-round-5",
+      "name": "FIDE World Cup 2025 | Round 5",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 16,
+      "from": "2025-11-14",
+      "to": "2025-11-16",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-5/zb9ruNEJ",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-14",
+        "2025-11-15"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-world-cup-2025-round-5/zb9ruNEJ",
+      "rounds": 2
+    },
+    {
+      "slug": "fide-world-cup-2025-semifinals",
+      "name": "FIDE World Cup 2025 | Semifinals",
+      "eventNames": [
+        "FIDE World Cup 2025"
+      ],
+      "games": 4,
+      "from": "2025-11-21",
+      "to": "2025-11-23",
+      "broadcastUrl": "https://lichess.org/broadcast/fide-world-cup-2025-semifinals/25zoKzpI",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-11-21",
+        "2025-11-22"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/fide-world-cup-2025-semifinals/25zoKzpI",
+      "rounds": 2
+    },
+    {
+      "slug": "gct-2025-superbet-classic-romania",
+      "name": "GCT: 2025 Superbet Classic Romania",
+      "eventNames": [
+        "Superbet Chess Classic Romania"
+      ],
+      "games": 48,
+      "from": "2025-05-07",
+      "to": "2025-05-16",
+      "broadcastUrl": "https://lichess.org/broadcast/gct-2025-superbet-classic-romania/xPpw1xOU",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-05-07",
+        "2025-05-08",
+        "2025-05-09",
+        "2025-05-10",
+        "2025-05-11",
+        "2025-05-13",
+        "2025-05-14",
+        "2025-05-15",
+        "2025-05-16"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/LpLsjKfR.pgn",
+      "rounds": 10
+    },
+    {
+      "slug": "gct-sinquefield-cup-2025-sinquefield-cup",
+      "name": "GCT: Sinquefield Cup 2025 | Sinquefield Cup",
+      "eventNames": [
+        "Sinquefield Cup"
+      ],
+      "games": 45,
+      "from": "2025-08-18",
+      "to": "2025-08-27",
+      "broadcastUrl": "https://lichess.org/broadcast/gct-sinquefield-cup-2025-sinquefield-cup/09ZG4Ez5",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2025-08-10",
+      "gameDates": [
+        "2025-08-18",
+        "2025-08-19",
+        "2025-08-20",
+        "2025-08-21",
+        "2025-08-22",
+        "2025-08-24",
+        "2025-08-25",
+        "2025-08-26",
+        "2025-08-27"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/gct-sinquefield-cup-2025-sinquefield-cup/09ZG4Ez5",
+      "rounds": 9
+    },
+    {
+      "slug": "gct-sinquefield-cup-2026",
+      "name": "GCT: Sinquefield Cup 2026",
+      "eventNames": [
+        "Sinquefield Cup"
+      ],
+      "games": 45,
+      "from": "2026-08-10",
+      "to": "2026-08-19",
+      "broadcastUrl": "https://lichess.org/broadcast/gct-sinquefield-cup-2026/2sMqschv",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-08-10",
+        "2026-08-11",
+        "2026-08-12",
+        "2026-08-13",
+        "2026-08-14",
+        "2026-08-16",
+        "2026-08-17",
+        "2026-08-18",
+        "2026-08-19"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/gct-sinquefield-cup-2026/2sMqschv",
+      "rounds": 9
+    },
+    {
+      "slug": "maurizzi-vs-grebnev-fide-world-cup-qualification-match",
+      "name": "Maurizzi vs Grebnev | FIDE World Cup Qualification Match",
+      "eventNames": [
+        "Round 1: Maurizzi, MarcAndria - Grebnev, Aleksey",
+        "Round 2: Grebnev, Aleksey - Maurizzi, MarcAndria"
+      ],
+      "games": 2,
+      "from": "2025-09-30",
+      "to": "2025-10-01",
+      "broadcastUrl": "https://lichess.org/broadcast/maurizzi-vs-grebnev-fide-world-cup-qualification-match/v0ShX1b1",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2025-09-30",
+      "gameDates": [
+        "2025-09-30",
+        "2025-10-01"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/maurizzi-vs-grebnev-fide-world-cup-qualification-match/v0ShX1b1",
+      "rounds": 2
+    },
+    {
+      "slug": "norway-chess-2024-open",
+      "name": "Norway Chess 2024 | Open",
+      "eventNames": [
+        "Norway Chess"
+      ],
+      "games": 51,
+      "from": "2024-05-27",
+      "to": "2024-06-07",
+      "broadcastUrl": "https://lichess.org/broadcast/norway-chess-2024-open/qkY2yAcs",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2024-05-27",
+        "2024-05-28",
+        "2024-05-29",
+        "2024-05-30",
+        "2024-06-01",
+        "2024-06-02",
+        "2024-06-03",
+        "2024-06-04",
+        "2024-06-06",
+        "2024-06-07"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/I9TLGEOt.pgn",
+      "rounds": 10
+    },
+    {
+      "slug": "norway-chess-2025-open",
+      "name": "Norway Chess 2025 | Open",
+      "eventNames": [
+        "Norway Chess 2025"
+      ],
+      "games": 30,
+      "from": "2025-05-26",
+      "to": "2025-06-06",
+      "broadcastUrl": "https://lichess.org/broadcast/norway-chess-2025-open/PcsMbQ9J",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-05-26",
+        "2025-05-27",
+        "2025-05-28",
+        "2025-05-29",
+        "2025-05-31",
+        "2025-06-01",
+        "2025-06-02",
+        "2025-06-03",
+        "2025-06-05",
+        "2025-06-06"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/norway-chess-2025-open/PcsMbQ9J",
+      "rounds": 10
+    },
+    {
+      "slug": "norway-chess-2025-women",
+      "name": "Norway Chess 2025 | Women",
+      "eventNames": [
+        "Norway Chess 2025 - Women"
+      ],
+      "games": 12,
+      "from": "2025-05-26",
+      "to": "2025-06-06",
+      "broadcastUrl": "https://lichess.org/broadcast/norway-chess-2025-women/lrKI0bSz",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-05-26",
+        "2025-05-27",
+        "2025-05-28",
+        "2025-05-29",
+        "2025-05-31",
+        "2025-06-01",
+        "2025-06-02",
+        "2025-06-03",
+        "2025-06-05",
+        "2025-06-06"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/norway-chess-2025-women/lrKI0bSz",
+      "rounds": 10
+    },
+    {
+      "slug": "norway-chess-2026-open",
+      "name": "Norway Chess 2026 | Open",
+      "eventNames": [
+        "2026 Norway Chess Open"
+      ],
+      "games": 30,
+      "from": "2026-05-25",
+      "to": "2026-06-05",
+      "broadcastUrl": "https://lichess.org/broadcast/norway-chess-2026-open/kDQUxYbE",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2026-05-24",
+      "gameDates": [
+        "2026-05-25",
+        "2026-05-26",
+        "2026-05-27",
+        "2026-05-28",
+        "2026-05-30",
+        "2026-05-31",
+        "2026-06-01",
+        "2026-06-02",
+        "2026-06-04",
+        "2026-06-05"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/norway-chess-2026-open/kDQUxYbE",
+      "rounds": 10
+    },
+    {
+      "slug": "norway-chess-2026-women",
+      "name": "Norway Chess 2026 | Women",
+      "eventNames": [
+        "2026 Norway Chess Women"
+      ],
+      "games": 30,
+      "from": "2026-05-25",
+      "to": "2026-06-05",
+      "broadcastUrl": "https://lichess.org/broadcast/norway-chess-2026-women/NjcX8cBn",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2026-05-24",
+      "gameDates": [
+        "2026-05-25",
+        "2026-05-26",
+        "2026-05-27",
+        "2026-05-28",
+        "2026-05-30",
+        "2026-05-31",
+        "2026-06-01",
+        "2026-06-02",
+        "2026-06-04",
+        "2026-06-05"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/norway-chess-2026-women/NjcX8cBn",
+      "rounds": 10
+    },
+    {
+      "slug": "prva-liga-centralne-srbije-2026",
+      "name": "Prva liga Centralne Srbije 2026",
+      "eventNames": [
+        "Round 11: Moiseenko, Alexander - Mayank Chakraborty",
+        "Round 2: Moiseenko, Alexander - Kuzubov, Yuriy",
+        "Round 5: Kuzubov, Yuriy - Mayank Chakraborty"
+      ],
+      "games": 3,
+      "from": "2026-10-17",
+      "to": "2026-10-25",
+      "broadcastUrl": "https://lichess.org/broadcast/prva-liga-centralne-srbije-2026/lUjJfh8Z",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-10-18",
+        "2026-10-20",
+        "2026-10-25"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/na0zdPnj.pgn",
+      "rounds": 3
+    },
+    {
+      "slug": "qatar-masters-2023",
+      "name": "Qatar Masters 2023",
+      "eventNames": [
+        "Qatar Masters"
+      ],
+      "games": 97,
+      "from": "2023-10-11",
+      "to": "2023-10-20",
+      "broadcastUrl": "https://lichess.org/broadcast/qatar-masters-2023/3jFal3DL",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2023-10-12",
+        "2023-10-13",
+        "2023-10-14",
+        "2023-10-15",
+        "2023-10-17",
+        "2023-10-18",
+        "2023-10-19",
+        "2023-10-20"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/BCjUungb.pgn",
+      "rounds": 8
+    },
+    {
+      "slug": "sparkassen-chess-trophy-2025-a-open",
+      "name": "Sparkassen Chess Trophy 2025 | A-Open",
+      "eventNames": [
+        "Round 4: Bluebaum, Matthias - Xiao, Tong(QD)",
+        "Round 5: Jumabayev, Rinat - Bluebaum, Matthias",
+        "Round 5: Kollars, Dmitrij - Engel, Luis",
+        "Round 6: Engel, Luis - Jumabayev, Rinat",
+        "Round 7: Engel, Luis - Bluebaum, Matthias",
+        "Round 8: Bluebaum, Matthias - Kollars, Dmitrij",
+        "Round 8: Ganguly, Surya Shekhar - Engel, Luis",
+        "Round 9: Bluebaum, Matthias - Ganguly, Surya Shekhar",
+        "Round 9: Jumabayev, Rinat - Klimkowski, Jan",
+        "Round 9: Kollars, Dmitrij - Cornette, Matthieu"
+      ],
+      "games": 10,
+      "from": "2025-08-02",
+      "to": "2025-08-10",
+      "broadcastUrl": "https://lichess.org/broadcast/sparkassen-chess-trophy-2025-a-open/Wo22VdZr",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-08-05",
+        "2025-08-06",
+        "2025-08-07",
+        "2025-08-08",
+        "2025-08-09",
+        "2025-08-10"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/sparkassen-chess-trophy-2025-a-open/Wo22VdZr",
+      "rounds": 6
+    },
+    {
+      "slug": "sparkassen-chess-trophy-2026-open-a",
+      "name": "Sparkassen Chess Trophy 2026 | Open A",
+      "eventNames": [
+        "Round 6: Bluebaum, Matthias - Piorun, Kacper",
+        "Round 9: Amar, Elham - Ganguly, Surya Shekhar"
+      ],
+      "games": 2,
+      "from": "2026-08-01",
+      "to": "2026-08-09",
+      "broadcastUrl": "https://lichess.org/broadcast/sparkassen-chess-trophy-2026-open-a/jfEpUuzg",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2026-07-28",
+      "gameDates": [
+        "2026-08-06",
+        "2026-08-09"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/sparkassen-chess-trophy-2026-open-a/jfEpUuzg",
+      "rounds": 2
+    },
+    {
+      "slug": "tata-steel-masters-2024",
+      "name": "Tata Steel Masters 2024",
+      "eventNames": [
+        "Tata Steel Masters 2024"
+      ],
+      "games": 91,
+      "from": "2024-01-13",
+      "to": "2024-01-28",
+      "broadcastUrl": "https://lichess.org/broadcast/tata-steel-masters-2024/ycy5D2r8",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2024-01-13",
+        "2024-01-14",
+        "2024-01-15",
+        "2024-01-16",
+        "2024-01-18",
+        "2024-01-19",
+        "2024-01-20",
+        "2024-01-21",
+        "2024-01-23",
+        "2024-01-24",
+        "2024-01-26",
+        "2024-01-27",
+        "2024-01-28"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/iSglSzjv.pgn",
+      "rounds": 13
+    },
+    {
+      "slug": "tepe-sigeman-co-chess-tournament-2024",
+      "name": "TePe Sigeman & Co Chess Tournament 2024",
+      "eventNames": [
+        "Round 1: Erigaisi Arjun - Ju, Wenjun",
+        "Round 1: Korobov, Anton - Abdusattorov, Nodirbek",
+        "Round 1: Maurizzi, Marc`Andria - Keymer, Vincent",
+        "Round 1: Svidler, Peter - Grandelius, Nils",
+        "Round 2: Abdusattorov, Nodirbek - Erigaisi Arjun",
+        "Round 2: Ju, Wenjun - Svidler, Peter",
+        "Round 2: Keymer, Vincent - Grandelius, Nils",
+        "Round 2: Maurizzi, Marc`Andria - Korobov, Anton",
+        "Round 3: Erigaisi Arjun - Maurizzi, Marc`Andria",
+        "Round 3: Grandelius, Nils - Ju, Wenjun",
+        "Round 3: Korobov, Anton - Keymer, Vincent",
+        "Round 3: Svidler, Peter - Abdusattorov, Nodirbek",
+        "Round 4: Abdusattorov, Nodirbek - Grandelius, Nils",
+        "Round 4: Keymer, Vincent - Ju, Wenjun",
+        "Round 4: Korobov, Anton - Erigaisi Arjun",
+        "Round 4: Maurizzi, Marc`Andria - Svidler, Peter",
+        "Round 5: Erigaisi Arjun - Keymer, Vincent",
+        "Round 5: Grandelius, Nils - Maurizzi, Marc`Andria",
+        "Round 5: Ju, Wenjun - Abdusattorov, Nodirbek",
+        "Round 5: Svidler, Peter - Korobov, Anton",
+        "Round 6: Erigaisi Arjun - Svidler, Peter",
+        "Round 6: Keymer, Vincent - Abdusattorov, Nodirbek",
+        "Round 6: Korobov, Anton - Grandelius, Nils",
+        "Round 6: Maurizzi, Marc`Andria - Ju, Wenjun",
+        "Round 7: Abdusattorov, Nodirbek - Maurizzi, Marc`Andria",
+        "Round 7: Grandelius, Nils - Erigaisi Arjun",
+        "Round 7: Ju, Wenjun - Korobov, Anton",
+        "Round 7: Svidler, Peter - Keymer, Vincent"
+      ],
+      "games": 28,
+      "from": "2024-04-27",
+      "to": "2024-05-03",
+      "broadcastUrl": "https://lichess.org/broadcast/tepe-sigeman-co-chess-tournament-2024/FdThOEmM",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2024-04-27",
+        "2024-04-28",
+        "2024-04-29",
+        "2024-04-30",
+        "2024-05-01",
+        "2024-05-02",
+        "2024-05-03"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/tepe-sigeman-co-chess-tournament-2024/FdThOEmM",
+      "rounds": 7
+    },
+    {
+      "slug": "tepe-sigeman-co-chess-tournament-2025",
+      "name": "TePe Sigeman & Co Chess Tournament 2025",
+      "eventNames": [
+        "TePe Sigeman & Co Chess Tournament 2025"
+      ],
+      "games": 28,
+      "from": "2025-05-20",
+      "to": "2025-05-26",
+      "broadcastUrl": "https://lichess.org/broadcast/tepe-sigeman-co-chess-tournament-2025/9dpbp7ox",
+      "dateMethod": "pgn-tag",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2025-05-20",
+        "2025-05-21",
+        "2025-05-22",
+        "2025-05-23",
+        "2025-05-24",
+        "2025-05-25",
+        "2025-05-26"
+      ],
+      "dateSourceUrl": "https://lichess.org/api/broadcast/round/tzVs6lJH.pgn",
+      "rounds": 7
+    },
+    {
+      "slug": "tepe-sigeman-co-chess-tournament-2026",
+      "name": "TePe Sigeman & Co Chess Tournament 2026",
+      "eventNames": [
+        "TePe Sigeman Chess Tournament 2026"
+      ],
+      "games": 28,
+      "from": "2026-05-01",
+      "to": "2026-05-07",
+      "broadcastUrl": "https://lichess.org/broadcast/tepe-sigeman-co-chess-tournament-2026/1X75mYa7",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": null,
+      "gameDates": [
+        "2026-05-01",
+        "2026-05-02",
+        "2026-05-03",
+        "2026-05-04",
+        "2026-05-05",
+        "2026-05-06",
+        "2026-05-07"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/tepe-sigeman-co-chess-tournament-2026/1X75mYa7",
+      "rounds": 7
+    },
+    {
+      "slug": "wild-card-qualifier-for-fide-grand-swiss-acf",
+      "name": "Wild Card Qualifier for FIDE Grand Swiss ACF",
+      "eventNames": [
+        "Game 1: Nogerbek, Kazybek - Pranav, V",
+        "Game 2: Pranav, V - Nogerbek, Kazybek"
+      ],
+      "games": 2,
+      "from": "2025-07-22",
+      "to": "2025-07-23",
+      "broadcastUrl": "https://lichess.org/broadcast/wild-card-qualifier-for-fide-grand-swiss-acf/8Y3ZvZ05",
+      "dateMethod": "broadcast-round-start",
+      "pgnDateStamp": "2025-07-21",
+      "gameDates": [
+        "2025-07-22",
+        "2025-07-23"
+      ],
+      "dateSourceUrl": "https://lichess.org/broadcast/wild-card-qualifier-for-fide-grand-swiss-acf/8Y3ZvZ05",
+      "rounds": 2
+    }
+  ]
+}
