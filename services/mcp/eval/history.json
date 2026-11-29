@@ -2705,8 +2705,8 @@
     },
     {
       "id": "independent-rt-20261128T221543Z-rescore",
-      "runner": "independent",
-      "runnerLabel": "Our re-score, using the reviewer's runners",
+      "runner": "builder-rescore",
+      "runnerLabel": "using the reviewer's earlier runner, run by us",
       "status": "recorded",
       "commit": "9c9dacf30908d66e114de5e487d25bbe18a037f7",
       "date": "2026-11-28",
