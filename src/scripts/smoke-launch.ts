@@ -12,6 +12,7 @@ import {
   SIZED_PAGES,
   PUBLIC_WRITE_PATHS,
   checkLaunch,
+  htmlSizeLine,
   launchResponseBody,
   type LaunchMode,
   type PageSnapshot,
@@ -29,7 +30,7 @@ const staticDir = arg('--static-dir')
 const mode: LaunchMode = (arg('--mode') as LaunchMode | undefined) || (staticDir ? 'static' : 'server')
 const scanDir = arg('--scan-dir')
 const requirePublicOrigin = process.argv.includes('--require-public-origin')
-const sizeOnly = process.argv.includes('--size-only')
+const allowDemo = process.argv.includes('--allow-demo')
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css', '.svg'])
 
 async function fetchPage(urlPath: string, method = 'GET', body?: string): Promise<PageSnapshot> {
@@ -187,10 +188,19 @@ async function main() {
         : undefined,
   }
 
+  const sized = new Set<string>([...LAUNCH_PAGES, ...SIZED_PAGES])
+  for (const page of pages) {
+    if (sized.has(page.path) || page.path.includes('/places/') || page.path.includes('/lists/')) {
+      console.log(htmlSizeLine(page.path, page.status, page.body))
+    }
+  }
+
   const report = checkLaunch(input)
   for (const name of fileProblems) report.issues.push({ path: name, message: 'missing from the static export' })
-  if (sizeOnly) {
-    report.issues = report.issues.filter((item) => item.message.includes('byte budget') || item.message.includes('continuation'))
+  if (allowDemo) {
+    const dropped = report.issues.filter((item) => item.message.startsWith('demo marker still visible'))
+    report.issues = report.issues.filter((item) => !item.message.startsWith('demo marker still visible'))
+    console.log(`allowed ${dropped.length} demo-marker issues`)
   }
   report.ok = report.issues.length === 0
   if (report.ok) {

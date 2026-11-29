@@ -18,9 +18,7 @@ export function SearchButton() {
         openSearch()
       }}
     >
-      <span>Find</span>
-      <span className="sr-only"> a player, sport or event.</span>{' '}
-      <kbd>Ctrl K</kbd>
+      <span>Find</span> <kbd>Ctrl K</kbd>
     </Link>
   )
 }

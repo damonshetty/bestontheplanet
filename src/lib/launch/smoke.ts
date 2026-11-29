@@ -46,7 +46,7 @@ export const DEMO_MARKERS = ['Demo Player', 'Demonstration data', 'BOTP-DEMO'] a
  * for 500 people, which is the payload these pages actually carry.
  *
  * The cap stays 25% above the earlier cricket document of 423046 (the same
- * headroom the board weight test uses). 423110 still fits. The check uses
+ * headroom the board weight test uses). 423111 still fits. The check uses
  * UTF-8 byte length, so an accented name counts for more than one. smoke:launch
  * fetches /compare and every ranking continuation those pages link to.
  */
@@ -60,7 +60,26 @@ export function htmlByteLength(body: string): number {
 /** Fetched by smoke:launch and checked against the HTML byte cap. Not a launch page. */
 export const SIZED_PAGES = ['/compare'] as const
 
+const LAUNCH_PAGE_SET = new Set<string>(LAUNCH_PAGES)
 const SIZED_PAGE_SET = new Set<string>([...LAUNCH_PAGES, ...SIZED_PAGES])
+
+/** Catalogue rows as Next serialises them into the page. */
+const PLAYER_KIND_ESCAPED = '\\"kind\\":\\"player\\"'
+const PLAYER_KIND_PLAIN = '"kind":"player"'
+
+export function playerEntryCount(body: string): number {
+  return occurrences(body, PLAYER_KIND_ESCAPED) + occurrences(body, PLAYER_KIND_PLAIN)
+}
+
+function occurrences(body: string, token: string): number {
+  return body.split(token).length - 1
+}
+
+export function htmlSizeLine(path: string, status: number, body: string): string {
+  const bytes = htmlByteLength(body)
+  const share = ((100 * bytes) / MAX_PUBLIC_HTML_BYTES).toFixed(1)
+  return `${path} status ${status}, ${bytes} bytes, ${share}% of ${MAX_PUBLIC_HTML_BYTES}`
+}
 
 const PLACEHOLDER_MARKERS = [/placeholder@/i, /\bOPERATOR_NAME\b/, /\bOPERATOR_EMAIL\b/, /you@example\.com/i, /\bYour Name\b/]
 
@@ -317,11 +336,32 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
   }
 
+  for (const path of SIZED_PAGES) requirePage(issues, pages, path)
+
+  const about = pages.get('/about')
+  const compare = pages.get('/compare')
+  if (about && compare) {
+    const aboutPlayers = playerEntryCount(about.body)
+    const comparePlayers = playerEntryCount(compare.body)
+    if (aboutPlayers !== comparePlayers) {
+      issue(
+        issues,
+        '/compare',
+        `player entries ${comparePlayers}, /about has ${aboutPlayers}`,
+      )
+    }
+  }
+
   const linkedContinuations = new Set<string>()
   for (const page of input.pages) {
-    if (page.status !== 200) continue
-    for (const path of continuationPaths(page.body)) linkedContinuations.add(path)
-    if (SIZED_PAGE_SET.has(page.path) && htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
+    if (page.status === 200) {
+      for (const path of continuationPaths(page.body)) linkedContinuations.add(path)
+    }
+    if (!SIZED_PAGE_SET.has(page.path)) continue
+    if (page.status !== 200 && !LAUNCH_PAGE_SET.has(page.path)) {
+      issue(issues, page.path, `expected 200, got ${page.status}`)
+    }
+    if (htmlByteLength(page.body) > MAX_PUBLIC_HTML_BYTES) {
       issue(issues, page.path, `html is ${htmlByteLength(page.body)} bytes, over the ${MAX_PUBLIC_HTML_BYTES} byte budget`)
     }
   }
