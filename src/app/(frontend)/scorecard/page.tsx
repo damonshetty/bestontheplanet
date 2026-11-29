@@ -19,8 +19,9 @@ export default function ScorecardPage() {
       <h1 className="page-title">Eval scorecard</h1>
       <p className="flag">
         These are automated test results. The first independent red-team failed, with fixes pending, and
-        that run stays. The re-score after the fix found no real failures. A later score does not erase an
-        earlier miss.
+        that run stays. The later 77 of 82 point is our re-score using the reviewer's runners, not a new
+        independent run. At commit 9c9dacf that re-score still had three real failures, FIX4-05, N-13 and
+        N-14. Those were fixed in 09ebc3c. A later score does not erase an earlier miss.
       </p>
       <p>
         The assistant itself is in draft pull request #33 and is not merged. This page publishes the runs that
@@ -78,31 +79,49 @@ export default function ScorecardPage() {
   )
 }
 
+const SUITES = [
+  { runner: 'ci-gate', title: 'CI gate' },
+  { runner: 'container', title: 'Container red-team' },
+  { runner: 'independent', title: 'Reviewer runners' },
+] as const
+
 function ScoreTrend({ runs }: { runs: ScorecardRun[] }) {
+  return (
+    <>
+      {SUITES.map((suite) => {
+        const series = runs.filter((run) => run.runner === suite.runner)
+        if (series.length === 0) return null
+        return <SuiteChart key={suite.runner} title={suite.title} runs={series} />
+      })}
+    </>
+  )
+}
+
+function SuiteChart({ title, runs }: { title: string; runs: ScorecardRun[] }) {
   const width = 640
   const height = 180
   const points = runs.map((run, index) => {
     const share = run.total ? (run.passed ?? 0) / run.total : 0
-    const x = 48 + (index * (width - 80)) / Math.max(1, runs.length - 1)
-    const y = 20 + (1 - share) * 120
-    return { x, y, label: `${run.passed}/${run.total}`, name: run.runnerLabel }
+    const x = 56 + (index * (width - 96)) / Math.max(1, runs.length - 1)
+    const y = 28 + (1 - share) * 110
+    return { x, y, rate: `${Math.round(share * 100)}%`, fraction: `${run.passed} of ${run.total}`, name: run.runnerLabel }
   })
   const line = points.map((point) => `${point.x},${point.y}`).join(' ')
   return (
     <figure className="chart">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Share of cases that passed, one point per recorded run">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title} pass rate`}>
         <polyline points={line} fill="none" stroke="#f0c14d" strokeWidth="2" />
         {points.map((point) => (
-          <g key={point.label + point.x}>
+          <g key={point.fraction + point.x}>
             <circle cx={point.x} cy={point.y} r="5" fill="#f0c14d" />
             <text x={point.x} y={point.y - 12} textAnchor="middle" fill="#f6f1e8" fontSize="14">
-              {point.label}
+              {point.rate}
             </text>
           </g>
         ))}
       </svg>
       <figcaption>
-        Left to right: {points.map((point) => point.label).join(', then ')}. The failed independent run at 68 of 82 stays. The later point is the after-fix re-score.
+        {title}. Pass rate, left to right: {points.map((point) => `${point.rate} (${point.fraction}, ${point.name})`).join('; ')}.
       </figcaption>
     </figure>
   )
