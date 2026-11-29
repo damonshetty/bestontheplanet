@@ -173,6 +173,10 @@ The budget alert is £10 per month on the resource group, at 80% and at 100%, to
 
 CI builds both images and does not push them. The `showcase-push` job is `if: false`. To turn it on later, see the comment in `.github/workflows/ci.yml`: a branch condition, a repository variable, a `GHCR_TOKEN` secret with `write:packages`, and the login steps. Do not commit the token.
 
+## Browser simulation
+
+`/try-the-mcp` shows replies captured from `RankingService` by `services/mcp/src/BestOnThePlanet.Mcp.Capture`. It is not the live MCP server, it does not call a model at page time, and it holds no key. CI re-runs that capture with `--check` and fails if `src/lib/playground/replies.json` drifts. `get_forecast` and `track_record` appear only when `BOTP_PUBLIC_FORECASTS` is exactly `on`, and every forecast result keeps the line "For demonstration only, not betting advice. 18+ if you gamble" plus the BeGambleAware link. The page shows the JSON-RPC request and response, a coming-soon client config for `https://mcp.bestontheplanet.org/mcp`, and the local docker compose URL `http://127.0.0.1:5090/mcp`. The MCP simulation link is omitted from the footer on a public or static launch.
+
 ## What draft PR #32 needs
 
 PR #32 (`cursor/launch-check-static-export-81a7`) is the static-site launch and was left alone except for two new files:
