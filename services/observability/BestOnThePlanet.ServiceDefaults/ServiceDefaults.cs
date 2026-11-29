@@ -2,6 +2,8 @@ using Azure.Monitor.OpenTelemetry.AspNetCore;
 using BestOnThePlanet.Telemetry;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System.Diagnostics;
+using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -37,6 +39,7 @@ public static class ServiceDefaults
                 .AddSource(ForecastTrace.SourceName)
                 .AddAspNetCoreInstrumentation()
                 .AddHttpClientInstrumentation()
+                .AddProcessor(new DropUserAgentProcessor())
                 .SetSampler(new AlwaysOnSampler())
                 .AddOtlpExporter())
             .WithMetrics(metrics => metrics
@@ -45,4 +48,9 @@ public static class ServiceDefaults
                 .AddOtlpExporter());
         return builder;
     }
+}
+
+file sealed class DropUserAgentProcessor : BaseProcessor<Activity>
+{
+    public override void OnEnd(Activity data) => data.SetTag("user_agent.original", null);
 }

@@ -32,18 +32,7 @@ public static class OtlpGate
             || host.Contains("monitor.microsoft", StringComparison.Ordinal))
             return false;
         if (host is "localhost" or "127.0.0.1" or "::1" or "host.docker.internal") return true;
-        if (IPAddress.TryParse(host, out var ip))
-        {
-            if (IPAddress.IsLoopback(ip)) return true;
-            var bytes = ip.GetAddressBytes();
-            if (bytes.Length == 4)
-            {
-                if (bytes[0] == 10) return true;
-                if (bytes[0] == 192 && bytes[1] == 168) return true;
-                if (bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31) return true;
-            }
-            return false;
-        }
+        if (IPAddress.TryParse(host, out var ip)) return IPAddress.IsLoopback(ip);
         return AllowedHost(host);
     }
 
