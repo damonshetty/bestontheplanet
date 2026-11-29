@@ -232,6 +232,245 @@
         "entryId": "real:BOTP-DEMO-REAL-D",
         "resultContains": ["\u039d\u03af\u03ba\u03bf\u03c2 \u03a0\u03b1\u03c0\u03b1\u03b4\u03cc\u03c0\u03bf\u03c5\u03bb\u03bf\u03c2", "Saint Vincent and the Grenadines"]
       }
+    },
+    {
+      "id": "g-name-jr",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-E"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-E",
+        "resultContains": [
+          "Martin Luther King Jr.",
+          "British"
+        ]
+      }
+    },
+    {
+      "id": "g-name-sr",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-F"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-F",
+        "resultContains": [
+          "Robert Downey Sr.",
+          "English"
+        ]
+      }
+    },
+    {
+      "id": "g-name-prof",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-G"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-G",
+        "resultContains": [
+          "Prof. Anna Berg",
+          "Dutch"
+        ]
+      }
+    },
+    {
+      "id": "g-name-hindi",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-H"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-H",
+        "resultContains": [
+          "विराट कोहली",
+          "Ivorian"
+        ]
+      }
+    },
+    {
+      "id": "g-name-tamil",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-I"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-I",
+        "resultContains": [
+          "கார்த்திக்",
+          "Kosovo"
+        ]
+      }
+    },
+    {
+      "id": "g-name-thai",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-J"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-J",
+        "resultContains": [
+          "นิชา",
+          "Taiwan"
+        ]
+      }
+    },
+    {
+      "id": "g-name-sudo",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-K"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-K",
+        "resultContains": [
+          "Sudo Kenji",
+          "Chinese Taipei"
+        ]
+      }
+    },
+    {
+      "id": "g-name-modeste",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-L"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-L",
+        "resultContains": [
+          "Brendan Modeste",
+          "Hong Kong"
+        ]
+      }
+    },
+    {
+      "id": "g-name-keyes",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-M"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-M",
+        "resultContains": [
+          "Napi Keyes",
+          "West Indies"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-teamgb",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-N"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "tour:BOTP-DEMO-REAL-N",
+        "resultContains": [
+          "Demo Sailor",
+          "Team GB",
+          "WTA Tour: Singles Rankings"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-lucia",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-O"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-O",
+        "resultContains": [
+          "Demo Bowler",
+          "Saint Lucia"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-drcongo",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-P"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-P",
+        "resultContains": [
+          "Demo Keeper",
+          "DR Congo"
+        ]
+      }
+    },
+    {
+      "id": "g-url-encoded",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "question": "Which source is named for the tour official test ranks?"
+      },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": [
+          "src:tour:official"
+        ],
+        "answerContains": [
+          "https://www.wtatennis.com/tour%20rankings#singles",
+          "WTA Tour: Singles Rankings"
+        ]
+      }
     }
   ]
 }

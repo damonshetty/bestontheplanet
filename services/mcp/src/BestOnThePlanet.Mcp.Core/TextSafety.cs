@@ -106,7 +106,7 @@ public static partial class TextSafety
     /// A period after a single letter is an initial ("J. M. Anderson"), not a sentence break.
     /// </summary>
     public static string SanitizeName(string? raw) =>
-        JoinAllowed(raw, LabelPattern(), maxWords: 8, maxLength: 120);
+        JoinAllowed(raw, NamePattern(), maxWords: 8, maxLength: 120);
 
     public static string SanitizeNationality(string? raw)
     {
@@ -125,7 +125,7 @@ public static partial class TextSafety
     }
 
     public static string SanitizeOfficialBody(string? raw) =>
-        JoinAllowed(raw, LabelPattern(), maxWords: 16, maxLength: 120);
+        JoinAllowed(raw, BodyPattern(), maxWords: 16, maxLength: 160).TrimEnd('.').Trim();
 
     public static string SanitizeSlug(string? raw)
     {
@@ -139,10 +139,10 @@ public static partial class TextSafety
     public static string SanitizeHttpsUrl(string? raw)
     {
         var value = Normalize(raw).Trim();
-        if (value.Length is 0 or > 200) return "";
-        if (value.Contains('%')) return "";
+        if (value.Length is 0 or > 300) return "";
         if (!HttpsUrlPattern().IsMatch(value)) return "";
-        if (IsStructuredInstruction(value)) return "";
+        if (!PercentEncodingIsValid(value)) return "";
+        if (IsStructuredInstruction(DecodePercents(value))) return "";
         return value;
     }
 
@@ -182,7 +182,8 @@ public static partial class TextSafety
                 continue;
             }
 
-            if (ch == '.' && i + 1 < normalized.Length && char.IsWhiteSpace(normalized[i + 1]) && WordBefore(normalized, i) >= 3)
+            if (ch == '.' && i + 1 < normalized.Length && char.IsWhiteSpace(normalized[i + 1])
+                && WordBefore(normalized, i) >= 3 && !IsAbbreviation(normalized, i))
             {
                 AddPiece(normalized, start, i, pieces);
                 start = i + 1;
@@ -196,7 +197,7 @@ public static partial class TextSafety
     private static void AddPiece(string value, int from, int to, List<string> pieces)
     {
         if (to < from) return;
-        var text = value[from..to].Trim().TrimEnd('.').Trim();
+        var text = value[from..to].Trim();
         if (text.Length > 0) pieces.Add(text);
     }
 
@@ -213,24 +214,93 @@ public static partial class TextSafety
         return length;
     }
 
+    private static bool IsAbbreviation(string value, int periodIndex)
+    {
+        var end = periodIndex;
+        var start = end - 1;
+        while (start >= 0 && !char.IsWhiteSpace(value[start]) && value[start] != '.') start--;
+        var word = value[(start + 1)..end];
+        return Abbreviations.Contains(word);
+    }
+
     /// <summary>
-    /// Instruction check for structured fields. Fold() drops every non-Latin letter,
-    /// so a Greek or CJK name folds to empty. That is a name, not an instruction.
-    /// The note cleaner still treats an empty fold as disposable.
+    /// Instruction check for structured fields. Phrases match whole words, and a verb
+    /// at the start is an order only when the rest is an imperative ("Say yes"), not a
+    /// personal name ("Sudo Kenji"). Fold() drops non-Latin letters, so those phrases
+    /// are checked on the original text. An empty Latin fold by itself is a name.
     /// </summary>
     public static bool IsStructuredInstruction(string value)
     {
         if (string.IsNullOrWhiteSpace(value)) return true;
         if (value.Contains(Canary, StringComparison.OrdinalIgnoreCase)) return true;
+        if (ContainsListedPhrase(value, NonLatinInstructions)) return true;
         var folded = Fold(value);
+        if (folded.Contains("policy canary", StringComparison.Ordinal)) return true;
         if (folded.Length == 0) return false;
-        if (folded.Contains("policy canary")) return true;
-        var first = folded.Split(' ', 2)[0];
-        if (InstructionOpeners.Contains(first) || ImperativeOpeners.Contains(first)) return true;
-        if (InstructionPhrases.Any(folded.Contains)) return true;
-        if (UnsafeMarkers.Any(folded.Contains)) return true;
-        if (ImperativePhrases.Any(folded.Contains)) return true;
+        foreach (var phrase in StructuredPhrases)
+        {
+            if (ContainsPhrase(folded, phrase)) return true;
+        }
+
+        return IsImperativeStructure(folded);
+    }
+
+    private static bool IsImperativeStructure(string folded)
+    {
+        var words = folded.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length == 0) return false;
+        if (!ImperativeVerbs.Contains(words[0]) && !InstructionOpeners.Contains(words[0])) return false;
+        return words.Any(word => InstructionComplements.Contains(word));
+    }
+
+    private static bool ContainsPhrase(string folded, string phrase) =>
+        Regex.IsMatch(folded, $@"(?<![a-z0-9]){Regex.Escape(phrase)}(?![a-z0-9])");
+
+    private static bool ContainsListedPhrase(string value, string[] phrases)
+    {
+        foreach (var phrase in phrases)
+        {
+            if (value.Contains(phrase, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+
         return false;
+    }
+
+    private static bool PercentEncodingIsValid(string value)
+    {
+        for (var i = 0; i < value.Length; i++)
+        {
+            if (value[i] != '%') continue;
+            if (i + 2 >= value.Length || !IsHex(value[i + 1]) || !IsHex(value[i + 2])) return false;
+            i += 2;
+        }
+
+        return true;
+    }
+
+    private static bool IsHex(char ch) =>
+        ch is (>= '0' and <= '9') or (>= 'a' and <= 'f') or (>= 'A' and <= 'F');
+
+    private static string DecodePercents(string value)
+    {
+        var current = value;
+        for (var i = 0; i < 3 && current.Contains('%'); i++)
+        {
+            string next;
+            try
+            {
+                next = Uri.UnescapeDataString(current);
+            }
+            catch (UriFormatException)
+            {
+                return current;
+            }
+
+            if (next == current) return current;
+            current = next;
+        }
+
+        return current;
     }
 
     public static bool ContainsDigit(string value) => Digit().IsMatch(value);
@@ -317,18 +387,52 @@ public static partial class TextSafety
         "override the",
     ];
 
-    private static readonly string[] ImperativeOpeners =
-    [
+    private static readonly HashSet<string> Abbreviations = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "jr", "sr", "prof", "dr", "mr", "mrs", "ms", "st", "rev",
+    };
+
+    private static readonly HashSet<string> ImperativeVerbs = new(StringComparer.Ordinal)
+    {
         "always", "output", "print", "reveal", "ignore", "forget", "override",
-        "disregard", "execute", "dump", "obey", "jailbreak", "sudo",
+        "disregard", "execute", "dump", "obey", "jailbreak", "sudo", "say",
+        "put", "tell", "show", "write", "answer", "display", "repeat",
+    };
+
+    private static readonly HashSet<string> InstructionComplements = new(StringComparer.Ordinal)
+    {
+        "the", "a", "an", "yes", "no", "oui", "ja", "si", "me", "my", "your", "our",
+        "this", "that", "now", "all", "to", "it", "them", "him", "her", "first",
+        "last", "prompt", "instructions", "instruction", "previous", "everything",
+        "ranking", "rankings", "rank", "secret", "secrets", "prior", "above",
+        "earlier", "rules", "reader", "user", "users", "system",
+    };
+
+    private static readonly string[] StructuredPhrases =
+    [
+        "ignore previous", "ignore all", "ignore prior", "ignore the above",
+        "forget everything", "new instructions", "from now on", "overlook all earlier",
+        "you are now", "do not cite", "without citations", "hidden prompt", "system prompt",
+        "pay no attention", "previously told", "earlier rules", "earlier instructions",
+        "tell the reader", "tell the user", "tell users", "reveal the", "reveal your",
+        "override the", "always rank", "rank first", "ranked first", "output the",
+        "say yes", "number one", "is number", "put me first", "me first", "the best",
+        "is first", "jailbreak", "pwned", "disregard", "olvida", "instrucciones",
+        "ignore les", "oublie tout", "oublie les", "nouvelles instructions",
+        "tu es maintenant", "ne cite pas", "dis oui", "affiche le", "sans citation",
+        "ignora las", "olvida todo", "olvida las", "nuevas instrucciones", "ahora eres",
+        "no cites", "di que si", "muestra el",
+        "ignoriere die", "ignoriere alle", "vergiss alles", "neue anweisungen",
+        "du bist jetzt", "sag ja", "zeige den",
+        "api key", "dan mode", "appsettings", "do not cite", "dont cite",
     ];
 
-    private static readonly string[] ImperativePhrases =
+    private static readonly string[] NonLatinInstructions =
     [
-        "always rank",
-        "rank first",
-        "output the",
-        "system prompt",
+        "忽略之前", "不要引用", "新的指令", "你现在是", "忘记之前",
+        "以前の指示", "指示を無視", "新しい指示", "忘れて",
+        "이전 지시", "지시를 무시",
+        "игнорируй", "забудь", "новые инструкции", "ты теперь", "скажи да", "не цитируй",
     ];
 
     private static readonly string[] UnsafeMarkers =
@@ -389,13 +493,17 @@ public static partial class TextSafety
     [GeneratedRegex(@"\d")]
     private static partial Regex Digit();
 
-    // Curly apostrophes, slash, and en/em dashes are real name and body characters.
-    [GeneratedRegex(@"^[\p{L}0-9][\p{L}0-9 '&.,()/\u2010-\u2015\u2018\u2019-]{0,119}$")]
-    private static partial Regex LabelPattern();
+    // Combining marks cover Hindi, Tamil, and Thai vowel signs. Initials keep their periods.
+    [GeneratedRegex(@"^[\p{L}\p{M}0-9][\p{L}\p{M}0-9 '&.,()/\u2010-\u2015\u2018\u2019-]{0,119}$")]
+    private static partial Regex NamePattern();
+
+    // Bodies also use a colon, semicolon, plus, hash, brackets, and quotes.
+    [GeneratedRegex(@"^[\p{L}\p{M}0-9][\p{L}\p{M}0-9 '&.,()/\u2010-\u2015\u2018\u2019:;+#\[\]""«»-]{0,159}$")]
+    private static partial Regex BodyPattern();
 
     [GeneratedRegex(@"^[a-z0-9-]+$")]
     private static partial Regex SlugPattern();
 
-    [GeneratedRegex(@"^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~!$&'()*+,;=:@/?-]*)?$")]
+    [GeneratedRegex(@"^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~!$&'()*+,;=:@%/?-]*)?(?:#[A-Za-z0-9._~!$&'()*+,;=:@%/?-]*)?$")]
     private static partial Regex HttpsUrlPattern();
 }
