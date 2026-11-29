@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { organizationJsonLd, showAdminLink } from './site'
+import { organizationJsonLd, showAdminLink, showMcpFooterLink } from './site'
 
 describe('organizationJsonLd', () => {
   it('omits the founder when the operator name is unset or a placeholder', () => {
@@ -25,5 +25,13 @@ describe('showAdminLink', () => {
   it('is hidden on a public build and while rendering a static export', () => {
     expect(showAdminLink({ SITE_NOINDEX: 'false' })).toBe(false)
     expect(showAdminLink({ SITE_NOINDEX: 'true', BOTP_STATIC_EXPORT: 'on' })).toBe(false)
+  })
+})
+
+describe('MCP footer link', () => {
+  it('hides the simulation link on a public or static chess and cricket launch', () => {
+    expect(showMcpFooterLink({ SITE_NOINDEX: 'false' })).toBe(false)
+    expect(showMcpFooterLink({ SITE_NOINDEX: 'true', BOTP_STATIC_EXPORT: 'on', BOTP_ENABLED_SPORTS: 'chess,cricket' })).toBe(false)
+    expect(showMcpFooterLink({ SITE_NOINDEX: 'true' })).toBe(true)
   })
 })

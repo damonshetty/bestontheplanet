@@ -5,6 +5,13 @@ export const SITE_NAME = 'Best on the Planet'
 
 type Env = Record<string, string | undefined>
 
+/** The MCP simulation link stays off the public chess and cricket launch. */
+export function showMcpFooterLink(env: Env = process.env): boolean {
+  if (isPublicBuild(env)) return false
+  if (env.BOTP_STATIC_EXPORT === 'on') return false
+  return true
+}
+
 export function isNoindex(): boolean {
   return process.env.SITE_NOINDEX !== 'false'
 }
