@@ -108,6 +108,15 @@ export function personRoute(urlPath: string, sports: readonly string[]): { categ
   return { category, person }
 }
 
+/**
+ * A copy of a short string that does not keep the page it was cut from in
+ * memory. V8 slices share the parent string, and a 300 KB page per kept link
+ * ran the export out of heap on a CI runner.
+ */
+export function detach(value: string): string {
+  return Buffer.from(value, 'utf8').toString('utf8')
+}
+
 /** Normalises an internal href to the path a static host would look up. */
 export function linkTarget(raw: string, publicOrigin = ''): string | null {
   let value = raw.replace(/&amp;/g, '&').trim()
@@ -142,7 +151,7 @@ export function documentLinks(text: string, publicOrigin = ''): string[] {
     const target = linkTarget(match[1], publicOrigin)
     if (target) found.add(target)
   }
-  return [...found]
+  return [...found].map(detach)
 }
 
 export type LinkProblem = { target: string; from: string[] }
@@ -163,4 +172,33 @@ export function deadLinks(pages: ReadonlyMap<string, readonly string[]>, exists:
   return [...problems.entries()]
     .map(([target, from]) => ({ target, from: [...from].sort() }))
     .sort((left, right) => left.target.localeCompare(right.target))
+}
+
+/**
+ * Every internal link seen in the export, by target, with up to three pages
+ * that link to it. Keyed by target rather than by page so memory stays small:
+ * the command palette repeats the same few hundred links on every page.
+ */
+export class LinkIndex {
+  private sources = new Map<string, string[]>()
+  total = 0
+  pages = 0
+
+  add(from: string, links: readonly string[]): void {
+    this.pages += 1
+    for (const target of links) {
+      this.total += 1
+      const list = this.sources.get(target)
+      if (!list) this.sources.set(target, [from])
+      else if (list.length < 3 && !list.includes(from)) list.push(from)
+    }
+  }
+
+  dead(exists: (target: string) => boolean): LinkProblem[] {
+    const problems: LinkProblem[] = []
+    for (const [target, from] of this.sources) {
+      if (!exists(target)) problems.push({ target, from: [...from].sort() })
+    }
+    return problems.sort((left, right) => left.target.localeCompare(right.target))
+  }
 }

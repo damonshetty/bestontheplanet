@@ -4,7 +4,8 @@ import path from 'node:path'
 
 import {
   CrawlQueue,
-  deadLinks,
+  LinkIndex,
+  detach,
   documentLinks,
   EXPORT_PAGE_CAP,
   FEATURE_SEEDS,
@@ -41,7 +42,7 @@ function assetPaths(text: string): string[] {
   while ((match = attr.exec(text))) assets.push(match[1])
   const embedded = /\/_next\/static\/[A-Za-z0-9._~/-]+/g
   while ((match = embedded.exec(text))) assets.push(match[0])
-  return assets
+  return [...new Set(assets)].map(detach)
 }
 
 function allowedPage(urlPath: string): boolean {
@@ -116,8 +117,16 @@ async function main() {
   const queue = new CrawlQueue(FEATURE_SEEDS)
   const savedPages: string[] = []
   const notSaved: string[] = []
-  const linksByPage = new Map<string, string[]>()
+  const linkIndex = new LinkIndex()
   const assetQueue: string[] = []
+  const assetKnown = new Set<string>()
+  const queueAssets = (paths: string[]) => {
+    for (const asset of paths) {
+      if (assetKnown.has(asset)) continue
+      assetKnown.add(asset)
+      assetQueue.push(asset)
+    }
+  }
   let attempted = 0
 
   async function crawlOne(urlPath: string) {
@@ -137,11 +146,11 @@ async function main() {
     if (!isText) return
     const text = fetched.body.toString('utf8')
     const links = documentLinks(text, publish).filter((link) => !link.startsWith('/_next/'))
-    if (fetched.type.includes('html') || fetched.type.includes('xml')) linksByPage.set(urlPath, links)
+    if (fetched.type.includes('html') || fetched.type.includes('xml')) linkIndex.add(urlPath, links)
     queue.add(links)
     const person = personRoute(urlPath, sports)
     if (person) queue.add([`/compare-data/${person.category}/${person.person}.json`])
-    assetQueue.push(...assetPaths(text))
+    queueAssets(assetPaths(text))
   }
 
   const running = new Set<Promise<void>>()
@@ -169,13 +178,13 @@ async function main() {
     await save(rel, forPublish(rel, fetched.body, fetched.type))
     savedAssets.add(urlPath)
     if (fetched.type.includes('javascript') || urlPath.endsWith('.js') || urlPath.endsWith('.css')) {
-      assetQueue.push(...assetPaths(fetched.body.toString('utf8')))
+      queueAssets(assetPaths(fetched.body.toString('utf8')))
     }
   }
 
   const notFound = notFoundHtml({ sports })
   await save('404.html', Buffer.from(notFound))
-  linksByPage.set('/404.html', documentLinks(notFound))
+  linkIndex.add('/404.html', documentLinks(notFound))
   await writeFile(path.join(outDir, '_headers'), NOINDEX_HEADERS_FILE)
   if (publish) console.log(`rewrote loopback origins to ${publish}`)
 
@@ -186,9 +195,9 @@ async function main() {
   if (queue.size > 0) {
     problems.push(`the ${EXPORT_PAGE_CAP}-route cap was reached with ${queue.size} linked routes still waiting, for example ${queue.pending().slice(0, 5).join(', ')}`)
   }
-  const dead = deadLinks(linksByPage, exported)
+  const dead = linkIndex.dead(exported)
   for (const problem of dead) {
-    const from = problem.from.slice(0, 3).join(', ') + (problem.from.length > 3 ? ` and ${problem.from.length - 3} more` : '')
+    const from = problem.from.join(', ')
     problems.push(`dead link ${problem.target}, linked from ${from}`)
   }
   if (files.length > PAGES_MAX_FILES) problems.push(`${files.length} files is over the Cloudflare Pages limit of ${PAGES_MAX_FILES}`)
@@ -196,11 +205,10 @@ async function main() {
     if (file.size > PAGES_MAX_FILE_BYTES) problems.push(`${file.rel} is ${file.size} bytes, over the 25 MiB file limit`)
   }
 
-  const linkCount = [...linksByPage.values()].reduce((total, links) => total + links.length, 0)
   console.log(
     [
       `exported ${savedPages.length} routes and ${savedAssets.size} assets in ${Math.round((Date.now() - started) / 1000)}s`,
-      `html and xml pages checked ${linksByPage.size}, internal links checked ${linkCount}, dead links ${dead.length}`,
+      `html and xml pages checked ${linkIndex.pages}, internal links checked ${linkIndex.total}, dead links ${dead.length}`,
       `files ${files.length} of ${PAGES_MAX_FILES} allowed, size ${(bytes / 1024 / 1024).toFixed(1)} MiB`,
       `not saved (never linked, or skipped by design): ${notSaved.length}`,
       ...notSaved.slice(0, 40).map((line) => `  ${line}`),

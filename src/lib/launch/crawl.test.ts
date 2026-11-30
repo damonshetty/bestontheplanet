@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { CrawlQueue, crawlTier, deadLinks, documentLinks, EXPORT_PAGE_CAP, FEATURE_SEEDS, linkTarget, PAGES_MAX_FILES, personRoute } from './crawl'
+import { CrawlQueue, crawlTier, deadLinks, LinkIndex, documentLinks, EXPORT_PAGE_CAP, FEATURE_SEEDS, linkTarget, PAGES_MAX_FILES, personRoute } from './crawl'
 
 describe('export crawl queue', () => {
   it('saves feature pages, then ranking continuations, then people, then their sub-pages and data', () => {
@@ -61,5 +61,13 @@ describe('export link check', () => {
     expect(personRoute('/snooker/someone', ['chess', 'cricket'])).toBeNull()
     expect(personRoute('/cricket/places', ['cricket'])).toBeNull()
     expect(personRoute('/cricket/joe-root/form', ['cricket'])).toBeNull()
+  })
+
+  it('indexes links by target and keeps only a few sources each', () => {
+    const index = new LinkIndex()
+    for (const from of ['/a', '/b', '/c', '/d']) index.add(from, ['/snooker', '/chess'])
+    expect(index.total).toBe(8)
+    expect(index.pages).toBe(4)
+    expect(index.dead((target) => target === '/chess')).toEqual([{ target: '/snooker', from: ['/a', '/b', '/c'] }])
   })
 })
