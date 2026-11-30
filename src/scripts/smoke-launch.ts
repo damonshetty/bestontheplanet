@@ -11,9 +11,11 @@ import {
   LAUNCH_PAGES,
   SIZED_PAGES,
   PUBLIC_WRITE_PATHS,
+  checkExportFile,
   checkLaunch,
   htmlSizeLine,
   launchResponseBody,
+  type LaunchIssue,
   type LaunchMode,
   type PageSnapshot,
 } from '../lib/launch/smoke'
@@ -161,24 +163,33 @@ async function main() {
 
   let headersFile: string | undefined
   const fileProblems: string[] = []
-  let exportedHtml: { label: string; body: string }[] | undefined
+  // Export files are checked one at a time; the full copy is too big to hold in memory.
+  const exportIssues: LaunchIssue[] = []
   if (staticDir) {
     const root = path.resolve(staticDir)
     const file = path.join(root, '_headers')
     headersFile = readFileSync(file, 'utf8')
     const htmlFiles = walkFiles(root, '.html')
-    exportedHtml = htmlFiles.map((entry) => ({
-      label: path.relative(root, entry),
-      body: readFileSync(entry, 'utf8'),
-    }))
-    console.log(`checking robots meta on ${exportedHtml.length} exported html files`)
+    for (const entry of htmlFiles) {
+      exportIssues.push(
+        ...checkExportFile(
+          { label: path.relative(root, entry), body: readFileSync(entry, 'utf8'), html: true },
+          { forbidden, forbidLocalUrls: requirePublicOrigin },
+        ),
+      )
+    }
+    console.log(`checking robots meta on ${htmlFiles.length} exported html files`)
     if (requirePublicOrigin) {
       if (!existsSync(path.join(root, '404.html'))) fileProblems.push('404.html')
       const seen = new Set(htmlFiles)
-      for (const entry of exportedHtml) scanned.push(entry)
       const files = walkText(root).filter((entry) => !seen.has(entry))
       for (const entry of files) {
-        scanned.push({ label: path.relative(process.cwd(), entry), body: readFileSync(entry, 'utf8') })
+        exportIssues.push(
+          ...checkExportFile(
+            { label: path.relative(process.cwd(), entry), body: readFileSync(entry, 'utf8'), html: false },
+            { forbidden, forbidLocalUrls: true },
+          ),
+        )
       }
       console.log(`scanned ${htmlFiles.length + files.length} export files for loopback URLs`)
     }
@@ -191,7 +202,6 @@ async function main() {
     forbidden,
     scanned,
     forbidLocalUrls: requirePublicOrigin,
-    exportedHtml,
     writes: mode === 'server' ? await Promise.all([...PUBLIC_WRITE_PATHS, ...ADMIN_WRITE_PATHS].map((urlPath) => fetchPage(urlPath, 'POST', '{}'))) : undefined,
     forecastReads: mode === 'server' ? await Promise.all(FORECAST_READ_PATHS.map((urlPath) => fetchPage(urlPath))) : undefined,
     graphql:
@@ -209,6 +219,7 @@ async function main() {
 
   const report = checkLaunch(input)
   for (const name of fileProblems) report.issues.push({ path: name, message: 'missing from the static export' })
+  report.issues.push(...exportIssues)
   if (allowDemo) {
     const dropped = report.issues.filter((item) => item.message.startsWith('demo marker still visible'))
     report.issues = report.issues.filter((item) => !item.message.startsWith('demo marker still visible'))

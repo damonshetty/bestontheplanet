@@ -323,3 +323,17 @@ describe('headers file', () => {
     expect(headersForPath(NOINDEX_HEADERS_FILE, '/chess')['x-robots-tag']).toMatch(/noindex/)
   })
 })
+
+describe('checkExportFile', () => {
+  it('flags a missing robots meta, a loopback URL and a configured secret in one file', async () => {
+    const { checkExportFile } = await import('./smoke')
+    const issues = checkExportFile(
+      { label: 'a/index.html', body: '<html><a href="http://127.0.0.1:4317/x">x</a> topsecretvalue</html>', html: true },
+      { forbidden: ['topsecretvalue'], forbidLocalUrls: true },
+    )
+    const messages = issues.map((entry) => entry.message).join('\n')
+    expect(messages).toMatch(/forbidden string 1 found/)
+    expect(messages).toMatch(/local URL remains/)
+    expect(messages).toMatch(/missing robots meta noindex/)
+  })
+})
