@@ -1,8 +1,8 @@
 # Forecast service
 
-A local .NET 8 prototype of a private forecast service for Best on the Planet. It locks a chess or cricket forecast before the match starts, and a worker scores that lock after the result arrives. It is a portfolio piece for .NET, messaging and ML.NET. It is not part of the public site.
+A .NET 8 forecast service for chess and cricket. Private mode locks a forecast in Postgres and scores it when a result arrives on Service Bus. Public mode serves a read-only snapshot of model probabilities for a later demonstration on Azure Container Apps. It does not need Postgres at runtime. The public copy, the token gate, and the Azure plan are described in `docs/ai-showcase.md`.
 
-The Next.js app, the Railway notes in `docs/deploy.md`, and the flags `SITE_NOINDEX`, `BOTP_READONLY` and `BOTP_ENABLED_SPORTS` are unchanged. This service has no page on the site. The API binds to localhost when you run the compose file. The Terraform in `infra/terraform` is a sketch and has not been applied.
+The Next.js app does not call this service unless `BOTP_TRY_FORECASTS=on`. The Terraform under `services/forecast/infra/terraform` is the earlier private sketch. The plan that matches the public demonstration is `infra/azure`, and it has not been applied.
 
 ## What it does
 
@@ -210,7 +210,7 @@ This service does not download any of these. It does not scrape a bookmaker site
 | `POST` | `/odds/import` | Lock a file of odds. Late rows are listed and not stored. |
 | `GET` | `/odds?matchId=` | The locked prices and the devigged probabilities. |
 
-There is no authentication. Do not expose these ports. The sketch's Container Apps ingress is internal for the same reason.
+The private compose file has no token and binds to localhost. Do not publish those ports. Public mode is the snapshot host in `Dockerfile.public`: admin, evaluation and price routes need `FORECAST_API_TOKEN`, and price data is not in the snapshot. See `docs/ai-showcase.md`.
 
 ## Observability
 
@@ -235,6 +235,6 @@ Azure Machine Learning charges for a workspace and for the compute that trains a
 
 ## What is left for a real Azure deploy
 
-Do not run `terraform plan` or `terraform apply`. The steps, once Damon has agreed a subscription and a budget, are in `infra/terraform/README.md`. In short: a registry for the two images, Key Vault for the database URL and the Service Bus connection string, a Basic queue, internal Container Apps, one migration job, and `APPLICATIONINSIGHTS_CONNECTION_STRING` from Key Vault. The public site stays on its own host. Forecasts stay off it until a separate decision.
+The private sketch under `services/forecast/infra/terraform` is not the layout to apply. The public demonstration plan is `infra/azure`, described in `docs/ai-showcase.md`. It has not been applied. It does not create Postgres or Service Bus.
 
 A proposed .NET test workflow is `ci/dotnet.yml.example`. It is not under `.github/workflows`.

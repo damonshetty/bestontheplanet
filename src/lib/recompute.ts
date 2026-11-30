@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 
+import { fidePlayer, logNameOnlyFideMatches } from './official/fide'
 import { pickFreshest } from './snapshots'
 import { fingerprint } from './scoring/fingerprint'
 import { parseScoringConfig } from './scoring/config'
@@ -88,6 +89,33 @@ function toPublic(row: EngineRow, person: { id: number; name: string; slug: stri
   }
 }
 
+/**
+ * `pagination: false` still honours `limit`, so a category with more than a few
+ * thousand results was only partly scored, and which rows were kept depended on
+ * insert order. Page until the collection is exhausted.
+ */
+async function findAll(payload: Payload, args: Parameters<Payload['find']>[0]): Promise<any[]> {
+  const docs: any[] = []
+  let page = 1
+  while (page <= 200) {
+    const found = await payload.find({ ...args, limit: 1000, page, pagination: true })
+    docs.push(...found.docs)
+    if (!found.hasNextPage) return docs
+    page += 1
+  }
+  throw new Error(`Too many ${String(args.collection)} rows to recompute in one pass.`)
+}
+
+function chessOfficialRatings(people: { personCode: string; name: string }[]): Record<string, number> {
+  logNameOnlyFideMatches()
+  const ratings: Record<string, number> = {}
+  for (const person of people) {
+    const row = fidePlayer(person.name)
+    if (row) ratings[person.personCode] = row.input
+  }
+  return ratings
+}
+
 export async function recomputeCategory(
   payload: Payload,
   options: { categorySlug: string; asOf: string; kind?: 'recompute' | 'weekly' },
@@ -114,34 +142,27 @@ export async function recomputeCategory(
   })
   const config = parseScoringConfig(version.config)
 
-  const peopleResult = await payload.find({
+  const people = await findAll(payload, {
     collection: 'people',
     where: { categories: { equals: category.id } },
-    limit: 1000,
     depth: 0,
     overrideAccess: true,
-    pagination: false,
   })
-  const people = peopleResult.docs
-  const byCode = new Map(people.map((person) => [person.personCode, person]))
+  const byCode = new Map(people.map((person) => [String(person.personCode), person]))
 
-  const eventsResult = await payload.find({
+  const eventDocs = await findAll(payload, {
     collection: 'events',
     where: { category: { equals: category.id } },
-    limit: 1000,
     depth: 0,
     overrideAccess: true,
-    pagination: false,
   })
-  const events = new Map(eventsResult.docs.map((event) => [String(event.id), event]))
+  const events = new Map(eventDocs.map((event) => [String(event.id), event]))
 
-  const resultsResult = await payload.find({
+  const resultDocs = await findAll(payload, {
     collection: 'results',
     where: { category: { equals: category.id } },
-    limit: 5000,
     depth: 0,
     overrideAccess: true,
-    pagination: false,
   })
 
   const enginePeople: EnginePerson[] = people.map((person) => ({
@@ -150,7 +171,7 @@ export async function recomputeCategory(
   }))
 
   const engineResults: EngineResult[] = []
-  for (const result of resultsResult.docs) {
+  for (const result of resultDocs) {
     const person = byCode.get(
       people.find((candidate) => candidate.id === asId(result.person))?.personCode ?? '',
     )
@@ -203,12 +224,15 @@ export async function recomputeCategory(
     })),
   )?.doc
 
+  const officialByPerson =
+    options.categorySlug === 'chess' ? chessOfficialRatings(people.map((person) => ({ personCode: String(person.personCode), name: String(person.name) }))) : undefined
   const output = scoreCategory({
     config,
     people: enginePeople,
     results: engineResults,
     asOf: options.asOf,
     previousRanks: previousRanks(priorDoc?.ranked),
+    officialByPerson,
   })
 
   const publicOf = (rows: EngineRow[]) =>
@@ -226,6 +250,7 @@ export async function recomputeCategory(
     versionLabel: version.versionLabel,
     config,
     asOf: options.asOf,
+    officialByPerson: officialByPerson ?? {},
     people: enginePeople.map((person) => ({ id: person.id, status: person.status })).sort((a, b) => a.id.localeCompare(b.id)),
     results: engineResults
       .map((result) => ({
@@ -261,7 +286,7 @@ export async function recomputeCategory(
       asOf: options.asOf,
       computedAt: new Date().toISOString(),
       fingerprint: digest,
-      containsDemoData: people.some((person) => person.isDemo) || resultsResult.docs.some((result) => result.isDemo),
+      containsDemoData: people.some((person) => person.isDemo) || resultDocs.some((result) => result.isDemo),
       configSnapshot: config,
       ranked,
       provisional,

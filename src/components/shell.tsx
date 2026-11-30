@@ -1,10 +1,12 @@
 import Link from 'next/link'
 
+import { measurementId, trackingFooterLine } from '@/lib/analytics/ga'
 import { operatorName } from '@/lib/operator'
 import { publicWidgetEnabled } from '@/lib/settings'
 
-import { isNoindex, SITE_NAME } from '@/lib/site'
+import { isNoindex, showAdminLink, showMcpFooterLink, SITE_NAME } from '@/lib/site'
 
+import { CookieSettingsLink } from './cookie-banner'
 import { SearchButton } from './search-button'
 
 export function PreviewBanner() {
@@ -57,6 +59,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const analytics = measurementId() !== null
   return (
     <footer className="site-footer">
       <p>
@@ -67,7 +70,7 @@ export function SiteFooter() {
         {operatorName()
           ? `Operated by ${operatorName()} as a personal project in the United Kingdom.`
           : 'Operated as a personal project in the United Kingdom.'}{' '}
-        No tracking, no advertising, no third-party fonts.
+        {trackingFooterLine(analytics)}
       </p>
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
@@ -79,9 +82,13 @@ export function SiteFooter() {
         <Link href="/quizzes">Quizzes</Link>
         <Link href="/games">Daily games</Link>
         <Link href="/about">About and corrections</Link>
+        <Link href="/architecture">Architecture</Link>
+        <Link href="/scorecard">Eval scorecard</Link>
+        {showMcpFooterLink() ? <Link href="/try-the-mcp">MCP simulation</Link> : null}
         <Link href="/privacy">Privacy</Link>
+        {analytics ? <CookieSettingsLink /> : null}
         <Link href="/terms">Terms</Link>
-        <Link href="/admin">Admin</Link>
+        {showAdminLink() ? <Link href="/admin">Admin</Link> : null}
       </p>
     </footer>
   )

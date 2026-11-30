@@ -13,6 +13,7 @@ public static class WorkerCommands
             return args[0] switch
             {
                 "generate-fixtures" => await GenerateAsync(Value(args, "--output") ?? "fixtures"),
+                "export-snapshot" => await ExportSnapshotAsync(args),
                 "backtest" => await BacktestAsync(Value(args, "--history") ?? "fixtures/history.json", Value(args, "--output") ?? "reports", Value(args, "--odds") ?? "fixtures/odds.json"),
                 "import-odds" => await ImportOddsAsync(Value(args, "--file") ?? "fixtures/odds.json"),
                 "publish-result" => await PublishResultAsync(args),
@@ -33,6 +34,53 @@ public static class WorkerCommands
         await SyntheticHistory.WriteFixturesAsync(output, CancellationToken.None);
         Console.WriteLine($"Wrote synthetic fixtures to {output}.");
         return 0;
+    }
+
+    private static async Task<int> ExportSnapshotAsync(string[] args)
+    {
+        var asOfText = Value(args, "--as-of") ?? "2026-11-16T12:00:00Z";
+        if (!DateTimeOffset.TryParse(asOfText, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.RoundtripKind, out var asOf))
+        {
+            Console.Error.WriteLine("--as-of must be a round-trip timestamp.");
+            return 1;
+        }
+
+        var snapshot = PublicSnapshotBuilder.Build(new SnapshotBuildRequest(
+            Value(args, "--history") ?? "fixtures/history.json",
+            Value(args, "--backtest") ?? "reports/backtest.json",
+            Value(args, "--site-backtest") ?? Path.Combine("..", "..", "data", "backtests", "report.json"),
+            asOf));
+        var output = AnchorToService(Value(args, "--output") ?? Path.Combine("snapshot", "public.json"));
+        await PublicSnapshotBuilder.WriteAsync(snapshot, output, CancellationToken.None);
+        var mirror = Value(args, "--mirror");
+        if (!string.IsNullOrWhiteSpace(mirror))
+        {
+            await PublicSnapshotBuilder.WriteAsync(snapshot, AnchorToService(mirror), CancellationToken.None);
+        }
+
+        Console.WriteLine($"Wrote {snapshot.Upcoming.Count} upcoming and {snapshot.TrackRecord.Count} scored forecasts to {output}.");
+        return 0;
+    }
+
+    private static string AnchorToService(string path)
+    {
+        if (Path.IsPathRooted(path))
+        {
+            return path;
+        }
+
+        foreach (var start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
+        {
+            for (var dir = new DirectoryInfo(start); dir is not null; dir = dir.Parent)
+            {
+                if (File.Exists(Path.Combine(dir.FullName, "BestOnThePlanet.Forecast.sln")))
+                {
+                    return Path.GetFullPath(Path.Combine(dir.FullName, path));
+                }
+            }
+        }
+
+        return Path.GetFullPath(path);
     }
 
     private static async Task<int> BacktestAsync(string history, string output, string oddsPath)

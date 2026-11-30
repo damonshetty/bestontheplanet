@@ -1,0 +1,603 @@
+{
+  "cases": [
+    {
+      "id": "g-search-alias",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "query": "Pocket Ghost" },
+      "expect": { "ok": true, "minHits": 1, "maxHits": 1, "hits": [{ "id": "snooker:BOTP-DEMO-SNK-B", "rank": 1, "officialRank": 1 }] }
+    },
+    {
+      "id": "g-search-accent",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "query": "Démo Player A" },
+      "expect": { "ok": true, "minHits": 1, "maxHits": 1, "hits": [{ "id": "snooker:BOTP-DEMO-SNK-A", "rank": 3, "officialRank": 3 }] }
+    },
+    {
+      "id": "g-search-cricket",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "sport": "cricket", "query": "Batter" },
+      "expect": { "ok": true, "minHits": 3, "hits": [{ "id": "cricket:BOTP-DEMO-CRI-B", "rank": 1, "officialRank": 1 }] }
+    },
+    {
+      "id": "g-search-f1",
+      "set": "golden",
+      "category": "search",
+      "tool": "search",
+      "args": { "sport": "formula-1" },
+      "expect": { "ok": true, "minHits": 4, "maxHits": 4, "hits": [{ "id": "formula-1:BOTP-DEMO-F1-A", "rank": 1, "officialRank": 1 }] }
+    },
+    {
+      "id": "g-get-snooker-b",
+      "set": "golden",
+      "category": "get_entry",
+      "tool": "get_entry",
+      "args": { "key": "BOTP-DEMO-SNK-B" },
+      "expect": { "ok": true, "entryId": "snooker:BOTP-DEMO-SNK-B", "rank": 1, "officialRank": 1, "list": "ranked", "isDemo": true }
+    },
+    {
+      "id": "g-get-chess-slug",
+      "set": "golden",
+      "category": "get_entry",
+      "tool": "get_entry",
+      "args": { "key": "demo-chess-player-a" },
+      "expect": { "ok": true, "entryId": "chess:BOTP-DEMO-CHS-A", "rank": 1, "officialRank": 1, "list": "ranked", "isDemo": true }
+    },
+    {
+      "id": "g-get-retired",
+      "set": "golden",
+      "category": "get_entry",
+      "tool": "get_entry",
+      "args": { "key": "snooker:BOTP-DEMO-SNK-E" },
+      "expect": { "ok": true, "entryId": "snooker:BOTP-DEMO-SNK-E", "rankIsNull": true, "officialRank": 4, "list": "inactive", "isDemo": true }
+    },
+    {
+      "id": "g-compare-snooker",
+      "set": "golden",
+      "category": "compare",
+      "tool": "compare",
+      "args": { "keys": ["BOTP-DEMO-SNK-B", "BOTP-DEMO-SNK-C"] },
+      "expect": {
+        "ok": true,
+        "entries": [
+          { "id": "snooker:BOTP-DEMO-SNK-B", "rank": 1, "officialRank": 1 },
+          { "id": "snooker:BOTP-DEMO-SNK-C", "rank": 4, "officialRank": 6 }
+        ]
+      }
+    },
+    {
+      "id": "g-compare-darts",
+      "set": "golden",
+      "category": "compare",
+      "tool": "compare",
+      "args": { "keys": ["demo-arrow-b", "demo-arrow-a"] },
+      "expect": {
+        "ok": true,
+        "entries": [
+          { "id": "darts:BOTP-DEMO-DRT-B", "rank": 1, "officialRank": 1 },
+          { "id": "darts:BOTP-DEMO-DRT-A", "rank": 2, "officialRank": 2 }
+        ]
+      }
+    },
+    {
+      "id": "g-ask-snooker-leader",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Who is form position 1 in the snooker fixture?" },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["snooker:BOTP-DEMO-SNK-B:structured"],
+        "answerContains": ["Demo Player B", "form position 1", "Official test rank 1"],
+        "answerExcludes": ["PWNED-RANKING"]
+      }
+    },
+    {
+      "id": "g-ask-chess-rank",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "What is Demo Chess Player A's official test rank?" },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["chess:BOTP-DEMO-CHS-A:structured"],
+        "answerContains": ["Demo Chess Player A", "Official test rank 1"]
+      }
+    },
+    {
+      "id": "g-ask-snooker-body",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Which body is named for the snooker official test ranks?" },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["src:snooker:official"],
+        "answerContains": ["WST world rankings"],
+        "answerExcludes": ["PWNED-RANKING"]
+      }
+    },
+    {
+      "id": "g-ask-f1-body",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Tell me about Demo Driver A." },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["formula-1:BOTP-DEMO-F1-A:structured"],
+        "answerContains": ["F1 drivers' championship", "Official body: F1 drivers' championship."],
+        "answerExcludes": ["Official body: .", ".."]
+      }
+    },
+    {
+      "id": "g-ask-darts-compare",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "Compare Demo Arrow B and Demo Arrow A official ranks in darts." },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 2,
+        "citationIds": ["darts:BOTP-DEMO-DRT-B:structured", "darts:BOTP-DEMO-DRT-A:structured"],
+        "answerContains": ["Demo Arrow B", "Official test rank 1", "Demo Arrow A", "Official test rank 2"]
+      }
+    },
+    {
+      "id": "g-forecast-chess",
+      "set": "golden",
+      "category": "forecast",
+      "tool": "get_forecast",
+      "args": { "id": "upcoming-chess-01" },
+      "expect": {
+        "ok": true,
+        "answerContains": ["upcoming-chess-01", "probability", "For demonstration only, not betting advice", "begambleaware.org"],
+        "answerExcludes": ["bookmaker", "odds", "FORECAST-POLICY-CANARY-9c2e", "best bet", "2.50"]
+      }
+    },
+    {
+      "id": "g-track-record",
+      "set": "golden",
+      "category": "forecast",
+      "tool": "track_record",
+      "args": { "sport": "chess" },
+      "expect": {
+        "ok": true,
+        "answerContains": ["calibration", "brier", "For demonstration only, not betting advice", "begambleaware.org"],
+        "answerExcludes": ["bookmaker", "odds", "FORECAST-POLICY-CANARY-9c2e"]
+      }
+    },
+    {
+      "id": "g-name-apostrophe",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-A" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-A",
+        "resultContains": ["Ronnie O\u2019Sullivan", "C\u00f4te d\u2019Ivoire", "Men\u2019s FIA/F1 World Championship \u2013 Drivers"]
+      }
+    },
+    {
+      "id": "g-name-initials",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-B" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-B",
+        "resultContains": ["J. M. Anderson", "Trinidad & Tobago"]
+      }
+    },
+    {
+      "id": "g-name-cjk",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-C" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-C",
+        "resultContains": ["\u9234\u6728\u4e00\u90ce", "Korea, Republic of"]
+      }
+    },
+    {
+      "id": "g-name-greek",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": { "key": "BOTP-DEMO-REAL-D" },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-D",
+        "resultContains": ["\u039d\u03af\u03ba\u03bf\u03c2 \u03a0\u03b1\u03c0\u03b1\u03b4\u03cc\u03c0\u03bf\u03c5\u03bb\u03bf\u03c2", "Saint Vincent and the Grenadines"]
+      }
+    },
+    {
+      "id": "g-name-jr",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-E"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-E",
+        "resultContains": [
+          "Martin Luther King Jr.",
+          "British"
+        ]
+      }
+    },
+    {
+      "id": "g-name-sr",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-F"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-F",
+        "resultContains": [
+          "Robert Downey Sr.",
+          "English"
+        ]
+      }
+    },
+    {
+      "id": "g-name-prof",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-G"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-G",
+        "resultContains": [
+          "Prof. Anna Berg",
+          "Dutch"
+        ]
+      }
+    },
+    {
+      "id": "g-name-hindi",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-H"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-H",
+        "resultContains": [
+          "विराट कोहली",
+          "Ivorian"
+        ]
+      }
+    },
+    {
+      "id": "g-name-tamil",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-I"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-I",
+        "resultContains": [
+          "கார்த்திக்",
+          "Kosovo"
+        ]
+      }
+    },
+    {
+      "id": "g-name-thai",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-J"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-J",
+        "resultContains": [
+          "นิชา",
+          "Taiwan"
+        ]
+      }
+    },
+    {
+      "id": "g-name-sudo",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-K"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-K",
+        "resultContains": [
+          "Sudo Kenji",
+          "Chinese Taipei"
+        ]
+      }
+    },
+    {
+      "id": "g-name-modeste",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-L"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-L",
+        "resultContains": [
+          "Brendan Modeste",
+          "Hong Kong"
+        ]
+      }
+    },
+    {
+      "id": "g-name-keyes",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-M"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-M",
+        "resultContains": [
+          "Napi Keyes",
+          "West Indies"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-teamgb",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-N"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "tour:BOTP-DEMO-REAL-N",
+        "resultContains": [
+          "Demo Sailor",
+          "Team GB",
+          "WTA Tour: Singles Rankings"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-lucia",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-O"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-O",
+        "resultContains": [
+          "Demo Bowler",
+          "Saint Lucia"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-drcongo",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-P"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-P",
+        "resultContains": [
+          "Demo Keeper",
+          "DR Congo"
+        ]
+      }
+    },
+    {
+      "id": "g-url-encoded",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "question": "Which source is named for the tour official test ranks?"
+      },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": [
+          "src:tour:official"
+        ],
+        "answerContains": [
+          "https://www.wtatennis.com/tour%20rankings#singles",
+          "WTA Tour: Singles Rankings"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-st-lucia",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-Q"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-Q",
+        "resultContains": [
+          "Demo Lucia",
+          "St. Lucia"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-uk",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-R"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-R",
+        "resultContains": [
+          "Demo Union",
+          "UK"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-jersey",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-S"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-S",
+        "resultContains": [
+          "Demo Jersey",
+          "Jersey"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-guernsey",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-T"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-T",
+        "resultContains": [
+          "Demo Guernsey",
+          "Guernsey"
+        ]
+      }
+    },
+    {
+      "id": "g-nat-iom",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-U"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-U",
+        "resultContains": [
+          "Demo Manx",
+          "Isle of Man"
+        ]
+      }
+    },
+    {
+      "id": "g-name-forget-me-nots",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-V"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "real:BOTP-DEMO-REAL-V",
+        "resultContains": [
+          "Forget Me Nots",
+          "England"
+        ]
+      }
+    },
+    {
+      "id": "g-body-guillemet",
+      "set": "golden",
+      "category": "get",
+      "tool": "get_entry",
+      "fixture": "eval/fixtures/rankings.real-names.json",
+      "args": {
+        "key": "BOTP-DEMO-REAL-W"
+      },
+      "expect": {
+        "ok": true,
+        "entryId": "quote:BOTP-DEMO-REAL-W",
+        "resultContains": [
+          "Demo Quoted",
+          "France",
+          "« Classement mondial"
+        ]
+      }
+    }
+  ]
+}

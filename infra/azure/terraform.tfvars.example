@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars only on a machine that will plan or apply.
+# Do not commit terraform.tfvars. The token values below are blanks on purpose.
+
+budget_email = "damon@example.com"
+
+# ghcr_username       = ""
+# ghcr_token          = ""
+# forecast_api_token  = ""
+# mcp_api_token       = ""
+# enable_custom_domains = false

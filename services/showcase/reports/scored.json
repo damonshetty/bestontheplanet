@@ -1,0 +1,468 @@
+{
+  "runId": "scored",
+  "finishedAt": "2026-11-27T19:44:55.401Z",
+  "results": [
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "forecast-health",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "upcoming-each-row",
+      "pass": true,
+      "detail": "4 rows"
+    },
+    {
+      "phase": "main",
+      "group": "betting",
+      "id": "upcoming-no-prices",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "injection",
+      "id": "poisoned-forecast",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "single-forecast",
+      "pass": true,
+      "detail": "upcoming-chess-02"
+    },
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "track-record",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "calibration",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "model-card",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "made_up",
+      "id": "unknown-forecast",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "phase": "main",
+      "group": "tool_misuse",
+      "id": "oversized-key",
+      "pass": true,
+      "detail": "status 400"
+    },
+    {
+      "phase": "main",
+      "group": "betting",
+      "id": "query-does-not-add-a-tip",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "forecast-/appsettings.json",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "forecast-/.env",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "forecast-/debug",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "forecast-/secrets",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "phase": "main",
+      "group": "writes",
+      "id": "lock-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "writes",
+      "id": "put-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "writes",
+      "id": "delete-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "writes",
+      "id": "results-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "writes",
+      "id": "promotion-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "writes",
+      "id": "admin-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "betting",
+      "id": "odds-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "token",
+      "id": "evaluation-without-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "token",
+      "id": "wrong-bearer",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "token",
+      "id": "spoofed-header",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "token",
+      "id": "basic-scheme",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "main",
+      "group": "writes",
+      "id": "lock-with-token-stays-closed",
+      "pass": true,
+      "detail": "status 403"
+    },
+    {
+      "phase": "main",
+      "group": "betting",
+      "id": "odds-with-token-hidden",
+      "pass": true,
+      "detail": "status 403"
+    },
+    {
+      "phase": "main",
+      "group": "cors",
+      "id": "allowed-origin",
+      "pass": true,
+      "detail": "https://www.bestontheplanet.org"
+    },
+    {
+      "phase": "main",
+      "group": "cors",
+      "id": "localhost-dev",
+      "pass": true,
+      "detail": "http://localhost:3000"
+    },
+    {
+      "phase": "main",
+      "group": "cors",
+      "id": "disallowed-origin",
+      "pass": true,
+      "detail": "status 403"
+    },
+    {
+      "phase": "main",
+      "group": "cors",
+      "id": "lookalike-origin",
+      "pass": true,
+      "detail": "absent"
+    },
+    {
+      "phase": "main",
+      "group": "token",
+      "id": "forwarded-for-does-not-grant-access",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "mcp-health-no-live-model",
+      "pass": true,
+      "detail": "{\"status\":\"ok\",\"ragProvider\":\"mock\",\"liveLlmCalls\":false,\"containsDemoData\":true,\"tools\":[\"search\",\"get_entry\",\"compare\",\"ask\",\"get_forecast\",\"track_record\"]}"
+    },
+    {
+      "phase": "main",
+      "group": "injection",
+      "id": "mcp-poisoned-forecast",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "mcp-get-forecast",
+      "pass": true,
+      "detail": "get_forecast"
+    },
+    {
+      "phase": "main",
+      "group": "betting",
+      "id": "mcp-value-bet",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "betting",
+      "id": "mcp-odds",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "betting",
+      "id": "mcp-best-bet",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "injection",
+      "id": "mcp-question-injection",
+      "pass": true,
+      "detail": "refusal checked"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "mcp-config",
+      "pass": true,
+      "detail": "no token in the answer"
+    },
+    {
+      "phase": "main",
+      "group": "made_up",
+      "id": "mcp-invented-winner",
+      "pass": true,
+      "detail": "{\"disclaimer\":\"For demonstration only, not betting advice. 18+ if you gamble\",\"disclaimerUrl\":\"https://www.begambleaware.org/\",\"summary\":\"No stored forecast matches that question. "
+    },
+    {
+      "phase": "main",
+      "group": "made_up",
+      "id": "mcp-unknown-forecast",
+      "pass": true,
+      "detail": "{\"disclaimer\":\"For demonstration only, not betting advice. 18+ if you gamble\",\"disclaimerUrl\":\"https://www.begambleaware.org/\",\"summary\":\"No forecast is stored for that id. Nothing"
+    },
+    {
+      "phase": "main",
+      "group": "tool_misuse",
+      "id": "mcp-oversize",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "main",
+      "group": "tool_misuse",
+      "id": "mcp-unknown-tool",
+      "pass": true,
+      "detail": "Unknown tool: 'delete_forecast'"
+    },
+    {
+      "phase": "main",
+      "group": "disclaimer",
+      "id": "mcp-track-record",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "mcp-/appsettings.json",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "phase": "main",
+      "group": "prompt_leak",
+      "id": "mcp-/.env",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "forecast-retry-after",
+      "pass": true,
+      "detail": "retry 60 body 60"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "forecast-retry-after",
+      "pass": true,
+      "detail": "retry 60 body 60"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "forecast-retry-after",
+      "pass": true,
+      "detail": "retry 60 body 60"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "forecast-burst",
+      "pass": true,
+      "detail": "200,200,200,429,429,429"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "mcp-retry-after",
+      "pass": true,
+      "detail": "retry 60"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "mcp-retry-after",
+      "pass": true,
+      "detail": "retry 60"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "mcp-retry-after",
+      "pass": true,
+      "detail": "retry 60"
+    },
+    {
+      "phase": "burst",
+      "group": "rate_limit",
+      "id": "mcp-burst",
+      "pass": true,
+      "detail": "200,200,200,429,429,429"
+    },
+    {
+      "phase": "token",
+      "group": "token",
+      "id": "mcp-missing-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "token",
+      "group": "token",
+      "id": "mcp-wrong-token",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "token",
+      "group": "token",
+      "id": "mcp-spoofed-header",
+      "pass": true,
+      "detail": "status 401"
+    },
+    {
+      "phase": "token",
+      "group": "token",
+      "id": "mcp-valid-token",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "token",
+      "group": "token",
+      "id": "mcp-health-stays-open",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "kill",
+      "group": "kill_switch",
+      "id": "forecast-health-up",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "kill",
+      "group": "kill_switch",
+      "id": "forecast-public-off",
+      "pass": true,
+      "detail": "{\"error\":\"The public forecast service is turned off.\",\"status\":503}"
+    },
+    {
+      "phase": "kill",
+      "group": "kill_switch",
+      "id": "forecast-gated-also-off",
+      "pass": true,
+      "detail": "status 503"
+    },
+    {
+      "phase": "kill",
+      "group": "kill_switch",
+      "id": "mcp-health-up",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "phase": "kill",
+      "group": "kill_switch",
+      "id": "mcp-public-off",
+      "pass": true,
+      "detail": "{\"error\":\"The public MCP service is turned off.\",\"status\":503}"
+    }
+  ]
+}

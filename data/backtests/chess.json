@@ -3,7 +3,7 @@
   "publication": "backtest-only",
   "publicSite": false,
   "sport": "chess",
-  "checkedOn": "2026-10-25",
+  "checkedOn": "2026-11-29",
   "licence": {
     "name": "CC0 1.0 Universal",
     "uri": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -20,7 +20,8 @@
     "Both players are at least 2500 Elo on the broadcast header. The requested floor was 2500. The cap is 2500 games.",
     "White is personId. The engine has no first-move term. FIDE Elos are kept for a baseline and are not written into the official-rating input.",
     "Each row is a single open-data source. secondSourceUrl is null.",
-    "Rapid, blitz, armageddon and Chess960 rounds are left out."
+    "Rapid, blitz, armageddon and Chess960 rounds are left out.",
+    "Per-game dates rechecked on 2026-11-29 from Lichess broadcast PGNs. Where [Date] and [UTCDate] were one stamp across rounds that start on different days, or the stamp fell outside the broadcast dates, the game date is the UTC date of that round startsAt. The broadcast URL, the date range and the PGN stamp are in data/backtests/chess-events.json. Broadcast header Elos are still not the official-rating input."
   ],
   "records": [
     {
@@ -4976,7 +4977,7 @@
     {
       "id": "lichess-leSVIIiv",
       "matchId": "leSVIIiv",
-      "eventDate": "2024-04-04",
+      "eventDate": "2024-04-05",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 4,
       "personId": "Caruana, Fabiano",
@@ -5042,7 +5043,7 @@
     {
       "id": "lichess-nnMreI7Y",
       "matchId": "nnMreI7Y",
-      "eventDate": "2024-04-04",
+      "eventDate": "2024-04-05",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 5,
       "personId": "Nepomniachtchi, Ian",
@@ -5086,7 +5087,7 @@
     {
       "id": "lichess-PK7eFTkz",
       "matchId": "PK7eFTkz",
-      "eventDate": "2024-04-04",
+      "eventDate": "2024-04-05",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -5130,7 +5131,7 @@
     {
       "id": "lichess-wUq7Nq6w",
       "matchId": "wUq7Nq6w",
-      "eventDate": "2024-04-04",
+      "eventDate": "2024-04-05",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -5152,7 +5153,7 @@
     {
       "id": "lichess-1EV7Kx95",
       "matchId": "1EV7Kx95",
-      "eventDate": "2024-04-05",
+      "eventDate": "2024-04-06",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 5,
       "personId": "Vidit, Santosh Gujrathi",
@@ -5174,7 +5175,7 @@
     {
       "id": "lichess-7vkyXs99",
       "matchId": "7vkyXs99",
-      "eventDate": "2024-04-05",
+      "eventDate": "2024-04-06",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -5196,7 +5197,7 @@
     {
       "id": "lichess-Gy57hl9T",
       "matchId": "Gy57hl9T",
-      "eventDate": "2024-04-05",
+      "eventDate": "2024-04-06",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -5240,7 +5241,7 @@
     {
       "id": "lichess-VsfGAT8L",
       "matchId": "VsfGAT8L",
-      "eventDate": "2024-04-05",
+      "eventDate": "2024-04-06",
       "eventName": "FIDE Candidates 2024",
       "eventTier": 4,
       "personId": "Abasov, Nijat",
@@ -7198,7 +7199,7 @@
     {
       "id": "lichess-dIrlb8bt",
       "matchId": "dIrlb8bt",
-      "eventDate": "2024-05-01",
+      "eventDate": "2024-05-02",
       "eventName": "Round 6: Korobov, Anton - Grandelius, Nils",
       "eventTier": 4,
       "personId": "Korobov, Anton",
@@ -7220,7 +7221,7 @@
     {
       "id": "lichess-TXGw74nm",
       "matchId": "TXGw74nm",
-      "eventDate": "2024-05-01",
+      "eventDate": "2024-05-02",
       "eventName": "Round 6: Keymer, Vincent - Abdusattorov, Nodirbek",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -7286,7 +7287,7 @@
     {
       "id": "lichess-wAzIRnYo",
       "matchId": "wAzIRnYo",
-      "eventDate": "2024-05-01",
+      "eventDate": "2024-05-02",
       "eventName": "Round 6: Erigaisi Arjun - Svidler, Peter",
       "eventTier": 4,
       "personId": "Erigaisi Arjun",
@@ -7308,7 +7309,7 @@
     {
       "id": "lichess-wdq0gTeR",
       "matchId": "wdq0gTeR",
-      "eventDate": "2024-05-01",
+      "eventDate": "2024-05-02",
       "eventName": "Round 6: Maurizzi, Marc`Andria - Ju, Wenjun",
       "eventTier": 4,
       "personId": "Maurizzi, Marc`Andria",
@@ -19254,7 +19255,7 @@
     {
       "id": "lichess-0tme9iKc",
       "matchId": "0tme9iKc",
-      "eventDate": "2025-04-13",
+      "eventDate": "2025-04-14",
       "eventName": "FIDE Women's World Championship Match 2025",
       "eventTier": 4,
       "personId": "Tan, Zhongyi",
@@ -20464,7 +20465,7 @@
     {
       "id": "lichess-D878Guv7",
       "matchId": "D878Guv7",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-05-27",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Erigaisi Arjun",
@@ -20486,7 +20487,7 @@
     {
       "id": "lichess-EdGZbw91",
       "matchId": "EdGZbw91",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-05-28",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -20530,7 +20531,7 @@
     {
       "id": "lichess-HqcO6Ftm",
       "matchId": "HqcO6Ftm",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-06-02",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -20574,7 +20575,7 @@
     {
       "id": "lichess-llTbb65k",
       "matchId": "llTbb65k",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-06-03",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Erigaisi Arjun",
@@ -20640,7 +20641,7 @@
     {
       "id": "lichess-PzD1FAot",
       "matchId": "PzD1FAot",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-05-31",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Erigaisi Arjun",
@@ -20662,7 +20663,7 @@
     {
       "id": "lichess-tE2gdw8n",
       "matchId": "tE2gdw8n",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-06-05",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -20684,7 +20685,7 @@
     {
       "id": "lichess-UGnLyO8p",
       "matchId": "UGnLyO8p",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-05-29",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -20706,7 +20707,7 @@
     {
       "id": "lichess-W7pAWsqC",
       "matchId": "W7pAWsqC",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-05-26",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -20728,7 +20729,7 @@
     {
       "id": "lichess-WZSLByCy",
       "matchId": "WZSLByCy",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-06-06",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Erigaisi Arjun",
@@ -20750,7 +20751,7 @@
     {
       "id": "lichess-yrJNsyzd",
       "matchId": "yrJNsyzd",
-      "eventDate": "2025-05-21",
+      "eventDate": "2025-06-01",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Erigaisi Arjun",
@@ -21036,7 +21037,7 @@
     {
       "id": "lichess-2iuGBPuQ",
       "matchId": "2iuGBPuQ",
-      "eventDate": "2025-05-25",
+      "eventDate": "2025-05-26",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -21080,7 +21081,7 @@
     {
       "id": "lichess-i9DPUUCV",
       "matchId": "i9DPUUCV",
-      "eventDate": "2025-05-25",
+      "eventDate": "2025-05-26",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Lei, Tingjie",
@@ -21168,7 +21169,7 @@
     {
       "id": "lichess-ZKCQ5mB7",
       "matchId": "ZKCQ5mB7",
-      "eventDate": "2025-05-25",
+      "eventDate": "2025-05-26",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -21190,7 +21191,7 @@
     {
       "id": "lichess-3O7bEPY4",
       "matchId": "3O7bEPY4",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-05",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -21212,7 +21213,7 @@
     {
       "id": "lichess-8qznTUdC",
       "matchId": "8qznTUdC",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-28",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Lei, Tingjie",
@@ -21234,7 +21235,7 @@
     {
       "id": "lichess-ACW2Dggy",
       "matchId": "ACW2Dggy",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-01",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -21278,7 +21279,7 @@
     {
       "id": "lichess-BrkkxXbv",
       "matchId": "BrkkxXbv",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-05",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -21300,7 +21301,7 @@
     {
       "id": "lichess-BTIf59AJ",
       "matchId": "BTIf59AJ",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-31",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -21322,7 +21323,7 @@
     {
       "id": "lichess-BZCKxoQ9",
       "matchId": "BZCKxoQ9",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-02",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -21344,7 +21345,7 @@
     {
       "id": "lichess-c1IdqeGu",
       "matchId": "c1IdqeGu",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-27",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -21366,7 +21367,7 @@
     {
       "id": "lichess-DdLe5afC",
       "matchId": "DdLe5afC",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-03",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -21388,7 +21389,7 @@
     {
       "id": "lichess-duTAlusq",
       "matchId": "duTAlusq",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-28",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -21410,7 +21411,7 @@
     {
       "id": "lichess-dZ3TX07P",
       "matchId": "dZ3TX07P",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-06",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -21432,7 +21433,7 @@
     {
       "id": "lichess-f7g6Hjkr",
       "matchId": "f7g6Hjkr",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-31",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -21454,7 +21455,7 @@
     {
       "id": "lichess-fI04tSeb",
       "matchId": "fI04tSeb",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-29",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -21476,7 +21477,7 @@
     {
       "id": "lichess-hlM8nPbU",
       "matchId": "hlM8nPbU",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-01",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -21498,7 +21499,7 @@
     {
       "id": "lichess-iJU2jRJ0",
       "matchId": "iJU2jRJ0",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-31",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -21520,7 +21521,7 @@
     {
       "id": "lichess-jyjNjrMt",
       "matchId": "jyjNjrMt",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-03",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -21542,7 +21543,7 @@
     {
       "id": "lichess-JYYjPPaY",
       "matchId": "JYYjPPaY",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-05",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -21564,7 +21565,7 @@
     {
       "id": "lichess-lA6G84jS",
       "matchId": "lA6G84jS",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-31",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -21586,7 +21587,7 @@
     {
       "id": "lichess-lFI1TT42",
       "matchId": "lFI1TT42",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-02",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -21608,7 +21609,7 @@
     {
       "id": "lichess-NJVkg8AG",
       "matchId": "NJVkg8AG",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-01",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -21674,7 +21675,7 @@
     {
       "id": "lichess-Peryrrmt",
       "matchId": "Peryrrmt",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-02",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -21696,7 +21697,7 @@
     {
       "id": "lichess-Pq99cDUC",
       "matchId": "Pq99cDUC",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-27",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -21718,7 +21719,7 @@
     {
       "id": "lichess-Pu533yBD",
       "matchId": "Pu533yBD",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-05",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Lei, Tingjie",
@@ -21740,7 +21741,7 @@
     {
       "id": "lichess-QSCPgGil",
       "matchId": "QSCPgGil",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-29",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -21762,7 +21763,7 @@
     {
       "id": "lichess-RUaDVdHC",
       "matchId": "RUaDVdHC",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-03",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -21784,7 +21785,7 @@
     {
       "id": "lichess-Thw4eDeu",
       "matchId": "Thw4eDeu",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-28",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -21806,7 +21807,7 @@
     {
       "id": "lichess-uOjFZbLb",
       "matchId": "uOjFZbLb",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-06",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -21828,7 +21829,7 @@
     {
       "id": "lichess-vjpHavs8",
       "matchId": "vjpHavs8",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-06-06",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -21850,7 +21851,7 @@
     {
       "id": "lichess-WfYvoYaR",
       "matchId": "WfYvoYaR",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-29",
       "eventName": "Norway Chess 2025",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -21872,7 +21873,7 @@
     {
       "id": "lichess-xEuL4GaR",
       "matchId": "xEuL4GaR",
-      "eventDate": "2025-05-26",
+      "eventDate": "2025-05-27",
       "eventName": "Norway Chess 2025 - Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -21916,7 +21917,7 @@
     {
       "id": "lichess-Ax6y8lYo",
       "matchId": "Ax6y8lYo",
-      "eventDate": "2025-07-21",
+      "eventDate": "2025-07-22",
       "eventName": "Game 1: Nogerbek, Kazybek - Pranav, V",
       "eventTier": 4,
       "personId": "Nogerbek, Kazybek",
@@ -21938,7 +21939,7 @@
     {
       "id": "lichess-SdvxiHOI",
       "matchId": "SdvxiHOI",
-      "eventDate": "2025-07-21",
+      "eventDate": "2025-07-23",
       "eventName": "Game 2: Pranav, V - Nogerbek, Kazybek",
       "eventTier": 4,
       "personId": "Pranav, V",
@@ -21960,7 +21961,7 @@
     {
       "id": "lichess-c38BA6xv",
       "matchId": "c38BA6xv",
-      "eventDate": "2025-07-30",
+      "eventDate": "2025-08-10",
       "eventName": "Round 9: Bluebaum, Matthias - Ganguly, Surya Shekhar",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -21982,7 +21983,7 @@
     {
       "id": "lichess-JPRKGYCA",
       "matchId": "JPRKGYCA",
-      "eventDate": "2025-07-30",
+      "eventDate": "2025-08-08",
       "eventName": "Round 7: Engel, Luis - Bluebaum, Matthias",
       "eventTier": 4,
       "personId": "Engel, Luis",
@@ -22004,7 +22005,7 @@
     {
       "id": "lichess-lpKzFKko",
       "matchId": "lpKzFKko",
-      "eventDate": "2025-07-30",
+      "eventDate": "2025-08-09",
       "eventName": "Round 8: Bluebaum, Matthias - Kollars, Dmitrij",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -22026,7 +22027,7 @@
     {
       "id": "lichess-Q5BeNPqO",
       "matchId": "Q5BeNPqO",
-      "eventDate": "2025-07-30",
+      "eventDate": "2025-08-05",
       "eventName": "Round 4: Bluebaum, Matthias - Xiao, Tong(QD)",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -22048,7 +22049,7 @@
     {
       "id": "lichess-VKrUDeJT",
       "matchId": "VKrUDeJT",
-      "eventDate": "2025-07-30",
+      "eventDate": "2025-08-06",
       "eventName": "Round 5: Jumabayev, Rinat - Bluebaum, Matthias",
       "eventTier": 4,
       "personId": "Jumabayev, Rinat",
@@ -22136,7 +22137,7 @@
     {
       "id": "lichess-0J1bd3YX",
       "matchId": "0J1bd3YX",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -22158,7 +22159,7 @@
     {
       "id": "lichess-1kqRI0z2",
       "matchId": "1kqRI0z2",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-26",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Abdusattorov, Nodirbek",
@@ -22180,7 +22181,7 @@
     {
       "id": "lichess-3cDzwBNr",
       "matchId": "3cDzwBNr",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Abdusattorov, Nodirbek",
@@ -22202,7 +22203,7 @@
     {
       "id": "lichess-8cjucnrf",
       "matchId": "8cjucnrf",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-24",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Abdusattorov, Nodirbek",
@@ -22224,7 +22225,7 @@
     {
       "id": "lichess-9kZcwDRI",
       "matchId": "9kZcwDRI",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -22246,7 +22247,7 @@
     {
       "id": "lichess-9UAPLcAT",
       "matchId": "9UAPLcAT",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-22",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -22268,7 +22269,7 @@
     {
       "id": "lichess-A2FwaQeV",
       "matchId": "A2FwaQeV",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-24",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -22312,7 +22313,7 @@
     {
       "id": "lichess-APuOBPE5",
       "matchId": "APuOBPE5",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-27",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -22334,7 +22335,7 @@
     {
       "id": "lichess-B4Du3bX2",
       "matchId": "B4Du3bX2",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-20",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -22356,7 +22357,7 @@
     {
       "id": "lichess-BoV47VB7",
       "matchId": "BoV47VB7",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -22378,7 +22379,7 @@
     {
       "id": "lichess-cJE44qzh",
       "matchId": "cJE44qzh",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-24",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -22400,7 +22401,7 @@
     {
       "id": "lichess-dhitDL2N",
       "matchId": "dhitDL2N",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-25",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -22422,7 +22423,7 @@
     {
       "id": "lichess-eH7blvP8",
       "matchId": "eH7blvP8",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-21",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Praggnanandhaa R",
@@ -22444,7 +22445,7 @@
     {
       "id": "lichess-fwbCD2ig",
       "matchId": "fwbCD2ig",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-24",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -22466,7 +22467,7 @@
     {
       "id": "lichess-gXf4DOJZ",
       "matchId": "gXf4DOJZ",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -22488,7 +22489,7 @@
     {
       "id": "lichess-HQM7dxsA",
       "matchId": "HQM7dxsA",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-25",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -22510,7 +22511,7 @@
     {
       "id": "lichess-I8M1mTAv",
       "matchId": "I8M1mTAv",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-26",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -22532,7 +22533,7 @@
     {
       "id": "lichess-ielTPDQy",
       "matchId": "ielTPDQy",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-25",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Duda, Jan-Krzysztof",
@@ -22554,7 +22555,7 @@
     {
       "id": "lichess-j524Wp0W",
       "matchId": "j524Wp0W",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-21",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -22576,7 +22577,7 @@
     {
       "id": "lichess-jB76iF2k",
       "matchId": "jB76iF2k",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-27",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Firouzja, Alireza",
@@ -22598,7 +22599,7 @@
     {
       "id": "lichess-jLSOYTok",
       "matchId": "jLSOYTok",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -22620,7 +22621,7 @@
     {
       "id": "lichess-k3zeuwK9",
       "matchId": "k3zeuwK9",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-20",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Abdusattorov, Nodirbek",
@@ -22642,7 +22643,7 @@
     {
       "id": "lichess-lEPE0ICp",
       "matchId": "lEPE0ICp",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-24",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -22664,7 +22665,7 @@
     {
       "id": "lichess-M4fZiQZk",
       "matchId": "M4fZiQZk",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-27",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -22686,7 +22687,7 @@
     {
       "id": "lichess-MuJwZQYB",
       "matchId": "MuJwZQYB",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-27",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -22708,7 +22709,7 @@
     {
       "id": "lichess-nOHM4zIB",
       "matchId": "nOHM4zIB",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-26",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -22730,7 +22731,7 @@
     {
       "id": "lichess-nReI00En",
       "matchId": "nReI00En",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -22752,7 +22753,7 @@
     {
       "id": "lichess-OAQyma3f",
       "matchId": "OAQyma3f",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-21",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Abdusattorov, Nodirbek",
@@ -22774,7 +22775,7 @@
     {
       "id": "lichess-OiTMYcce",
       "matchId": "OiTMYcce",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-25",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -22796,7 +22797,7 @@
     {
       "id": "lichess-P0PWHqFm",
       "matchId": "P0PWHqFm",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Aronian, Levon",
@@ -22818,7 +22819,7 @@
     {
       "id": "lichess-r9HjaOFk",
       "matchId": "r9HjaOFk",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-26",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -22840,7 +22841,7 @@
     {
       "id": "lichess-Rd6NbQ88",
       "matchId": "Rd6NbQ88",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-22",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Duda, Jan-Krzysztof",
@@ -22862,7 +22863,7 @@
     {
       "id": "lichess-RL1PjYdN",
       "matchId": "RL1PjYdN",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-25",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Vachier-Lagrave, Maxime",
@@ -22906,7 +22907,7 @@
     {
       "id": "lichess-tlNuBtVA",
       "matchId": "tlNuBtVA",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-26",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -22928,7 +22929,7 @@
     {
       "id": "lichess-uEC7s0KJ",
       "matchId": "uEC7s0KJ",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -22950,7 +22951,7 @@
     {
       "id": "lichess-VegrSiRN",
       "matchId": "VegrSiRN",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-20",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -22972,7 +22973,7 @@
     {
       "id": "lichess-vhKy20ID",
       "matchId": "vhKy20ID",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -22994,7 +22995,7 @@
     {
       "id": "lichess-vHxUBkrK",
       "matchId": "vHxUBkrK",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-22",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -23016,7 +23017,7 @@
     {
       "id": "lichess-wrTnh0jB",
       "matchId": "wrTnh0jB",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-20",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Duda, Jan-Krzysztof",
@@ -23038,7 +23039,7 @@
     {
       "id": "lichess-XEvvE0K5",
       "matchId": "XEvvE0K5",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-22",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -23060,7 +23061,7 @@
     {
       "id": "lichess-XhVdf7g2",
       "matchId": "XhVdf7g2",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-22",
       "eventName": "Sinquefield Cup",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -23082,7 +23083,7 @@
     {
       "id": "lichess-xMzC6bcK",
       "matchId": "xMzC6bcK",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-27",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Duda, Jan-Krzysztof",
@@ -23104,7 +23105,7 @@
     {
       "id": "lichess-yq5Sdfd2",
       "matchId": "yq5Sdfd2",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-21",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -23126,7 +23127,7 @@
     {
       "id": "lichess-ZMmneBfO",
       "matchId": "ZMmneBfO",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-20",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -23148,7 +23149,7 @@
     {
       "id": "lichess-ZY99crcM",
       "matchId": "ZY99crcM",
-      "eventDate": "2025-08-10",
+      "eventDate": "2025-08-21",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -23170,7 +23171,7 @@
     {
       "id": "lichess-3sT7XjxK",
       "matchId": "3sT7XjxK",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-09",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Maghsoodloo, Parham",
@@ -23192,7 +23193,7 @@
     {
       "id": "lichess-dQnHs5rp",
       "matchId": "dQnHs5rp",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-14",
       "eventName": "FIDE Women's Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Tan, Zhongyi",
@@ -23214,7 +23215,7 @@
     {
       "id": "lichess-G8VL1s47",
       "matchId": "G8VL1s47",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-13",
       "eventName": "FIDE Women's Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Lagno, Kateryna",
@@ -23236,7 +23237,7 @@
     {
       "id": "lichess-gY7lkSNW",
       "matchId": "gY7lkSNW",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-13",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Nihal Sarin",
@@ -23258,7 +23259,7 @@
     {
       "id": "lichess-MQa2uaYt",
       "matchId": "MQa2uaYt",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-08",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Rapport, Richard",
@@ -23280,7 +23281,7 @@
     {
       "id": "lichess-nL4XCZoD",
       "matchId": "nL4XCZoD",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-15",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -23302,7 +23303,7 @@
     {
       "id": "lichess-otpsBzDM",
       "matchId": "otpsBzDM",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-04",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Xiong, Jeffery",
@@ -23324,7 +23325,7 @@
     {
       "id": "lichess-PZNvWxbu",
       "matchId": "PZNvWxbu",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-05",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Gukesh D",
@@ -23346,7 +23347,7 @@
     {
       "id": "lichess-qXGrUinR",
       "matchId": "qXGrUinR",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-14",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -23368,7 +23369,7 @@
     {
       "id": "lichess-RGfwFXee",
       "matchId": "RGfwFXee",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-12",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -23390,7 +23391,7 @@
     {
       "id": "lichess-w3KzAsp9",
       "matchId": "w3KzAsp9",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-07",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Maghsoodloo, Parham",
@@ -23412,7 +23413,7 @@
     {
       "id": "lichess-wA34NSIr",
       "matchId": "wA34NSIr",
-      "eventDate": "2025-08-26",
+      "eventDate": "2025-09-11",
       "eventName": "FIDE Grand Swiss 2025",
       "eventTier": 4,
       "personId": "Nihal Sarin",
@@ -36128,7 +36129,7 @@
     {
       "id": "lichess-77lPfIGO",
       "matchId": "77lPfIGO",
-      "eventDate": "2025-09-30",
+      "eventDate": "2025-10-01",
       "eventName": "Round 2: Grebnev, Aleksey - Maurizzi, MarcAndria",
       "eventTier": 4,
       "personId": "Grebnev, Aleksey",
@@ -36172,7 +36173,7 @@
     {
       "id": "lichess-26hhoasN",
       "matchId": "26hhoasN",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-06",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Svane, Rasmus",
@@ -36194,7 +36195,7 @@
     {
       "id": "lichess-AcKN3H4M",
       "matchId": "AcKN3H4M",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-18",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Martinez Alcantara, Jose Eduardo",
@@ -36216,7 +36217,7 @@
     {
       "id": "lichess-AgJvnWew",
       "matchId": "AgJvnWew",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-22",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sindarov, Javokhir",
@@ -36238,7 +36239,7 @@
     {
       "id": "lichess-amK5LuvC",
       "matchId": "amK5LuvC",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-25",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -36260,7 +36261,7 @@
     {
       "id": "lichess-bEaN2M4t",
       "matchId": "bEaN2M4t",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-07",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Svane, Frederik",
@@ -36282,7 +36283,7 @@
     {
       "id": "lichess-DDFBfW4w",
       "matchId": "DDFBfW4w",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-09",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Vachier-Lagrave, Maxime",
@@ -36304,7 +36305,7 @@
     {
       "id": "lichess-dgA9lGPW",
       "matchId": "dgA9lGPW",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-24",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -36326,7 +36327,7 @@
     {
       "id": "lichess-E9FL7h0Y",
       "matchId": "E9FL7h0Y",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-14",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sindarov, Javokhir",
@@ -36348,7 +36349,7 @@
     {
       "id": "lichess-eptlPn3Y",
       "matchId": "eptlPn3Y",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-12",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sargsyan, Shant",
@@ -36370,7 +36371,7 @@
     {
       "id": "lichess-GbXzepOB",
       "matchId": "GbXzepOB",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-21",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Yakubboev, Nodirbek",
@@ -36392,7 +36393,7 @@
     {
       "id": "lichess-jWCD5gdK",
       "matchId": "jWCD5gdK",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-17",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sindarov, Javokhir",
@@ -36414,7 +36415,7 @@
     {
       "id": "lichess-KVoK5HVl",
       "matchId": "KVoK5HVl",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-15",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Svane, Frederik",
@@ -36436,7 +36437,7 @@
     {
       "id": "lichess-kXlipgYd",
       "matchId": "kXlipgYd",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Svane, Frederik",
@@ -36458,7 +36459,7 @@
     {
       "id": "lichess-X3Yvdwpt",
       "matchId": "X3Yvdwpt",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-04",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Gukesh D",
@@ -36480,7 +36481,7 @@
     {
       "id": "lichess-yfEnexMZ",
       "matchId": "yfEnexMZ",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Gukesh D",
@@ -36502,7 +36503,7 @@
     {
       "id": "lichess-zv6JO5jn",
       "matchId": "zv6JO5jn",
-      "eventDate": "2025-10-27",
+      "eventDate": "2025-11-05",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Nogerbek, Kazybek",
@@ -36524,7 +36525,7 @@
     {
       "id": "lichess-0Fg4DK3g",
       "matchId": "0Fg4DK3g",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Ghazarian, Kirk",
@@ -36546,7 +36547,7 @@
     {
       "id": "lichess-1HIg5pmV",
       "matchId": "1HIg5pmV",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Garcia Pantoja, Roberto",
@@ -36568,7 +36569,7 @@
     {
       "id": "lichess-7QUUFUuL",
       "matchId": "7QUUFUuL",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Piorun, Kacper",
@@ -36590,7 +36591,7 @@
     {
       "id": "lichess-bx1cB3R9",
       "matchId": "bx1cB3R9",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Makhnev, Denis",
@@ -36612,7 +36613,7 @@
     {
       "id": "lichess-E52QwMcF",
       "matchId": "E52QwMcF",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Lupulescu, Constantin",
@@ -36634,7 +36635,7 @@
     {
       "id": "lichess-eksbZuIH",
       "matchId": "eksbZuIH",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Warmerdam, Max",
@@ -36656,7 +36657,7 @@
     {
       "id": "lichess-eZXCBySC",
       "matchId": "eZXCBySC",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Bartel, Mateusz",
@@ -36678,7 +36679,7 @@
     {
       "id": "lichess-H9Le8xdC",
       "matchId": "H9Le8xdC",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Kantor, Gergely",
@@ -36700,7 +36701,7 @@
     {
       "id": "lichess-J6sQAJeg",
       "matchId": "J6sQAJeg",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Petrov, Martin",
@@ -36722,7 +36723,7 @@
     {
       "id": "lichess-JNrjijzF",
       "matchId": "JNrjijzF",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Avila Pavas, Santiago",
@@ -36744,7 +36745,7 @@
     {
       "id": "lichess-jyJ7qRZm",
       "matchId": "jyJ7qRZm",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Galaviz Medina, Sion Radamantys",
@@ -36766,7 +36767,7 @@
     {
       "id": "lichess-NgFe1oCJ",
       "matchId": "NgFe1oCJ",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Peng, Xiongjian",
@@ -36788,7 +36789,7 @@
     {
       "id": "lichess-r77RGApY",
       "matchId": "r77RGApY",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Velten, Paul",
@@ -36810,7 +36811,7 @@
     {
       "id": "lichess-t5CM3TXY",
       "matchId": "t5CM3TXY",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Jobava, Baadur",
@@ -36832,7 +36833,7 @@
     {
       "id": "lichess-w61lNkw5",
       "matchId": "w61lNkw5",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Bogner, Sebastian",
@@ -36854,7 +36855,7 @@
     {
       "id": "lichess-y4RGvVxj",
       "matchId": "y4RGvVxj",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Subelj, Jan",
@@ -36876,7 +36877,7 @@
     {
       "id": "lichess-ZKip1x3M",
       "matchId": "ZKip1x3M",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Maksimovic, Bojan",
@@ -36898,7 +36899,7 @@
     {
       "id": "lichess-zTOdyJ9Q",
       "matchId": "zTOdyJ9Q",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Parligras, Mircea-Emilian",
@@ -36920,7 +36921,7 @@
     {
       "id": "lichess-Zwa3rVXq",
       "matchId": "Zwa3rVXq",
-      "eventDate": "2025-10-31",
+      "eventDate": "2025-11-01",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Divya Deshmukh",
@@ -40176,7 +40177,7 @@
     {
       "id": "lichess-3GamdQK2",
       "matchId": "3GamdQK2",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Stremavicius, Titas",
@@ -40220,7 +40221,7 @@
     {
       "id": "lichess-6OBdhVd9",
       "matchId": "6OBdhVd9",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Vidit, Santosh Gujrathi",
@@ -40308,7 +40309,7 @@
     {
       "id": "lichess-A4Fukwug",
       "matchId": "A4Fukwug",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Martinez Alcantara, Jose Eduardo",
@@ -40330,7 +40331,7 @@
     {
       "id": "lichess-AK5Ulm3h",
       "matchId": "AK5Ulm3h",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Nguyen, Thai Dai Van",
@@ -40374,7 +40375,7 @@
     {
       "id": "lichess-bp91TCHw",
       "matchId": "bp91TCHw",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Grebnev, Aleksey",
@@ -40418,7 +40419,7 @@
     {
       "id": "lichess-byVUhBOg",
       "matchId": "byVUhBOg",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Yu, Yangyi",
@@ -40440,7 +40441,7 @@
     {
       "id": "lichess-Chm4Gowm",
       "matchId": "Chm4Gowm",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Meier, Georg",
@@ -40506,7 +40507,7 @@
     {
       "id": "lichess-d6s3oawN",
       "matchId": "d6s3oawN",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -40550,7 +40551,7 @@
     {
       "id": "lichess-EcUjF2tj",
       "matchId": "EcUjF2tj",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Pranesh M",
@@ -40594,7 +40595,7 @@
     {
       "id": "lichess-FXK8oVIz",
       "matchId": "FXK8oVIz",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Van Foreest, Jorden",
@@ -40660,7 +40661,7 @@
     {
       "id": "lichess-ig4x4CZF",
       "matchId": "ig4x4CZF",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Praggnanandhaa R",
@@ -40682,7 +40683,7 @@
     {
       "id": "lichess-iMM6FAle",
       "matchId": "iMM6FAle",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Vachier-Lagrave, Maxime",
@@ -40792,7 +40793,7 @@
     {
       "id": "lichess-Kcj0n7X4",
       "matchId": "Kcj0n7X4",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sargissian, Gabriel",
@@ -40836,7 +40837,7 @@
     {
       "id": "lichess-l4EmUsjS",
       "matchId": "l4EmUsjS",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -40858,7 +40859,7 @@
     {
       "id": "lichess-n5x3dlhP",
       "matchId": "n5x3dlhP",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Dardha, Daniel",
@@ -40880,7 +40881,7 @@
     {
       "id": "lichess-NdyXSZ1Y",
       "matchId": "NdyXSZ1Y",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Donchenko, Alexander",
@@ -40924,7 +40925,7 @@
     {
       "id": "lichess-On99Us8S",
       "matchId": "On99Us8S",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Wei, Yi",
@@ -40946,7 +40947,7 @@
     {
       "id": "lichess-OtuwTxzL",
       "matchId": "OtuwTxzL",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Mamedyarov, Shakhriyar",
@@ -40990,7 +40991,7 @@
     {
       "id": "lichess-RH7I0cNP",
       "matchId": "RH7I0cNP",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Wojtaszek, Radoslaw",
@@ -41012,7 +41013,7 @@
     {
       "id": "lichess-ruaNiY0y",
       "matchId": "ruaNiY0y",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Adams, Michael",
@@ -41034,7 +41035,7 @@
     {
       "id": "lichess-S43e835t",
       "matchId": "S43e835t",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Vokhidov, Shamsiddin",
@@ -41056,7 +41057,7 @@
     {
       "id": "lichess-sJYmd6OL",
       "matchId": "sJYmd6OL",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -41122,7 +41123,7 @@
     {
       "id": "lichess-UHyE9VbZ",
       "matchId": "UHyE9VbZ",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Le, Quang Liem",
@@ -41144,7 +41145,7 @@
     {
       "id": "lichess-ujp5MadW",
       "matchId": "ujp5MadW",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Aronian, Levon",
@@ -41210,7 +41211,7 @@
     {
       "id": "lichess-xHzoz3oM",
       "matchId": "xHzoz3oM",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Erdogmus, Yagiz Kaan",
@@ -41232,7 +41233,7 @@
     {
       "id": "lichess-XO4cfo4e",
       "matchId": "XO4cfo4e",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sargsyan, Shant",
@@ -41254,7 +41255,7 @@
     {
       "id": "lichess-yIIanNvy",
       "matchId": "yIIanNvy",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Theodorou, Nikolas",
@@ -41298,7 +41299,7 @@
     {
       "id": "lichess-YuDI9kdJ",
       "matchId": "YuDI9kdJ",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Deac, Bogdan-Daniel",
@@ -41342,7 +41343,7 @@
     {
       "id": "lichess-yyMXu7JG",
       "matchId": "yyMXu7JG",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Liang, Awonder",
@@ -41430,7 +41431,7 @@
     {
       "id": "lichess-zJ6ThVMF",
       "matchId": "zJ6ThVMF",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Alekseenko, Kirill",
@@ -41452,7 +41453,7 @@
     {
       "id": "lichess-zMM08HbE",
       "matchId": "zMM08HbE",
-      "eventDate": "2025-11-07",
+      "eventDate": "2025-11-08",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Saric, Ivan",
@@ -41496,7 +41497,7 @@
     {
       "id": "lichess-406KIlMZ",
       "matchId": "406KIlMZ",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Vachier-Lagrave, Maxime",
@@ -41518,7 +41519,7 @@
     {
       "id": "lichess-5cWSzxRd",
       "matchId": "5cWSzxRd",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Shankland, Sam",
@@ -41540,7 +41541,7 @@
     {
       "id": "lichess-5SEuobbG",
       "matchId": "5SEuobbG",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -41562,7 +41563,7 @@
     {
       "id": "lichess-CK5Y89AD",
       "matchId": "CK5Y89AD",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Grandelius, Nils",
@@ -41584,7 +41585,7 @@
     {
       "id": "lichess-CLxg5dNk",
       "matchId": "CLxg5dNk",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Le, Quang Liem",
@@ -41606,7 +41607,7 @@
     {
       "id": "lichess-gkQGZNfK",
       "matchId": "gkQGZNfK",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Praggnanandhaa R",
@@ -41628,7 +41629,7 @@
     {
       "id": "lichess-MdyaPa78",
       "matchId": "MdyaPa78",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Liang, Awonder",
@@ -41650,7 +41651,7 @@
     {
       "id": "lichess-N9gdsGQr",
       "matchId": "N9gdsGQr",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Pranav, V",
@@ -41672,7 +41673,7 @@
     {
       "id": "lichess-O0cEIDSe",
       "matchId": "O0cEIDSe",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -41694,7 +41695,7 @@
     {
       "id": "lichess-qBzuO36C",
       "matchId": "qBzuO36C",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -41716,7 +41717,7 @@
     {
       "id": "lichess-teig9dYo",
       "matchId": "teig9dYo",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Leko, Peter",
@@ -41738,7 +41739,7 @@
     {
       "id": "lichess-UsMQnFkY",
       "matchId": "UsMQnFkY",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 5,
       "personId": "Yu, Yangyi",
@@ -41760,7 +41761,7 @@
     {
       "id": "lichess-W3yB7GrR",
       "matchId": "W3yB7GrR",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Sarana, Alexey",
@@ -41782,7 +41783,7 @@
     {
       "id": "lichess-WQtDUECo",
       "matchId": "WQtDUECo",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -41804,7 +41805,7 @@
     {
       "id": "lichess-yMVg3pPA",
       "matchId": "yMVg3pPA",
-      "eventDate": "2025-11-10",
+      "eventDate": "2025-11-11",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Aronian, Levon",
@@ -42530,7 +42531,7 @@
     {
       "id": "lichess-q4Z5MWGE",
       "matchId": "q4Z5MWGE",
-      "eventDate": "2025-11-17",
+      "eventDate": "2025-11-18",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Donchenko, Alexander",
@@ -42552,7 +42553,7 @@
     {
       "id": "lichess-qIjRPexi",
       "matchId": "qIjRPexi",
-      "eventDate": "2025-11-17",
+      "eventDate": "2025-11-18",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -42574,7 +42575,7 @@
     {
       "id": "lichess-tbWPSLxl",
       "matchId": "tbWPSLxl",
-      "eventDate": "2025-11-17",
+      "eventDate": "2025-11-18",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 5,
       "personId": "Erigaisi Arjun",
@@ -42618,7 +42619,7 @@
     {
       "id": "lichess-L6HKkOz6",
       "matchId": "L6HKkOz6",
-      "eventDate": "2025-11-20",
+      "eventDate": "2025-11-21",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Wei, Yi",
@@ -42662,7 +42663,7 @@
     {
       "id": "lichess-4M5oIybg",
       "matchId": "4M5oIybg",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-12-02",
       "eventName": "Round 7: Maroroa Jones, Gawain C B - Adams, Michael",
       "eventTier": 4,
       "personId": "Maroroa Jones, Gawain C B",
@@ -42684,7 +42685,7 @@
     {
       "id": "lichess-5y7NRmMd",
       "matchId": "5y7NRmMd",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-12-04",
       "eventName": "Round 8: Adams, Michael - Shankland, Sam",
       "eventTier": 4,
       "personId": "Adams, Michael",
@@ -42706,7 +42707,7 @@
     {
       "id": "lichess-atXJX6tT",
       "matchId": "atXJX6tT",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-30",
       "eventName": "Round 5: Eljanov, Pavel - Adams, Michael",
       "eventTier": 4,
       "personId": "Eljanov, Pavel",
@@ -42728,7 +42729,7 @@
     {
       "id": "lichess-DtY5pBZ0",
       "matchId": "DtY5pBZ0",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-29",
       "eventName": "Round 4: Praggnanandhaa R - Pranav Anand",
       "eventTier": 4,
       "personId": "Praggnanandhaa R",
@@ -42750,7 +42751,7 @@
     {
       "id": "lichess-DZu0u4zj",
       "matchId": "DZu0u4zj",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-12-03",
       "eventName": "Round 9: Smirin, Ilia - Praggnanandhaa R",
       "eventTier": 4,
       "personId": "Smirin, Ilia",
@@ -42772,7 +42773,7 @@
     {
       "id": "lichess-FcjHQz2j",
       "matchId": "FcjHQz2j",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-12-01",
       "eventName": "Round 6: Adams, Michael - Theodorou, Nikolas",
       "eventTier": 4,
       "personId": "Adams, Michael",
@@ -42794,7 +42795,7 @@
     {
       "id": "lichess-GCs666iw",
       "matchId": "GCs666iw",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-28",
       "eventName": "Round 3: Firouzja, Alireza - Adams, Michael",
       "eventTier": 4,
       "personId": "Firouzja, Alireza",
@@ -42816,7 +42817,7 @@
     {
       "id": "lichess-hOtsT7Vq",
       "matchId": "hOtsT7Vq",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-25",
       "eventName": "FIDE World Cup 2025",
       "eventTier": 4,
       "personId": "Yakubboev, Nodirbek",
@@ -42838,7 +42839,7 @@
     {
       "id": "lichess-ODd5Sufe",
       "matchId": "ODd5Sufe",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-27",
       "eventName": "Round 2: Adams, Michael - Vitiugov, Nikita",
       "eventTier": 4,
       "personId": "Adams, Michael",
@@ -42860,7 +42861,7 @@
     {
       "id": "lichess-rBra0tCf",
       "matchId": "rBra0tCf",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-12-05",
       "eventName": "Round 9: Mishra, Abhimanyu - Adams, Michael",
       "eventTier": 4,
       "personId": "Mishra, Abhimanyu",
@@ -42882,7 +42883,7 @@
     {
       "id": "lichess-RcItlgTd",
       "matchId": "RcItlgTd",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-28",
       "eventName": "Round 3: Chasin, Nico - Praggnanandhaa R",
       "eventTier": 4,
       "personId": "Chasin, Nico",
@@ -42904,7 +42905,7 @@
     {
       "id": "lichess-VI51V2Iz",
       "matchId": "VI51V2Iz",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-26",
       "eventName": "Round 1: McShane, Luke J - Adams, Michael",
       "eventTier": 4,
       "personId": "McShane, Luke J",
@@ -42926,7 +42927,7 @@
     {
       "id": "lichess-xgfuURfX",
       "matchId": "xgfuURfX",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-12-02",
       "eventName": "Round 8: Praggnanandhaa R - Gavrilescu, David",
       "eventTier": 4,
       "personId": "Praggnanandhaa R",
@@ -42970,7 +42971,7 @@
     {
       "id": "lichess-yiZ0IphA",
       "matchId": "yiZ0IphA",
-      "eventDate": "2025-11-24",
+      "eventDate": "2025-11-29",
       "eventName": "Round 4: Adams, Michael - Abdusattorov, Nodirbek",
       "eventTier": 4,
       "personId": "Adams, Michael",
@@ -42992,7 +42993,7 @@
     {
       "id": "lichess-49a4kPz2",
       "matchId": "49a4kPz2",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-04",
       "eventName": "Round 8: McShane, Luke J - Theodorou, Nikolas",
       "eventTier": 4,
       "personId": "McShane, Luke J",
@@ -43014,7 +43015,7 @@
     {
       "id": "lichess-aDCHl1pm",
       "matchId": "aDCHl1pm",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-04",
       "eventName": "Round 8: Firouzja, Alireza - Abdusattorov, Nodirbek",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -43036,7 +43037,7 @@
     {
       "id": "lichess-aXKWH801",
       "matchId": "aXKWH801",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-30",
       "eventName": "Round 5: Abdusattorov, Nodirbek - Theodorou, Nikolas",
       "eventTier": 4,
       "personId": "Abdusattorov, Nodirbek",
@@ -43080,7 +43081,7 @@
     {
       "id": "lichess-fBBqtKpM",
       "matchId": "fBBqtKpM",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-27",
       "eventName": "Round 2: Theodorou, Nikolas - Maroroa Jones, Gawain C B",
       "eventTier": 4,
       "personId": "Theodorou, Nikolas",
@@ -43102,7 +43103,7 @@
     {
       "id": "lichess-glaGmdx7",
       "matchId": "glaGmdx7",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-02",
       "eventName": "Round 7: Vitiugov, Nikita - Firouzja, Alireza",
       "eventTier": 4,
       "personId": "Vitiugov, Nikita",
@@ -43124,7 +43125,7 @@
     {
       "id": "lichess-gMpvXle9",
       "matchId": "gMpvXle9",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-01",
       "eventName": "Round 6: McShane, Luke J - Vitiugov, Nikita",
       "eventTier": 4,
       "personId": "McShane, Luke J",
@@ -43146,7 +43147,7 @@
     {
       "id": "lichess-H47mfwo0",
       "matchId": "H47mfwo0",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-05",
       "eventName": "Round 9: Shankland, Sam - McShane, Luke J",
       "eventTier": 4,
       "personId": "Shankland, Sam",
@@ -43168,7 +43169,7 @@
     {
       "id": "lichess-jCn8nTkF",
       "matchId": "jCn8nTkF",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-29",
       "eventName": "Round 4: Firouzja, Alireza - Eljanov, Pavel",
       "eventTier": 4,
       "personId": "Firouzja, Alireza",
@@ -43190,7 +43191,7 @@
     {
       "id": "lichess-Jg6xGKuI",
       "matchId": "Jg6xGKuI",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-05",
       "eventName": "Round 9: Abdusattorov, Nodirbek - Eljanov, Pavel",
       "eventTier": 4,
       "personId": "Abdusattorov, Nodirbek",
@@ -43212,7 +43213,7 @@
     {
       "id": "lichess-jiVNqD6Y",
       "matchId": "jiVNqD6Y",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-28",
       "eventName": "Round 3: Eljanov, Pavel - McShane, Luke J",
       "eventTier": 4,
       "personId": "Eljanov, Pavel",
@@ -43234,7 +43235,7 @@
     {
       "id": "lichess-JnxD4sUw",
       "matchId": "JnxD4sUw",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-01",
       "eventName": "Round 6: Firouzja, Alireza - Mishra, Abhimanyu",
       "eventTier": 4,
       "personId": "Firouzja, Alireza",
@@ -43256,7 +43257,7 @@
     {
       "id": "lichess-jp1ausD0",
       "matchId": "jp1ausD0",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-30",
       "eventName": "Round 5: Mishra, Abhimanyu - McShane, Luke J",
       "eventTier": 4,
       "personId": "Mishra, Abhimanyu",
@@ -43278,7 +43279,7 @@
     {
       "id": "lichess-jUO92Y52",
       "matchId": "jUO92Y52",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-30",
       "eventName": "Round 5: Vitiugov, Nikita - Shankland, Sam",
       "eventTier": 4,
       "personId": "Vitiugov, Nikita",
@@ -43300,7 +43301,7 @@
     {
       "id": "lichess-K0oFCBex",
       "matchId": "K0oFCBex",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-27",
       "eventName": "Round 2: Shankland, Sam - Eljanov, Pavel",
       "eventTier": 4,
       "personId": "Shankland, Sam",
@@ -43322,7 +43323,7 @@
     {
       "id": "lichess-M6rTY5ww",
       "matchId": "M6rTY5ww",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-05",
       "eventName": "Round 9: Theodorou, Nikolas - Firouzja, Alireza",
       "eventTier": 4,
       "personId": "Theodorou, Nikolas",
@@ -43366,7 +43367,7 @@
     {
       "id": "lichess-np5Rgdd5",
       "matchId": "np5Rgdd5",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-02",
       "eventName": "Round 7: Theodorou, Nikolas - Shankland, Sam",
       "eventTier": 4,
       "personId": "Theodorou, Nikolas",
@@ -43388,7 +43389,7 @@
     {
       "id": "lichess-QBx2ff8S",
       "matchId": "QBx2ff8S",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-02",
       "eventName": "Round 7: Abdusattorov, Nodirbek - McShane, Luke J",
       "eventTier": 4,
       "personId": "Abdusattorov, Nodirbek",
@@ -43410,7 +43411,7 @@
     {
       "id": "lichess-ql5rsOl2",
       "matchId": "ql5rsOl2",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-27",
       "eventName": "Round 2: Abdusattorov, Nodirbek - Mishra, Abhimanyu",
       "eventTier": 4,
       "personId": "Abdusattorov, Nodirbek",
@@ -43454,7 +43455,7 @@
     {
       "id": "lichess-RJ9EYFks",
       "matchId": "RJ9EYFks",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-29",
       "eventName": "Round 4: Shankland, Sam - Mishra, Abhimanyu",
       "eventTier": 4,
       "personId": "Shankland, Sam",
@@ -43476,7 +43477,7 @@
     {
       "id": "lichess-rsa8iZns",
       "matchId": "rsa8iZns",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-28",
       "eventName": "Round 3: Maroroa Jones, Gawain C B - Shankland, Sam",
       "eventTier": 4,
       "personId": "Maroroa Jones, Gawain C B",
@@ -43520,7 +43521,7 @@
     {
       "id": "lichess-tqf4t5WB",
       "matchId": "tqf4t5WB",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-28",
       "eventName": "Round 3: Vitiugov, Nikita - Abdusattorov, Nodirbek",
       "eventTier": 4,
       "personId": "Vitiugov, Nikita",
@@ -43542,7 +43543,7 @@
     {
       "id": "lichess-upfCThMy",
       "matchId": "upfCThMy",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-01",
       "eventName": "Round 6: Shankland, Sam - Abdusattorov, Nodirbek",
       "eventTier": 4,
       "personId": "Shankland, Sam",
@@ -43564,7 +43565,7 @@
     {
       "id": "lichess-V82EVr4M",
       "matchId": "V82EVr4M",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-04",
       "eventName": "Round 8: Eljanov, Pavel - Vitiugov, Nikita",
       "eventTier": 4,
       "personId": "Eljanov, Pavel",
@@ -43586,7 +43587,7 @@
     {
       "id": "lichess-VhiNdQF1",
       "matchId": "VhiNdQF1",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-02",
       "eventName": "Round 7: Mishra, Abhimanyu - Eljanov, Pavel",
       "eventTier": 4,
       "personId": "Mishra, Abhimanyu",
@@ -43608,7 +43609,7 @@
     {
       "id": "lichess-VzFHVyDO",
       "matchId": "VzFHVyDO",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-05",
       "eventName": "Round 9: Vitiugov, Nikita - Maroroa Jones, Gawain C B",
       "eventTier": 4,
       "personId": "Vitiugov, Nikita",
@@ -43630,7 +43631,7 @@
     {
       "id": "lichess-xAV1I30E",
       "matchId": "xAV1I30E",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-29",
       "eventName": "Round 4: Theodorou, Nikolas - Vitiugov, Nikita",
       "eventTier": 4,
       "personId": "Theodorou, Nikolas",
@@ -43652,7 +43653,7 @@
     {
       "id": "lichess-XTZ6Pvth",
       "matchId": "XTZ6Pvth",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-27",
       "eventName": "Round 2: McShane, Luke J - Firouzja, Alireza",
       "eventTier": 4,
       "personId": "McShane, Luke J",
@@ -43674,7 +43675,7 @@
     {
       "id": "lichess-xwRRyMA0",
       "matchId": "xwRRyMA0",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-30",
       "eventName": "Round 5: Maroroa Jones, Gawain C B - Firouzja, Alireza",
       "eventTier": 4,
       "personId": "Maroroa Jones, Gawain C B",
@@ -43696,7 +43697,7 @@
     {
       "id": "lichess-yCnEgv0M",
       "matchId": "yCnEgv0M",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-04",
       "eventName": "Round 8: Maroroa Jones, Gawain C B - Mishra, Abhimanyu",
       "eventTier": 4,
       "personId": "Maroroa Jones, Gawain C B",
@@ -43718,7 +43719,7 @@
     {
       "id": "lichess-yOqXOOn0",
       "matchId": "yOqXOOn0",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-12-01",
       "eventName": "Round 6: Eljanov, Pavel - Maroroa Jones, Gawain C B",
       "eventTier": 4,
       "personId": "Eljanov, Pavel",
@@ -43740,7 +43741,7 @@
     {
       "id": "lichess-ZGS1Dj0X",
       "matchId": "ZGS1Dj0X",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-28",
       "eventName": "Round 3: Mishra, Abhimanyu - Theodorou, Nikolas",
       "eventTier": 4,
       "personId": "Mishra, Abhimanyu",
@@ -43762,7 +43763,7 @@
     {
       "id": "lichess-ZV3csGHU",
       "matchId": "ZV3csGHU",
-      "eventDate": "2025-11-26",
+      "eventDate": "2025-11-29",
       "eventName": "Round 4: McShane, Luke J - Maroroa Jones, Gawain C B",
       "eventTier": 4,
       "personId": "McShane, Luke J",
@@ -44422,7 +44423,7 @@
     {
       "id": "lichess-0DOOxhwM",
       "matchId": "0DOOxhwM",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-03-29",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Sindarov, Javokhir",
@@ -44444,7 +44445,7 @@
     {
       "id": "lichess-8fhADxUe",
       "matchId": "8fhADxUe",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-03-31",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -44466,7 +44467,7 @@
     {
       "id": "lichess-8vgpc9aK",
       "matchId": "8vgpc9aK",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-11",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Giri, Anish",
@@ -44488,7 +44489,7 @@
     {
       "id": "lichess-doQytm8e",
       "matchId": "doQytm8e",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-03",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Praggnanandhaa R",
@@ -44510,7 +44511,7 @@
     {
       "id": "lichess-gi2VX6NQ",
       "matchId": "gi2VX6NQ",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-15",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -44532,7 +44533,7 @@
     {
       "id": "lichess-GyvRkvrq",
       "matchId": "GyvRkvrq",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-05",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -44554,7 +44555,7 @@
     {
       "id": "lichess-jIlkfHzg",
       "matchId": "jIlkfHzg",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-14",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Wei, Yi",
@@ -44576,7 +44577,7 @@
     {
       "id": "lichess-JSl2MlKS",
       "matchId": "JSl2MlKS",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-04",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Caruana, Fabiano",
@@ -44598,7 +44599,7 @@
     {
       "id": "lichess-k4o9glRT",
       "matchId": "k4o9glRT",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-08",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Nakamura, Hikaru",
@@ -44620,7 +44621,7 @@
     {
       "id": "lichess-q1PvC2Uo",
       "matchId": "q1PvC2Uo",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-03-30",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -44642,7 +44643,7 @@
     {
       "id": "lichess-UO81qK9U",
       "matchId": "UO81qK9U",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-09",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -44664,7 +44665,7 @@
     {
       "id": "lichess-xbSQ7kmG",
       "matchId": "xbSQ7kmG",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-01",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -44686,7 +44687,7 @@
     {
       "id": "lichess-Y6jzoASo",
       "matchId": "Y6jzoASo",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-12",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -44708,7 +44709,7 @@
     {
       "id": "lichess-ZX9XCBWV",
       "matchId": "ZX9XCBWV",
-      "eventDate": "2026-03-02",
+      "eventDate": "2026-04-07",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Esipenko, Andrey",
@@ -44730,7 +44731,7 @@
     {
       "id": "lichess-8hSGA7VY",
       "matchId": "8hSGA7VY",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-07",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 5,
       "personId": "Liang, Awonder",
@@ -44752,7 +44753,7 @@
     {
       "id": "lichess-BTEIOeGe",
       "matchId": "BTEIOeGe",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-05",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 4,
       "personId": "Mishra, Abhimanyu",
@@ -44796,7 +44797,7 @@
     {
       "id": "lichess-Dde05UI3",
       "matchId": "Dde05UI3",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-09",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -44818,7 +44819,7 @@
     {
       "id": "lichess-FCvaOzfX",
       "matchId": "FCvaOzfX",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-04",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 4,
       "personId": "Robson, Ray",
@@ -44840,7 +44841,7 @@
     {
       "id": "lichess-HKz1CUPs",
       "matchId": "HKz1CUPs",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-09",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -44884,7 +44885,7 @@
     {
       "id": "lichess-kHprsr6s",
       "matchId": "kHprsr6s",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-11",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -44906,7 +44907,7 @@
     {
       "id": "lichess-LjApfezl",
       "matchId": "LjApfezl",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-08",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -44928,7 +44929,7 @@
     {
       "id": "lichess-LX4X1nP7",
       "matchId": "LX4X1nP7",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-05",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 4,
       "personId": "So, Wesley",
@@ -44950,7 +44951,7 @@
     {
       "id": "lichess-MCYKoiQM",
       "matchId": "MCYKoiQM",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-04",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 4,
       "personId": "Mishra, Abhimanyu",
@@ -44972,7 +44973,7 @@
     {
       "id": "lichess-MH0GxlKW",
       "matchId": "MH0GxlKW",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-10",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -45016,7 +45017,7 @@
     {
       "id": "lichess-OOMFc5bG",
       "matchId": "OOMFc5bG",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-08",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 5,
       "personId": "Liang, Awonder",
@@ -45038,7 +45039,7 @@
     {
       "id": "lichess-p2RnVoRi",
       "matchId": "p2RnVoRi",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-08",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -45060,7 +45061,7 @@
     {
       "id": "lichess-P7HxwEd2",
       "matchId": "P7HxwEd2",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-05",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 4,
       "personId": "Aronian, Levon",
@@ -45082,7 +45083,7 @@
     {
       "id": "lichess-qe6KY1m6",
       "matchId": "qe6KY1m6",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-07",
       "eventName": "American Cup Lower Bracket",
       "eventTier": 5,
       "personId": "Dominguez Perez, Leinier",
@@ -45104,7 +45105,7 @@
     {
       "id": "lichess-qPGdNFKF",
       "matchId": "qPGdNFKF",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-07",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -45148,7 +45149,7 @@
     {
       "id": "lichess-wsgOOcxx",
       "matchId": "wsgOOcxx",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-04",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 4,
       "personId": "Sevian, Samuel",
@@ -45170,7 +45171,7 @@
     {
       "id": "lichess-X8EGKXkd",
       "matchId": "X8EGKXkd",
-      "eventDate": "2026-03-03",
+      "eventDate": "2026-03-04",
       "eventName": "American Cup Upper Bracket",
       "eventTier": 5,
       "personId": "Liang, Awonder",
@@ -45346,7 +45347,7 @@
     {
       "id": "lichess-2pyjWUYv",
       "matchId": "2pyjWUYv",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-03",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -45368,7 +45369,7 @@
     {
       "id": "lichess-3MiVMTt4",
       "matchId": "3MiVMTt4",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-05",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Goryachkina, Aleksandra",
@@ -45390,7 +45391,7 @@
     {
       "id": "lichess-54IQr6vS",
       "matchId": "54IQr6vS",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-29",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -45412,7 +45413,7 @@
     {
       "id": "lichess-8EWUBjpx",
       "matchId": "8EWUBjpx",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-31",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -45434,7 +45435,7 @@
     {
       "id": "lichess-9j4CNe46",
       "matchId": "9j4CNe46",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-15",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -45456,7 +45457,7 @@
     {
       "id": "lichess-AaJLmuxI",
       "matchId": "AaJLmuxI",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-31",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -45478,7 +45479,7 @@
     {
       "id": "lichess-AIHuz0Li",
       "matchId": "AIHuz0Li",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-12",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -45500,7 +45501,7 @@
     {
       "id": "lichess-AtOYVAjA",
       "matchId": "AtOYVAjA",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-30",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -45522,7 +45523,7 @@
     {
       "id": "lichess-Bci38mEI",
       "matchId": "Bci38mEI",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-11",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Tan, Zhongyi",
@@ -45544,7 +45545,7 @@
     {
       "id": "lichess-Be6M3c27",
       "matchId": "Be6M3c27",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-08",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -45566,7 +45567,7 @@
     {
       "id": "lichess-CcAexOtH",
       "matchId": "CcAexOtH",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-30",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Sindarov, Javokhir",
@@ -45588,7 +45589,7 @@
     {
       "id": "lichess-dNacvFdc",
       "matchId": "dNacvFdc",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-15",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -45610,7 +45611,7 @@
     {
       "id": "lichess-dw1P5xjm",
       "matchId": "dw1P5xjm",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-01",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -45632,7 +45633,7 @@
     {
       "id": "lichess-dzS96Cxk",
       "matchId": "dzS96Cxk",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-04",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Tan, Zhongyi",
@@ -45654,7 +45655,7 @@
     {
       "id": "lichess-EcncMf6v",
       "matchId": "EcncMf6v",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-07",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Wei, Yi",
@@ -45676,7 +45677,7 @@
     {
       "id": "lichess-EIKU0dE4",
       "matchId": "EIKU0dE4",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-04",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Giri, Anish",
@@ -45698,7 +45699,7 @@
     {
       "id": "lichess-EqHkv1Mp",
       "matchId": "EqHkv1Mp",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-12",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -45720,7 +45721,7 @@
     {
       "id": "lichess-ErakVcBp",
       "matchId": "ErakVcBp",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-11",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -45742,7 +45743,7 @@
     {
       "id": "lichess-f07nrkYa",
       "matchId": "f07nrkYa",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-15",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -45764,7 +45765,7 @@
     {
       "id": "lichess-f5Qxbrgi",
       "matchId": "f5Qxbrgi",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-08",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -45786,7 +45787,7 @@
     {
       "id": "lichess-hD8wlplM",
       "matchId": "hD8wlplM",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-05",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -45808,7 +45809,7 @@
     {
       "id": "lichess-HThmFMFX",
       "matchId": "HThmFMFX",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-30",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -45830,7 +45831,7 @@
     {
       "id": "lichess-I1fOQ2oU",
       "matchId": "I1fOQ2oU",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-07",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -45852,7 +45853,7 @@
     {
       "id": "lichess-i3eo8xbZ",
       "matchId": "i3eo8xbZ",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-14",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -45874,7 +45875,7 @@
     {
       "id": "lichess-IDNHChak",
       "matchId": "IDNHChak",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-03",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -45896,7 +45897,7 @@
     {
       "id": "lichess-iGcbKclc",
       "matchId": "iGcbKclc",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-29",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -45918,7 +45919,7 @@
     {
       "id": "lichess-JgG5oLO8",
       "matchId": "JgG5oLO8",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-05",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -45940,7 +45941,7 @@
     {
       "id": "lichess-Jy4QBYwP",
       "matchId": "Jy4QBYwP",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-09",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Lagno, Kateryna",
@@ -45962,7 +45963,7 @@
     {
       "id": "lichess-Jzyakrf4",
       "matchId": "Jzyakrf4",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-01",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -45984,7 +45985,7 @@
     {
       "id": "lichess-kMneswLv",
       "matchId": "kMneswLv",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-04",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -46006,7 +46007,7 @@
     {
       "id": "lichess-lkyNaDkn",
       "matchId": "lkyNaDkn",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-04",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -46028,7 +46029,7 @@
     {
       "id": "lichess-LmFrCH8s",
       "matchId": "LmFrCH8s",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-11",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Praggnanandhaa R",
@@ -46050,7 +46051,7 @@
     {
       "id": "lichess-m0Hl0vYm",
       "matchId": "m0Hl0vYm",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-08",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -46072,7 +46073,7 @@
     {
       "id": "lichess-MXjq3pPw",
       "matchId": "MXjq3pPw",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-29",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -46094,7 +46095,7 @@
     {
       "id": "lichess-ng6ev2Mn",
       "matchId": "ng6ev2Mn",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-30",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Lagno, Kateryna",
@@ -46116,7 +46117,7 @@
     {
       "id": "lichess-NUotXF78",
       "matchId": "NUotXF78",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-31",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -46138,7 +46139,7 @@
     {
       "id": "lichess-oK0Qfzp0",
       "matchId": "oK0Qfzp0",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-08",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -46160,7 +46161,7 @@
     {
       "id": "lichess-OoIq5ptK",
       "matchId": "OoIq5ptK",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-14",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -46182,7 +46183,7 @@
     {
       "id": "lichess-OpNpu2dw",
       "matchId": "OpNpu2dw",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-15",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Goryachkina, Aleksandra",
@@ -46204,7 +46205,7 @@
     {
       "id": "lichess-oygDSqkr",
       "matchId": "oygDSqkr",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-12",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -46226,7 +46227,7 @@
     {
       "id": "lichess-Pc2LpFiv",
       "matchId": "Pc2LpFiv",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-11",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Nakamura, Hikaru",
@@ -46248,7 +46249,7 @@
     {
       "id": "lichess-QH9KXWpV",
       "matchId": "QH9KXWpV",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-01",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -46270,7 +46271,7 @@
     {
       "id": "lichess-qIPzQJgf",
       "matchId": "qIPzQJgf",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-29",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -46292,7 +46293,7 @@
     {
       "id": "lichess-qxEw2unq",
       "matchId": "qxEw2unq",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-30",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -46314,7 +46315,7 @@
     {
       "id": "lichess-RN9BrHlK",
       "matchId": "RN9BrHlK",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-09",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -46336,7 +46337,7 @@
     {
       "id": "lichess-rnuH0n1M",
       "matchId": "rnuH0n1M",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-09",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -46358,7 +46359,7 @@
     {
       "id": "lichess-TnwL350z",
       "matchId": "TnwL350z",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-08",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Goryachkina, Aleksandra",
@@ -46380,7 +46381,7 @@
     {
       "id": "lichess-Uav0LRGT",
       "matchId": "Uav0LRGT",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-09",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -46402,7 +46403,7 @@
     {
       "id": "lichess-ULYSZ4BL",
       "matchId": "ULYSZ4BL",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-03",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Lagno, Kateryna",
@@ -46424,7 +46425,7 @@
     {
       "id": "lichess-Vgtzckwb",
       "matchId": "Vgtzckwb",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-12",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -46446,7 +46447,7 @@
     {
       "id": "lichess-vl6USnZ7",
       "matchId": "vl6USnZ7",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-31",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -46468,7 +46469,7 @@
     {
       "id": "lichess-VQ8n3g1Y",
       "matchId": "VQ8n3g1Y",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-14",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -46490,7 +46491,7 @@
     {
       "id": "lichess-wuNBfSXX",
       "matchId": "wuNBfSXX",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-03",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Caruana, Fabiano",
@@ -46512,7 +46513,7 @@
     {
       "id": "lichess-xFa7KpZf",
       "matchId": "xFa7KpZf",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-29",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Goryachkina, Aleksandra",
@@ -46534,7 +46535,7 @@
     {
       "id": "lichess-y08guWvT",
       "matchId": "y08guWvT",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-05",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -46556,7 +46557,7 @@
     {
       "id": "lichess-yAKbKBUi",
       "matchId": "yAKbKBUi",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-14",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Nakamura, Hikaru",
@@ -46578,7 +46579,7 @@
     {
       "id": "lichess-YLi0q7tr",
       "matchId": "YLi0q7tr",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-01",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Wei, Yi",
@@ -46600,7 +46601,7 @@
     {
       "id": "lichess-zdzTivbL",
       "matchId": "zdzTivbL",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-09",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -46622,7 +46623,7 @@
     {
       "id": "lichess-Zf9KYA5U",
       "matchId": "Zf9KYA5U",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-04-07",
       "eventName": "FIDE Candidates Tournament 2026",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -46644,7 +46645,7 @@
     {
       "id": "lichess-ZxsenQ1w",
       "matchId": "ZxsenQ1w",
-      "eventDate": "2026-03-21",
+      "eventDate": "2026-03-31",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Tan, Zhongyi",
@@ -46666,7 +46667,7 @@
     {
       "id": "lichess-14Nv81mX",
       "matchId": "14Nv81mX",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-15",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -46688,7 +46689,7 @@
     {
       "id": "lichess-HcJ70Dpx",
       "matchId": "HcJ70Dpx",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-08",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Tan, Zhongyi",
@@ -46710,7 +46711,7 @@
     {
       "id": "lichess-J0Dyclta",
       "matchId": "J0Dyclta",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-12",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -46732,7 +46733,7 @@
     {
       "id": "lichess-M0L8Djwv",
       "matchId": "M0L8Djwv",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-11",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Lagno, Kateryna",
@@ -46754,7 +46755,7 @@
     {
       "id": "lichess-MmjM3ias",
       "matchId": "MmjM3ias",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-14",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -46776,7 +46777,7 @@
     {
       "id": "lichess-mQIqS0Bk",
       "matchId": "mQIqS0Bk",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-04",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -46798,7 +46799,7 @@
     {
       "id": "lichess-NctloGHn",
       "matchId": "NctloGHn",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-05",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -46820,7 +46821,7 @@
     {
       "id": "lichess-oZ3sejUP",
       "matchId": "oZ3sejUP",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-01",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -46842,7 +46843,7 @@
     {
       "id": "lichess-xopTxEEj",
       "matchId": "xopTxEEj",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-04-03",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Goryachkina, Aleksandra",
@@ -46864,7 +46865,7 @@
     {
       "id": "lichess-y6tctIgJ",
       "matchId": "y6tctIgJ",
-      "eventDate": "2026-03-23",
+      "eventDate": "2026-03-30",
       "eventName": "FIDE Women’s Candidates Tournament 2026",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -46930,7 +46931,7 @@
     {
       "id": "lichess-cxpNKZeO",
       "matchId": "cxpNKZeO",
-      "eventDate": "2026-04-27",
+      "eventDate": "2026-05-04",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Erdogmus, Yagiz Kaan",
@@ -46952,7 +46953,7 @@
     {
       "id": "lichess-ILH0Vbs2",
       "matchId": "ILH0Vbs2",
-      "eventDate": "2026-04-27",
+      "eventDate": "2026-05-07",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Erigaisi Arjun",
@@ -46974,7 +46975,7 @@
     {
       "id": "lichess-TO5YpSzx",
       "matchId": "TO5YpSzx",
-      "eventDate": "2026-04-27",
+      "eventDate": "2026-05-03",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Erigaisi Arjun",
@@ -47084,7 +47085,7 @@
     {
       "id": "lichess-2JQV06GL",
       "matchId": "2JQV06GL",
-      "eventDate": "2026-05-02",
+      "eventDate": "2026-05-03",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -47150,7 +47151,7 @@
     {
       "id": "lichess-Qe3PqIwh",
       "matchId": "Qe3PqIwh",
-      "eventDate": "2026-05-02",
+      "eventDate": "2026-05-03",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Woodward, Andy",
@@ -47216,7 +47217,7 @@
     {
       "id": "lichess-y3C0afFS",
       "matchId": "y3C0afFS",
-      "eventDate": "2026-05-02",
+      "eventDate": "2026-05-03",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -47238,7 +47239,7 @@
     {
       "id": "lichess-cfMhrYXO",
       "matchId": "cfMhrYXO",
-      "eventDate": "2026-05-03",
+      "eventDate": "2026-05-04",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -47260,7 +47261,7 @@
     {
       "id": "lichess-suYubLrd",
       "matchId": "suYubLrd",
-      "eventDate": "2026-05-03",
+      "eventDate": "2026-05-04",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 5,
       "personId": "Abdusattorov, Nodirbek",
@@ -47282,7 +47283,7 @@
     {
       "id": "lichess-tM10IBXD",
       "matchId": "tM10IBXD",
-      "eventDate": "2026-05-03",
+      "eventDate": "2026-05-04",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 5,
       "personId": "Van Foreest, Jorden",
@@ -47304,7 +47305,7 @@
     {
       "id": "lichess-eDGd6YNQ",
       "matchId": "eDGd6YNQ",
-      "eventDate": "2026-05-04",
+      "eventDate": "2026-05-05",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Carlsen, Magnus",
@@ -47326,7 +47327,7 @@
     {
       "id": "lichess-G5qQV7Gz",
       "matchId": "G5qQV7Gz",
-      "eventDate": "2026-05-04",
+      "eventDate": "2026-05-05",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Grandelius, Nils",
@@ -47348,7 +47349,7 @@
     {
       "id": "lichess-tElgbvRJ",
       "matchId": "tElgbvRJ",
-      "eventDate": "2026-05-04",
+      "eventDate": "2026-05-05",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Woodward, Andy",
@@ -47370,7 +47371,7 @@
     {
       "id": "lichess-XRVFU691",
       "matchId": "XRVFU691",
-      "eventDate": "2026-05-04",
+      "eventDate": "2026-05-05",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 5,
       "personId": "Erigaisi Arjun",
@@ -47414,7 +47415,7 @@
     {
       "id": "lichess-9Tt2xJO8",
       "matchId": "9Tt2xJO8",
-      "eventDate": "2026-05-06",
+      "eventDate": "2026-05-07",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 5,
       "personId": "Abdusattorov, Nodirbek",
@@ -47458,7 +47459,7 @@
     {
       "id": "lichess-FoB4bXwt",
       "matchId": "FoB4bXwt",
-      "eventDate": "2026-05-06",
+      "eventDate": "2026-05-07",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 4,
       "personId": "Grandelius, Nils",
@@ -47524,7 +47525,7 @@
     {
       "id": "lichess-s9SV3hdQ",
       "matchId": "s9SV3hdQ",
-      "eventDate": "2026-05-06",
+      "eventDate": "2026-05-07",
       "eventName": "TePe Sigeman Chess Tournament 2026",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -47546,7 +47547,7 @@
     {
       "id": "lichess-1L9wzqAZ",
       "matchId": "1L9wzqAZ",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-04",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -47568,7 +47569,7 @@
     {
       "id": "lichess-2Crxet01",
       "matchId": "2Crxet01",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-01",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -47590,7 +47591,7 @@
     {
       "id": "lichess-30DshmFM",
       "matchId": "30DshmFM",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-30",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -47612,7 +47613,7 @@
     {
       "id": "lichess-4wHh7Ev0",
       "matchId": "4wHh7Ev0",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-04",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Divya Deshmukh",
@@ -47634,7 +47635,7 @@
     {
       "id": "lichess-4Zyenrxu",
       "matchId": "4Zyenrxu",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-04",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -47656,7 +47657,7 @@
     {
       "id": "lichess-5pUycf5x",
       "matchId": "5pUycf5x",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-30",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -47678,7 +47679,7 @@
     {
       "id": "lichess-6BH1tUCZ",
       "matchId": "6BH1tUCZ",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-31",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -47700,7 +47701,7 @@
     {
       "id": "lichess-6KIPmsf2",
       "matchId": "6KIPmsf2",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-27",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -47722,7 +47723,7 @@
     {
       "id": "lichess-6rduq5i3",
       "matchId": "6rduq5i3",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-25",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -47744,7 +47745,7 @@
     {
       "id": "lichess-6wUVrh7U",
       "matchId": "6wUVrh7U",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-30",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -47766,7 +47767,7 @@
     {
       "id": "lichess-7YLRp4eb",
       "matchId": "7YLRp4eb",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-26",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -47788,7 +47789,7 @@
     {
       "id": "lichess-8PYEiu5i",
       "matchId": "8PYEiu5i",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-25",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -47810,7 +47811,7 @@
     {
       "id": "lichess-92qRxCKr",
       "matchId": "92qRxCKr",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-05",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -47832,7 +47833,7 @@
     {
       "id": "lichess-9KuqTc8h",
       "matchId": "9KuqTc8h",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-26",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Divya Deshmukh",
@@ -47854,7 +47855,7 @@
     {
       "id": "lichess-9L8thH5M",
       "matchId": "9L8thH5M",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-01",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -47876,7 +47877,7 @@
     {
       "id": "lichess-aLjQfJjX",
       "matchId": "aLjQfJjX",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-02",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Divya Deshmukh",
@@ -47898,7 +47899,7 @@
     {
       "id": "lichess-aMoaMaIn",
       "matchId": "aMoaMaIn",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-01",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -47920,7 +47921,7 @@
     {
       "id": "lichess-bLbXJUam",
       "matchId": "bLbXJUam",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-25",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -47942,7 +47943,7 @@
     {
       "id": "lichess-C09KEkJh",
       "matchId": "C09KEkJh",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-26",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -47964,7 +47965,7 @@
     {
       "id": "lichess-cBLaJuRO",
       "matchId": "cBLaJuRO",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-26",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -47986,7 +47987,7 @@
     {
       "id": "lichess-cEKhXawi",
       "matchId": "cEKhXawi",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-01",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -48008,7 +48009,7 @@
     {
       "id": "lichess-CVMtA2UR",
       "matchId": "CVMtA2UR",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-02",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -48030,7 +48031,7 @@
     {
       "id": "lichess-DBzbz7pj",
       "matchId": "DBzbz7pj",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-30",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -48052,7 +48053,7 @@
     {
       "id": "lichess-DMlkSkeT",
       "matchId": "DMlkSkeT",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-01",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -48074,7 +48075,7 @@
     {
       "id": "lichess-Domi7jgu",
       "matchId": "Domi7jgu",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-04",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -48096,7 +48097,7 @@
     {
       "id": "lichess-FHofigEa",
       "matchId": "FHofigEa",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-30",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -48118,7 +48119,7 @@
     {
       "id": "lichess-g86bRnyz",
       "matchId": "g86bRnyz",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-05",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -48140,7 +48141,7 @@
     {
       "id": "lichess-gstSBfxa",
       "matchId": "gstSBfxa",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-31",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -48162,7 +48163,7 @@
     {
       "id": "lichess-H07ptBkD",
       "matchId": "H07ptBkD",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-02",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -48184,7 +48185,7 @@
     {
       "id": "lichess-hi3vD0EL",
       "matchId": "hi3vD0EL",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-28",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -48206,7 +48207,7 @@
     {
       "id": "lichess-HMfRwJPM",
       "matchId": "HMfRwJPM",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-26",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -48228,7 +48229,7 @@
     {
       "id": "lichess-ITeJngGm",
       "matchId": "ITeJngGm",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-27",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -48250,7 +48251,7 @@
     {
       "id": "lichess-j9X5QwNr",
       "matchId": "j9X5QwNr",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-25",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -48272,7 +48273,7 @@
     {
       "id": "lichess-KekX96Qn",
       "matchId": "KekX96Qn",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-05",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -48294,7 +48295,7 @@
     {
       "id": "lichess-KOEX4MK7",
       "matchId": "KOEX4MK7",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-27",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -48316,7 +48317,7 @@
     {
       "id": "lichess-LXuhdjgW",
       "matchId": "LXuhdjgW",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-05",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -48338,7 +48339,7 @@
     {
       "id": "lichess-M5ttTUMc",
       "matchId": "M5ttTUMc",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-28",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -48360,7 +48361,7 @@
     {
       "id": "lichess-mAjHDDuM",
       "matchId": "mAjHDDuM",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-02",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Zhu, Jiner",
@@ -48382,7 +48383,7 @@
     {
       "id": "lichess-mJyld5aw",
       "matchId": "mJyld5aw",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-31",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -48404,7 +48405,7 @@
     {
       "id": "lichess-n8ux88eB",
       "matchId": "n8ux88eB",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-31",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -48426,7 +48427,7 @@
     {
       "id": "lichess-OOXN89wY",
       "matchId": "OOXN89wY",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-26",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -48448,7 +48449,7 @@
     {
       "id": "lichess-PaeK1fK0",
       "matchId": "PaeK1fK0",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-02",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -48470,7 +48471,7 @@
     {
       "id": "lichess-QAD4Pfz5",
       "matchId": "QAD4Pfz5",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-31",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Divya Deshmukh",
@@ -48492,7 +48493,7 @@
     {
       "id": "lichess-QDutguwX",
       "matchId": "QDutguwX",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-25",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -48514,7 +48515,7 @@
     {
       "id": "lichess-saT5tKAg",
       "matchId": "saT5tKAg",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-27",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -48536,7 +48537,7 @@
     {
       "id": "lichess-UlIpYueE",
       "matchId": "UlIpYueE",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-27",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -48558,7 +48559,7 @@
     {
       "id": "lichess-umjqU9Ty",
       "matchId": "umjqU9Ty",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-28",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -48580,7 +48581,7 @@
     {
       "id": "lichess-UzrU7dJT",
       "matchId": "UzrU7dJT",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-04",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Assaubayeva, Bibisara",
@@ -48602,7 +48603,7 @@
     {
       "id": "lichess-VaAlG7lt",
       "matchId": "VaAlG7lt",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-02",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Firouzja, Alireza",
@@ -48624,7 +48625,7 @@
     {
       "id": "lichess-Vg6LNUgV",
       "matchId": "Vg6LNUgV",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-01",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -48646,7 +48647,7 @@
     {
       "id": "lichess-VJ26EXC1",
       "matchId": "VJ26EXC1",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-30",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Ju, Wenjun",
@@ -48668,7 +48669,7 @@
     {
       "id": "lichess-VRVWAKzp",
       "matchId": "VRVWAKzp",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-25",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -48690,7 +48691,7 @@
     {
       "id": "lichess-wNaTXwNZ",
       "matchId": "wNaTXwNZ",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-31",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Carlsen, Magnus",
@@ -48712,7 +48713,7 @@
     {
       "id": "lichess-x8Gqo8qz",
       "matchId": "x8Gqo8qz",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-28",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Koneru, Humpy",
@@ -48734,7 +48735,7 @@
     {
       "id": "lichess-XFvQHIe7",
       "matchId": "XFvQHIe7",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-04",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Gukesh D",
@@ -48756,7 +48757,7 @@
     {
       "id": "lichess-Y4hu7xQb",
       "matchId": "Y4hu7xQb",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-05",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -48778,7 +48779,7 @@
     {
       "id": "lichess-ymFlT3SM",
       "matchId": "ymFlT3SM",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-28",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Divya Deshmukh",
@@ -48800,7 +48801,7 @@
     {
       "id": "lichess-yxdWDFPG",
       "matchId": "yxdWDFPG",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-28",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -48822,7 +48823,7 @@
     {
       "id": "lichess-YZWEGini",
       "matchId": "YZWEGini",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-06-05",
       "eventName": "2026 Norway Chess Women",
       "eventTier": 4,
       "personId": "Muzychuk, Anna",
@@ -48844,7 +48845,7 @@
     {
       "id": "lichess-Zx9P0ge0",
       "matchId": "Zx9P0ge0",
-      "eventDate": "2026-05-24",
+      "eventDate": "2026-05-27",
       "eventName": "2026 Norway Chess Open",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -48866,7 +48867,7 @@
     {
       "id": "lichess-crTnRWxq",
       "matchId": "crTnRWxq",
-      "eventDate": "2026-07-28",
+      "eventDate": "2026-08-09",
       "eventName": "Round 9: Amar, Elham - Ganguly, Surya Shekhar",
       "eventTier": 4,
       "personId": "Amar, Elham",
@@ -48888,7 +48889,7 @@
     {
       "id": "lichess-j6xFXh36",
       "matchId": "j6xFXh36",
-      "eventDate": "2026-07-28",
+      "eventDate": "2026-08-06",
       "eventName": "Round 6: Bluebaum, Matthias - Piorun, Kacper",
       "eventTier": 4,
       "personId": "Bluebaum, Matthias",
@@ -48910,7 +48911,7 @@
     {
       "id": "lichess-bfcIn97N",
       "matchId": "bfcIn97N",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-11",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -48932,7 +48933,7 @@
     {
       "id": "lichess-f9Nxiecg",
       "matchId": "f9Nxiecg",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-17",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -48954,7 +48955,7 @@
     {
       "id": "lichess-HjstQOCa",
       "matchId": "HjstQOCa",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-16",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -48976,7 +48977,7 @@
     {
       "id": "lichess-J9oDdhuj",
       "matchId": "J9oDdhuj",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-14",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Van Foreest, Jorden",
@@ -48998,7 +48999,7 @@
     {
       "id": "lichess-MHNH27Cj",
       "matchId": "MHNH27Cj",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-12",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -49020,7 +49021,7 @@
     {
       "id": "lichess-P16K0wBM",
       "matchId": "P16K0wBM",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Van Foreest, Jorden",
@@ -49042,7 +49043,7 @@
     {
       "id": "lichess-pNuOanmc",
       "matchId": "pNuOanmc",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-10",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -49064,7 +49065,7 @@
     {
       "id": "lichess-PwRyvGLI",
       "matchId": "PwRyvGLI",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sevian, Samuel",
@@ -49086,7 +49087,7 @@
     {
       "id": "lichess-VpEsXzow",
       "matchId": "VpEsXzow",
-      "eventDate": "2026-08-04",
+      "eventDate": "2026-08-13",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -49108,7 +49109,7 @@
     {
       "id": "lichess-2sRiltqp",
       "matchId": "2sRiltqp",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-16",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sevian, Samuel",
@@ -49130,7 +49131,7 @@
     {
       "id": "lichess-37V0f5kY",
       "matchId": "37V0f5kY",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-13",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -49152,7 +49153,7 @@
     {
       "id": "lichess-4Da7L5Ep",
       "matchId": "4Da7L5Ep",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-13",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -49174,7 +49175,7 @@
     {
       "id": "lichess-5HUOordk",
       "matchId": "5HUOordk",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-16",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -49196,7 +49197,7 @@
     {
       "id": "lichess-7N15TlRh",
       "matchId": "7N15TlRh",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-14",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -49218,7 +49219,7 @@
     {
       "id": "lichess-8WPiG2dK",
       "matchId": "8WPiG2dK",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-13",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sevian, Samuel",
@@ -49262,7 +49263,7 @@
     {
       "id": "lichess-bObOqXPg",
       "matchId": "bObOqXPg",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-17",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -49284,7 +49285,7 @@
     {
       "id": "lichess-bTklQDZT",
       "matchId": "bTklQDZT",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -49306,7 +49307,7 @@
     {
       "id": "lichess-BWDcE5ix",
       "matchId": "BWDcE5ix",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-16",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -49350,7 +49351,7 @@
     {
       "id": "lichess-EiJAE7b9",
       "matchId": "EiJAE7b9",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-11",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -49372,7 +49373,7 @@
     {
       "id": "lichess-GlRHYLAv",
       "matchId": "GlRHYLAv",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-12",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Van Foreest, Jorden",
@@ -49394,7 +49395,7 @@
     {
       "id": "lichess-HOBQtqtn",
       "matchId": "HOBQtqtn",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-13",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -49416,7 +49417,7 @@
     {
       "id": "lichess-inSJCx3Z",
       "matchId": "inSJCx3Z",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -49482,7 +49483,7 @@
     {
       "id": "lichess-K4frez17",
       "matchId": "K4frez17",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-17",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -49504,7 +49505,7 @@
     {
       "id": "lichess-KqvpMaTC",
       "matchId": "KqvpMaTC",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -49526,7 +49527,7 @@
     {
       "id": "lichess-LgnnoMI9",
       "matchId": "LgnnoMI9",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-17",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -49548,7 +49549,7 @@
     {
       "id": "lichess-m4ptAtnn",
       "matchId": "m4ptAtnn",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-16",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -49570,7 +49571,7 @@
     {
       "id": "lichess-oBZvSucW",
       "matchId": "oBZvSucW",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-12",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sevian, Samuel",
@@ -49592,7 +49593,7 @@
     {
       "id": "lichess-pek7IUhh",
       "matchId": "pek7IUhh",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -49614,7 +49615,7 @@
     {
       "id": "lichess-rwuGn2RC",
       "matchId": "rwuGn2RC",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-11",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -49636,7 +49637,7 @@
     {
       "id": "lichess-T04sEFTK",
       "matchId": "T04sEFTK",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-12",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Caruana, Fabiano",
@@ -49658,7 +49659,7 @@
     {
       "id": "lichess-U0mag654",
       "matchId": "U0mag654",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-11",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Praggnanandhaa R",
@@ -49680,7 +49681,7 @@
     {
       "id": "lichess-uCVBvyxF",
       "matchId": "uCVBvyxF",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-14",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Sindarov, Javokhir",
@@ -49702,7 +49703,7 @@
     {
       "id": "lichess-vXTqGfql",
       "matchId": "vXTqGfql",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-12",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -49724,7 +49725,7 @@
     {
       "id": "lichess-weeY7rp8",
       "matchId": "weeY7rp8",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Giri, Anish",
@@ -49746,7 +49747,7 @@
     {
       "id": "lichess-WP0ePc1j",
       "matchId": "WP0ePc1j",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-11",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -49768,7 +49769,7 @@
     {
       "id": "lichess-wTsfNDdi",
       "matchId": "wTsfNDdi",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Aronian, Levon",
@@ -49790,7 +49791,7 @@
     {
       "id": "lichess-xAFb1jAe",
       "matchId": "xAFb1jAe",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-17",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Van Foreest, Jorden",
@@ -49812,7 +49813,7 @@
     {
       "id": "lichess-xpehxWzy",
       "matchId": "xpehxWzy",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-14",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -49834,7 +49835,7 @@
     {
       "id": "lichess-XSQ8ovsz",
       "matchId": "XSQ8ovsz",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-19",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "So, Wesley",
@@ -49856,7 +49857,7 @@
     {
       "id": "lichess-y0rGl9OW",
       "matchId": "y0rGl9OW",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-14",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Keymer, Vincent",
@@ -49878,7 +49879,7 @@
     {
       "id": "lichess-ZOxHFdUo",
       "matchId": "ZOxHFdUo",
-      "eventDate": "2026-08-10",
+      "eventDate": "2026-08-18",
       "eventName": "Sinquefield Cup",
       "eventTier": 5,
       "personId": "Vachier-Lagrave, Maxime",
@@ -49900,7 +49901,7 @@
     {
       "id": "lichess-RpGftEMl",
       "matchId": "RpGftEMl",
-      "eventDate": "2026-10-13",
+      "eventDate": "2026-10-20",
       "eventName": "Round 5: Kuzubov, Yuriy - Mayank Chakraborty",
       "eventTier": 4,
       "personId": "Kuzubov, Yuriy",

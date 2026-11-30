@@ -1,0 +1,12 @@
+# Local only. The host port is bound to 127.0.0.1.
+# Inside the container the process listens on 0.0.0.0 so that published port can reach it.
+services:
+  mcp:
+    build: .
+    ports:
+      - "127.0.0.1:5090:5090"
+    environment:
+      RAG_PROVIDER: mock
+      AZURE_OPENAI_ENABLED: "false"
+      MCP_HTTP_BIND: 0.0.0.0
+      MCP_HTTP_PORT: "5090"

@@ -192,6 +192,12 @@ export type ScoreInput = {
   asOf: string
   /** personId -> previous rank. */
   previousRanks?: Record<string, number>
+  /**
+   * personId -> current official-rating input (0–100).
+   * Used for both sides of a head-to-head row. A result's own officialPercentile
+   * is the fallback when this map has no entry.
+   */
+  officialByPerson?: Record<string, number>
 }
 
 export type ScoreOutput = {

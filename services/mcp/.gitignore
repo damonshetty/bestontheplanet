@@ -1,0 +1,7 @@
+bin/
+obj/
+.env
+TestResults/
+*.user
+eval/latest.json
+.vs/

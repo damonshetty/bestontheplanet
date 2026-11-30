@@ -36,3 +36,156 @@ jobs:
         run: npm run lint
       - name: Test
         run: npm test
+
+  # Phone-width journey, axe, and Lighthouse. Uses the fictional seed, which is
+  # what this job can build without downloading Cricsheet. The HTML byte cap in
+  # src/lib/launch/smoke.ts was measured on a local licensed run. CI runs the
+  # full launch smoke with --allow-demo, which drops only the demo-marker lines.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      ADMIN_EMAIL: ci@example.com
+      ADMIN_PASSWORD: ci-dummy-admin-password
+      BOTP_READONLY: 'on'
+      BOTP_ENABLED_SPORTS: chess,cricket
+      BOTP_PUBLIC_FORECASTS: 'off'
+      BOTP_STATIC_EXPORT: 'on'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Migrate and seed the demonstration
+        run: |
+          npm run payload migrate
+          npm run seed
+      - name: Build
+        run: npm run build
+      - name: Start the site
+        run: |
+          npm start > /tmp/audit-server.log 2>&1 &
+          echo $! > /tmp/audit-server.pid
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4317/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "site did not start"
+          tail -40 /tmp/audit-server.log || true
+          exit 1
+      - name: Accessibility and recruiter path
+        run: npm run test:e2e
+      - name: Launch smoke
+        run: npm run smoke:launch -- --allow-demo
+      - name: Lighthouse budgets
+        run: npm run audit:lighthouse
+      - name: Print Lighthouse medians
+        if: always()
+        run: node scripts/print-lighthouse-medians.mjs
+      - name: Upload Lighthouse reports
+        if: always()
+        run: rm -rf lighthouse-reports-upload && mkdir -p lighthouse-reports-upload && cp -a .lighthouseci/. lighthouse-reports-upload/ || true
+      - name: Store Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports-upload
+          if-no-files-found: ignore
+
+  mcp-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Ranking MCP eval gate
+        working-directory: services/mcp
+        run: dotnet test
+      - name: Publish the eval scorecard JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-scorecard
+          path: services/mcp/eval/latest.json
+          if-no-files-found: error
+      - name: Playground replies match the MCP server
+        run: dotnet run --project services/mcp/src/BestOnThePlanet.Mcp.Capture -c Release -- --check
+
+  forecast-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Forecast service tests
+        working-directory: services/forecast
+        run: dotnet test
+      - name: Public host compiles
+        working-directory: services/forecast
+        run: dotnet build src/BestOnThePlanet.Forecast.Public -c Release
+      - name: Aspire AppHost builds
+        run: dotnet build services/observability/BestOnThePlanet.AppHost/BestOnThePlanet.AppHost.csproj -c Release
+
+  showcase-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the public forecast image
+        run: docker build -f services/forecast/Dockerfile.public -t botp-forecast:local services
+      - name: Build the MCP image
+        run: docker build -f services/mcp/Dockerfile -t botp-mcp:local services
+      - name: Prove fullwidth normalisation inside the image
+        run: docker run --rm --entrypoint dotnet botp-mcp:local BestOnThePlanet.Mcp.Server.dll --check-normalisation
+      - name: Prove loopback health when the public host is configured alone
+        run: bash services/mcp/scripts/container-health-host.sh botp-mcp:local
+      - name: Prove planted notes are not returned
+        run: bash services/mcp/scripts/container-injection-check.sh botp-mcp:local
+      - name: Do not push
+        run: echo "Images stay on this runner. Push is a separate disabled job."
+
+  # Push stays off until Damon says yes. To enable it:
+  # 1. Change `if` below to a real condition, for example
+  #    github.ref == 'refs/heads/main' && vars.BOTP_PUSH_IMAGES == 'true'.
+  # 2. Add a repository secret GHCR_TOKEN with write:packages.
+  # 3. Uncomment the login and push steps.
+  # 4. Do not put the token in the workflow file.
+  showcase-push:
+    if: false
+    runs-on: ubuntu-latest
+    needs: showcase-images
+    steps:
+      - name: Push is disabled
+        run: echo "GHCR push is disabled."
+      # - uses: docker/login-action@v3
+      #   with:
+      #     registry: ghcr.io
+      #     username: ${{ github.actor }}
+      #     password: ${{ secrets.GHCR_TOKEN }}
+      # - run: docker push ghcr.io/damonshetty/bestontheplanet-forecast:demo
+      # - run: docker push ghcr.io/damonshetty/bestontheplanet-mcp:demo
