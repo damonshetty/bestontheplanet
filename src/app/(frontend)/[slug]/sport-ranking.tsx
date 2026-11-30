@@ -10,7 +10,7 @@ import { RankPager } from '@/components/rank-pager'
 import { RankRace } from '@/components/rank-race'
 import { SportCharts } from '@/components/sport-charts'
 import { ProvenanceBox } from '@/components/provenance-box'
-import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
+import { DemoFlag, DraftFlag } from '@/components/shell'
 import { loadRankRace, loadSportFigures } from '@/lib/charts/load'
 import { getCategory, type BoardRow } from '@/lib/data'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
@@ -175,6 +175,7 @@ export async function SportRanking({ slug, rankedPage }: { slug: string; rankedP
           categorySlug={category.slug}
           categoryName={category.name}
           official={category.slug === 'chess' ? chessLeaderOfficial(snapshot.ranked[0].name) : null}
+          hasPrior={Boolean(snapshot.prior)}
         />
       ) : null}
       {rankedPage === 1 ? <p className="dek">{category.summary}</p> : null}
@@ -187,7 +188,7 @@ export async function SportRanking({ slug, rankedPage }: { slug: string; rankedP
       ) : null}
       <p className="meta">
         {snapshot?.computedAt
-          ? `Last updated ${formatUkDateTime(snapshot.computedAt)}. Results through ${formatUkDate(snapshot.asOf)}.`
+          ? `Last updated ${formatUkDateTime(snapshot.computedAt)}. Ratings as of ${formatUkDate(snapshot.asOf)}.`
           : 'Not computed yet.'}{' '}
         {category.method ? (
           <>
@@ -222,6 +223,7 @@ export async function SportRanking({ slug, rankedPage }: { slug: string; rankedP
                 rows={rankedRows}
                 category={category.slug}
                 listTotal={snapshot.ranked.length}
+                showMovement={Boolean(snapshot.prior)}
                 fromPlace={slice?.fromPlace}
               />
               {rankedPage === 1 ? (
@@ -252,8 +254,8 @@ export async function SportRanking({ slug, rankedPage }: { slug: string; rankedP
                   <p>
                     The score runs from 0 to 100 inside the current pool. The word under a score is confidence, from the
                     Glicko-2 rating deviation. High means a tight deviation. Low means it is still near the starting cap of
-                    350. The bar is the same fact drawn out. Movement is against the previous snapshot, which the
-                    demonstration seed stores as a weekly snapshot. Where two places overlap, the row says so. That range
+                    350. The bar is the same fact drawn out. Movement is against the previous snapshot, and is left out
+                    while only one snapshot exists. Where two places overlap, the row says so. That range
                     reruns the same results with the half-life at 0.8× and 1.2× and with the weights tilted by 10%. It is a
                     draft sensitivity check.
                   </p>
@@ -284,7 +286,6 @@ export async function SportRanking({ slug, rankedPage }: { slug: string; rankedP
             </>
           )}
         </div>
-        <PeoplesRank subject={category.name} />
       </div>
     </>
   )
@@ -339,8 +340,11 @@ function SideList({
 async function SportSheet({ categoryId, slug, demo }: { categoryId: number; slug: string; demo: boolean }) {
   const [race, figures] = await Promise.all([loadRankRace(categoryId), loadSportFigures(categoryId)])
   const raceDemo = demo || race.some((frame) => frame.entries.some((entry) => entry.isDemo))
+  // One stored snapshot is a single frame: nothing races, so the card is left out.
+  const showRace = race.length >= 2
   return (
     <>
+      {showRace ? (
       <ChartCard
         title="Top 10 rank race"
         description="Each frame is a stored snapshot for this sport. Play, pause, or scrub. The rank number and the name travel with the bar."
@@ -348,6 +352,7 @@ async function SportSheet({ categoryId, slug, demo }: { categoryId: number; slug
       >
         <RankRace frames={race} />
       </ChartCard>
+      ) : null}
       <SportCharts slug={slug} rows={figures} demo={demo} />
     </>
   )

@@ -1,23 +1,65 @@
 import { describe, expect, it } from 'vitest'
 
-import { EXPORT_PAGE_CAP, enqueueCrawl } from './crawl'
+import { CrawlQueue, crawlTier, deadLinks, documentLinks, EXPORT_PAGE_CAP, FEATURE_SEEDS, linkTarget, PAGES_MAX_FILES, personRoute } from './crawl'
 
 describe('export crawl queue', () => {
-  it('puts ranking continuation pages ahead of person pages', () => {
-    const queue = ['/cricket']
-    const seen = new Set<string>()
-    enqueueCrawl(queue, seen, ['/cricket/joe-root', '/cricket/places/2', '/cricket/lists/provisional', '/about'])
-    expect(queue).toEqual(['/cricket/places/2', '/cricket/lists/provisional', '/cricket', '/cricket/joe-root', '/about'])
+  it('saves feature pages, then ranking continuations, then people, then their sub-pages and data', () => {
+    const queue = new CrawlQueue()
+    queue.add(['/cricket/joe-root/form', '/compare-data/cricket/joe-root.json', '/cricket/joe-root', '/cricket/places/2', '/sports', '/quizzes/hard'])
+    const order: string[] = []
+    for (let next = queue.next(); next; next = queue.next()) order.push(next)
+    expect(order).toEqual(['/quizzes/hard', '/cricket/places/2', '/sports', '/cricket/joe-root', '/cricket/joe-root/form', '/compare-data/cricket/joe-root.json'])
   })
 
-  it('does not queue a page that was already saved or already waiting', () => {
-    const queue = ['/cricket/places/2']
-    const seen = new Set(['/about'])
-    enqueueCrawl(queue, seen, ['/about', '/cricket/places/2', '/chess'])
-    expect(queue).toEqual(['/cricket/places/2', '/chess'])
+  it('does not queue a page twice', () => {
+    const queue = new CrawlQueue(['/chess'])
+    queue.add(['/chess', '/about', '/about'])
+    expect(queue.size).toBe(2)
   })
 
-  it('keeps room above the old 400 cap for the split ranking pages', () => {
-    expect(EXPORT_PAGE_CAP).toBe(480)
+  it('seeds every feature page that used to fall past the cap', () => {
+    for (const path of ['/quizzes/easy', '/quizzes/medium', '/quizzes/hard', '/games', '/games/higher-or-lower', '/games/order-five', '/games/whos-number-one', '/games/picks', '/form-vs-official', '/scorecard', '/architecture']) {
+      expect(FEATURE_SEEDS).toContain(path)
+      expect(crawlTier(path)).toBe(0)
+    }
+    expect(crawlTier('/methodology/cricket-form-v0-2-0-draft')).toBe(0)
+  })
+
+  it('keeps the cap bounded and inside the Cloudflare Pages file limit', () => {
+    expect(EXPORT_PAGE_CAP).toBeGreaterThanOrEqual(5000)
+    expect(EXPORT_PAGE_CAP).toBeLessThan(PAGES_MAX_FILES)
+  })
+})
+
+describe('export link check', () => {
+  it('reads hrefs, sitemap locations and palette links, and drops queries and fragments', () => {
+    const html = '<a href="/chess?x=1#top">x</a><a href="https://bestontheplanet.org/cricket/">c</a><a href="https://example.org/">e</a>' +
+      '<loc>https://bestontheplanet.org/about</loc>{\\"href\\":\\"/quizzes\\"}<a href="//cdn.example/x">'
+    expect(documentLinks(html, 'https://bestontheplanet.org').sort()).toEqual(['/about', '/chess', '/cricket', '/quizzes'])
+  })
+
+  it('normalises a trailing slash but keeps the root', () => {
+    expect(linkTarget('/')).toBe('/')
+    expect(linkTarget('/games/')).toBe('/games')
+    expect(linkTarget('mailto:x@example.org')).toBeNull()
+  })
+
+  it('lists every link that has no file, with the pages that link to it', () => {
+    const pages = new Map([
+      ['/', ['/chess', '/snooker']],
+      ['/risers-and-fallers', ['/snooker', '/darts']],
+    ])
+    const have = new Set(['/chess'])
+    expect(deadLinks(pages, (target) => have.has(target))).toEqual([
+      { target: '/darts', from: ['/risers-and-fallers'] },
+      { target: '/snooker', from: ['/', '/risers-and-fallers'] },
+    ])
+  })
+
+  it('knows a person page only for an enabled sport', () => {
+    expect(personRoute('/cricket/joe-root', ['chess', 'cricket'])).toEqual({ category: 'cricket', person: 'joe-root' })
+    expect(personRoute('/snooker/someone', ['chess', 'cricket'])).toBeNull()
+    expect(personRoute('/cricket/places', ['cricket'])).toBeNull()
+    expect(personRoute('/cricket/joe-root/form', ['cricket'])).toBeNull()
   })
 })

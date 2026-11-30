@@ -55,7 +55,7 @@ function passing(mode: 'server' | 'static'): LaunchInput {
   const player = String.raw`\"kind\":\"player\"`
   for (const path of ['/about', '/compare']) pages.find((entry) => entry.path === path)!.body += player
   pages.push(page('/robots.txt', 200, 'User-agent: *\nDisallow: /\n'))
-  pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'))
+  pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://bestontheplanet.org/</loc></url></urlset>'))
   const input: LaunchInput = { mode, pages }
   if (mode === 'static') {
     input.headersFile = NOINDEX_HEADERS_FILE

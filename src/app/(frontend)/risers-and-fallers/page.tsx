@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
 import { formatUkDate } from '@/lib/format'
 import type { Mover } from '@/lib/movers/diff'
@@ -40,6 +41,8 @@ function MoverList({ title, movers, slug }: { title: string; movers: Mover[]; sl
 
 export default async function RisersFallersPage() {
   const sports = await loadMovers()
+  // One snapshot per sport means nothing moved yet. The footer hides its link too.
+  if (!sports.some((sport) => sport.priorAsOf != null)) notFound()
   const demo = sports.some((s) => s.demo)
   return (
     <article className="prose wide-prose">

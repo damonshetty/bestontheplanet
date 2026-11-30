@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getCategory } from '@/lib/data'
 import { formatUkDate } from '@/lib/format'
 import { biggestGap, datesMatch, gapRows, type GapRow } from '@/lib/official/gap'
-import { OFFICIAL_SPORTS, officialList } from '@/lib/official/load'
+import { OFFICIAL_SPORTS, publicOfficialList } from '@/lib/official/load'
 import { isSportEnabled } from '@/lib/sports'
 import { pageMetadata } from '@/lib/seo'
 
@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Args) {
   const { slug } = await params
   const loaded = await getCategory(slug)
   if (!loaded || !(OFFICIAL_SPORTS as readonly string[]).includes(slug) || !isSportEnabled(slug)) return {}
+  if (!publicOfficialList(slug, loaded.snapshot?.ranked ?? [])) return {}
   return pageMetadata({
     title: `${loaded.category.name}: form vs official ranking`,
     description: `Who is best on current form in ${loaded.category.name.toLowerCase()}, next to the official ranking, with the biggest gap picked out.`,
@@ -41,7 +42,9 @@ export default async function FormVsOfficialPage({ params }: Args) {
   const loaded = await getCategory(slug)
   if (!loaded) notFound()
   const { category, snapshot } = loaded
-  const official = officialList(slug)
+  // No checked official list for this board (cricket today): no page, rather than invented ranks.
+  const official = publicOfficialList(slug, snapshot?.ranked ?? [])
+  if (!official) notFound()
   const rows = gapRows(snapshot?.ranked ?? [], official)
   const check = datesMatch(snapshot?.asOf, official)
   // No gap at all unless both lists are from the same day, the same rule as the weekly card.
@@ -124,8 +127,11 @@ export default async function FormVsOfficialPage({ params }: Args) {
       {check.ok ? <p className="meta">▲ means higher on form than on the official list, ▼ lower. Only players with a full form rank are listed. Provisional players are left out.</p> : <p className="meta">Each column is from its own date, so read them separately. Only players with a full form rank are listed.</p>}
       {official ? (
         <p className="meta source-line">
-          Official source: <a href={official.sourceUrl} rel="noopener noreferrer">{official.body}</a>, as of{' '}
-          {official.asOf ? formatUkDate(official.asOf) : 'an unknown date'}. Our form ranking as of {snapshot?.asOf ? formatUkDate(snapshot.asOf) : 'an unknown date'}.
+          Official source: <a href={official.sourceUrl} rel="noopener noreferrer">{official.body}</a>
+          {official.label ? `, ${official.label}` : ''}, as of {official.asOf ? formatUkDate(official.asOf) : 'an unknown date'}.
+          {official.kind === 'fide-standard'
+            ? ' Official figures are FIDE world ranks among active players, matched by the FIDE ID in the broadcast games. A player with no active row on that list shows a dash.'
+            : ''} Our form ranking as of {snapshot?.asOf ? formatUkDate(snapshot.asOf) : 'an unknown date'}.
         </p>
       ) : (
         <p className="meta">No official list is stored for this sport yet.</p>

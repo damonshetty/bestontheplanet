@@ -38,6 +38,8 @@ export type CategoryCard = {
   movement: number | null
   asOf: string | null
   leaderIsDemo: boolean
+  /** False when only one snapshot exists, so every movement would read New. */
+  hasPrior: boolean
 }
 
 export type MethodLink = {
@@ -291,6 +293,7 @@ function cardFrom(doc: {
     movement: leader?.movement ?? null,
     asOf: snapshot?.asOf ?? null,
     leaderIsDemo: Boolean(leader?.isDemo),
+    hasPrior: Boolean(snapshot?.prior),
   }
 }
 

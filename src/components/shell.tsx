@@ -58,7 +58,7 @@ export function SiteHeader() {
   )
 }
 
-export function SiteFooter() {
+export function SiteFooter({ showMovers = false }: { showMovers?: boolean }) {
   const analytics = measurementId() !== null
   return (
     <footer className="site-footer">
@@ -77,7 +77,7 @@ export function SiteFooter() {
         <Link href="/changelog">Changelog</Link>
         <Link href="/compare">Head to head</Link>
         <Link href="/form-vs-official">Form vs official</Link>
-        <Link href="/risers-and-fallers">Risers and fallers</Link>
+        {showMovers ? <Link href="/risers-and-fallers">Risers and fallers</Link> : null}
         {publicWidgetEnabled() ? <Link href="/widgets">Free widget</Link> : null}
         <Link href="/quizzes">Quizzes</Link>
         <Link href="/games">Daily games</Link>
@@ -91,20 +91,6 @@ export function SiteFooter() {
         {showAdminLink() ? <Link href="/admin">Admin</Link> : null}
       </p>
     </footer>
-  )
-}
-
-export function PeoplesRank({ subject }: { subject?: string }) {
-  return (
-    <aside className="peoples" aria-label="People's rank">
-      <p className="kicker">Opinion · not live</p>
-      <h2>People&apos;s rank</h2>
-      <p>
-        {subject ? `A vote on who is best at ${subject} right now` : 'A vote on who is best right now'} will sit in
-        this panel. Voting is not switched on. When it is, it stays labelled as opinion and it never changes the
-        algorithm rank.
-      </p>
-    </aside>
   )
 }
 

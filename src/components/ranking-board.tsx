@@ -47,6 +47,7 @@ export function RankingBoard({
   category,
   listTotal,
   fromPlace,
+  showMovement = true,
 }: {
   rows: BoardRow[]
   category: string
@@ -54,6 +55,8 @@ export function RankingBoard({
   listTotal?: number
   /** First place number on this page. Defaults to the first row's rank. */
   fromPlace?: number
+  /** False while only one snapshot exists, so every row would read New. */
+  showMovement?: boolean
 }) {
   const [country, setCountry] = useState('')
   const [band, setBand] = useState<'' | AgeBandId>('')
@@ -171,7 +174,7 @@ export function RankingBoard({
                       <span>{row.score == null ? '–' : row.score.toFixed(2)}</span>
                       <ConfidenceMeter deviation={row.ratingDeviation} compact />
                     </span>
-                    <MoveChip label={row.movementLabel} movement={row.movement} />
+                    {showMovement ? <MoveChip label={row.movementLabel} movement={row.movement} /> : null}
                   </Link>
                 </li>
               )

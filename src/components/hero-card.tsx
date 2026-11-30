@@ -16,11 +16,14 @@ export function HeroCard({
   categorySlug,
   categoryName,
   official,
+  hasPrior = true,
 }: {
   leader: BoardRow
   categorySlug: string
   categoryName: string
   official?: ChessLeaderOfficial | null
+  /** Hide the movement chip when there is no earlier snapshot to move against. */
+  hasPrior?: boolean
 }) {
   const theme = sportTheme(categorySlug)
   const band = ageBandLabel(leader.age)
@@ -57,10 +60,12 @@ export function HeroCard({
               <span>FIDE standard rating</span>
             </div>
           ) : null}
-          <div className="stat">
-            <MoveChip label={leader.movementLabel} movement={leader.movement} />
-            <span>Since the last weekly snapshot</span>
-          </div>
+          {hasPrior ? (
+            <div className="stat">
+              <MoveChip label={leader.movementLabel} movement={leader.movement} />
+              <span>Since the last weekly snapshot</span>
+            </div>
+          ) : null}
           <div className="stat confidence-stat">
             <ConfidenceMeter
               deviation={leader.ratingDeviation}

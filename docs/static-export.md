@@ -48,7 +48,10 @@ Checked on that server:
 
 ## What works
 
-- Direct loads of the saved URLs: the ranking shell, chess, cricket, method pages, about, privacy, terms, changelog, compare (with no players selected), quizzes, and the games pages as they were rendered.
+- Direct loads of the saved URLs: the ranking shell, chess, cricket, method pages, about, privacy, terms, changelog, quizzes and games.
+- **Compare.** Every `/compare?p=…` address gets the same saved HTML. In the static copy the page reads the picks from the address and fetches `/compare-data/<sport>/<person>.json` for each player, then draws the same sheet the server draws. The forecast section stays off, as it is on the server.
+- **Daily games.** The puzzle is built at export time for that UK date. On a later day the browser reads `/play-data/boards.json` and builds that day's puzzle with the same seeded rules.
+- **404 page.** `404.html` is a self-contained page-not-found page that links home, to each public ranking and to the method page.
 - The “ask search engines not to index this” banner, because `SITE_NOINDEX` was on when the server rendered the HTML.
 - The command palette’s catalogue is embedded in each page, so a direct load can offer those links if the client JavaScript hydrates. Hydration was not clicked through in a browser; the JS files are present and return 200.
 - Disabled sports, predictions, admin, and API URLs 404, using the saved `404.html`.
@@ -60,7 +63,7 @@ Checked on that server:
 - **Admin and API.** Not exported. With `BOTP_STATIC_EXPORT=on` the footer does not link to `/admin`. There is no Payload login and no REST or GraphQL.
 - **Writes.** Log-a-result, proposals, comments, votes, and server actions have nowhere to go.
 - **Forecast board.** `/predictions` is not exported (it is 404 on the server while `BOTP_PUBLIC_FORECASTS` is off). The method essay at `/methodology/forecasting` is included and says the public predictions page is switched off. It does not show locked probabilities.
-- **Every person page.** The crawler stops at 480 routes (`EXPORT_PAGE_CAP`). Ranking place pages (`/cricket/places/2` and the rest) and long provisional or inactive lists are queued ahead of person pages. The cap is 80 higher than the old 400 so the split cricket list (measured at 29 place pages and 22 provisional pages on 28 Nov 2026) does not push person pages off the snapshot. Links past the cap 404. Raise the cap in `src/lib/launch/crawl.ts` and export again for a fuller set.
+- **Every linked page, or the build fails.** The crawler used to stop at 480 routes, so on 30 Nov 2026 the live copy had 2,229 links (quizzes, games, form-vs-official, a draft method note and about 1,800 player pages) that opened the 404 page. It now saves feature pages first (quizzes, games, form-vs-official, methodology, scorecard, architecture, compare), then ranking continuation pages, then hub pages, then every player page, then each player's form page and compare JSON. `EXPORT_PAGE_CAP` in `src/lib/launch/crawl.ts` is 9,000, inside Cloudflare Pages' free limit of 20,000 files. After the crawl, every internal `href`, `src`, sitemap `<loc>` and command-palette link in the saved HTML is checked against the files on disk. Any link without a file, a cap that was reached with pages still waiting, more than 20,000 files, or a file over 25 MiB fails `npm run export:public`.
 - **Cricket page weight.** `/cricket` is the first 40 places. Later places are `/cricket/places/2`, `/cricket/places/3`, and so on. A long provisional or inactive list moves to `/cricket/lists/provisional` or `/cricket/lists/inactive`.
 - **Canonical URLs.** They are whatever `SITE_URL` was at render time. This trial used `http://127.0.0.1:4317`. Set `SITE_URL` to the public origin before the build you actually upload.
 - **Refresh.** There is no revalidation. Change the database, restart the server (or let it read the new rows), run `npm run export:public` again, and upload the new folder.

@@ -1,5 +1,8 @@
+import { cache } from 'react'
+
 import { db, readRows } from '@/lib/data'
 import { pickFreshest } from '@/lib/snapshots'
+import { isSportEnabled } from '@/lib/sports'
 
 import { diffSnapshots, risersAndFallers, type Mover } from './diff'
 import { ukDay } from '../format'
@@ -18,10 +21,11 @@ export type SportMovers = {
   demo: boolean
 }
 
+/** Movers for each public sport. Disabled sports are left out, so the page never links to them. */
 export async function loadMovers(): Promise<SportMovers[]> {
   const payload = await db()
   const out: SportMovers[] = []
-  for (const slug of MOVER_SPORTS) {
+  for (const slug of MOVER_SPORTS.filter((sport) => isSportEnabled(sport))) {
     const cat = await payload.find({ collection: 'categories', where: { slug: { equals: slug } }, limit: 1, depth: 0, overrideAccess: true })
     const category = cat.docs[0]
     if (!category) continue
@@ -49,3 +53,13 @@ export async function loadMovers(): Promise<SportMovers[]> {
   }
   return out
 }
+
+/**
+ * Whether the risers and fallers page has anything to show. With a single
+ * snapshot per sport there is nothing to compare, so the page and its footer
+ * link stay hidden.
+ */
+export const moversAvailable = cache(async (): Promise<boolean> => {
+  const sports = await loadMovers()
+  return sports.some((sport) => sport.priorAsOf != null)
+})

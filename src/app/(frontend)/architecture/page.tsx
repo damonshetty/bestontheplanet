@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   title: 'Architecture',
-  description: 'How the static site, the draft .NET services, and the plan-only Azure layout fit together.',
+  description: 'How the static site, the .NET services on main, and the plan-only Azure layout fit together.',
   path: '/architecture',
 })
 
@@ -17,9 +17,10 @@ export default function ArchitecturePage() {
       <p className="kicker">Architecture</p>
       <h1 className="page-title">How this site is put together</h1>
       <p>
-        This page is for the interview walk-through. Solid boxes exist today. Dashed boxes are draft pull
-        request #33 or a plan that has not been applied. Azure Container Apps is plan only and has not been
-        deployed. The .NET MCP server lives in draft pull request #33 and is not merged.
+        This page is for the interview walk-through. Solid boxes run today. Dashed boxes are code on main that
+        is not deployed, or a plan that has not been applied. The .NET MCP server and forecast service were
+        merged in pull request #33 on 29 November 2026. CI builds their images, but neither is deployed, and
+        Azure Container Apps is plan only.
       </p>
       <ArchitectureDiagram />
       <p>
@@ -28,7 +29,7 @@ export default function ArchitecturePage() {
         <Link href="/methodology">How the score works</Link>
       </p>
       <h2>Decision records</h2>
-      <p>Eight short notes. The longer version of a draft item is in that pull request, not on this branch.</p>
+      <p>Eight short notes. Each says whether it is deployed, merged but not deployed, or a plan.</p>
       {adrs.map((adr) => (
         <section key={adr.slug} id={adr.slug} className="section">
           <h3>{adr.title}</h3>

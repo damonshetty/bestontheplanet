@@ -25,8 +25,8 @@ export default function ScorecardPage() {
         reviewer runs are on the reviewer chart: 106 of 109, 120 of 130, 133 of 150 and 175 of 186.
       </p>
       <p>
-        The assistant itself is in draft pull request #33 and is not merged. This page publishes the runs that
-        already exist, including the ones that failed.
+        The assistant was merged to main in pull request #33 on 29 November 2026. It is not deployed. This page
+        publishes the runs that already exist, including the ones that failed.
       </p>
       <ScoreTrend runs={recorded} />
       <h2>Runs</h2>

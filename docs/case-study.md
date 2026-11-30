@@ -18,7 +18,7 @@ The planned launch fields are snooker, darts, cricket, Formula 1 and chess. Thei
 - **A result does not count until it is checked.** A source URL is required. Status starts at pending. Pending, rejected, and verified-but-single-source rows do not affect a ranking. A second source URL must be present before a row can be marked verified. Importers (Cricsheet, Lichess, Wikidata) never set a result to verified.
 - **Licensed data only.** Only free, licensed sources are imported, and only when you pass `--enable`. Cricsheet is ODC-By; Lichess and Wikidata are CC0. Wikidata is an identifier lead, not a result. Wikipedia text is not copied. Sites that have not been cleared (for example formula1.com, the ATP site, PDC, CueTracker) are refused by the importer policy.
 - **Demo data cannot ship to a public, indexable site.** People, results, quiz questions, prediction models and related records carry an `isDemo` flag. `npm run seed` creates a fictional demonstration so the UI can be reviewed. A public build (`SITE_NOINDEX=false`) runs a prebuild guard and fails if any demo record, or a test official-ranks file, is still present.
-- **The public site stays hidden until launch is approved.** `SITE_NOINDEX` defaults to on. Anything other than exactly `false` sends `noindex` (meta robots and an `X-Robots-Tag` header) and an empty sitemap.
+- **The public site stays hidden until launch is approved.** `SITE_NOINDEX` defaults to on. Anything other than exactly `false` sends `noindex` (meta robots and an `X-Robots-Tag` header) and a sitemap that robots.txt does not advertise.
 - **Public writes are off by default.** Log-a-result, propose-a-category, contributor credit, reviewer credit and the embeddable widget are off unless their `BOTP_*` switch is set to exactly `on`. Nothing a contributor sends is auto-published; that rule is a constant in code, not an environment flag.
 - **A custom Node server, not a platform default.** `npm start` runs `server.mjs`, so a host must support a custom Node process. The server records the real socket address for rate limits and ignores a client-supplied `x-forwarded-for` unless `TRUSTED_PROXY=on`. Vercel will not run this entry point as-is.
 
@@ -45,7 +45,7 @@ The public ranking and the forecast pipeline are separate. Forecast pages live a
 
 | Gate | What it does |
 | --- | --- |
-| `SITE_NOINDEX` | Default on. Meta robots, `X-Robots-Tag`, and an empty sitemap until it is set to exactly `false`. |
+| `SITE_NOINDEX` | Default on. Meta robots, `X-Robots-Tag`, and robots.txt `Disallow: /` until it is set to exactly `false`. |
 | Demo guard | `src/scripts/demo-guard.ts` (and `src/lib/guards/demo-guard.ts`) fails a public build if demo records, demo-named rows, or test official-ranks files are present. |
 | Verification | A ranking only uses verified results with a second source. Importers leave rows pending. |
 | Feature switches | Public forms, the widget and reviewer credit stay off unless set to exactly `on`. Submissions are always queued. |

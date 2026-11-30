@@ -271,7 +271,10 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   const sitemap = requirePage(issues, pages, '/sitemap.xml')
   if (sitemap) {
     if (sitemap.status !== 200) issue(issues, '/sitemap.xml', `expected 200, got ${sitemap.status}`)
-    if (/<loc[\s>]/i.test(sitemap.body)) issue(issues, '/sitemap.xml', 'sitemap lists URLs while noindex is on')
+    // The sitemap lists the real pages even while noindex is on, so it is never an empty file.
+    // robots.txt still disallows everything and does not point at it; every page stays noindex.
+    if (!/<loc[\s>]/i.test(sitemap.body)) issue(issues, '/sitemap.xml', 'sitemap lists no URLs')
+    if (robots && /sitemap:/i.test(robots.body)) issue(issues, '/robots.txt', 'robots.txt advertises the sitemap while noindex is on')
   }
 
   for (const page of input.pages) {

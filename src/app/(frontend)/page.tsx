@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { JsonLd } from '@/components/json-ld'
 import { MoveChip } from '@/components/move-chip'
 import { CountUp } from '@/components/motion'
-import { DemoFlag, PeoplesRank } from '@/components/shell'
+import { DemoFlag } from '@/components/shell'
 import { getHome } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl, SITE_NAME, siteUrl } from '@/lib/site'
@@ -80,7 +80,7 @@ export default async function HomePage() {
                       ) : (
                         <CountUp value={ranking.leaderScore} decimals={2} className="sheet-score" />
                       )}
-                      <MoveChip label={ranking.movementLabel} movement={ranking.movement} />
+                      {ranking.hasPrior ? <MoveChip label={ranking.movementLabel} movement={ranking.movement} /> : null}
                     </Link>
                   </li>
                 )
@@ -109,7 +109,6 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
-      <PeoplesRank />
     </>
   )
 }

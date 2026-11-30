@@ -106,13 +106,13 @@ afterEach(() => {
 })
 
 describe('sitemap', () => {
-  it('is empty while the site is noindex', async () => {
-    expect(await sitemap()).toEqual([])
-  })
-
-  it('is empty when SITE_NOINDEX is true', async () => {
+  it('still lists the core pages while the site is noindex', async () => {
     process.env.SITE_NOINDEX = 'true'
-    expect(await sitemap()).toEqual([])
+    process.env.SITE_URL = 'https://bestontheplanet.org'
+    const urls = (await sitemap()).map((entry) => entry.url)
+    expect(urls).toContain('https://bestontheplanet.org/')
+    expect(urls).toContain('https://bestontheplanet.org/cricket')
+    expect(urls).not.toContain('https://bestontheplanet.org/cricket/demo-player')
   })
 
   it('lists core pages and qualifying rankings once on a public build, after paging past 500 people', async () => {

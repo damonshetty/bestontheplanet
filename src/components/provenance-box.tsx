@@ -49,7 +49,7 @@ export function ProvenanceBox(props: ProvenanceInput) {
           {data.lastUpdated
             ? `Last updated ${formatUkDateTime(data.lastUpdated)}.`
             : 'This ranking has not been computed yet, so there is no last-updated date from stored results.'}
-          {data.resultsThrough ? ` Results through ${formatUkDate(data.resultsThrough)}.` : ''}
+          {data.resultsThrough ? ` Ratings as of ${formatUkDate(data.resultsThrough)}.` : ''}
         </dd>
       </dl>
       {data.methodologyHref ? (
