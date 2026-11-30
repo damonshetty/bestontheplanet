@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useId, useState } from 'react'
 
 import { matchReason } from '@/components/move-chip'
+import { useSearch } from '@/components/search-provider'
 import { compareHref, type PlayerRef } from '@/lib/compare/refs'
 import { rankSearch, type CatalogueEntry } from '@/lib/search/rank'
 
@@ -15,12 +16,11 @@ function refOf(entry: CatalogueEntry): PlayerRef | null {
 }
 
 export function CompareFinder({
-  catalogue,
   selected,
 }: {
-  catalogue: CatalogueEntry[]
   selected: { key: string; name: string; stroke: string; missing?: boolean }[]
 }) {
+  const catalogue = useSearch().catalogue.filter((entry) => entry.kind === 'player')
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const listId = useId()

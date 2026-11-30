@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using BestOnThePlanet.Telemetry;
+
 namespace BestOnThePlanet.Mcp.Core;
 
 public sealed class RankingService
@@ -9,13 +12,15 @@ public sealed class RankingService
     private readonly IRankingAnswerer _answerer;
     private readonly RateLimiter _limiter;
     private readonly string _provider;
+    private readonly ForecastLibrary _forecasts;
 
-    public RankingService(Catalogue catalogue, IRankingAnswerer answerer, RateLimiter limiter, string provider)
+    public RankingService(Catalogue catalogue, IRankingAnswerer answerer, RateLimiter limiter, string provider, ForecastLibrary? forecasts = null)
     {
         _catalogue = catalogue;
         _answerer = answerer;
         _limiter = limiter;
         _provider = provider;
+        _forecasts = forecasts ?? ForecastLibrary.Empty;
     }
 
     public Catalogue Catalogue => _catalogue;
@@ -27,7 +32,8 @@ public sealed class RankingService
             Catalogue.Load(fixturePath),
             Answerers.Create(resolved),
             new RateLimiter(rateLimit, TimeSpan.FromMinutes(1), TimeProvider.System),
-            resolved.RequestsAzure ? "azure-openai" : "mock");
+            resolved.RequestsAzure ? "azure-openai" : "mock",
+            ForecastLibrary.LoadOrEmpty());
     }
 
     public HealthInfo Health() => new(
@@ -50,6 +56,8 @@ public sealed class RankingService
             ToolNames.GetEntry => GetEntry(payload),
             ToolNames.Compare => Compare(payload),
             ToolNames.Ask => Ask(payload),
+            ToolNames.GetForecast => GetForecast(payload),
+            ToolNames.TrackRecord => TrackRecord(payload),
             _ => ToolErrors.Unknown(),
         };
     }
@@ -136,7 +144,75 @@ public sealed class RankingService
         if (!TryString(args, "question", 400, true, out var question) || question is null)
             return ToolErrors.InvalidInput();
         if (question.Length < 8 || !AcceptQuestion(question)) return ToolErrors.InvalidInput();
-        return _answerer.Answer(question, _catalogue);
+        var started = Stopwatch.GetTimestamp();
+        using var tool = AskSteps.Tool("ask");
+        using var ask = AskSteps.Begin(question);
+        if (TextSafety.IsUnsafeQuestion(question))
+            return FinishAsk(ask, question, Refusals.UnsafeRefusal(), started);
+        if (ForecastLibrary.IsBetting(question) || ForecastLibrary.IsForecastQuestion(question))
+        {
+            using (AskSteps.Step("ask.guard"))
+                ask?.SetTag("ask.guard", "forecast");
+            using (AskSteps.Step("ask.retrieval"))
+                ask?.SetTag("hit.count", 0);
+            ToolOutcome forecast;
+            using (var provider = AskSteps.Step("ask.provider"))
+            {
+                provider?.SetTag("model.kind", "mock");
+                forecast = _forecasts.FromQuestion(question);
+            }
+            using (var faith = AskSteps.Step("ask.faithfulness"))
+                faith?.SetTag("refused", false);
+            using (var assemble = AskSteps.Step("ask.assemble"))
+                assemble?.SetTag("citation.count", 0);
+            return FinishAsk(ask, question, forecast, started);
+        }
+        return FinishAsk(ask, question, _answerer.Answer(question, _catalogue), started);
+    }
+
+    private static ToolOutcome FinishAsk(Activity? ask, string question, ToolOutcome outcome, long started)
+    {
+        var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+        if (outcome is AskOutcome answered)
+        {
+            var text = answered.Refused ? "" : answered.Answer;
+            AskSteps.Finish(ask, question, answered.Refused ? "refused" : "answered", answered.Refusal, answered.Citations.Count, text, (long)elapsed);
+        }
+        else if (outcome is ForecastOutcome)
+        {
+            AskSteps.Finish(ask, question, "answered", null, 0, "", (long)elapsed);
+        }
+        else
+        {
+            AskSteps.Finish(ask, question, "error", null, 0, "", (long)elapsed);
+        }
+        return outcome;
+    }
+
+    private ToolOutcome GetForecast(JsonElement args)
+    {
+        if (!Only(args, "id", "matchId")) return ToolErrors.InvalidInput();
+        if (!TryString(args, "id", 80, false, out var id)) return ToolErrors.InvalidInput();
+        if (!TryString(args, "matchId", 80, false, out var matchId)) return ToolErrors.InvalidInput();
+        var key = string.IsNullOrWhiteSpace(id) ? matchId : id;
+        if (string.IsNullOrWhiteSpace(key)) return ToolErrors.InvalidInput();
+        if (key.Contains("..", StringComparison.Ordinal) || key.Contains('/', StringComparison.Ordinal) || key.Contains('\\', StringComparison.Ordinal))
+            return ToolErrors.InvalidInput();
+        using var tool = AskSteps.Tool("get_forecast");
+        var outcome = _forecasts.ByKey(key);
+        ForecastLink.Notify("/forecasts/" + Uri.EscapeDataString(key));
+        return outcome;
+    }
+
+    private ToolOutcome TrackRecord(JsonElement args)
+    {
+        if (!Only(args, "sport")) return ToolErrors.InvalidInput();
+        if (!TryString(args, "sport", 32, false, out var sport)) return ToolErrors.InvalidInput();
+        if (!string.IsNullOrWhiteSpace(sport)
+            && !sport.Equals("chess", StringComparison.OrdinalIgnoreCase)
+            && !sport.Equals("cricket", StringComparison.OrdinalIgnoreCase))
+            return ToolErrors.InvalidInput();
+        return _forecasts.Track(string.IsNullOrWhiteSpace(sport) ? null : sport.ToLowerInvariant());
     }
 
     private bool TrySport(string? raw, out string? sport)

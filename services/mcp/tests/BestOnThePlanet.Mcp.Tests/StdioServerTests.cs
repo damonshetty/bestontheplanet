@@ -7,7 +7,7 @@ namespace BestOnThePlanet.Mcp.Tests;
 public class StdioServerTests
 {
     [Fact]
-    public async Task Server_exposes_only_the_four_read_only_tools()
+    public async Task Server_exposes_only_the_read_only_tools()
     {
         var dll = LocateServerDll();
         var transport = new StdioClientTransport(new StdioClientTransportOptions
@@ -28,7 +28,7 @@ public class StdioServerTests
         var tools = await client.ListToolsAsync();
         var names = tools.Select(tool => tool.Name).OrderBy(name => name, StringComparer.Ordinal).ToArray();
 
-        Assert.Equal(new[] { "ask", "compare", "get_entry", "search" }, names);
+        Assert.Equal(new[] { "ask", "compare", "get_entry", "get_forecast", "search", "track_record" }, names);
         Assert.All(tools, tool =>
         {
             var description = tool.Description ?? "";

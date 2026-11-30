@@ -503,6 +503,52 @@ h2 { font-size: 1.7rem; margin: 0 0 0.4rem; }
 .hero-meta { color: var(--sport-ink); margin: 0.2rem 0 0.6rem; }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: end; }
 .hero-copy .kicker { color: var(--sport-ink); }
+.form-rank {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.official-rank {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.fide-rating-figure {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+@media (max-width: 480px) {
+  .hero-card {
+    padding-right: 0.85rem;
+  }
+  .hero-card::after { display: none; }
+  .hero-copy,
+  .hero-stats,
+  .hero-card .stat,
+  .hero-card .confidence {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero-stats { align-items: start; }
+  .hero-card .confidence,
+  .hero-card .confidence-stat {
+    justify-items: start;
+    align-items: flex-start;
+  }
+  .hero-card .confidence-label,
+  .hero-card .confidence-detail {
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .hero-name { overflow-wrap: anywhere; }
+  .hero-card .spark { max-width: 100%; }
+}
 
 .portrait {
   position: relative;
@@ -575,7 +621,34 @@ button, .compare-form button, .search-page button, .palette-foot button {
 }
 button.retry { background: var(--brass); color: var(--brass-ink); }
 
-.ranking { list-style: none; padding: 0; margin: 0; }
+.rank-pager { margin: 0.2rem 0 1rem; }
+.rank-pager p { margin: 0.35rem 0; }
+.rank-pager-links { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.rank-pager-links a,
+.rank-pager-links [aria-current='page'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.65rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.rank-pager-links [aria-current='page'] {
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--brass);
+}
+
+.ranking {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .rank-head { display: none; }
 .rank-row {
   display: grid;
@@ -839,6 +912,10 @@ button.retry { background: var(--brass); color: var(--brass-ink); }
 .prose a, .results a, .meta a, .hero-meta a { text-underline-offset: 0.15em; }
 .prose a, .results a { color: var(--brass); }
 .empty { color: var(--muted); }
+.architecture-diagram { margin: 1.2rem 0 1.6rem; }
+.architecture-diagram svg { width: 100%; height: auto; display: block; background: var(--bg-raised); }
+.architecture-diagram figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.45rem; }
+
 .prose { max-width: 42rem; }
 .prose h2 { margin-top: 2rem; }
 .hub-list { list-style: none; padding: 0; }
@@ -1142,6 +1219,17 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
   font-family: ui-monospace, monospace;
   font-size: 0.95rem;
 }
+.rpc {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.8rem;
+  margin: 0 0 1rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
 .play-recap { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
 .play-fixture {
   border: 1px solid var(--line);
@@ -1231,3 +1319,78 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
 .form-history-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .form-history-table th, .form-history-table td { text-align: left; padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid rgba(243, 234, 216, 0.12); white-space: nowrap; }
 .form-history-table th { font-weight: 600; color: rgba(243, 234, 216, 0.7); }
+
+/* Cookie banner. Both choices share one style. The bar is in normal flow so it does not cover the page. */
+.cookie-banner {
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 1rem 1rem;
+  scroll-margin-top: 0.75rem;
+}
+.cookie-banner-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  gap: 0.7rem;
+}
+.cookie-banner h2 { margin: 0; font-size: 1.35rem; }
+.cookie-banner p { margin: 0; max-width: 44rem; }
+.cookie-banner a { color: var(--brass); text-underline-offset: 0.15em; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.cookie-actions .cookie-choice {
+  flex: 1 1 9.5rem;
+  max-width: 12rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+.cookie-actions .cookie-choice:hover,
+.cookie-actions .cookie-choice:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+}
+.cookie-actions .cookie-choice:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+html[data-analytics-consent='granted'] .cookie-banner,
+html[data-analytics-consent='denied'] .cookie-banner { display: none; }
+.footer-links .cookie-settings {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  font: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  .cookie-actions { flex-direction: column; align-items: stretch; }
+  /* flex-basis is the height in a column, so do not reuse the desktop width basis. */
+  .cookie-actions .cookie-choice { flex: none; max-width: none; width: 100%; }
+}
+@media (forced-colors: active) {
+  .cookie-banner { background: Canvas; color: CanvasText; border-bottom-color: CanvasText; }
+  .cookie-actions .cookie-choice {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+    forced-color-adjust: none;
+  }
+  .cookie-banner a, .footer-links .cookie-settings { color: LinkText; }
+}
+.prose h3 { font-size: 1.25rem; margin: 1.5rem 0 0.4rem; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }

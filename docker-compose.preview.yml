@@ -1,0 +1,58 @@
+# Local v1 preview: the site and Postgres, nothing published except 127.0.0.1:4317.
+# Defaults are enough. See docs/local-preview.md.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bestontheplanet
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bestontheplanet}
+      POSTGRES_DB: bestontheplanet
+    volumes:
+      - preview-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bestontheplanet -d bestontheplanet']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Not published to the host. The app reaches it as the hostname `postgres`.
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:4317:4317'
+    environment:
+      DATABASE_URL: postgres://bestontheplanet:${POSTGRES_PASSWORD:-bestontheplanet}@postgres:5432/bestontheplanet
+      DATABASE_SSL: 'false'
+      PAYLOAD_DB_PUSH: 'false'
+      PAYLOAD_SECRET: ${PREVIEW_PAYLOAD_SECRET:-}
+      POSTGRES_USER: bestontheplanet
+      POSTGRES_DB: bestontheplanet
+      SITE_URL: http://127.0.0.1:4317
+      SITE_NOINDEX: 'true'
+      BOTP_READONLY: 'on'
+      BOTP_ENABLED_SPORTS: chess,cricket
+      BOTP_PUBLIC_RESULTS: 'off'
+      BOTP_PUBLIC_WIDGET: 'off'
+      BOTP_PUBLIC_FORECASTS: 'off'
+      BOTP_REVIEWER_CREDIT: 'off'
+      TRUSTED_PROXY: 'off'
+      # Public GA4 measurement ID. Not a secret. Unset in ordinary dev; the preview includes it.
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID:-G-FSCGZ4JW3H}
+      OPERATOR_NAME: ${OPERATOR_NAME:-PLACEHOLDER}
+      OPERATOR_EMAIL: ${OPERATOR_EMAIL:-placeholder@example.com}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-placeholder@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-placeholder-admin-password-not-real}
+      PORT: '4317'
+    volumes:
+      - preview-state:/var/lib/botp
+      # The export command writes the Pages folder here, on the PC.
+      - ./static-export:/app/static-export
+    restart: unless-stopped
+
+volumes:
+  preview-pg:
+  preview-state:

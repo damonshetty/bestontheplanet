@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, authenticated } from './access'
+import { authenticated, forecastReaders } from './access'
 
 export const PredictionEvaluations: CollectionConfig = {
   slug: 'prediction-evaluations',
@@ -13,7 +13,7 @@ export const PredictionEvaluations: CollectionConfig = {
       'Written when a fixture’s results are verified. One evaluation per prediction. The prediction itself is not edited.',
   },
   access: {
-    read: anyone,
+    read: forecastReaders,
     create: authenticated,
     update: authenticated,
     delete: authenticated,

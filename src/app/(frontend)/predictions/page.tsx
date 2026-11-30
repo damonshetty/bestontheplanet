@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
 import { ChartCard } from '@/components/chart-card'
 import { AccuracyChart, CalibrationChart } from '@/components/forecast-charts'
@@ -6,6 +7,7 @@ import { PredictionsBoard } from '@/components/predictions-board'
 import { DemoFlag, DraftFlag } from '@/components/shell'
 import { getPredictionBoard } from '@/lib/predictions/board'
 import { pageMetadata } from '@/lib/seo'
+import { forecastsPublic } from '@/lib/settings'
 
 export const metadata = pageMetadata({
   title: 'Predictions',
@@ -15,6 +17,7 @@ export const metadata = pageMetadata({
 })
 
 export default async function PredictionsPage() {
+  if (!forecastsPublic()) notFound()
   const board = await getPredictionBoard()
   return (
     <article>

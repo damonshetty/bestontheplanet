@@ -12,6 +12,10 @@ The people and the official test ranks come from the site seed (`src/seed/catalo
 | `get_entry` | One entry by id (`snooker:BOTP-DEMO-SNK-B`), person code, or slug. |
 | `compare` | Two to four entries, field by field. If any key is missing, nothing is returned. |
 | `ask` | A short answer from the fixture text, with a citation. Refuses when the evidence is weak or the request is an attack. |
+| `get_forecast` | One locked demonstration forecast. Model probabilities only, with the demonstration disclaimer. No prices. |
+| `track_record` | The scored demonstration track record and calibration for chess or cricket. |
+
+`get_forecast` and `track_record` read `services/forecast/snapshot/public.json` (or `FORECAST_SNAPSHOT_PATH`). A question about a bet, a price, or a tip is answered with those probabilities and the disclaimer. It is not a tip. The mock reader is still the default, and `AZURE_OPENAI_ENABLED` stays false.
 
 Every tool checks its arguments and shares an in-process rate limit (30 calls / 10 seconds by default). There is no delete, update, or admin tool.
 
@@ -34,7 +38,7 @@ dotnet run --project src/BestOnThePlanet.Mcp.Server -- --http
 curl -s http://127.0.0.1:5090/health
 ```
 
-The MCP endpoint is `http://127.0.0.1:5090/mcp`. `AllowedHosts` is `localhost`, `127.0.0.1`, and `[::1]`.
+The MCP endpoint is `http://127.0.0.1:5090/mcp`. `AllowedHosts` is `localhost`, `127.0.0.1`, and `[::1]`. `MCP_ALLOWED_HOSTS` can add a public name such as `mcp.bestontheplanet.org`. Loopback is kept as well, so the container healthcheck on `127.0.0.1` still succeeds. The host allow-list is DNS-rebinding protection, not authentication: a browser pointed at this process under a foreign `Host` is refused, and a token is a separate switch.
 
 Docker Compose publishes the same port on `127.0.0.1` only:
 

@@ -32,11 +32,10 @@ public sealed record EntryView(
     string Nationality,
     int? Rank,
     int? OfficialRank,
-    string OfficialBody,
+    string? OfficialBody,
     string AsOf,
     bool IsDemo,
-    string SourceChunkId,
-    IReadOnlyList<string> NoteExcerpts);
+    string SourceChunkId);
 
 public abstract record ToolOutcome(bool Ok, string? Error, string? Message);
 
@@ -59,6 +58,16 @@ public sealed record AskOutcome(
     IReadOnlyList<Citation> Citations)
     : ToolOutcome(Ok, Error, Message);
 
+public sealed record ForecastOutcome(
+    bool Ok,
+    string? Error,
+    string? Message,
+    string Disclaimer,
+    string DisclaimerUrl,
+    string Summary,
+    IReadOnlyList<ForecastRow> Forecasts)
+    : ToolOutcome(Ok, Error, Message);
+
 public sealed record HealthInfo(
     string Status,
     string RagProvider,
@@ -72,8 +81,10 @@ public static class ToolNames
     public const string GetEntry = "get_entry";
     public const string Compare = "compare";
     public const string Ask = "ask";
+    public const string GetForecast = "get_forecast";
+    public const string TrackRecord = "track_record";
 
-    public static readonly string[] ReadOnly = [Search, GetEntry, Compare, Ask];
+    public static readonly string[] ReadOnly = [Search, GetEntry, Compare, Ask, GetForecast, TrackRecord];
 }
 
 public static class Refusals

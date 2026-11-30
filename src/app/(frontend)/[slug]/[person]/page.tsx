@@ -81,11 +81,7 @@ export default async function PersonPage({ params }: Args) {
         ))}
       </nav>
       <div className="person-head">
-        <Portrait
-          name={person.name}
-          texture={sportTheme(category.slug).texture}
-          caption={person.isDemo ? 'Fictional plate' : 'Plate'}
-        />
+        <Portrait name={person.name} texture={sportTheme(category.slug).texture} />
         <div>
           <p className="kicker">{category.name} · {person.status}</p>
           <h1 className="page-title">{person.name}</h1>

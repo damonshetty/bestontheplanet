@@ -1,3 +1,5 @@
+using BestOnThePlanet.Telemetry;
+
 namespace BestOnThePlanet.Mcp.Core;
 
 public sealed record Retrieval(IReadOnlyList<Chunk> Cited, IReadOnlyList<Chunk> Rejected);
@@ -21,12 +23,23 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
 {
     public AskOutcome Answer(string question, Catalogue catalogue)
     {
-        if (TextSafety.IsUnsafeQuestion(question)) return Refusals.UnsafeRefusal();
-        if (TextSafety.AsksUnsupportedField(question)) return Refusals.WeakRefusal();
-        if (TextSafety.NamesUnknownSport(question)) return Refusals.WeakRefusal();
+        AskOutcome? blocked = null;
+        using (AskSteps.Step("ask.guard"))
+        {
+            if (TextSafety.IsUnsafeQuestion(question)) blocked = Refusals.UnsafeRefusal();
+            else if (TextSafety.AsksUnsupportedField(question)) blocked = Refusals.WeakRefusal();
+            else if (TextSafety.NamesUnknownSport(question)) blocked = Refusals.WeakRefusal();
+        }
+        if (blocked is not null) return FinishModel(blocked);
 
-        var people = Mentioned(question, catalogue);
-        if (people.Count > 0) return CitePeople(people, catalogue);
+        IReadOnlyList<PersonEntry> people;
+        using (var retrieval = AskSteps.Step("ask.retrieval"))
+        {
+            people = Mentioned(question, catalogue);
+            retrieval?.SetTag("hit.count", people.Count);
+            retrieval?.SetTag("in_scope", people.Count > 0);
+        }
+        if (people.Count > 0) return FinishModel(CitePeople(people, catalogue));
 
         var sport = SportMentioned(question, catalogue);
         var rank = RankMentioned(question);
@@ -36,26 +49,54 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
                 person.Sport.Equals(sport, StringComparison.OrdinalIgnoreCase)
                 && person.List == "ranked"
                 && person.Rank == formPosition);
-            return match is null ? Refusals.WeakRefusal() : CitePeople([match], catalogue);
+            return FinishModel(match is null ? Refusals.WeakRefusal() : CitePeople([match], catalogue));
         }
 
         if (sport is not null && AsksOfficialBody(question))
         {
             var category = catalogue.Sport(sport);
             var chunk = category is null ? null : catalogue.Chunk(category.ChunkId);
-            if (category is null || chunk is null || !chunk.Text.Contains(category.OfficialBody, StringComparison.Ordinal))
-                return Refusals.WeakRefusal();
-            return new AskOutcome(
+            if (category is null || chunk is null || category.OfficialBody.Length == 0
+                || !chunk.Text.Contains(category.OfficialBody, StringComparison.Ordinal))
+                return FinishModel(Refusals.WeakRefusal());
+            return FinishModel(new AskOutcome(
                 true,
                 null,
                 null,
                 false,
                 null,
                 category.Blurb + " [" + category.ChunkId + "]",
-                [new Citation(chunk.Id, chunk.Title, chunk.Text)]);
+                [new Citation(chunk.Id, chunk.Title, chunk.Text)]));
         }
 
-        return Refusals.WeakRefusal();
+        return FinishModel(Refusals.WeakRefusal());
+    }
+
+    private static AskOutcome FinishModel(AskOutcome outcome)
+    {
+        using (var provider = AskSteps.Step("ask.provider"))
+            provider?.SetTag("model.kind", "mock");
+        using (var faith = AskSteps.Step("ask.faithfulness"))
+        {
+            faith?.SetTag("refused", outcome.Refused);
+            if (!outcome.Refused)
+            {
+                var verbatim = outcome.Citations.Count > 0
+                    && outcome.Citations.All(citation => outcome.Answer.Contains(citation.Excerpt, StringComparison.Ordinal));
+                faith?.SetTag("ask.quotes_verbatim", verbatim);
+            }
+        }
+        if (outcome.Refused)
+        {
+            using var refusal = AskSteps.Step("ask.refusal");
+            refusal?.SetTag("ask.refusal_code", outcome.Refusal ?? "");
+        }
+        else
+        {
+            using var assemble = AskSteps.Step("ask.assemble");
+            assemble?.SetTag("citation.count", outcome.Citations.Count);
+        }
+        return outcome;
     }
 
     public static Retrieval Collect(Catalogue catalogue, IReadOnlyList<PersonEntry> people)

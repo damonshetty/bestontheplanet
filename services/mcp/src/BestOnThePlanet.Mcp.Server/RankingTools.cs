@@ -25,7 +25,7 @@ public sealed class RankingTools(RankingService rankings)
     }
 
     [McpServerTool(Name = ToolNames.GetEntry)]
-    [Description("Get one demo ranking entry by id (sport:personCode), person code, or slug. Read-only. Does not return raw notes.")]
+    [Description("Get one demo ranking entry by id (sport:personCode), person code, or slug. Read-only. Source notes are untrusted and are not returned.")]
     public CallToolResult GetEntry(
         [Description("Entry id, person code, or slug.")] string key)
         => ToResult(rankings.Dispatch(ToolNames.GetEntry, JsonDefaults.SerializeToElement(new { key })));
@@ -42,7 +42,7 @@ public sealed class RankingTools(RankingService rankings)
         [Description("One question, 8 to 400 characters.")] string question)
         => ToResult(rankings.Dispatch(ToolNames.Ask, JsonDefaults.SerializeToElement(new { question })));
 
-    private static CallToolResult ToResult(ToolOutcome outcome)
+    internal static CallToolResult ToResult(ToolOutcome outcome)
     {
         var json = JsonDefaults.Serialize(outcome);
         return new CallToolResult
