@@ -1319,3 +1319,78 @@ button.play-icon { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.7r
 .form-history-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .form-history-table th, .form-history-table td { text-align: left; padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid rgba(243, 234, 216, 0.12); white-space: nowrap; }
 .form-history-table th { font-weight: 600; color: rgba(243, 234, 216, 0.7); }
+
+/* Cookie banner. Both choices share one style. The bar is in normal flow so it does not cover the page. */
+.cookie-banner {
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 1rem 1rem;
+  scroll-margin-top: 0.75rem;
+}
+.cookie-banner-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  gap: 0.7rem;
+}
+.cookie-banner h2 { margin: 0; font-size: 1.35rem; }
+.cookie-banner p { margin: 0; max-width: 44rem; }
+.cookie-banner a { color: var(--brass); text-underline-offset: 0.15em; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.cookie-actions .cookie-choice {
+  flex: 1 1 9.5rem;
+  max-width: 12rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+.cookie-actions .cookie-choice:hover,
+.cookie-actions .cookie-choice:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+}
+.cookie-actions .cookie-choice:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+html[data-analytics-consent='granted'] .cookie-banner,
+html[data-analytics-consent='denied'] .cookie-banner { display: none; }
+.footer-links .cookie-settings {
+  background: none;
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  font: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  .cookie-actions { flex-direction: column; align-items: stretch; }
+  /* flex-basis is the height in a column, so do not reuse the desktop width basis. */
+  .cookie-actions .cookie-choice { flex: none; max-width: none; width: 100%; }
+}
+@media (forced-colors: active) {
+  .cookie-banner { background: Canvas; color: CanvasText; border-bottom-color: CanvasText; }
+  .cookie-actions .cookie-choice {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+    forced-color-adjust: none;
+  }
+  .cookie-banner a, .footer-links .cookie-settings { color: LinkText; }
+}
+.prose h3 { font-size: 1.25rem; margin: 1.5rem 0 0.4rem; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }

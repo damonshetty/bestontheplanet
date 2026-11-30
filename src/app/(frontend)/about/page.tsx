@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { aboutAnalyticsSentence, measurementId } from '@/lib/analytics/ga'
 import { operatorEmail, operatorName } from '@/lib/operator'
 import { pageMetadata } from '@/lib/seo'
 
@@ -12,6 +13,7 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   const name = operatorName()
   const email = operatorEmail()
+  const analyticsLine = aboutAnalyticsSentence(measurementId() !== null)
   return (
     <article className="prose">
       <p className="kicker">About</p>
@@ -54,12 +56,12 @@ export default function AboutPage() {
       {email ? (
         <p>
           If something looks wrong, email <a href={`mailto:${email}`}>{email}</a>
-          {name ? <> and address it to {name}</> : null}. There is no advertising and no analytics.
+          {name ? <> and address it to {name}</> : null}. {analyticsLine}
         </p>
       ) : (
         <p>
           A public contact email will appear here before the site is opened to search engines. Until then
-          this preview stays hidden from Google. There is no advertising and no analytics.
+          this preview stays hidden from Google. {analyticsLine}
         </p>
       )}
       <p>

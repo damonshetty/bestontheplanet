@@ -20,6 +20,8 @@ export BOTP_PUBLIC_WIDGET=off
 export BOTP_PUBLIC_FORECASTS=off
 export BOTP_REVIEWER_CREDIT=off
 export BOTP_STATIC_EXPORT=on
+# Public GA4 measurement ID. Not a secret. Keep in step with PUBLIC_GA_MEASUREMENT_ID.
+export NEXT_PUBLIC_GA_MEASUREMENT_ID="${NEXT_PUBLIC_GA_MEASUREMENT_ID:-G-FSCGZ4JW3H}"
 export PAYLOAD_DB_PUSH=false
 export DATABASE_SSL="${DATABASE_SSL:-false}"
 export ADMIN_EMAIL="${ADMIN_EMAIL:-placeholder@example.com}"

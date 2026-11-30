@@ -40,6 +40,8 @@ services:
       BOTP_PUBLIC_FORECASTS: 'off'
       BOTP_REVIEWER_CREDIT: 'off'
       TRUSTED_PROXY: 'off'
+      # Public GA4 measurement ID. Not a secret. Unset in ordinary dev; the preview includes it.
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID:-G-FSCGZ4JW3H}
       OPERATOR_NAME: ${OPERATOR_NAME:-PLACEHOLDER}
       OPERATOR_EMAIL: ${OPERATOR_EMAIL:-placeholder@example.com}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-placeholder@example.com}
