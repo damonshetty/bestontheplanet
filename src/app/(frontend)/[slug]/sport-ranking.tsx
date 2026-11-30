@@ -20,6 +20,7 @@ import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { chessLeaderOfficial } from '@/lib/official/fide'
 import { sportTheme } from '@/lib/sports'
+import { forecastsPublic } from '@/lib/settings'
 
 export async function sportMetadata(slug: string, rankedPage: number) {
   const loaded = await getCategory(slug)
@@ -200,6 +201,13 @@ export async function SportRanking({ slug, rankedPage }: { slug: string; rankedP
           </>
         ) : null}
       </p>
+      {forecastsPublic() && (category.slug === 'chess' || category.slug === 'cricket') ? (
+        <p className="meta">
+          Forecasts: <Link href="/predictions">model probabilities and track record</Link> ·{' '}
+          <Link href="/methodology/forecasting">how forecasts are made</Link> ·{' '}
+          <Link href="/methodology/backtests">backtests</Link>. For demonstration only, not betting advice.
+        </p>
+      ) : null}
       {snapshot?.prior ? (
         <p className="meta">
           Places moved against the {snapshot.prior.kind === 'weekly' ? 'weekly snapshot' : 'previous snapshot'} of{' '}

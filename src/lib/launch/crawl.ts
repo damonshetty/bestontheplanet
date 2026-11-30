@@ -28,6 +28,11 @@ export const FEATURE_SEEDS = [
   '/about',
   '/methodology',
   '/methodology/forecasting',
+  '/methodology/backtests',
+  '/predictions',
+  '/predictions/model-card',
+  '/try-it-live',
+  '/forecast-data/upcoming.json',
   '/architecture',
   '/scorecard',
   '/changelog',
@@ -50,7 +55,7 @@ export const FEATURE_SEEDS = [
   '/sitemap.xml',
 ] as const
 
-const FEATURE_PREFIXES = ['/quizzes', '/games', '/form-vs-official', '/methodology', '/scorecard', '/architecture', '/compare', '/play-data']
+const FEATURE_PREFIXES = ['/predictions', '/forecast-data', '/quizzes', '/games', '/form-vs-official', '/methodology', '/scorecard', '/architecture', '/compare', '/play-data']
 
 /** Lower runs first. */
 export function crawlTier(urlPath: string): number {

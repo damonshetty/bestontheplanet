@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { measurementId, trackingFooterLine } from '@/lib/analytics/ga'
 import { operatorName } from '@/lib/operator'
-import { publicWidgetEnabled } from '@/lib/settings'
+import { forecastsPublic, publicWidgetEnabled } from '@/lib/settings'
 
 import { isNoindex, showAdminLink, showMcpFooterLink, SITE_NAME } from '@/lib/site'
 
@@ -20,6 +20,7 @@ export function PreviewBanner() {
 
 const NAV = [
   ['/', 'Rankings'],
+  ['/predictions', 'Forecasts'],
   ['/methodology', 'Method'],
   ['/compare', 'Compare'],
   ['/quizzes', 'Quizzes'],
@@ -27,8 +28,13 @@ const NAV = [
   ['/about', 'About'],
 ] as const
 
+/** Primary navigation. Forecasts shows only while the forecast pages are public. */
+export function navItems(forecasts: boolean = forecastsPublic()) {
+  return NAV.filter(([href]) => forecasts || href !== '/predictions')
+}
+
 function NavLinks() {
-  return NAV.map(([href, label]) => (
+  return navItems().map(([href, label]) => (
     <Link key={href} href={href}>
       {label}
     </Link>
@@ -74,6 +80,13 @@ export function SiteFooter({ showMovers = false }: { showMovers?: boolean }) {
       </p>
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
+        {forecastsPublic() ? (
+          <>
+            <Link href="/predictions">Forecasts and track record</Link>
+            <Link href="/methodology/forecasting">How forecasts are made</Link>
+            <Link href="/methodology/backtests">Forecast backtests</Link>
+          </>
+        ) : null}
         <Link href="/changelog">Changelog</Link>
         <Link href="/compare">Head to head</Link>
         <Link href="/form-vs-official">Form vs official</Link>

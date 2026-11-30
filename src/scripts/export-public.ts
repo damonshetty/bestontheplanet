@@ -17,6 +17,7 @@ import { NOINDEX_HEADERS_FILE } from '../lib/launch/headers'
 import { notFoundHtml } from '../lib/launch/not-found-page'
 import { isLocalSiteUrl, stripAdminLink, toPublicOrigin } from '../lib/launch/origins'
 import { enabledSportSlugs } from '../lib/sports'
+import { forecastsPublic } from '../lib/settings'
 
 const base = (process.env.EXPORT_BASE_URL || 'http://127.0.0.1:4317').replace(/\/$/, '')
 const siteUrl = (process.env.SITE_URL || '').trim().replace(/\/$/, '')
@@ -26,7 +27,17 @@ const concurrency = Math.max(1, Math.min(16, Number(process.env.EXPORT_CONCURREN
 const enabled = enabledSportSlugs()
 const sports = enabled === 'all' ? ['snooker', 'darts', 'cricket', 'formula-1', 'chess'] : enabled
 
-const SKIP_PREFIXES = ['/admin', '/api', '/_next', '/embed', '/predictions', '/widgets', '/log-a-result', '/propose-a-category', '/contributors']
+const SKIP_PREFIXES = [
+  '/admin',
+  '/api',
+  '/_next',
+  '/embed',
+  ...(forecastsPublic() ? [] : ['/predictions', '/try-it-live', '/forecast-data']),
+  '/widgets',
+  '/log-a-result',
+  '/propose-a-category',
+  '/contributors',
+]
 
 function destFor(urlPath: string): string {
   const clean = urlPath.replace(/^\//, '')

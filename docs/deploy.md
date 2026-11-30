@@ -56,7 +56,7 @@ Copy `.env.example`. Required on a host:
 | `BOTP_PUBLIC_RESULTS` | `off`. |
 | `BOTP_PUBLIC_WIDGET` | `off`. |
 | `BOTP_REVIEWER_CREDIT` | `off`. |
-| `BOTP_PUBLIC_FORECASTS` | `off`. Hides `/predictions` and anonymous reads of forecast rows. |
+| `BOTP_PUBLIC_FORECASTS` | `on` in the static Pages build (forecast pages baked from repo files; there is no API in the static copy). `off` on any server build, where `on` would also open anonymous reads of forecast rows. |
 | `OPERATOR_NAME` | Real name, only when a public build is intended. |
 | `OPERATOR_EMAIL` | Real contact email, only when a public build is intended. |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | For `npm run seed` on a fresh database. |

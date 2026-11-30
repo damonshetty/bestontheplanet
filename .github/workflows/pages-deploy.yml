@@ -49,7 +49,7 @@ jobs:
       BOTP_ENABLED_SPORTS: chess,cricket
       BOTP_PUBLIC_RESULTS: 'off'
       BOTP_PUBLIC_WIDGET: 'off'
-      BOTP_PUBLIC_FORECASTS: 'off'
+      BOTP_PUBLIC_FORECASTS: 'on'
       BOTP_REVIEWER_CREDIT: 'off'
       # Public GA4 measurement ID. Not a secret. Baked into the static HTML at render time.
       NEXT_PUBLIC_GA_MEASUREMENT_ID: 'G-FSCGZ4JW3H'

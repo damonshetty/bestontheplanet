@@ -14,7 +14,7 @@ flowchart LR
   mcp["MCP container :5090"]
   snap["snapshot/public.json"]
 
-  site -->|"bakes the snapshot at build time when BOTP_TRY_FORECASTS=on"| snap
+  site -->|"bakes the snapshot at build time when BOTP_PUBLIC_FORECASTS=on"| snap
   try -->|"browser calls the API, CORS allow-list"| api
   api --> snap
   mcp --> snap
@@ -184,15 +184,9 @@ PR #32 (`cursor/launch-check-static-export-81a7`) is the static-site launch and 
 - `src/app/(frontend)/try-it-live/page.tsx`
 - `src/components/try-forecasts-live.tsx`
 
-No edit was made to `shell.tsx`, `layout.tsx`, `predictions/page.tsx`, `methodology/forecasting/page.tsx`, `next.config.ts`, `package.json`, `settings.ts`, `site.ts`, or `src/scripts/export-public.ts`. The page is off unless `BOTP_TRY_FORECASTS=on`. While it is off, the route renders the disclaimer and a sentence that the demo is switched off. It does not fetch the API and it does not read the snapshot.
+No edit was made to `shell.tsx`, `layout.tsx`, `predictions/page.tsx`, `methodology/forecasting/page.tsx`, `next.config.ts`, `package.json`, `settings.ts`, `site.ts`, or `src/scripts/export-public.ts`. At the time the page was off unless `BOTP_TRY_FORECASTS=on`.
 
-When #32 wires the launch, it should:
-
-1. Add a nav link to `/try-it-live` in `src/components/shell.tsx` if the page should be visible.
-2. Set `BOTP_TRY_FORECASTS=on` for the build that should bake the snapshot. The page reads `services/forecast/snapshot/public.json` and drops the untrusted note.
-3. Set `NEXT_PUBLIC_FORECAST_API` to the public forecast origin, for example `https://api.bestontheplanet.org`, so the button calls the live API.
-4. Keep the site origin on the CORS allow-list. The defaults already include the apex and `www`.
-5. Leave bookmaker prices out of the static export. The snapshot file has none in the fields the page renders.
+Wired on 30 Nov 2026: `/try-it-live` is on whenever `BOTP_PUBLIC_FORECASTS=on` (`BOTP_TRY_FORECASTS` is no longer read), it is linked from every forecast page, and the static copy bakes the service's `/forecasts/upcoming` answer at `/forecast-data/upcoming.json`. The button calls `NEXT_PUBLIC_FORECAST_API` when that is set and the baked file otherwise. The hosted API (CORS allow-list, image push, DNS) is still to do, with the MCP demo.
 
 A root `.dockerignore` was not added, so it does not collide with the Dockerfile #32 adds.
 

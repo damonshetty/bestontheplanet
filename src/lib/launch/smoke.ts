@@ -1,3 +1,4 @@
+import { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER, FORECAST_PAGE_PATHS } from '../forecasts/public'
 import { continuationPaths } from '../rank-pages'
 import { headersForPath } from './headers'
 import { localUrlKinds } from './origins'
@@ -115,6 +116,8 @@ export type LaunchInput = {
   scanned?: { label: string; body: string }[]
   /** Production snapshot: canonicals must not still point at the machine that rendered them. */
   forbidLocalUrls?: boolean
+  /** Forecast pages are public in this build, so /predictions must be 200 and carry the disclaimer. */
+  forecasts?: boolean
   /** Every exported HTML file. A page-level robots override must not drop noindex. */
   exportedHtml?: { label: string; body: string }[]
 }
@@ -229,7 +232,8 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     for (const marker of DEMO_MARKERS) {
       if (page.body.includes(marker)) issue(issues, path, `demo marker still visible: ${marker}`)
     }
-    for (const sport of ['/snooker', '/darts', '/formula-1', '/predictions', '/widgets', '/log-a-result']) {
+    const hiddenLinks = ['/snooker', '/darts', '/formula-1', '/widgets', '/log-a-result', ...(input.forecasts ? [] : ['/predictions'])]
+    for (const sport of hiddenLinks) {
       if (page.body.includes(`href="${sport}"`) || page.body.includes(`href="${sport}/"`)) {
         issue(issues, path, `links to hidden route ${sport}`)
       }
@@ -257,9 +261,20 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   }
 
   for (const path of HIDDEN_ROUTES) {
+    if (input.forecasts && path === '/predictions') continue
     const page = requirePage(issues, pages, path)
     if (!page) continue
     if (page.status !== 404) issue(issues, path, `expected 404 while the feature is off, got ${page.status}`)
+  }
+
+  if (input.forecasts) {
+    for (const path of FORECAST_PAGE_PATHS) {
+      const page = requirePage(issues, pages, path)
+      if (!page) continue
+      if (page.status !== 200) issue(issues, path, `forecast page expected 200, got ${page.status}`)
+      for (const message of forecastCopyIssues(page.body)) issue(issues, path, message)
+      checkNoindex(issues, page, input)
+    }
   }
 
   const robots = requirePage(issues, pages, '/robots.txt')
@@ -407,4 +422,28 @@ export function checkExportFile(
   }
   if (file.html && !hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
   return issues
+}
+
+/** Words a forecast page must not use. The disclaimer itself is removed before the check. */
+const BETTING_WORDS = /\b(odds|bookmakers?|bookies|tips?|tipsters?|value bets?|stakes?|wagers?|payouts?|accumulators?|bet now|free bets?)\b/i
+
+function visibleText(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+}
+
+/** A forecast page must show the disclaimer and the BeGambleAware link, and no betting language. */
+export function forecastCopyIssues(html: string): string[] {
+  const found: string[] = []
+  const text = visibleText(html)
+  if (!text.includes(FORECAST_DISCLAIMER)) found.push('forecast disclaimer is missing')
+  if (!html.includes(`href="${BEGAMBLEAWARE_URL}"`)) found.push('BeGambleAware link is missing')
+  const word = text.replace(FORECAST_DISCLAIMER, ' ').match(BETTING_WORDS)
+  if (word) found.push(`betting language on a forecast page: ${word[0]}`)
+  return found
 }

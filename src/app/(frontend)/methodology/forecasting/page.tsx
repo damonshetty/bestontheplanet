@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
 
@@ -12,19 +13,27 @@ export const metadata = pageMetadata({
 export default function ForecastingPage() {
   const showPredictions = forecastsPublic()
   return (
-    <article className="prose">
-      <p className="kicker">Method · draft 0.2.0</p>
+    <article>
+      <p className="kicker">Method · forecasts</p>
       <h1 className="page-title">How forecasts are made</h1>
+      {showPredictions ? (
+        <>
+          <ForecastDisclaimer />
+          <ForecastLinks current="/methodology/forecasting" />
+        </>
+      ) : null}
+      <div className="prose">
       <p>
         {showPredictions ? (
           <>
-            <Link href="/predictions">Predictions</Link> are a draft.
+            The <Link href="/predictions">forecasts page</Link> shows the probabilities locked before each match and how
+            they are scored. The <Link href="/methodology/backtests">backtest write-up</Link> has the data, the numbers and
+            the calibration charts.
           </>
         ) : (
-          <>The public predictions page is switched off.</>
+          <>The public forecasts page is switched off.</>
         )}{' '}
-        The weights below are the published starting point. They are not an approved fit, and they are not a claim
-        about real athletes. The demonstration uses fictional names.
+        The method is a draft. The weights below are the published starting point and are not an approved fit.
       </p>
       <h2>Point rating and deviation</h2>
       <p>
@@ -98,11 +107,18 @@ export default function ForecastingPage() {
         Cricket fits a home-advantage offset on earlier matches and adds it to the home side. A neutral venue stays at
         zero. Each format keeps its own Elo, shrunk toward the pooled rating, and Tests use a Davidson draw term. Chess
         fits a White first-move offset and a Davidson draw parameter that can rise with the rating level. Both fits see
-        earlier dates only. Real-data scores from that study are kept off this site.
+        earlier dates only. Chess forecasts moved to 0.3.0-draft on 1 Nov 2026 because it beat 0.2.0 on held-out dates.
+        Cricket stayed on 0.2.0-draft.{' '}
+        {showPredictions ? (
+          <>
+            The scores are in the <Link href="/methodology/backtests">backtest write-up</Link>.
+          </>
+        ) : null}
       </p>
       <p>
         <Link href="/methodology">Back to the scoring methods</Link>
       </p>
+      </div>
     </article>
   )
 }

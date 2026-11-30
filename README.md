@@ -33,7 +33,7 @@ The ranking itself is current form, not an all-time list. A recompute writes a `
 
 ## Prediction engine
 
-Forecasts are a separate pipeline from the public ranking. `/predictions` and anonymous reads of forecast rows stay off unless `BOTP_PUBLIC_FORECASTS` is exactly `on`. The method note remains at `/methodology/forecasting`.
+Forecasts are a separate pipeline from the public ranking. `/predictions` and anonymous reads of forecast rows stay off unless `BOTP_PUBLIC_FORECASTS` is exactly `on`. The static Pages build turns it on and bakes the forecast pages from repo files (`npm run bake:forecasts`); see `docs/static-export.md`. The method note is at `/methodology/forecasting` and the technical backtest write-up at `/methodology/backtests`.
 
 - A forecast is locked before the fixture starts. Locked probabilities, ratings used and the model version cannot be edited.
 - Replay forecasts, used in backtests, see only results dated before the fixture, then lock. They are labelled as replays, not live tips.

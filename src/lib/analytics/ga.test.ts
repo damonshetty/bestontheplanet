@@ -265,7 +265,9 @@ describe('pages build wiring', () => {
     expect(compose).toContain(`NEXT_PUBLIC_GA_MEASUREMENT_ID:-${PUBLIC_GA_MEASUREMENT_ID}`)
     expect(ci).not.toContain('NEXT_PUBLIC_GA_MEASUREMENT_ID')
     expect(snapshot).toContain('SITE_NOINDEX=true')
-    expect(snapshot).toContain('BOTP_PUBLIC_FORECASTS=off')
+    expect(snapshot).toContain('BOTP_PUBLIC_FORECASTS=on')
+    expect(workflow).toContain("BOTP_PUBLIC_FORECASTS: 'on'")
+    expect(compose).toContain("BOTP_PUBLIC_FORECASTS: 'off'")
   })
 })
 
