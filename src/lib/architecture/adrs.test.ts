@@ -5,12 +5,13 @@ import { adrBlocks, linkParts, loadAdrs, parseAdr } from './adrs'
 describe('architecture ADRs', () => {
   const adrs = loadAdrs()
 
-  it('renders eight decisions, including the plan-only and unmerged ones', () => {
+  it('renders eight decisions, including the plan-only and undeployed ones', () => {
     expect(adrs).toHaveLength(8)
     const text = adrs.map((adr) => `${adr.title}\n${adr.status}\n${adr.body}`).join('\n')
     expect(text).toMatch(/Plan only/)
     expect(text).toMatch(/not deployed/i)
-    expect(text).toMatch(/Draft pull request #33, not merged/)
+    expect(text).toMatch(/Merged to main in pull request #33 on 29 Nov 2026\. Not deployed\./)
+    expect(text).not.toMatch(/Draft pull request #33, not merged/)
     expect(text).toMatch(/58 of 66/)
     expect(text).toMatch(/66 of 66/)
     expect(text).toMatch(/For demonstration only, not betting advice/)

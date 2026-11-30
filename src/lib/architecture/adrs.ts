@@ -61,7 +61,7 @@ export function adrBlocks(body: string): AdrBlock[] {
 
 export type AdrBlock = { type: 'p'; text: string } | { type: 'list'; items: string[] }
 
-const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[a-z0-9/-]*)\)/g
 
 export function linkParts(text: string): Array<{ kind: 'text'; text: string } | { kind: 'link'; text: string; href: string }> {
   const parts: Array<{ kind: 'text'; text: string } | { kind: 'link'; text: string; href: string }> = []

@@ -45,7 +45,7 @@
     "smoke:launch": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/smoke-launch.ts",
     "test:e2e": "playwright test",
     "audit:lighthouse": "lhci autorun",
-    "export:public": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/export-public.ts",
+    "export:public": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=4096\" tsx src/scripts/export-public.ts",
     "serve:static": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/serve-static.ts"
   },
   "dependencies": {

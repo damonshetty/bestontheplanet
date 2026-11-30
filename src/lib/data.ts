@@ -38,6 +38,8 @@ export type CategoryCard = {
   movement: number | null
   asOf: string | null
   leaderIsDemo: boolean
+  /** False when only one snapshot exists, so every movement would read New. */
+  hasPrior: boolean
 }
 
 export type MethodLink = {
@@ -291,6 +293,7 @@ function cardFrom(doc: {
     movement: leader?.movement ?? null,
     asOf: snapshot?.asOf ?? null,
     leaderIsDemo: Boolean(leader?.isDemo),
+    hasPrior: Boolean(snapshot?.prior),
   }
 }
 
@@ -315,7 +318,32 @@ export async function getHome(): Promise<{ rankings: CategoryCard[]; hubs: Categ
   }
 }
 
-export async function getCategory(slug: string): Promise<{
+
+/**
+ * While the static copy is being rendered (BOTP_STATIC_EXPORT=on) the data
+ * does not change, but every one of several thousand pages asks for the same
+ * category snapshot and catalogue. Keep each answer for ten minutes in that
+ * mode only. A normal server always reads fresh.
+ */
+const exportMemo = new Map<string, { at: number; value: Promise<unknown> }>()
+const EXPORT_MEMO_MS = 10 * 60 * 1000
+
+export function memoForExport<T>(key: string, load: () => Promise<T>): Promise<T> {
+  if (process.env.BOTP_STATIC_EXPORT !== 'on') return load()
+  const now = Date.now()
+  const hit = exportMemo.get(key)
+  if (hit && now - hit.at < EXPORT_MEMO_MS) return hit.value as Promise<T>
+  const value = load()
+  exportMemo.set(key, { at: now, value })
+  value.catch(() => exportMemo.delete(key))
+  return value
+}
+
+export function getCategory(slug: string): ReturnType<typeof loadCategory> {
+  return memoForExport(`category:${slug}`, () => loadCategory(slug))
+}
+
+async function loadCategory(slug: string): Promise<{
   category: CategoryDetail
   snapshot: SnapshotView | null
   events: ListedEvent[]
@@ -538,7 +566,11 @@ export async function searchPeople(query: string): Promise<SearchHit[]> {
   }))
 }
 
-export async function getCatalogue(): Promise<CatalogueEntry[]> {
+export function getCatalogue(): Promise<CatalogueEntry[]> {
+  return memoForExport('catalogue', loadCatalogue)
+}
+
+async function loadCatalogue(): Promise<CatalogueEntry[]> {
   const payload = await db()
   const [categories, people, events] = await Promise.all([
     payload.find({

@@ -1,27 +1,20 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
-import { ConfidenceMeter } from '@/components/confidence-meter'
-
-import { CompareChart } from '@/components/compare-chart'
-import { CompareCopy } from '@/components/compare-copy'
 import { CompareFinder } from '@/components/compare-finder'
+import { CompareSheet } from '@/components/compare-sheet'
 import { DemoFlag } from '@/components/shell'
-import { loadComparison, type LoadedPlayer } from '@/lib/compare/load'
+import { StaticCompare } from '@/components/static-compare'
+import { loadComparison } from '@/lib/compare/load'
 import type { CompareSearchParams } from '@/lib/compare/refs'
 import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
-import { absoluteUrl } from '@/lib/site'
+import { absoluteUrl, isStaticExport } from '@/lib/site'
 
 type Args = { searchParams: Promise<CompareSearchParams> }
 
 function percent(value: number): string {
   return `${(value * 100).toFixed(1)}%`
-}
-
-function recordText(leftWins: number, draws: number, rightWins: number): string {
-  return `${leftWins}–${draws}–${rightWins}`
 }
 
 export async function generateMetadata({ searchParams }: Args): Promise<Metadata> {
@@ -46,8 +39,9 @@ export async function generateMetadata({ searchParams }: Args): Promise<Metadata
 
 export default async function ComparePage({ searchParams }: Args) {
   const loaded = await loadComparison(await searchParams)
-  const { players, catalogue, selection, missing, stats, records, meetings, forecast } = loaded
-  const cell = (row: string, column: string) => records.find((entry) => entry.row === row && entry.column === column)
+  const { players, catalogue, missing, forecast } = loaded
+  // The static copy is one saved HTML file for every ?p= address, so the browser reads the picks and builds the sheet.
+  const staticCompare = isStaticExport()
   const selected = [
     ...players.map((player) => ({ key: player.ref.key, name: player.name, stroke: player.stroke })),
     ...missing.map((key) => ({ key, name: key, stroke: '#cfc4b4', missing: true })),
@@ -59,132 +53,15 @@ export default async function ComparePage({ searchParams }: Args) {
       <h1 className="page-title">Compare players</h1>
       <p className="dek">Two to four players. The address is the comparison, so the same link opens the same sheet.</p>
       <DemoFlag on={players.some((player) => player.isDemo) || catalogue.some((player) => player.isDemo)} />
-      <CompareFinder selected={selected} />
-      {players.length >= 2 ? (
-        <p className="share-row">
-          <span>Share this comparison</span>
-          <code>{loaded.sharePath}</code>
-          <CompareCopy path={loaded.sharePath} />
-        </p>
-      ) : null}
-      <p>
-        Search adds a player. Each sport ranking lists everyone, so this page does not print the full list
-        four times.
-      </p>
-      {selection.overflow ? <p className="empty">A comparison holds four players. Later names were left out.</p> : null}
-      {selection.invalid.length > 0 ? <p className="empty">Could not read {selection.invalid.join(', ')}.</p> : null}
-      {missing.map((key) => (
-        <p key={key} className="empty">
-          {key} is not on a ranking.
-        </p>
-      ))}
-      {players.length === 1 ? <p className="empty">Add another player.</p> : null}
-      {players.length === 0 ? <p className="empty">Add two players to compare.</p> : null}
-      {players.length >= 2 ? (
+      {staticCompare ? (
+        <StaticCompare />
+      ) : (
         <>
-          <section className="section">
-            <h2>Rating</h2>
-            <CompareChart
-              series={players.map((player) => ({
-                key: player.ref.key,
-                name: player.name,
-                stroke: player.stroke,
-                dash: player.dash,
-                points: player.history,
-              }))}
-            />
-          </section>
-          <section className="section">
-            <h2>Current form</h2>
-            <div className="scroll-x">
-              <table className="stat-table">
-                <caption className="sr-only">Best value in each row is marked</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Stat</th>
-                    {players.map((player) => (
-                      <th key={player.ref.key} scope="col" style={{ color: player.stroke }}>
-                        <Link href={`/${player.categorySlug}/${player.ref.person}`}>{player.name}</Link>
-                        <span className="stat-sport">{player.categoryName}</span>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {stats.map((row) => (
-                    <tr key={row.id}>
-                      <th scope="row">
-                        {row.label}
-                        <span className="stat-note">{row.note}</span>
-                      </th>
-                      {row.cells.map((entry) => {
-                        const best = row.best.includes(entry.key)
-                        return (
-                          <td key={entry.key} className={best ? 'is-best' : undefined}>
-                            {entry.text}
-                            {best ? <span className="sr-only"> best</span> : null}
-                          </td>
-                        )
-                      })}
-                    </tr>
-                  ))}
-                  <tr className="confidence-row">
-                    <th scope="row">
-                      How sure we are
-                      <span className="stat-note">Fewer recent results, less certainty</span>
-                    </th>
-                    {players.map((player) => (
-                      <td key={player.ref.key}>
-                        <ConfidenceMeter deviation={player.deviation} ratingLow={player.ratingLow} ratingHigh={player.ratingHigh} />
-                      </td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-          <section className="section">
-            <h2>Head to head</h2>
-            <p className="meta">Each cell is the row player’s wins, draws and losses against the column player. A shared event counts only when a result or two finishing positions can be compared.</p>
-            <div className="scroll-x">
-              <table className="stat-table records">
-                <caption className="sr-only">Wins, draws and losses between the selected players</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Player</th>
-                    {players.map((player) => (
-                      <th key={player.ref.key} scope="col" style={{ color: player.stroke }}>
-                        {player.name}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {players.map((row) => (
-                    <tr key={row.ref.key}>
-                      <th scope="row" style={{ color: row.stroke }}>
-                        {row.name}
-                      </th>
-                      {players.map((column) => {
-                        if (row.ref.key === column.ref.key) return <td key={column.ref.key}>—</td>
-                        const record = cell(row.ref.key, column.ref.key)
-                        const text = record ? recordText(record.leftWins, record.draws, record.rightWins) : '0–0–0'
-                        return (
-                          <td key={column.ref.key}>
-                            <span className="sr-only">
-                              {row.name} against {column.name}: {record?.leftWins ?? 0} wins, {record?.draws ?? 0} draws, {record?.rightWins ?? 0} losses.{' '}
-                            </span>
-                            <span aria-hidden="true">{text}</span>
-                          </td>
-                        )
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-          {forecastsPublic() ? (
+        <CompareFinder selected={selected} />
+        <CompareSheet
+          data={loaded}
+          forecast={
+            forecastsPublic() ? (
           <section className="section">
             <h2>{forecast.kind === 'order' ? 'Predicted order' : forecast.kind === 'match' ? 'Win probability' : 'Forecast'}</h2>
             {players.some((player) => player.isDemo) ? (
@@ -238,34 +115,11 @@ export default async function ComparePage({ searchParams }: Args) {
               </p>
             ) : null}
           </section>
-          ) : null}
-          <section className="section">
-            <h2>Shared events</h2>
-            {meetings.length === 0 ? (
-              <p className="empty">No shared event in the verified results.</p>
-            ) : (
-              <ul className="results">
-                {meetings.map((meeting) => (
-                  <li key={`${meeting.leftName}-${meeting.rightName}-${meeting.key}`} className="meeting">
-                    <span>{meeting.left}</span>
-                    <span className="meeting-event">
-                      <strong>{meeting.eventName}</strong>
-                      {meeting.eventDate ? ` · ${formatUkDate(meeting.eventDate)}` : null}
-                      {' · '}
-                      <a href={meeting.sourceUrl}>Source</a>
-                      {' · '}
-                      {meeting.leftName} / {meeting.rightName}
-                      {' · '}
-                      {meeting.secondNote}
-                    </span>
-                    <span>{meeting.right}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+            ) : null
+          }
+        />
         </>
-      ) : null}
+      )}
     </article>
   )
 }

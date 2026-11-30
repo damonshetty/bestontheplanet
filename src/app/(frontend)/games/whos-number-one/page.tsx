@@ -1,10 +1,9 @@
 import Link from 'next/link'
 
-import { ClueGame } from '@/components/play/clue-game'
+import { DailyClue } from '@/components/play/daily-games'
 import { loadPlayBoards } from '@/lib/play/boards'
 import { ukDateISO } from '@/lib/play/clock'
 import { buildDaily } from '@/lib/play/daily'
-import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
@@ -26,13 +25,13 @@ export default async function WhosNumberOnePage() {
         <span aria-hidden="true"> / </span>
         <span>Who&apos;s number 1?</span>
       </p>
-      <p className="kicker">Daily · {formatUkDate(today)}</p>
-      <h1 className="page-title">Who&apos;s number 1?</h1>
-      {puzzle ? (
-        <ClueGame puzzle={puzzle} dateLabel={formatUkDate(today)} shareUrl={absoluteUrl('/games/whos-number-one')} />
-      ) : (
-        <p className="empty">This puzzle needs a ranking with at least three people.</p>
-      )}
+      <DailyClue
+        initialDate={today}
+        puzzle={puzzle}
+        title="Who's number 1?"
+        shareUrl={absoluteUrl('/games/whos-number-one')}
+        emptyText="This puzzle needs a ranking with at least three people."
+      />
     </article>
   )
 }

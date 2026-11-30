@@ -1,10 +1,9 @@
 import Link from 'next/link'
 
-import { OrderGame } from '@/components/play/order-game'
+import { DailyOrder } from '@/components/play/daily-games'
 import { loadPlayBoards } from '@/lib/play/boards'
 import { ukDateISO } from '@/lib/play/clock'
 import { buildDaily } from '@/lib/play/daily'
-import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
@@ -26,13 +25,13 @@ export default async function OrderFivePage() {
         <span aria-hidden="true"> / </span>
         <span>Order these 5</span>
       </p>
-      <p className="kicker">Daily · {formatUkDate(today)}</p>
-      <h1 className="page-title">Order these 5</h1>
-      {puzzle ? (
-        <OrderGame puzzle={puzzle} dateLabel={formatUkDate(today)} shareUrl={absoluteUrl('/games/order-five')} />
-      ) : (
-        <p className="empty">This puzzle needs a ranking with at least five people.</p>
-      )}
+      <DailyOrder
+        initialDate={today}
+        puzzle={puzzle}
+        title="Order these 5"
+        shareUrl={absoluteUrl('/games/order-five')}
+        emptyText="This puzzle needs a ranking with at least five people."
+      />
     </article>
   )
 }

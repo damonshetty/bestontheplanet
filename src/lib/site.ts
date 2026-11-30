@@ -50,3 +50,8 @@ export function absoluteUrl(path: string): string {
   if (!path || path === '/') return `${base}/`
   return `${base}${path.startsWith('/') ? path : `/${path}`}`
 }
+
+/** True while the server renders pages for the static copy (BOTP_STATIC_EXPORT=on). */
+export function isStaticExport(env: Env = process.env): boolean {
+  return env.BOTP_STATIC_EXPORT === 'on'
+}

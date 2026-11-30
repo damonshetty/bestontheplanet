@@ -271,7 +271,10 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   const sitemap = requirePage(issues, pages, '/sitemap.xml')
   if (sitemap) {
     if (sitemap.status !== 200) issue(issues, '/sitemap.xml', `expected 200, got ${sitemap.status}`)
-    if (/<loc[\s>]/i.test(sitemap.body)) issue(issues, '/sitemap.xml', 'sitemap lists URLs while noindex is on')
+    // The sitemap lists the real pages even while noindex is on, so it is never an empty file.
+    // robots.txt still disallows everything and does not point at it; every page stays noindex.
+    if (!/<loc[\s>]/i.test(sitemap.body)) issue(issues, '/sitemap.xml', 'sitemap lists no URLs')
+    if (robots && /sitemap:/i.test(robots.body)) issue(issues, '/robots.txt', 'robots.txt advertises the sitemap while noindex is on')
   }
 
   for (const page of input.pages) {
@@ -380,4 +383,28 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
 
   checkSecrets(issues, input)
   return { ok: issues.length === 0, issues }
+}
+
+/**
+ * The per-file checks for one exported file: configured secrets, credential
+ * patterns, loopback URLs, and (for HTML) the robots meta. The smoke script
+ * runs this one file at a time, because the full export is well over a
+ * gigabyte and does not fit in memory at once.
+ */
+export function checkExportFile(
+  file: { label: string; body: string; html: boolean },
+  options: { forbidden?: string[]; forbidLocalUrls?: boolean },
+): LaunchIssue[] {
+  const issues: LaunchIssue[] = []
+  const secrets = (options.forbidden ?? []).map((value) => value.trim()).filter((value) => value.length >= 8)
+  secrets.forEach((secret, index) => {
+    if (file.body.includes(secret)) issue(issues, file.label, `forbidden string ${index + 1} found`)
+  })
+  for (const kind of credentialLeakKinds(file.body)) issue(issues, file.label, `credential pattern found (${kind})`)
+  if (options.forbidLocalUrls) {
+    const kinds = localUrlKinds(file.body)
+    if (kinds.length) issue(issues, file.label, `local URL remains (${kinds.join(', ')})`)
+  }
+  if (file.html && !hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
+  return issues
 }

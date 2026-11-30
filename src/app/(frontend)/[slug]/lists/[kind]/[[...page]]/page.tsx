@@ -111,7 +111,7 @@ export default async function SideListPage({ params }: Args) {
       </p>
       <p className="meta">
         {loaded.snapshot.computedAt
-          ? `Last updated ${formatUkDateTime(loaded.snapshot.computedAt)}. Results through ${formatUkDate(loaded.snapshot.asOf)}.`
+          ? `Last updated ${formatUkDateTime(loaded.snapshot.computedAt)}. Ratings as of ${formatUkDate(loaded.snapshot.asOf)}.`
           : 'Not computed yet.'}
       </p>
       <RankPager slug={loaded.category.slug} kind={kind} window={window} />

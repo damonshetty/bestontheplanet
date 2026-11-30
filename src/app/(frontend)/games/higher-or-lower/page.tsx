@@ -1,10 +1,9 @@
 import Link from 'next/link'
 
-import { HigherGame } from '@/components/play/higher-game'
+import { DailyHigher } from '@/components/play/daily-games'
 import { loadPlayBoards } from '@/lib/play/boards'
 import { ukDateISO } from '@/lib/play/clock'
 import { buildDaily } from '@/lib/play/daily'
-import { formatUkDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
@@ -26,13 +25,13 @@ export default async function HigherOrLowerPage() {
         <span aria-hidden="true"> / </span>
         <span>Higher or lower</span>
       </p>
-      <p className="kicker">Daily · {formatUkDate(today)}</p>
-      <h1 className="page-title">Higher or lower</h1>
-      {puzzle ? (
-        <HigherGame puzzle={puzzle} dateLabel={formatUkDate(today)} shareUrl={absoluteUrl('/games/higher-or-lower')} />
-      ) : (
-        <p className="empty">This puzzle needs a ranking with at least five people.</p>
-      )}
+      <DailyHigher
+        initialDate={today}
+        puzzle={puzzle}
+        title="Higher or lower"
+        shareUrl={absoluteUrl('/games/higher-or-lower')}
+        emptyText="This puzzle needs a ranking with at least five people."
+      />
     </article>
   )
 }

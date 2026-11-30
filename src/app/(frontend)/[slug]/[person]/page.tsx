@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/json-ld'
 import { MoveChip } from '@/components/move-chip'
 import { CountUp, RatingChart, Sparkline } from '@/components/motion'
 import { Portrait } from '@/components/portrait'
-import { DemoFlag, DraftFlag, PeoplesRank } from '@/components/shell'
+import { DemoFlag, DraftFlag } from '@/components/shell'
 import { WhyRanked } from '@/components/why-ranked'
 import { ageBandLabel } from '@/lib/age'
 import { getPerson } from '@/lib/data'
@@ -109,10 +109,12 @@ export default async function PersonPage({ params }: Args) {
                 {row.score == null ? <b>–</b> : <CountUp value={row.score} decimals={2} className="stat-num" />}
                 <span>Score</span>
               </div>
-              <div className="stat">
-                <MoveChip label={row.movementLabel} movement={row.movement} />
-                <span>Since previous snapshot</span>
-              </div>
+              {snapshot?.prior ? (
+                <div className="stat">
+                  <MoveChip label={row.movementLabel} movement={row.movement} />
+                  <span>Since previous snapshot</span>
+                </div>
+              ) : null}
               {row.rankLow != null && row.rankHigh != null && row.rankLow !== row.rankHigh ? (
                 <div className="stat">
                   <b>
@@ -258,7 +260,6 @@ export default async function PersonPage({ params }: Args) {
             <p className="meta">Also searched as {person.aliases.join(', ')}.</p>
           ) : null}
         </div>
-        <PeoplesRank subject={person.name} />
       </div>
     </>
   )

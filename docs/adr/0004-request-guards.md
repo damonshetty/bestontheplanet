@@ -1,8 +1,8 @@
 # Rate limits, a kill switch, and no indexing of the APIs
 
-Status: Draft pull request #33, not merged. Not deployed.
+Status: Merged to main in pull request #33 on 29 Nov 2026. Not deployed.
 
-The public forecast API and the MCP server in that pull request are read-mostly and unauthenticated on the read tools. The guards around them are:
+The public forecast API and the MCP server are read-mostly and unauthenticated on the read tools. The guards around them are:
 
 - CORS is an allow-list. A lookalike origin is refused. The defaults include the site and local development origins.
 - Each IP and the whole process have a sliding window. A 429 includes the real wait, in `Retry-After` and in the body.

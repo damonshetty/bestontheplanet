@@ -8,6 +8,7 @@ import { PreviewBanner, SiteFooter, SiteHeader } from '@/components/shell'
 import { ViewTransitionNavigation } from '@/components/view-transition'
 import { analyticsBootstrap, measurementId } from '@/lib/analytics/ga'
 import { getCatalogue } from '@/lib/data'
+import { moversAvailable } from '@/lib/movers/load'
 import { condensed, sans, serif } from '@/lib/fonts'
 import { robotsMetaContent, siteRobots } from '@/lib/seo'
 import { absoluteUrl, organizationJsonLd, SITE_NAME, siteUrl } from '@/lib/site'
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const catalogue = await getCatalogue()
+  const [catalogue, showMovers] = await Promise.all([getCatalogue(), moversAvailable()])
   const organization = organizationJsonLd(absoluteUrl('/'))
   const robots = siteRobots(true)
   const gaId = measurementId()
@@ -53,7 +54,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           <main id="content" className="shell">
             <ViewTransitionNavigation>{children}</ViewTransitionNavigation>
           </main>
-          <SiteFooter />
+          <SiteFooter showMovers={showMovers} />
           {gaId ? <AnalyticsPageViews /> : null}
         </SearchProvider>
         <JsonLd data={organization} />

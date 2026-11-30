@@ -2,7 +2,7 @@
 
 Status: Plan only. Not deployed.
 
-Draft pull request #33 adds `infra/azure` as Terraform for a later demonstration. It has not been applied. There is no Azure subscription wired up from this repository, and CI does not run `terraform apply`.
+Pull request #33, merged on 29 Nov 2026, added `infra/azure` as Terraform for a later demonstration. It has not been applied. There is no Azure subscription wired up from this repository, and CI does not run `terraform apply`.
 
 The plan is a resource group `rg-bestontheplanet-uk-south` in `uksouth`, a Log Analytics workspace with a daily cap and 30-day retention, and two Container Apps (the forecast API and the MCP server). Each app is drawn at 0 to 1 replica so an idle demo does not keep a machine warm. Postgres and Service Bus are not in that module. Custom domains `api.` and `mcp.bestontheplanet.org` default off.
 
