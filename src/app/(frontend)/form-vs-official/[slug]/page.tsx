@@ -72,7 +72,9 @@ export default async function FormVsOfficialPage({ params }: Args) {
           {check.formAsOf && check.officialAsOf ? (
             <>
               {' '}
-              {`Our form ranking is as of ${formatUkDate(check.formAsOf)} and the official list is as of ${formatUkDate(check.officialAsOf)}.`}
+              {official.kind === 'fide-standard'
+                ? `Our form ranking is as of ${formatUkDate(check.formAsOf)}. The official figures are the FIDE ${official.label ?? 'standard list'}, published ${formatUkDate(check.officialAsOf)}.`
+                : `Our form ranking is as of ${formatUkDate(check.formAsOf)} and the official list is as of ${formatUkDate(check.officialAsOf)}.`}
             </>
           ) : null}{' '}
           We only compare the two when both are from the same day.
@@ -128,7 +130,8 @@ export default async function FormVsOfficialPage({ params }: Args) {
       {official ? (
         <p className="meta source-line">
           Official source: <a href={official.sourceUrl} rel="noopener noreferrer">{official.body}</a>
-          {official.label ? `, ${official.label}` : ''}, as of {official.asOf ? formatUkDate(official.asOf) : 'an unknown date'}.
+          {official.label ? `, ${official.label}` : ''}, {official.kind === 'fide-standard' ? 'published' : 'as of'}{' '}
+          {official.asOf ? formatUkDate(official.asOf) : 'an unknown date'}.
           {official.kind === 'fide-standard'
             ? ' Official figures are FIDE world ranks among active players, matched by the FIDE ID in the broadcast games. A player with no active row on that list shows a dash.'
             : ''} Our form ranking as of {snapshot?.asOf ? formatUkDate(snapshot.asOf) : 'an unknown date'}.

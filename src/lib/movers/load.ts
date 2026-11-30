@@ -1,6 +1,6 @@
 import { cache } from 'react'
 
-import { db, readRows } from '@/lib/data'
+import { db, memoForExport, readRows } from '@/lib/data'
 import { pickFreshest } from '@/lib/snapshots'
 import { isSportEnabled } from '@/lib/sports'
 
@@ -59,7 +59,7 @@ export async function loadMovers(): Promise<SportMovers[]> {
  * snapshot per sport there is nothing to compare, so the page and its footer
  * link stay hidden.
  */
-export const moversAvailable = cache(async (): Promise<boolean> => {
-  const sports = await loadMovers()
-  return sports.some((sport) => sport.priorAsOf != null)
-})
+export const moversAvailable = cache(
+  (): Promise<boolean> =>
+    memoForExport('movers-available', async () => (await loadMovers()).some((sport) => sport.priorAsOf != null)),
+)

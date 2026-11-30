@@ -51,7 +51,8 @@ export default async function FormVsOfficialIndex() {
                 <span className="meta">
                   {' '}
                   · against the {official.body}
-                  {official.label ? `, ${official.label}` : ''}, {formatUkDate(official.asOf)}
+                  {official.label ? `, ${official.label}` : ''}, {official.kind === 'fide-standard' ? 'published ' : ''}
+                  {formatUkDate(official.asOf)}
                 </span>
               ) : null}
               {datesMatch(formAsOf, official).ok ? null : <span className="meta"> · no gap shown, the dates do not match</span>}
