@@ -1,6 +1,6 @@
 # Forecasts are probabilities, not tips
 
-Status: Merged to main in pull request #33 on 29 Nov 2026. Not deployed. The public forecast page on this site stays off unless `BOTP_PUBLIC_FORECASTS` is exactly `on`.
+Status: Merged to main in pull request #33 on 29 Nov 2026. The forecast pages went public in the static copy on 30 Nov 2026 with `BOTP_PUBLIC_FORECASTS=on`, baked from repo files. The hosted forecast API and MCP server are still not deployed.
 
 Upcoming forecasts from the forecast service may be shown as model probabilities only. Bookmaker prices, value language, betting links, affiliates, and tips stay off the public response. Each public forecast carries this sentence, with a link to [BeGambleAware](https://www.begambleaware.org/):
 

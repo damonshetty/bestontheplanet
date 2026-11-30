@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { aboutAnalyticsSentence, measurementId } from '@/lib/analytics/ga'
 import { operatorEmail, operatorName } from '@/lib/operator'
 import { pageMetadata } from '@/lib/seo'
+import { forecastsPublic } from '@/lib/settings'
 
 export const metadata = pageMetadata({
   title: 'About this ranking',
@@ -36,9 +37,20 @@ export default function AboutPage() {
         collection, not at an independent check.
       </p>
       <p>
-        The public pages show the algorithm rank from a named method. Forecasts stay private. The
-        People&apos;s rank is a labelled empty panel. The site is read-only: public forms for logging a
-        result or proposing a category are switched off.
+        The public pages show the algorithm rank from a named method.{' '}
+        {forecastsPublic() ? (
+          <>
+            Match forecasts are published as model probabilities only, for demonstration and not as betting advice:
+            see <Link href="/predictions">forecasts and track record</Link>,{' '}
+            <Link href="/methodology/forecasting">how forecasts are made</Link> and the{' '}
+            <Link href="/methodology/backtests">technical backtest write-up</Link>.
+          </>
+        ) : (
+          <>
+            Forecasts stay private. The method is on <Link href="/methodology/forecasting">how forecasts are made</Link>.
+          </>
+        )}{' '}
+        The site is read-only: public forms for logging a result or proposing a category are switched off.
       </p>
       <h2>What the pages will not say</h2>
       <p>

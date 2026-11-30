@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { getMethods } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
+import { forecastsPublic } from '@/lib/settings'
 
 export const metadata = pageMetadata({
   title: 'How the score works',
@@ -55,6 +56,41 @@ export default async function MethodologyIndexPage() {
             </Link>
           </li>
         ))}
+      </ul>
+      <h2>Forecasts</h2>
+      <p>
+        The same ratings also give match probabilities. How they are made, and how well they did on past matches, is
+        written up separately.
+      </p>
+      <ul className="hub-list">
+        <li>
+          <Link href="/methodology/forecasting">
+            <strong>How forecasts are made</strong>
+            <div>Rating deviation, the draw term, the replay harness and the rule for a new model version.</div>
+          </Link>
+        </li>
+        {forecastsPublic() ? (
+          <>
+            <li>
+              <Link href="/methodology/backtests">
+                <strong>Forecast backtests: the technical write-up</strong>
+                <div>Data and licences, the walk-forward split, scores against baselines, and calibration.</div>
+              </Link>
+            </li>
+            <li>
+              <Link href="/predictions">
+                <strong>Forecasts and track record</strong>
+                <div>Probabilities locked before each match. For demonstration only, not betting advice.</div>
+              </Link>
+            </li>
+            <li>
+              <Link href="/predictions/model-card">
+                <strong>Model card</strong>
+                <div>Versions, parameters, intended use and known limits.</div>
+              </Link>
+            </li>
+          </>
+        ) : null}
       </ul>
     </article>
   )

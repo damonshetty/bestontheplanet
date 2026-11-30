@@ -1,71 +1,135 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { ChartCard } from '@/components/chart-card'
-import { AccuracyChart, CalibrationChart } from '@/components/forecast-charts'
-import { PredictionsBoard } from '@/components/predictions-board'
-import { DemoFlag, DraftFlag } from '@/components/shell'
-import { getPredictionBoard } from '@/lib/predictions/board'
+import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
+import { DraftFlag } from '@/components/shell'
+import { formatUkDate, formatUkDateTime } from '@/lib/format'
+import { FORECASTS, count, fixed, pct } from '@/lib/forecasts/public'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
 
 export const metadata = pageMetadata({
-  title: 'Predictions',
-  description: 'Locked forecasts from the live ratings, with Brier score, log loss and a short fictional track record.',
+  title: 'Forecasts and track record',
+  description: 'Model probabilities locked before each match, and how the forecasts are scored. For demonstration only.',
   path: '/predictions',
   indexable: false,
 })
 
-export default async function PredictionsPage() {
+const FORMAT: Record<string, string> = { test: 'Test', odi: 'ODI', t20: 'T20I' }
+
+export default function PredictionsPage() {
   if (!forecastsPublic()) notFound()
-  const board = await getPredictionBoard()
+  const { locked, scored, models, walkForward020, checked } = FORECASTS
+  const cricket = walkForward020.cricket
+  const coin = cricket.baselines.find((row) => row.name === 'Coin flip')
+  const lockedOn = [...new Set(locked.map((row) => row.lockedAt))]
+  const models020 = [...new Set(locked.map((row) => row.model))]
+  const chessChampion = models.find((model) => model.sport === 'chess' && model.role === 'champion')
+  const first = locked[0]
+  const last = locked[locked.length - 1]
   return (
     <article>
-      <p className="kicker">Forecast · draft</p>
-      <h1 className="page-title">Predictions</h1>
+      <p className="kicker">Forecasts · model probabilities</p>
+      <h1 className="page-title">Forecasts and track record</h1>
       <DraftFlag status="draft" />
-      <DemoFlag on={board.demo} />
+      <ForecastDisclaimer />
+      <ForecastLinks current="/predictions" />
       <div className="prose">
         <p>
-          Each probability is locked before the fixture date and is not edited afterwards. Resolved rows on this page are a
-          replay of the fictional seed: the model saw only demonstration results from earlier dates. They were not published
-          in advance. Upcoming rows are locked from the ratings as they stand today.
+          Each row below is a probability the model wrote down before the match started. It is stored with the time it was
+          locked and it is not edited afterwards. A later model can add its own row beside an old one. It cannot change
+          the old one.
         </p>
         <p>
-          A head-to-head uses the Elo rating blended with recency-weighted form, then shrinks the gap with the Glicko-2
-          deviation so an idle player is less certain. Chess adds a draw. Formula 1 win probabilities are Plackett-Luce.
-          The 95% band is rating ± 1.96 deviations. The method is written out on the{' '}
-          <Link href="/methodology/forecasting">forecasting note</Link>.
-        </p>
-        <p>
-          Search engines are asked not to index this site. Nothing here is a real fixture or a real result.
-        </p>
-        <p>
-          <Link href="/games/picks">Make a weekly call</Link> on this device. It is compared with the locked forecast and with
-          the result once that result is in. Nothing is won or lost.
+          There are {count(locked.length)} locked forecasts, all men’s international cricket, from{' '}
+          {first ? formatUkDate(first.startsAt) : '—'} to {last ? formatUkDate(last.startsAt) : '—'}. They were locked{' '}
+          {lockedOn.length === 1 ? `at ${formatUkDateTime(lockedOn[0])}` : `at ${lockedOn.length} different times`} by{' '}
+          {models020.join(', ')}. The fixtures come from the English Wikipedia article on international cricket in 2026–27
+          (CC BY-SA 4.0), checked on {first ? formatUkDate(first.fixtureCheckedOn) : '—'}.
         </p>
       </div>
-      <ChartCard
-        title="Prediction accuracy"
-        description="Running share of resolved forecasts whose unique favourite happened. The sample is the locked fictional replay."
-        demo={board.demo}
-      >
-        <AccuracyChart
-          rows={board.resolved.map((card) => ({
-            date: card.startsOn,
-            label: card.fixture,
-            correct: card.correct === true,
-          }))}
-        />
-      </ChartCard>
-      <ChartCard
-        title="Calibration"
-        description="Bins of the favourite’s probability against how often that favourite happened."
-        demo={board.demo}
-      >
-        <CalibrationChart buckets={board.calibration} />
-      </ChartCard>
-      <PredictionsBoard board={board} />
+
+      <section className="forecast-section" id="track-record">
+        <h2>Track record</h2>
+        <div className="prose">
+          <p>
+            <strong>
+              {count(locked.length)} locked, {count(scored)} scored.
+            </strong>{' '}
+            A forecast is scored with Brier and log loss when the daily job reads its result from Cricsheet. The forecast
+            file was last written on {formatUkDate(checked.trackUpdatedAt)}, and no result has been scored against these
+            rows yet. So there is no hit rate to show for them, and none is estimated here. The rows say “not scored yet”
+            until a result is read.
+          </p>
+          <p>
+            What the same cricket model scored on past matches is in the{' '}
+            <Link href="/methodology/backtests">backtest write-up</Link>: {count(cricket.engine.counted)} matches from{' '}
+            {formatUkDate(cricket.sample.from)} to {formatUkDate(cricket.sample.to)}, log loss {fixed(cricket.engine.logLoss)}{' '}
+            against {fixed(coin?.logLoss ?? null)} for a coin flip, and accuracy {pct(cricket.engine.accuracy)}. The{' '}
+            <Link href="/methodology/backtests#calibration">calibration charts</Link> are there too.
+          </p>
+          {chessChampion ? (
+            <p>
+              Chess forecasts use {chessChampion.id} from {formatUkDate(chessChampion.promotedAt ?? '')}. No chess game has
+              been locked yet: when the first rows were locked, the classical broadcast rounds had no pairings.
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="forecast-section" id="locked">
+        <h2>Locked forecasts</h2>
+        <div className="scroll-x">
+          <table className="stat-table">
+            <caption>Win probability for each side. A Test can also be drawn; this model does not price a draw, so a drawn Test is not scored.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Starts (UK date)</th>
+                <th scope="col">Match</th>
+                <th scope="col">Format</th>
+                <th scope="col">Model probability</th>
+                <th scope="col">Model</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {locked.map((row) => (
+                <tr key={row.id}>
+                  <td>{formatUkDate(row.startsAt)}</td>
+                  <td>
+                    {row.fixture}
+                    {row.venue ? <div className="meta">{row.venue}</div> : null}
+                  </td>
+                  <td>{row.format ? (FORMAT[row.format] ?? row.format) : '—'}</td>
+                  <td>
+                    {row.probabilities.map((outcome) => (
+                      <div key={outcome.id}>
+                        {outcome.id} {pct(outcome.probability)}
+                      </div>
+                    ))}
+                  </td>
+                  <td>{row.modelVersion}</td>
+                  <td>{row.resultRecorded ? 'Result recorded' : 'Not scored yet'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="forecast-section prose">
+        <h2>How to read a row</h2>
+        <p>
+          A probability of 55% means the model expects that side to win about 55 times in 100 matches like this one. It
+          does not mean the side will win. Over many rows, a fair model’s 55% calls should come off about 55% of the time;
+          that is what calibration checks.
+        </p>
+        <p>
+          The method is on <Link href="/methodology/forecasting">how forecasts are made</Link>. Versions and parameters are
+          on the <Link href="/predictions/model-card">model card</Link>. The rankings themselves are on the{' '}
+          <Link href="/cricket">cricket</Link> and <Link href="/chess">chess</Link> pages.
+        </p>
+      </section>
     </article>
   )
 }

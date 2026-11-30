@@ -18,6 +18,7 @@ import { personPageIsIndexable } from '@/lib/indexing-pages'
 import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { sportTheme } from '@/lib/sports'
+import { forecastsPublic } from '@/lib/settings'
 
 type Args = { params: Promise<{ slug: string; person: string }> }
 
@@ -91,6 +92,12 @@ export default async function PersonPage({ params }: Args) {
           </p>
           <p>
             <Link href={`/compare?a=${category.slug}/${person.slug}`}>Compare with another player</Link> · <Link href={`/${category.slug}/${person.slug}/form`}>Form history</Link>
+            {forecastsPublic() && (category.slug === 'chess' || category.slug === 'cricket') ? (
+              <>
+                {' '}
+                · <Link href="/predictions">Forecast and track record</Link>
+              </>
+            ) : null}
           </p>
         </div>
       </div>

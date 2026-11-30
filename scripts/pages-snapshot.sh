@@ -17,7 +17,9 @@ export BOTP_READONLY=on
 export BOTP_ENABLED_SPORTS=chess,cricket
 export BOTP_PUBLIC_RESULTS=off
 export BOTP_PUBLIC_WIDGET=off
-export BOTP_PUBLIC_FORECASTS=off
+# Forecast pages are public in the static copy (Damon, 30 Nov 2026): model probabilities
+# only, baked from repo files, with the disclaimer on every forecast page.
+export BOTP_PUBLIC_FORECASTS=on
 export BOTP_REVIEWER_CREDIT=off
 export BOTP_STATIC_EXPORT=on
 # Public GA4 measurement ID. Not a secret. Keep in step with PUBLIC_GA_MEASUREMENT_ID.

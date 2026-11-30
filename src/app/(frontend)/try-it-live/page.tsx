@@ -1,92 +1,123 @@
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
-import { pageMetadata } from '@/lib/seo'
-
+import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { TryForecastsLive } from '@/components/try-forecasts-live'
+import { formatUkDate, formatUkDateTime } from '@/lib/format'
+import { count, fixed, pct } from '@/lib/forecasts/public'
+import { BAKED_UPCOMING_PATH, loadServiceSnapshot } from '@/lib/forecasts/service-snapshot'
+import { pageMetadata } from '@/lib/seo'
+import { forecastsPublic } from '@/lib/settings'
 
 export const metadata = pageMetadata({
-  title: 'Try the forecast demo',
-  description: 'Demonstration model probabilities for chess and cricket. Not betting advice.',
+  title: 'Try the forecast API',
+  description: 'What the forecast service answers, from its public snapshot. Model probabilities only. Not betting advice.',
   path: '/try-it-live',
   indexable: false,
 })
 
-type BakedForecast = {
-  matchId?: string
-  sport?: string
-  status?: string
-  outcomes?: { id?: string; probability?: number }[]
-  disclaimer?: string
-}
-
-type BakedFile = {
-  disclaimer?: string
-  disclaimerUrl?: string
-  upcoming?: BakedForecast[]
-  calibration?: { sport?: string; counted?: number; brier?: number; logLoss?: number }[]
-}
-
-async function baked(): Promise<BakedFile | null> {
-  if (process.env.BOTP_TRY_FORECASTS !== 'on') return null
-  const file = path.join(process.cwd(), 'services', 'forecast', 'snapshot', 'public.json')
-  const parsed = JSON.parse(await readFile(file, 'utf8')) as BakedFile
-  return {
-    disclaimer: parsed.disclaimer,
-    disclaimerUrl: parsed.disclaimerUrl,
-    upcoming: (parsed.upcoming ?? []).map((row) => ({
-      matchId: row.matchId,
-      sport: row.sport,
-      status: row.status,
-      outcomes: row.outcomes,
-      disclaimer: row.disclaimer,
-    })),
-    calibration: parsed.calibration,
-  }
-}
+const OUTCOME: Record<string, string> = { side_a: 'Side A', side_b: 'Side B', draw: 'Draw' }
 
 export default async function TryItLivePage() {
-  const on = process.env.BOTP_TRY_FORECASTS === 'on'
-  const snapshot = await baked()
+  if (!forecastsPublic()) notFound()
+  const snapshot = await loadServiceSnapshot()
   return (
     <article>
-      <p className="kicker">Forecast · demonstration</p>
+      <p className="kicker">Forecasts · the API</p>
       <h1 className="page-title">Try it live</h1>
+      <ForecastDisclaimer />
+      <ForecastLinks current="/try-it-live" />
       <div className="prose">
         <p>
-          For demonstration only, not betting advice. 18+ if you gamble.{' '}
-          <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">
-            BeGambleAware
-          </a>
+          The forecast service is a small read-only API. Its <code>/forecasts/upcoming</code> route returns locked model
+          probabilities, the disclaimer and a BeGambleAware link. It is not hosted yet, so the button below reads the same
+          answer from a snapshot baked into this site when it was built.
         </p>
-        <p>These figures are model probabilities. Prices and tips are not published.</p>
-        {on && snapshot ? (
-          <>
-            <p>The rows below are baked from the public snapshot when the site is built.</p>
-            <ul>
-              {(snapshot.upcoming ?? []).map((row) => (
-                <li key={row.matchId}>
-                  {row.sport} {row.matchId}:{' '}
-                  {(row.outcomes ?? [])
-                    .map((outcome) => `${outcome.id} ${outcome.probability?.toFixed(3) ?? ''}`)
-                    .join(', ')}
-                </li>
-              ))}
-            </ul>
-            <p>Scored calibration from the same snapshot sits with the upcoming rows.</p>
-            <ul>
-              {(snapshot.calibration ?? []).map((row) => (
-                <li key={row.sport}>
-                  {row.sport}: {row.counted} scored, Brier {row.brier?.toFixed(3)}, log loss {row.logLoss?.toFixed(3)}
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p>The live forecast demo is switched off. Set BOTP_TRY_FORECASTS=on at build time to bake the snapshot into this page.</p>
-        )}
+        <p>
+          <strong>The rows are the service’s test fixture.</strong> “chess-p01” and the other names are placeholders, not
+          real players, and the scores below are from that synthetic test set. Real locked forecasts are on the{' '}
+          <Link href="/predictions">forecasts page</Link>.
+        </p>
+        <p className="meta">
+          Snapshot generated {formatUkDateTime(snapshot.generatedAt)}. Publication: {snapshot.publication}.
+        </p>
       </div>
-      {on ? <TryForecastsLive endpoint={process.env.NEXT_PUBLIC_FORECAST_API ?? ''} /> : null}
+      <TryForecastsLive endpoint={process.env.NEXT_PUBLIC_FORECAST_API ?? ''} baked={BAKED_UPCOMING_PATH} />
+      <section className="forecast-section">
+        <h2>Upcoming rows in the snapshot</h2>
+        <div className="scroll-x">
+          <table className="stat-table">
+            <thead>
+              <tr>
+                <th scope="col">Match</th>
+                <th scope="col">Starts</th>
+                <th scope="col">Sides</th>
+                <th scope="col">Model probability</th>
+                <th scope="col">Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              {snapshot.upcoming.map((row) => (
+                <tr key={row.matchId}>
+                  <th scope="row">
+                    {row.sport} {row.matchId}
+                  </th>
+                  <td>{formatUkDate(row.startsAt)}</td>
+                  <td>
+                    {row.sideA} v {row.sideB}
+                  </td>
+                  <td>
+                    {row.outcomes.map((outcome) => (
+                      <div key={outcome.id}>
+                        {OUTCOME[outcome.id] ?? outcome.id} {pct(outcome.probability)}
+                      </div>
+                    ))}
+                  </td>
+                  <td>
+                    {row.modelName} v{row.modelVersion}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className="forecast-section">
+        <h2>Scored rows in the test fixture</h2>
+        <div className="scroll-x">
+          <table className="stat-table">
+            <caption>Synthetic held-out windows. Not real matches, and not the backtest on the technical page.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sport</th>
+                <th scope="col" className="num">
+                  Scored
+                </th>
+                <th scope="col" className="num">
+                  Accuracy
+                </th>
+                <th scope="col" className="num">
+                  Brier
+                </th>
+                <th scope="col" className="num">
+                  Log loss
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {snapshot.calibration.map((row) => (
+                <tr key={row.sport}>
+                  <th scope="row">{row.sport}</th>
+                  <td className="num">{count(row.counted)}</td>
+                  <td className="num">{fixed(row.accuracy)}</td>
+                  <td className="num">{fixed(row.brier)}</td>
+                  <td className="num">{fixed(row.logLoss)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </article>
   )
 }

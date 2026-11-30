@@ -337,3 +337,23 @@ describe('checkExportFile', () => {
     expect(messages).toMatch(/missing robots meta noindex/)
   })
 })
+
+describe('forecast page copy', async () => {
+  const { forecastCopyIssues } = await import('./smoke')
+  const { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER } = await import('../forecasts/public')
+  const good = `<main><p><strong>${FORECAST_DISCLAIMER}</strong> <a href="${BEGAMBLEAWARE_URL}">BeGambleAware</a></p><p>Model probability 55%.</p></main>`
+
+  it('passes a page with the disclaimer and the link', () => {
+    expect(forecastCopyIssues(good)).toEqual([])
+  })
+
+  it('flags a missing disclaimer, a missing link and betting words', () => {
+    expect(forecastCopyIssues('<p>Model probability 55%.</p>')).toEqual([
+      'forecast disclaimer is missing',
+      'BeGambleAware link is missing',
+    ])
+    expect(forecastCopyIssues(good.replace('Model probability', 'Best odds and tips'))).toEqual([
+      'betting language on a forecast page: odds',
+    ])
+  })
+})

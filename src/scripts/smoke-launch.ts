@@ -3,6 +3,8 @@ import path from 'node:path'
 
 import { loadNextBuildEnv } from '../lib/guards/load-env'
 import { continuationPaths } from '../lib/rank-pages'
+import { FORECAST_PAGE_PATHS } from '../lib/forecasts/public'
+import { forecastsPublic } from '../lib/settings'
 import {
   ADMIN_WRITE_PATHS,
   DISABLED_SPORTS,
@@ -30,6 +32,7 @@ function arg(name: string): string | undefined {
 const base = (arg('--base-url') || process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4317').replace(/\/$/, '')
 const staticDir = arg('--static-dir')
 const mode: LaunchMode = (arg('--mode') as LaunchMode | undefined) || (staticDir ? 'static' : 'server')
+const forecasts = forecastsPublic()
 const scanDir = arg('--scan-dir')
 const requirePublicOrigin = process.argv.includes('--require-public-origin')
 const allowDemo = process.argv.includes('--allow-demo')
@@ -108,6 +111,7 @@ async function main() {
     ...SIZED_PAGES,
     ...DISABLED_SPORTS,
     ...HIDDEN_ROUTES,
+    ...(forecasts ? FORECAST_PAGE_PATHS : []),
     '/robots.txt',
     '/sitemap.xml',
     ...(mode === 'static' ? ['/admin', '/api', '/api/people'] : []),
@@ -197,6 +201,7 @@ async function main() {
 
   const input = {
     mode,
+    forecasts,
     pages,
     headersFile,
     forbidden,

@@ -1,0 +1,1334 @@
+{
+  "schema": "botp-forecast-public/1",
+  "files": [
+    "data/backtests/report.json",
+    "data/backtests/report-0.3.json",
+    "data/backtests/report-0.3.1.json",
+    "data/live/track.json",
+    "docs/backtests/real-data-2026-10.md",
+    "docs/backtests/method-0.3.0-2026-10.md",
+    "docs/backtests/method-0.3.1-2026-11.md",
+    "docs/methodology/changelog.md"
+  ],
+  "checked": {
+    "report020": "2026-10-25",
+    "report030": "2026-10-25",
+    "report031": "2026-11-01",
+    "trackUpdatedAt": "2026-11-01T03:18:55.962Z",
+    "chessDatesFixedOn": "2026-11-29"
+  },
+  "fide": {
+    "body": "FIDE standard ratings list",
+    "listMonth": "2026-11",
+    "publishedOn": "2026-11-28",
+    "sourcePage": "https://ratings.fide.com/download_lists.phtml",
+    "activePlayers": 223909
+  },
+  "walkForward020": {
+    "cricket": {
+      "methodology": "0.2.0-draft",
+      "sample": {
+        "records": 2233,
+        "scoreable": 2177,
+        "people": 106,
+        "from": "2023-10-01",
+        "to": "2026-10-14",
+        "excluded": {
+          "no result": 48,
+          "tie": 1,
+          "draw": 7
+        },
+        "checkedOn": "2026-10-25",
+        "sourceIndexUrl": "https://cricsheet.org/downloads/",
+        "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+      },
+      "engine": {
+        "name": "Engine 0.2.0-draft",
+        "counted": 2177,
+        "accuracy": 0.5976113918236104,
+        "brier": 0.4625781780119415,
+        "logLoss": 0.6545176191043033,
+        "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+      },
+      "baselines": [
+        {
+          "name": "Higher engine rating",
+          "counted": 2177,
+          "accuracy": 0.5755627009646302,
+          "brier": 0.8192466697289849,
+          "logLoss": 13.9910277136797,
+          "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+        },
+        {
+          "name": "Rating-only logistic",
+          "counted": 2177,
+          "accuracy": 0.5755627009646302,
+          "brier": 0.4825485892086356,
+          "logLoss": 0.6752677139515053,
+          "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+        },
+        {
+          "name": "Coin flip",
+          "counted": 2177,
+          "accuracy": 0,
+          "brier": 0.5,
+          "logLoss": 0.6931471805599095,
+          "note": "Uniform over the model's 2 outcomes. A random pick hits 0.500 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        {
+          "name": "Home advantage, all matches",
+          "counted": 2177,
+          "accuracy": 0.2131373449701424,
+          "brier": 0.49553904638663804,
+          "logLoss": 0.6889575978072879,
+          "note": "Walk-forward home win rate with one pseudo-count for home and away. Neutral matches stay at 1/2, so they have no unique pick."
+        },
+        {
+          "name": "Home advantage, home matches only",
+          "counted": 791,
+          "accuracy": 0.5865992414664981,
+          "brier": 0.4877225081968525,
+          "logLoss": 0.6816165590018086,
+          "note": "The same home rate, scored only where a home side was identified."
+        }
+      ],
+      "calibration": [
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 1395,
+          "meanPredicted": 0.545578806708389,
+          "observed": 0.5433691756272402
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 656,
+          "meanPredicted": 0.6395273618837525,
+          "observed": 0.698170731707317
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 126,
+          "meanPredicted": 0.7244772209287701,
+          "observed": 0.8174603174603174
+        }
+      ],
+      "retune": {
+        "trainDates": 622,
+        "heldOutDates": 208,
+        "trainFrom": "2023-10-01",
+        "trainTo": "2026-01-25",
+        "heldOutFrom": "2026-01-26",
+        "heldOutTo": "2026-10-14",
+        "grid": {
+          "kFactor": [
+            16,
+            24,
+            32
+          ],
+          "decayHalfLifeMonths": [
+            4,
+            6,
+            9
+          ],
+          "recentWeightFactor": [
+            0.8,
+            1,
+            1.25
+          ]
+        },
+        "defaultHeldOut": {
+          "name": "Default held-out",
+          "counted": 601,
+          "accuracy": 0.5906821963394343,
+          "brier": 0.46534665269687264,
+          "logLoss": 0.6573604444502362,
+          "note": "Published K, half-life and recent-weight factor."
+        },
+        "tunedHeldOut": {
+          "name": "Tuned held-out",
+          "counted": 601,
+          "accuracy": 0.6006655574043261,
+          "brier": 0.46010055743798484,
+          "logLoss": 0.6516993158915388,
+          "note": "Train-set winner, scored on the held-out dates."
+        },
+        "candidate": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 4,
+          "recentWeightFactor": 1.25
+        },
+        "gain": 0.005661128558697381,
+        "promotionAllowed": false
+      }
+    },
+    "chess": {
+      "methodology": "0.2.0-draft",
+      "sample": {
+        "records": 2267,
+        "scoreable": 2267,
+        "people": 336,
+        "from": "2023-10-12",
+        "to": "2026-08-10",
+        "excluded": {},
+        "checkedOn": "2026-10-25",
+        "sourceIndexUrl": "https://lichess.org/api",
+        "licence": "Lichess data, CC0. https://lichess.org/ Broadcast PGN from https://lichess.org/api."
+      },
+      "engine": {
+        "name": "Engine 0.2.0-draft",
+        "counted": 2267,
+        "accuracy": 0.22981914424349362,
+        "brier": 0.7699168724498834,
+        "logLoss": 1.27403962860991,
+        "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+      },
+      "baselines": [
+        {
+          "name": "Higher engine rating",
+          "counted": 2267,
+          "accuracy": 0.2368769298632554,
+          "brier": 1.4616232906925453,
+          "logLoss": 25.29732840272484,
+          "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+        },
+        {
+          "name": "Rating-only logistic",
+          "counted": 2267,
+          "accuracy": 0.2368769298632554,
+          "brier": 0.7671177206347782,
+          "logLoss": 1.2706665168842974,
+          "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw ν."
+        },
+        {
+          "name": "Coin flip",
+          "counted": 2267,
+          "accuracy": 0,
+          "brier": 0.6666666666666807,
+          "logLoss": 1.0986122886681122,
+          "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        {
+          "name": "Higher FIDE rating",
+          "counted": 2267,
+          "accuracy": 0.28804587560652845,
+          "brier": 1.4205999117776797,
+          "logLoss": 24.54523520676816,
+          "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+        },
+        {
+          "name": "FIDE logistic",
+          "counted": 2267,
+          "accuracy": 0.28804587560652845,
+          "brier": 0.7566437643383167,
+          "logLoss": 1.252966849927225,
+          "note": "Davidson probabilities from those broadcast Elos and the draft classical draw ν. The ν was not fit on this sample."
+        },
+        {
+          "name": "Draw-rate",
+          "counted": 2267,
+          "accuracy": 0.5677106307895897,
+          "brier": 0.5791350658404218,
+          "logLoss": 0.9710392184281548,
+          "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+        }
+      ],
+      "calibration": [
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 556,
+          "meanPredicted": 0.39394277182624654,
+          "observed": 0.2356115107913669
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 1626,
+          "meanPredicted": 0.4329867261100497,
+          "observed": 0.23739237392373924
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 85,
+          "meanPredicted": 0.528610938308445,
+          "observed": 0.3764705882352941
+        }
+      ],
+      "retune": {
+        "trainDates": 127,
+        "heldOutDates": 42,
+        "trainFrom": "2023-10-12",
+        "trainTo": "2025-09-15",
+        "heldOutFrom": "2025-09-30",
+        "heldOutTo": "2026-08-10",
+        "grid": {
+          "kFactor": [
+            16,
+            24,
+            32
+          ],
+          "decayHalfLifeMonths": [
+            4,
+            6,
+            9
+          ],
+          "recentWeightFactor": [
+            0.8,
+            1,
+            1.25
+          ]
+        },
+        "defaultHeldOut": {
+          "name": "Default held-out",
+          "counted": 626,
+          "accuracy": 0.21405750798722045,
+          "brier": 0.7834723776736039,
+          "logLoss": 1.2975526379880475,
+          "note": "Published K, half-life and recent-weight factor."
+        },
+        "tunedHeldOut": {
+          "name": "Tuned held-out",
+          "counted": 626,
+          "accuracy": 0.2108626198083067,
+          "brier": 0.7833598561912246,
+          "logLoss": 1.2971218222317202,
+          "note": "Train-set winner, scored on the held-out dates."
+        },
+        "candidate": {
+          "kFactor": 32,
+          "decayHalfLifeMonths": 9,
+          "recentWeightFactor": 0.8
+        },
+        "gain": 0.0004308157563273074,
+        "promotionAllowed": false
+      }
+    }
+  },
+  "study030": {
+    "cricket": {
+      "heldOutGain": -0.013870055978946527,
+      "split": {
+        "trainDates": 622,
+        "heldOutDates": 209,
+        "trainFrom": "2023-10-01",
+        "trainTo": "2026-01-25",
+        "heldOutFrom": "2026-01-26",
+        "heldOutTo": "2026-10-14"
+      },
+      "v020HeldOut": {
+        "name": "Default held-out",
+        "counted": 601,
+        "accuracy": 0.5906821963394343,
+        "brier": 0.46534665269687264,
+        "logLoss": 0.6573604444502362,
+        "note": "Published K, half-life and recent-weight factor."
+      },
+      "v030HeldOut": {
+        "name": "Default held-out",
+        "counted": 603,
+        "accuracy": 0.6235489220563848,
+        "brier": 0.47294034648795324,
+        "logLoss": 0.6712305004291828,
+        "note": "Published K, half-life and recent-weight factor."
+      },
+      "v030WalkForward": {
+        "name": "Engine 0.3.0-draft",
+        "counted": 2184,
+        "accuracy": 0.6185897435897436,
+        "brier": 0.4692948832703751,
+        "logLoss": 0.6693225627679037,
+        "note": "Walk-forward 0.3.0-draft. Format ratings, the home offset and Test ν use only earlier dates. A neutral venue adds 0. Test draws are included here."
+      },
+      "frozenFit": {
+        "mode": "frozen",
+        "matchesUsed": 1581,
+        "homeElo": 60,
+        "testNu": 0.15
+      },
+      "v030Calibration": [
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 17,
+          "meanPredicted": 0.4866727901860795,
+          "observed": 0.7647058823529411
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 1508,
+          "meanPredicted": 0.5446657776709961,
+          "observed": 0.5941644562334217
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 544,
+          "meanPredicted": 0.6383205013849821,
+          "observed": 0.6966911764705882
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 113,
+          "meanPredicted": 0.7389803993386809,
+          "observed": 0.6902654867256637
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 2,
+          "meanPredicted": 0.8135320545695933,
+          "observed": 1
+        }
+      ]
+    },
+    "chess": {
+      "heldOutGain": 0.37254098389034385,
+      "split": {
+        "trainDates": 129,
+        "heldOutDates": 43,
+        "trainFrom": "2023-10-12",
+        "trainTo": "2025-10-27",
+        "heldOutFrom": "2025-10-31",
+        "heldOutTo": "2026-10-25"
+      },
+      "v020HeldOut": {
+        "name": "Default held-out",
+        "counted": 611,
+        "accuracy": 0.2144026186579378,
+        "brier": 0.7836395292623485,
+        "logLoss": 1.2978354909343306,
+        "note": "Published K, half-life and recent-weight factor."
+      },
+      "v030HeldOut": {
+        "name": "Default held-out",
+        "counted": 611,
+        "accuracy": 0.613747954173486,
+        "brier": 0.5477545505914123,
+        "logLoss": 0.9252945070439867,
+        "note": "Published K, half-life and recent-weight factor."
+      },
+      "v030WalkForward": {
+        "name": "Engine 0.3.0-draft",
+        "counted": 2270,
+        "accuracy": 0.56784140969163,
+        "brier": 0.5766367189776008,
+        "logLoss": 0.9662192768507714,
+        "note": "Walk-forward 0.3.0-draft. White’s offset and the draw curve use only earlier games. The cold start is the published classical ν."
+      },
+      "frozenFit": {
+        "mode": "frozen",
+        "matchesUsed": 1659,
+        "whiteElo": 80,
+        "nu0": 2.4,
+        "nuSlope": 1.5
+      },
+      "v030Calibration": [
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 3,
+          "meanPredicted": 0.39215686274509803,
+          "observed": 0
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 308,
+          "meanPredicted": 0.4670526737089244,
+          "observed": 0.5357142857142857
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 1948,
+          "meanPredicted": 0.5429941271672174,
+          "observed": 0.5749486652977412
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 11,
+          "meanPredicted": 0.6117480561882123,
+          "observed": 0.36363636363636365
+        }
+      ]
+    }
+  },
+  "study031": {
+    "checkedOn": "2026-11-01",
+    "grid": "Published K 24, half-life 6 months, recent-weight 1. The 27-point grid was not searched.",
+    "cricketLevelHeldOut": {
+      "name": "Default held-out",
+      "counted": 603,
+      "accuracy": 0.6185737976782753,
+      "brier": 0.47455575106060965,
+      "logLoss": 0.6734520683445804,
+      "note": "Published K, half-life and recent-weight factor."
+    },
+    "cricketFrozenFit": {
+      "mode": "frozen",
+      "matchesUsed": 1581,
+      "homeByFormat": {
+        "test": 40,
+        "odi": 100,
+        "t20": 40
+      },
+      "testDrawP0": 0.05,
+      "testDrawGap": 0,
+      "testDrawEra": 0,
+      "testDrawVenue": 0
+    },
+    "cricketTestDraw": {
+      "matches": 115,
+      "draws": 7,
+      "meanPredicted": 0.05182608695652164,
+      "observed": 0.06086956521739131
+    },
+    "chessWideHeldOut": {
+      "name": "Default held-out",
+      "counted": 611,
+      "accuracy": 0.613747954173486,
+      "brier": 0.5501821241864459,
+      "logLoss": 0.9272956467092189,
+      "note": "Published K, half-life and recent-weight factor."
+    },
+    "chessWideFrozenFit": {
+      "mode": "frozen",
+      "matchesUsed": 1659,
+      "whiteElo": 120,
+      "nu0": 2.4,
+      "nuSlope": 1.5
+    },
+    "longCricket": {
+      "checkedOn": "2026-11-01",
+      "sample": {
+        "records": 7150,
+        "scoreable": 6771,
+        "people": 111,
+        "from": "2001-12-19",
+        "to": "2026-10-25",
+        "excluded": {
+          "draw": 169,
+          "no result": 184,
+          "tie": 26
+        },
+        "checkedOn": "2026-11-01",
+        "sourceIndexUrl": "https://cricsheet.org/downloads/",
+        "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/)."
+      },
+      "v020": {
+        "name": "Engine 0.2.0-draft",
+        "counted": 6771,
+        "accuracy": 0.6103972825284301,
+        "brier": 0.46007704965081153,
+        "logLoss": 0.6518087163218742,
+        "note": "Walk-forward. Ratings use only earlier dates, inside the published 12-month window."
+      },
+      "v030": {
+        "name": "Engine 0.3.0-draft",
+        "counted": 6940,
+        "accuracy": 0.6066282420749279,
+        "brier": 0.4802410892926269,
+        "logLoss": 0.6992078375197609,
+        "note": "Walk-forward 0.3.0-draft. Format ratings, the home offset and Test ν use only earlier dates. A neutral venue adds 0. Test draws are included here."
+      },
+      "gap": {
+        "name": "Engine 0.3.1-gap-draft",
+        "counted": 6940,
+        "accuracy": 0.6067723342939482,
+        "brier": 0.48023341551048637,
+        "logLoss": 0.6994712847585266,
+        "note": "Walk-forward 0.3.1-draft. Format ratings, a home offset per format and the Test draw curve use only earlier dates. A neutral venue adds 0. Test draws are included here."
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "cricket-0.2.0-draft",
+      "sport": "cricket",
+      "version": "0.2.0-draft",
+      "role": "champion",
+      "promotedAt": "2026-10-25T10:49:46.159Z",
+      "heldOut": {
+        "counted": 601,
+        "accuracy": 0.5906821963394343,
+        "brier": 0.46534665269687264,
+        "logLoss": 0.6573604444502362,
+        "gain": 0.005661128558697381
+      },
+      "windowMonths": 12,
+      "halfLifeMonths": 6,
+      "elo": {
+        "initial": 1500,
+        "kFactor": 24,
+        "scale": 400
+      },
+      "deviation": {
+        "initial": 350,
+        "volatility": 0.06,
+        "tau": 0.5,
+        "ratingPeriodDays": 7
+      },
+      "chessContext": false,
+      "cricketContext": false
+    },
+    {
+      "id": "chess-0.2.0-draft",
+      "sport": "chess",
+      "version": "0.2.0-draft",
+      "role": "retired",
+      "promotedAt": "2026-10-25T10:49:46.159Z",
+      "heldOut": {
+        "counted": 611,
+        "accuracy": 0.2144026186579378,
+        "brier": 0.7836395292623485,
+        "logLoss": 1.2978354909343306,
+        "gain": 0.0004527559404334802
+      },
+      "windowMonths": 12,
+      "halfLifeMonths": 6,
+      "elo": {
+        "initial": 1500,
+        "kFactor": 24,
+        "scale": 400
+      },
+      "deviation": {
+        "initial": 350,
+        "volatility": 0.06,
+        "tau": 0.5,
+        "ratingPeriodDays": 7
+      },
+      "chessContext": false,
+      "cricketContext": false
+    },
+    {
+      "id": "chess-0.3.0-draft",
+      "sport": "chess",
+      "version": "0.3.0-draft",
+      "role": "champion",
+      "promotedAt": "2026-11-01T03:18:55.962Z",
+      "heldOut": {
+        "counted": 611,
+        "accuracy": 0.613747954173486,
+        "brier": 0.5477545505914123,
+        "logLoss": 0.9252945070439867,
+        "gain": 0.37254098389034385
+      },
+      "windowMonths": 12,
+      "halfLifeMonths": 6,
+      "elo": {
+        "initial": 1500,
+        "kFactor": 24,
+        "scale": 400
+      },
+      "deviation": {
+        "initial": 350,
+        "volatility": 0.06,
+        "tau": 0.5,
+        "ratingPeriodDays": 7
+      },
+      "chessContext": true,
+      "cricketContext": false
+    }
+  ],
+  "locked": [
+    {
+      "id": "pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Ireland, 3rd ODI",
+      "event": "Ireland tour of Namibia",
+      "format": "odi",
+      "venue": "High Performance Oval, Windhoek",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.46205
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.53795
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Netherlands vs Oman, ODI",
+      "event": "2026 United Arab Emirates Tri-Nation Series",
+      "format": "odi",
+      "venue": "ICC Academy Ground, Dubai",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Netherlands",
+          "probability": 0.60295
+        },
+        {
+          "id": "Oman",
+          "probability": 0.39705
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 3rd T20I",
+      "event": "India tour of New Zealand",
+      "format": "t20",
+      "venue": "Wellington Regional Stadium, Wellington",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.47863
+        },
+        {
+          "id": "India",
+          "probability": 0.52137
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Australia, 3rd Test",
+      "event": "World Test Championship, Australia tour of South Africa",
+      "format": "test",
+      "venue": "Newlands Cricket Ground, Cape Town",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.535199
+        },
+        {
+          "id": "Australia",
+          "probability": 0.464801
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Zimbabwe vs Afghanistan, 1st T20I",
+      "event": "Zimbabwe against Afghanistan in the United Arab Emirates",
+      "format": "t20",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.442875
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.557125
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Bangladesh vs West Indies, 1st Test",
+      "event": "World Test Championship, West Indies tour of Bangladesh",
+      "format": "test",
+      "venue": "Sher-e-Bangla National Cricket Stadium, Dhaka",
+      "startsAt": "2026-10-28T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Bangladesh",
+          "probability": 0.51092
+        },
+        {
+          "id": "West Indies",
+          "probability": 0.48908
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "United Arab Emirates vs Oman, ODI",
+      "event": "2026 United Arab Emirates Tri-Nation Series",
+      "format": "odi",
+      "venue": "ICC Academy Ground, Dubai",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.558297
+        },
+        {
+          "id": "Oman",
+          "probability": 0.441703
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Zimbabwe vs Afghanistan, 2nd T20I",
+      "event": "Zimbabwe against Afghanistan in the United Arab Emirates",
+      "format": "t20",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.44304
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.55696
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Ireland, 4th ODI",
+      "event": "Ireland tour of Namibia",
+      "format": "odi",
+      "venue": "High Performance Oval, Windhoek",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.461395
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.538605
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 4th T20I",
+      "event": "India tour of New Zealand",
+      "format": "t20",
+      "venue": "Eden Park, Auckland",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.475768
+        },
+        {
+          "id": "India",
+          "probability": 0.524232
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "United Arab Emirates vs Netherlands, ODI",
+      "event": "2026 United Arab Emirates Tri-Nation Series",
+      "format": "odi",
+      "venue": "ICC Academy Ground, Dubai",
+      "startsAt": "2026-10-31T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.456007
+        },
+        {
+          "id": "Netherlands",
+          "probability": 0.543993
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Ireland, 5th ODI",
+      "event": "Ireland tour of Namibia",
+      "format": "odi",
+      "venue": "High Performance Oval, Windhoek",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.461124
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.538876
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 5th T20I",
+      "event": "India tour of New Zealand",
+      "format": "t20",
+      "venue": "Seddon Park, Hamilton",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.472653
+        },
+        {
+          "id": "India",
+          "probability": 0.527347
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-11-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Zimbabwe vs Afghanistan, 3rd T20I",
+      "event": "Zimbabwe against Afghanistan in the United Arab Emirates",
+      "format": "t20",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443205
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.556795
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Netherlands vs Oman, ODI",
+      "event": "2026 United Arab Emirates Tri-Nation Series",
+      "format": "odi",
+      "venue": "ICC Academy Ground, Dubai",
+      "startsAt": "2026-11-02T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Netherlands",
+          "probability": 0.602409
+        },
+        {
+          "id": "Oman",
+          "probability": 0.397591
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 1st ODI",
+      "event": "India tour of New Zealand",
+      "format": "odi",
+      "venue": "Eden Park, Auckland",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.468755
+        },
+        {
+          "id": "India",
+          "probability": 0.531245
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "United Arab Emirates vs Oman, ODI",
+      "event": "2026 United Arab Emirates Tri-Nation Series",
+      "format": "odi",
+      "venue": "ICC Academy Ground, Dubai",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.557104
+        },
+        {
+          "id": "Oman",
+          "probability": 0.442896
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Afghanistan vs Zimbabwe, 1st Test",
+      "event": "Afghanistan tour of United Arab Emirates",
+      "format": "test",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Afghanistan",
+          "probability": 0.556572
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443428
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-ban-wi-test-2026-11-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Bangladesh vs West Indies, 2nd Test",
+      "event": "World Test Championship, West Indies tour of Bangladesh",
+      "format": "test",
+      "venue": "Sylhet International Cricket Stadium, Sylhet",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Bangladesh",
+          "probability": 0.534144
+        },
+        {
+          "id": "West Indies",
+          "probability": 0.465856
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 2nd ODI",
+      "event": "India tour of New Zealand",
+      "format": "odi",
+      "venue": "Wellington Regional Stadium, Wellington",
+      "startsAt": "2026-11-07T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.472267
+        },
+        {
+          "id": "India",
+          "probability": 0.527733
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 3rd ODI",
+      "event": "India tour of New Zealand",
+      "format": "odi",
+      "venue": "Seddon Park, Hamilton",
+      "startsAt": "2026-11-10T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.471615
+        },
+        {
+          "id": "India",
+          "probability": 0.528385
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Afghanistan vs Zimbabwe, 2nd Test",
+      "event": "Afghanistan tour of United Arab Emirates",
+      "format": "test",
+      "venue": "Sharjah Cricket Stadium, Sharjah",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Afghanistan",
+          "probability": 0.556917
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443083
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 4th ODI",
+      "event": "India tour of New Zealand",
+      "format": "odi",
+      "venue": "Bay Oval, Tauranga",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.468403
+        },
+        {
+          "id": "India",
+          "probability": 0.531597
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 5th ODI",
+      "event": "India tour of New Zealand",
+      "format": "odi",
+      "venue": "Bay Oval, Tauranga",
+      "startsAt": "2026-11-15T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.465446
+        },
+        {
+          "id": "India",
+          "probability": 0.534554
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 1st Test",
+      "event": "World Test Championship, India tour of New Zealand",
+      "format": "test",
+      "venue": "Basin Reserve, Wellington",
+      "startsAt": "2026-11-19T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.458517
+        },
+        {
+          "id": "India",
+          "probability": 0.541483
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 2nd Test",
+      "event": "World Test Championship, India tour of New Zealand",
+      "format": "test",
+      "venue": "Hagley Oval, Christchurch",
+      "startsAt": "2026-11-27T00:00:00.000Z",
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.446819
+        },
+        {
+          "id": "India",
+          "probability": 0.553181
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-10-25",
+      "resultRecorded": false
+    }
+  ],
+  "scored": 0
+}
