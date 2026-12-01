@@ -166,6 +166,10 @@ jobs:
         run: bash services/mcp/scripts/container-health-host.sh botp-mcp:local
       - name: Prove planted notes are not returned
         run: bash services/mcp/scripts/container-injection-check.sh botp-mcp:local
+      - name: Prove forecast health with Azure Monitor switched on
+        run: bash services/scripts/container-azure-health.sh botp-forecast:local 8080 /health/live
+      - name: Prove MCP health with Azure Monitor switched on
+        run: bash services/scripts/container-azure-health.sh botp-mcp:local 5090 /health
       - name: Do not push
         run: echo "Images stay on this runner. Push is a separate disabled job."
 

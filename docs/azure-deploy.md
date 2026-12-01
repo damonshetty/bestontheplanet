@@ -75,6 +75,8 @@ terraform plan -var="budget_start=2026-12-01T00:00:00Z"
 
 Terraform then asks for `ghcr_token`, `forecast_api_token`, `mcp_api_token` and `budget_email`. Type your own email. There is no address in the repository, on purpose.
 
+The next `terraform plan` or `terraform apply` must be given the **working** `ghcr_token`. That is the read:packages token you set with `az containerapp registry set` after the first apply stored a bad one in Key Vault. If you press enter for an old value, or type the earlier token again, apply writes that bad token back and the apps stop being able to pull images. Do not commit the token.
+
 Read the plan before you type `yes`:
 
 - `azurerm_container_app_environment.shared` is a data source. It is not in the "will be created" list, and nothing is destroyed in `rg-ukgolfmap-uk-south`.
@@ -91,7 +93,7 @@ When the plan matches that list:
 terraform apply -var="budget_start=2026-12-01T00:00:00Z"
 ```
 
-Use the same budget start you used for the plan. Type `yes`.
+Use the same budget start you used for the plan. Type `yes`. When it asks for `ghcr_token`, paste the working read:packages token, the one already on the apps from `az containerapp registry set`. An apply that sends the earlier bad token puts that bad token back into Key Vault and the registry settings.
 
 The first revision sometimes fails because Key Vault permissions take a minute to spread. Wait two minutes and run apply again. Do not import the environment to get past that.
 

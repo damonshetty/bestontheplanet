@@ -12,7 +12,13 @@
     <ProjectReference Include="..\BestOnThePlanet.Telemetry\BestOnThePlanet.Telemetry.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.3.0" />
+    <!-- 1.3.0's net8.0 build was compiled against Microsoft.Extensions.* 9.0.0.0 and did not
+         depend on those packages, so UseAzureMonitor crashed in the ASP.NET 8 image
+         (FileNotFoundException for DependencyInjection.Abstractions 9.0.0.0). 1.4.0's net8.0
+         build matches the shared framework, except DiagnosticSource 10.0.0.0, which
+         OpenTelemetry 1.15 also requires and which the runtime does not ship. -->
+    <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.4.0" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="10.0.15" />
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.15.3" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.15.3" />
     <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.15.2" />
