@@ -4,13 +4,15 @@ Private track only. The public site keeps the fictional demonstration and `noind
 
 ## Schedule
 
-Run once a day, after midnight UTC, so a match dated today has already passed the lock deadline and yesterday’s results are in the open files.
+This job is **not** installed as a server cron, and it is **not** on a GitHub Actions schedule. The block below is only an example. A daily Actions run would spend the $10 budget, so scores and new locks are run locally and then committed with `npm run bake:forecasts`. After the 26 cricket forecasts were locked on 25 Oct 2026, nobody ran the job again until 1 Dec 2026; the 1 Nov `runs.jsonl` entry is the chess 0.3.0-draft promotion, not a scoring run. See [scoring-2026-12-01.md](scoring-2026-12-01.md).
+
+When it is run, do it once a day after midnight UTC, so a match dated today has already passed the lock deadline and yesterday’s results are in the open files.
 
 ```cron
 20 6 * * * cd /path/to/bestontheplanet && /usr/bin/npm run live >> /var/log/bestontheplanet-live.log 2>&1
 ```
 
-06:20 UTC is the example. The job is safe to run twice: an existing locked prediction is not replaced, an evaluation is written once, and a model version is promoted once.
+06:20 UTC is the example. The job is safe to run twice: an existing locked prediction is not replaced, an evaluation is written once, and a model version is promoted once. The public forecast pages read a baked snapshot of `data/live/track.json`; they do not call this job themselves.
 
 ## What one run does
 

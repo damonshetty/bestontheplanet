@@ -53,12 +53,11 @@ function scoreRow(label: string, score: Score, strong = false): ScoreRow {
 
 export default function BacktestsPage() {
   if (!forecastsPublic()) notFound()
-  const { walkForward020: wf, study030, study031, models, locked, scored, checked, fide } = FORECASTS
+  const { walkForward020: wf, study030, study031, models, locked, scored, checked, fide, chessDatesRerun, trackRecord } = FORECASTS
   const cricket = wf.cricket
   const chess = wf.chess
   const cricketCoin = cricket.baselines.find((row) => row.name === 'Coin flip')
   const chessCoin = chess.baselines.find((row) => row.name === 'Coin flip')
-  const chessDrawRate = chess.baselines.find((row) => row.name === 'Draw-rate')
   const chessChampion = models.find((model) => model.sport === 'chess' && model.role === 'champion')
   const cricketChampion = models.find((model) => model.sport === 'cricket' && model.role === 'champion')
   const chessFit = study030.chess.frozenFit as { whiteElo?: number; nu0?: number; nuSlope?: number; matchesUsed?: number } | null
@@ -91,17 +90,24 @@ export default function BacktestsPage() {
           <li>
             <strong>Chess</strong>, elite classical games: the first model (0.2.0) scored log loss{' '}
             {fixed(study030.chess.v020HeldOut.logLoss)} on {count(study030.chess.v020HeldOut.counted)} held-out games, worse
-            than a three-way coin ({fixed(chessCoin?.logLoss ?? null)}), because it put too little on draws. The current
-            model (0.3.0) scored {fixed(study030.chess.v030HeldOut.logLoss)} on the same games.
+            than a three-way coin ({fixed(chessDatesRerun.heldOut.coinFlip.logLoss)}), because it put too little on draws.
+            After a re-run on {formatUkDate(chessDatesRerun.checkedOn)} on the corrected per-game dates, the current model
+            (0.3.0) scored {fixed(chessDatesRerun.heldOut.engine.logLoss)} on{' '}
+            {count(chessDatesRerun.heldOut.engine.counted)} held-out games, against{' '}
+            {fixed(chessDatesRerun.heldOut.fideLogistic.logLoss)} for the FIDE logistic baseline. These figures replace
+            the pre-fix ones from {formatUkDate(chessDatesRerun.previous.checkedOn)}, which were{' '}
+            {fixed(chessDatesRerun.previous.heldOut.engine.logLoss)} on{' '}
+            {count(chessDatesRerun.previous.heldOut.engine.counted)} games.
           </li>
           <li>
             <strong>Live track record:</strong> {count(locked.length)} cricket forecasts locked, {count(scored)} scored so far.
           </li>
         </ul>
         <p>
-          Every figure on this page is copied from files in the project repository: three stored backtest reports, the
-          locked-forecast file and the written study notes. Nothing was re-run for this page. Scores are shown to three
-          decimal places.
+          Every figure on this page is copied from files in the project repository: the stored backtest reports, including
+          the chess date re-run of {formatUkDate(chessDatesRerun.checkedOn)}, the locked-forecast file and the written
+          study notes. The page itself does not compute scores. The 1 Dec 2026 chess numbers replace the pre-fix 0.3.0
+          figures from 1 Nov 2026. Scores are shown to three decimal places.
         </p>
       </section>
 
@@ -146,9 +152,9 @@ export default function BacktestsPage() {
           </li>
           <li>
             Chess: {count(chess.sample.records)} games, {count(chess.sample.people)} players,{' '}
-            {formatUkDate(chess.sample.from)} to {formatUkDate(chess.sample.to)}. Checked {formatUkDate(chess.sample.checkedOn)}.
-            The later 0.3.0 comparison used the same file after three more games were added:{' '}
-            {count(study030.chess.v030WalkForward.counted)} games.
+            {formatUkDate(chess.sample.from)} to {formatUkDate(chess.sample.to)}. Dates were corrected on{' '}
+            {formatUkDate(checked.chessDatesFixedOn)} and the 0.3.0 backtest was re-run on{' '}
+            {formatUkDate(chessDatesRerun.checkedOn)}.
           </li>
           <li>
             Long cricket window: {count(long.sample.records)} matches, {count(long.sample.scoreable)} with a winner,{' '}
@@ -186,7 +192,8 @@ export default function BacktestsPage() {
                 ['Cricket 0.2.0 retune', cricket.retune, cricket.retune.defaultHeldOut.counted],
                 ['Chess 0.2.0 retune', chess.retune, chess.retune.defaultHeldOut.counted],
                 ['Cricket 0.3.0 comparison', study030.cricket.split, study030.cricket.v030HeldOut.counted],
-                ['Chess 0.3.0 comparison', study030.chess.split, study030.chess.v030HeldOut.counted],
+                ['Chess 0.3.0 comparison (pre-fix)', study030.chess.split, study030.chess.v030HeldOut.counted],
+                ['Chess 0.3.0, dates re-run', chessDatesRerun.split, chessDatesRerun.heldOut.engine.counted],
               ].map(([label, split, n]) => {
                 const s = split as typeof cricket.retune
                 return (
@@ -282,8 +289,18 @@ export default function BacktestsPage() {
           rows={rows(cricket.engine, cricket.baselines, `Model ${cricket.methodology}`)}
         />
         <ScoreTable
-          caption={`Chess, walk-forward over all ${count(chess.engine.counted)} games (${chess.methodology})`}
+          caption={`Chess, walk-forward over all ${count(chess.engine.counted)} games (${chess.methodology}, retired)`}
           rows={rows(chess.engine, chess.baselines, `Model ${chess.methodology}`)}
+        />
+        <ScoreTable
+          caption={`Chess 0.3.0, walk-forward over all ${count(chessDatesRerun.allGames.engine.counted)} games after the date fix (${formatUkDate(chessDatesRerun.checkedOn)})`}
+          rows={[
+            scoreRow('Model 0.3.0-draft, corrected dates', chessDatesRerun.allGames.engine, true),
+            scoreRow('Three-way coin', chessDatesRerun.allGames.coinFlip),
+            scoreRow('Past White / draw / Black shares', chessDatesRerun.allGames.drawRate),
+            scoreRow('FIDE rating, same draw term', chessDatesRerun.allGames.fideLogistic),
+            scoreRow('Model 0.3.0-draft, before the date fix', chessDatesRerun.previous.allGames.engine),
+          ]}
         />
         <ScoreTable
           caption="Held-out dates only: the first model against the 0.3.0 version, frozen on training dates"
@@ -291,17 +308,24 @@ export default function BacktestsPage() {
             scoreRow('Cricket 0.2.0', study030.cricket.v020HeldOut),
             scoreRow('Cricket 0.3.0', study030.cricket.v030HeldOut),
             scoreRow('Cricket 0.3.1 (level, gap and venue fit the same)', study031.cricketLevelHeldOut),
-            scoreRow('Chess 0.2.0', study030.chess.v020HeldOut),
-            scoreRow('Chess 0.3.0 (current)', study030.chess.v030HeldOut, true),
-            scoreRow('Chess 0.3.0, wider search grid', study031.chessWideHeldOut),
+            scoreRow('Chess 0.2.0 (pre-fix study)', study030.chess.v020HeldOut),
+            scoreRow('Chess 0.3.0, before the date fix', study030.chess.v030HeldOut),
+            scoreRow('Chess 0.3.0, wider search grid (pre-fix)', study031.chessWideHeldOut),
+            scoreRow('Chess 0.3.0, corrected dates (current)', chessDatesRerun.heldOut.engine, true),
+            scoreRow('Three-way coin, same held-out games', chessDatesRerun.heldOut.coinFlip),
+            scoreRow('Draw-rate baseline, corrected dates', chessDatesRerun.heldOut.drawRate),
+            scoreRow('FIDE logistic, corrected dates', chessDatesRerun.heldOut.fideLogistic),
           ]}
         />
         <div className="prose">
           <p>
             Cricket: 0.3.0 changed held-out log loss by {fixed(-study030.cricket.heldOutGain, 4)} (worse), so cricket stays
-            on 0.2.0. Chess: 0.3.0 improved it by {fixed(study030.chess.heldOutGain, 4)}, well over the 0.01 bar, and was
-            promoted. The past-shares baseline for chess (log loss {fixed(chessDrawRate?.logLoss ?? null)}) shows how much of
-            that gain is simply pricing draws properly: elite classical chess is drawn more often than not.
+            on 0.2.0. Chess: 0.3.0 improved it by {fixed(study030.chess.heldOutGain, 4)} on the pre-fix file, well over the
+            0.01 bar, and was promoted. On the corrected dates the current model still beats a three-way coin (
+            {fixed(chessDatesRerun.heldOut.engine.logLoss)} against {fixed(chessDatesRerun.heldOut.coinFlip.logLoss)}) and
+            the FIDE logistic baseline ({fixed(chessDatesRerun.heldOut.fideLogistic.logLoss)}). The past-shares baseline (
+            log loss {fixed(chessDatesRerun.heldOut.drawRate.logLoss)}) shows that much of the gain is pricing draws
+            properly: elite classical chess is drawn more often than not.
           </p>
           <p>
             The K, half-life and form-weight grid (K {cricket.retune.grid?.kFactor.join(', ')}; half-life{' '}
@@ -387,8 +411,11 @@ export default function BacktestsPage() {
         <p>
           Separate from the backtest, {count(locked.length)} cricket forecasts were locked before their matches and
           published on the <Link href="/predictions">forecasts page</Link>. {count(scored)} have been scored so far: the
-          scoring job last wrote the file on {formatUkDate(checked.trackUpdatedAt)}. Their score will be shown there once
-          results are read, whatever it turns out to be.
+          scoring job last wrote the file on {formatUkDate(checked.trackUpdatedAt)}
+          {trackRecord.cricket && trackRecord.cricket.n > 0
+            ? `, and the favourite won ${count(trackRecord.favouritesWon)} of ${count(trackRecord.cricket.n)} (log loss ${fixed(trackRecord.cricket.logLoss)}, Brier ${fixed(trackRecord.cricket.brier)})`
+            : ''}
+          . Unscored rows are left blank when Cricsheet has no scoreable result.
         </p>
       </section>
 
@@ -411,8 +438,13 @@ export default function BacktestsPage() {
           </li>
           <li>
             Chess game dates were corrected on {formatUkDate(checked.chessDatesFixedOn)}: some games had carried their
-            event’s start date instead of their round date. The chess backtests on this page were run before that fix, in
-            October and on 1 Nov 2026, and have not been re-run yet. Results could move a little when they are.
+            event’s start date instead of their round date. The 0.3.0 chess backtest was re-run on{' '}
+            {formatUkDate(chessDatesRerun.checkedOn)} with the same calendar split and published K. Those figures replace
+            the pre-fix 0.3.0 numbers from {formatUkDate(chessDatesRerun.previous.checkedOn)}. The change was small: held-out
+            log loss moved from {fixed(chessDatesRerun.previous.heldOut.engine.logLoss)} on{' '}
+            {count(chessDatesRerun.previous.heldOut.engine.counted)} games to{' '}
+            {fixed(chessDatesRerun.heldOut.engine.logLoss)} on {count(chessDatesRerun.heldOut.engine.counted)} games.
+            The long-window chess file was not date-corrected and was not re-scored.
           </li>
           <li>
             T20 internationals are about four in five of the cricket matches, many of them neutral-venue qualifiers, so the
@@ -427,7 +459,10 @@ export default function BacktestsPage() {
             chess, and online and club games are absent.
           </li>
           <li>Games on the same day share a rating: a late game in a round does not see the morning’s results.</li>
-          <li>The live record is still small and unscored. A backtest is not a track record.</li>
+          <li>
+            The live cricket record is still small: {count(scored)} scored rows is not a large enough sample to settle
+            the model. A backtest is not a substitute for a long track record.
+          </li>
         </ul>
       </section>
     </article>

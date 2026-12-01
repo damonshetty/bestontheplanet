@@ -16,13 +16,15 @@ describe('published forecast snapshot', () => {
   it('holds model probabilities only, every locked row sums to 1, and nothing is scored that was not', () => {
     const text = JSON.stringify(committed)
     expect(text).not.toMatch(/\b(odds|bookmaker|decimalPrice|price)\b/i)
-    expect(committed.locked.length).toBe(26)
+    expect(committed.locked.length).toBe(72)
     for (const row of committed.locked) {
       const sum = row.probabilities.reduce((total: number, outcome: { probability: number }) => total + outcome.probability, 0)
       expect(Math.abs(sum - 1)).toBeLessThan(1e-6)
       expect(Date.parse(row.lockedAt)).toBeLessThan(Date.parse(row.startsAt))
     }
-    expect(committed.scored).toBe(0)
+    expect(committed.scored).toBe(17)
+    expect(committed.trackRecord.favouritesWon).toBe(10)
+    expect(committed.trackRecord.cricket?.n).toBe(17)
   })
 
   it('copies the headline backtest figures unchanged', () => {
@@ -31,5 +33,12 @@ describe('published forecast snapshot', () => {
     expect(committed.walkForward020.cricket.engine.logLoss).toBe(cricket.engine.logLoss)
     expect(committed.walkForward020.cricket.sample.scoreable).toBe(2177)
     expect(committed.study030.chess.heldOutGain).toBeCloseTo(0.37254098389034385, 12)
+    const chessDates = JSON.parse(
+      readFileSync(path.resolve('data/backtests/report-0.3.1-chess-dates-2026-12-01.json'), 'utf8'),
+    )
+    expect(committed.chessDatesRerun.checkedOn).toBe('2026-12-01')
+    expect(committed.chessDatesRerun.heldOut.engine.logLoss).toBe(chessDates.heldOut.engine.logLoss)
+    expect(committed.chessDatesRerun.heldOut.engine.counted).toBe(627)
+    expect(committed.chessDatesRerun.previous.heldOut.engine.counted).toBe(611)
   })
 })

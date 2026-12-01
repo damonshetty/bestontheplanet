@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-11-01T03:18:55.962Z",
+  "updatedAt": "2026-12-01T00:01:10.037Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -14,7 +14,7 @@
       "name": "South Africa vs Australia, 3rd Test",
       "eventName": "World Test Championship, Australia tour of South Africa",
       "startsAt": "2026-10-27T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "South Africa",
@@ -35,7 +35,7 @@
       "venue": "Newlands Cricket Ground",
       "city": "Cape Town",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1525661",
       "lockMissed": false
     },
     {
@@ -44,7 +44,7 @@
       "name": "New Zealand vs India, 3rd T20I",
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-10-27T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "New Zealand",
@@ -65,7 +65,7 @@
       "venue": "Wellington Regional Stadium",
       "city": "Wellington",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1539434",
       "lockMissed": false
     },
     {
@@ -74,7 +74,7 @@
       "name": "Namibia vs Ireland, 3rd ODI",
       "eventName": "Ireland tour of Namibia",
       "startsAt": "2026-10-27T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Namibia",
@@ -95,7 +95,7 @@
       "venue": "High Performance Oval",
       "city": "Windhoek",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1558233",
       "lockMissed": false
     },
     {
@@ -104,7 +104,7 @@
       "name": "Netherlands vs Oman, ODI",
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-10-27T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Netherlands",
@@ -125,7 +125,7 @@
       "venue": "ICC Academy Ground",
       "city": "Dubai",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1559564",
       "lockMissed": false
     },
     {
@@ -164,7 +164,7 @@
       "name": "Bangladesh vs West Indies, 1st Test",
       "eventName": "World Test Championship, West Indies tour of Bangladesh",
       "startsAt": "2026-10-28T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Bangladesh",
@@ -185,7 +185,7 @@
       "venue": "Sher-e-Bangla National Cricket Stadium",
       "city": "Dhaka",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1553295",
       "lockMissed": false
     },
     {
@@ -194,7 +194,7 @@
       "name": "United Arab Emirates vs Oman, ODI",
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-10-29T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "United Arab Emirates",
@@ -215,7 +215,7 @@
       "venue": "ICC Academy Ground",
       "city": "Dubai",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1559565",
       "lockMissed": false
     },
     {
@@ -254,7 +254,7 @@
       "name": "New Zealand vs India, 4th T20I",
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-10-30T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "New Zealand",
@@ -275,7 +275,7 @@
       "venue": "Eden Park",
       "city": "Auckland",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1539435",
       "lockMissed": false
     },
     {
@@ -284,7 +284,7 @@
       "name": "Namibia vs Ireland, 4th ODI",
       "eventName": "Ireland tour of Namibia",
       "startsAt": "2026-10-30T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Namibia",
@@ -305,7 +305,7 @@
       "venue": "High Performance Oval",
       "city": "Windhoek",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1558234",
       "lockMissed": false
     },
     {
@@ -314,7 +314,7 @@
       "name": "United Arab Emirates vs Netherlands, ODI",
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-10-31T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "United Arab Emirates",
@@ -335,7 +335,7 @@
       "venue": "ICC Academy Ground",
       "city": "Dubai",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1559566",
       "lockMissed": false
     },
     {
@@ -344,7 +344,7 @@
       "name": "New Zealand vs India, 5th T20I",
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-01T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "New Zealand",
@@ -365,7 +365,7 @@
       "venue": "Seddon Park",
       "city": "Hamilton",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1539436",
       "lockMissed": false
     },
     {
@@ -374,7 +374,7 @@
       "name": "Namibia vs Ireland, 5th ODI",
       "eventName": "Ireland tour of Namibia",
       "startsAt": "2026-11-01T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Namibia",
@@ -395,7 +395,7 @@
       "venue": "High Performance Oval",
       "city": "Windhoek",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1558235",
       "lockMissed": false
     },
     {
@@ -434,7 +434,7 @@
       "name": "Netherlands vs Oman, ODI",
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-11-02T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Netherlands",
@@ -455,7 +455,7 @@
       "venue": "ICC Academy Ground",
       "city": "Dubai",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1559567",
       "lockMissed": false
     },
     {
@@ -464,7 +464,7 @@
       "name": "New Zealand vs India, 1st ODI",
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-04T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "New Zealand",
@@ -485,7 +485,7 @@
       "venue": "Eden Park",
       "city": "Auckland",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1539437",
       "lockMissed": false
     },
     {
@@ -494,7 +494,7 @@
       "name": "United Arab Emirates vs Oman, ODI",
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-11-04T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "United Arab Emirates",
@@ -515,7 +515,7 @@
       "venue": "ICC Academy Ground",
       "city": "Dubai",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1559568",
       "lockMissed": false
     },
     {
@@ -584,7 +584,7 @@
       "name": "New Zealand vs India, 2nd ODI",
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-07T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "New Zealand",
@@ -605,7 +605,7 @@
       "venue": "Wellington Regional Stadium",
       "city": "Wellington",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1539438",
       "lockMissed": false
     },
     {
@@ -644,7 +644,7 @@
       "name": "New Zealand vs India, 4th ODI",
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-13T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "New Zealand",
@@ -665,7 +665,7 @@
       "venue": "Bay Oval",
       "city": "Tauranga",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1539440",
       "lockMissed": false
     },
     {
@@ -704,7 +704,7 @@
       "name": "New Zealand vs India, 5th ODI",
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-15T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "New Zealand",
@@ -725,7 +725,7 @@
       "venue": "Bay Oval",
       "city": "Tauranga",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1539441",
       "lockMissed": false
     },
     {
@@ -784,6 +784,1386 @@
       "enteredBy": "admin",
       "venue": "Hagley Oval",
       "city": "Christchurch",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "aus-eng-t20-2026-12-02",
+      "sport": "cricket",
+      "name": "Australia vs England, 5th T20I",
+      "eventName": "England tour of Australia",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Manuka Oval",
+      "city": "Canberra",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-ban-odi-2026-12-01",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 1st ODI",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-01T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Buffalo Park",
+      "city": "East London",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-ban-odi-2026-12-04",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 2nd ODI",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "St George's Park Cricket Ground",
+      "city": "Gqeberha",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-ban-odi-2026-12-07",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 3rd ODI",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Newlands Cricket Ground",
+      "city": "Cape Town",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-ban-t20-2026-12-10",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 1st T20I",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "De Beers Diamond Oval",
+      "city": "Kimberley",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-ban-t20-2026-12-12",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 2nd T20I",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Willowmoore Park",
+      "city": "Benoni",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-ban-t20-2026-12-13",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 3rd T20I",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Centurion Park",
+      "city": "Centurion",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nep-ita-odi-2026-12-04",
+      "sport": "cricket",
+      "name": "Nepal vs Italy, 1st ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Italy",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nam-uga-odi-2026-12-04",
+      "sport": "cricket",
+      "name": "Namibia vs Uganda, 2nd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "jer-uae-odi-2026-12-05",
+      "sport": "cricket",
+      "name": "Jersey vs United Arab Emirates, 3rd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "can-kuw-odi-2026-12-05",
+      "sport": "cricket",
+      "name": "Canada vs Kuwait, 4th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nep-uga-odi-2026-12-06",
+      "sport": "cricket",
+      "name": "Nepal vs Uganda, 5th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ita-nam-odi-2026-12-06",
+      "sport": "cricket",
+      "name": "Italy vs Namibia, 6th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "jer-kuw-odi-2026-12-07",
+      "sport": "cricket",
+      "name": "Jersey vs Kuwait, 7th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "can-uae-odi-2026-12-07",
+      "sport": "cricket",
+      "name": "Canada vs United Arab Emirates, 8th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "can-ita-odi-2026-12-09",
+      "sport": "cricket",
+      "name": "Canada vs Italy, 9th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Italy",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "jer-uga-odi-2026-12-09",
+      "sport": "cricket",
+      "name": "Jersey vs Uganda, 10th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nep-uae-odi-2026-12-10",
+      "sport": "cricket",
+      "name": "Nepal vs United Arab Emirates, 11th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "kuw-nam-odi-2026-12-10",
+      "sport": "cricket",
+      "name": "Kuwait vs Namibia, 12th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Kuwait",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nep-jer-odi-2026-12-12",
+      "sport": "cricket",
+      "name": "Nepal vs Jersey, 13th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Jersey",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "can-nam-odi-2026-12-12",
+      "sport": "cricket",
+      "name": "Canada vs Namibia, 14th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "kuw-uga-odi-2026-12-13",
+      "sport": "cricket",
+      "name": "Kuwait vs Uganda, 15th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Kuwait",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ita-uae-odi-2026-12-13",
+      "sport": "cricket",
+      "name": "Italy vs United Arab Emirates, 16th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nep-can-odi-2026-12-14",
+      "sport": "cricket",
+      "name": "Nepal vs Canada, 17th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Canada",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "jer-nam-odi-2026-12-14",
+      "sport": "cricket",
+      "name": "Jersey vs Namibia, 18th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ita-uga-odi-2026-12-15",
+      "sport": "cricket",
+      "name": "Italy vs Uganda, 19th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "kuw-uae-odi-2026-12-15",
+      "sport": "cricket",
+      "name": "Kuwait vs United Arab Emirates, 20th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Kuwait",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ita-kuw-odi-2026-12-17",
+      "sport": "cricket",
+      "name": "Italy vs Kuwait, 21st ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "can-jer-odi-2026-12-17",
+      "sport": "cricket",
+      "name": "Canada vs Jersey, 22nd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Jersey",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nep-nam-odi-2026-12-18",
+      "sport": "cricket",
+      "name": "Nepal vs Namibia, 23rd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "uga-uae-odi-2026-12-18",
+      "sport": "cricket",
+      "name": "Uganda vs United Arab Emirates, 24th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Uganda",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nam-uae-odi-2026-12-20",
+      "sport": "cricket",
+      "name": "Namibia vs United Arab Emirates, 25th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ita-jer-odi-2026-12-20",
+      "sport": "cricket",
+      "name": "Italy vs Jersey, 26th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Jersey",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nep-kuw-odi-2026-12-21",
+      "sport": "cricket",
+      "name": "Nepal vs Kuwait, 27th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "can-uga-odi-2026-12-21",
+      "sport": "cricket",
+      "name": "Canada vs Uganda, 28th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 2,
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "aus-nz-test-2026-12-09",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 1st Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Perth Stadium",
+      "city": "Perth",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "aus-nz-test-2026-12-17",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 2nd Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Adelaide Oval",
+      "city": "Adelaide",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "aus-nz-test-2026-12-26",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 3rd Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Melbourne Cricket Ground",
+      "city": "Melbourne",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-sl-odi-2026-12-13",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 1st ODI",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "ACA–VDCA Cricket Stadium",
+      "city": "Visakhapatnam",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-sl-odi-2026-12-16",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 2nd ODI",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "M. Chinnaswamy Stadium",
+      "city": "Bengaluru",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-sl-odi-2026-12-19",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 3rd ODI",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Narendra Modi Stadium",
+      "city": "Ahmedabad",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-sl-t20-2026-12-22",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 1st T20I",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Niranjan Shah Stadium",
+      "city": "Rajkot",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-sl-t20-2026-12-24",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 2nd T20I",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Barabati Stadium",
+      "city": "Cuttack",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-sl-t20-2026-12-27",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 3rd T20I",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Maharashtra Cricket Association Stadium",
+      "city": "Pune",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-eng-test-2026-12-17",
+      "sport": "cricket",
+      "name": "South Africa vs England, 1st Test",
+      "eventName": "World Test Championship, England tour of South Africa",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Wanderers Stadium",
+      "city": "Johannesburg",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-eng-test-2026-12-26",
+      "sport": "cricket",
+      "name": "South Africa vs England, 2nd Test",
+      "eventName": "World Test Championship, England tour of South Africa",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Centurion Park",
+      "city": "Centurion",
       "externalId": null,
       "resultId": null,
       "lockMissed": false
@@ -1881,9 +3261,2248 @@
         }
       ],
       "replay": false
+    },
+    {
+      "id": "pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "fixtureId": "aus-eng-t20-2026-12-02",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.412412
+        },
+        {
+          "id": "England",
+          "probability": 0.587588
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "England",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1559.86,
+          "deviation": 95.34,
+          "low": 1372.98,
+          "high": 1746.73
+        },
+        {
+          "personId": "England",
+          "rating": 1617.58,
+          "deviation": 92.02,
+          "low": 1437.22,
+          "high": 1797.94
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.609503
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.390497
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1568.65,
+          "deviation": 97.71,
+          "low": 1377.14,
+          "high": 1760.16
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1495.98,
+          "deviation": 97.34,
+          "low": 1305.18,
+          "high": 1686.77
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.619284
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.380716
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1572.33,
+          "deviation": 98.88,
+          "low": 1378.53,
+          "high": 1766.12
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1492.02,
+          "deviation": 97.94,
+          "low": 1300.07,
+          "high": 1683.98
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.616011
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.383989
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1567.32,
+          "deviation": 99.94,
+          "low": 1371.44,
+          "high": 1763.2
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1490.47,
+          "deviation": 98.34,
+          "low": 1297.72,
+          "high": 1683.22
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.621564
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.378436
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1571.77,
+          "deviation": 101.14,
+          "low": 1373.53,
+          "high": 1770.01
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1490.42,
+          "deviation": 98.59,
+          "low": 1297.19,
+          "high": 1683.66
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-12",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.626841
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.373159
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1574.75,
+          "deviation": 102.34,
+          "low": 1374.16,
+          "high": 1775.33
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1489.8,
+          "deviation": 98.78,
+          "low": 1296.19,
+          "high": 1683.41
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.623536
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.376464
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1571.1,
+          "deviation": 102.94,
+          "low": 1369.34,
+          "high": 1772.85
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1489.84,
+          "deviation": 98.87,
+          "low": 1296.05,
+          "high": 1683.63
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nep-ita-odi-2026-12-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.621876
+        },
+        {
+          "id": "Italy",
+          "probability": 0.378124
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.19,
+          "deviation": 104.1,
+          "low": 1312.15,
+          "high": 1720.23
+        },
+        {
+          "personId": "Italy",
+          "rating": 1475.43,
+          "deviation": 203.62,
+          "low": 1076.34,
+          "high": 1874.53
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nam-uga-odi-2026-12-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.375187
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.624813
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1466.75,
+          "deviation": 100.39,
+          "low": 1269.99,
+          "high": 1663.51
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.1,
+          "deviation": 157.92,
+          "low": 1212.58,
+          "high": 1831.61
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "jer-uae-odi-2026-12-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.671791
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.328209
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.42,
+          "deviation": 214.42,
+          "low": 1101.16,
+          "high": 1941.68
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1475.1,
+          "deviation": 111.26,
+          "low": 1257.02,
+          "high": 1693.17
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "can-kuw-odi-2026-12-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.284921
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.715079
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.67,
+          "deviation": 137.65,
+          "low": 1167.88,
+          "high": 1707.45
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.71,
+          "deviation": 174.58,
+          "low": 1170.53,
+          "high": 1854.89
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "nep-uga-odi-2026-12-06",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.456228
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.543772
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.37,
+          "deviation": 104.3,
+          "low": 1311.94,
+          "high": 1720.79
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.1,
+          "deviation": 158.12,
+          "low": 1212.18,
+          "high": 1832.02
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "ita-nam-odi-2026-12-06",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.45447
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.54553
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Namibia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1475.68,
+          "deviation": 204.02,
+          "low": 1075.8,
+          "high": 1875.57
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.3,
+          "deviation": 100.58,
+          "low": 1269.16,
+          "high": 1663.44
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "jer-kuw-odi-2026-12-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.572935
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.427065
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.47,
+          "deviation": 214.93,
+          "low": 1100.22,
+          "high": 1942.73
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.71,
+          "deviation": 174.67,
+          "low": 1170.35,
+          "high": 1855.07
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "can-uae-odi-2026-12-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.369166
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.630834
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.67,
+          "deviation": 137.77,
+          "low": 1167.65,
+          "high": 1707.7
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1475.1,
+          "deviation": 111.41,
+          "low": 1256.74,
+          "high": 1693.47
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "can-ita-odi-2026-12-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.427335
+        },
+        {
+          "id": "Italy",
+          "probability": 0.572665
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Italy",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.84,
+          "deviation": 138,
+          "low": 1167.36,
+          "high": 1708.32
+        },
+        {
+          "personId": "Italy",
+          "rating": 1475.7,
+          "deviation": 204.19,
+          "low": 1075.5,
+          "high": 1875.91
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "jer-uga-odi-2026-12-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.561672
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.438328
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.29,
+          "low": 1095.79,
+          "high": 1947.57
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.29,
+          "deviation": 158.73,
+          "low": 1211.18,
+          "high": 1833.39
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "nep-uae-odi-2026-12-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.582778
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.417222
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.36,
+          "deviation": 104.61,
+          "low": 1311.32,
+          "high": 1721.41
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1475.26,
+          "deviation": 111.67,
+          "low": 1256.38,
+          "high": 1694.14
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "kuw-nam-odi-2026-12-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.609491
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.390509
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Kuwait",
+          "rating": 1512.71,
+          "deviation": 174.81,
+          "low": 1170.09,
+          "high": 1855.33
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.39,
+          "deviation": 101.14,
+          "low": 1268.15,
+          "high": 1664.64
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "nep-jer-odi-2026-12-12",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.396162
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.603838
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.53,
+          "deviation": 104.85,
+          "low": 1311.01,
+          "high": 1722.04
+        },
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.4,
+          "low": 1095.58,
+          "high": 1947.78
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "can-nam-odi-2026-12-12",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.371668
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.628332
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Namibia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.72,
+          "deviation": 138.37,
+          "low": 1166.52,
+          "high": 1708.91
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.67,
+          "deviation": 101.46,
+          "low": 1267.81,
+          "high": 1665.53
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-kuw-uga-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "kuw-uga-odi-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.486869
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.513131
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Kuwait",
+          "rating": 1512.81,
+          "deviation": 175.6,
+          "low": 1168.63,
+          "high": 1856.98
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.48,
+          "deviation": 159.59,
+          "low": 1209.67,
+          "high": 1835.28
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-uae-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "ita-uae-odi-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.451702
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.548298
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.08,
+          "deviation": 204.94,
+          "low": 1074.4,
+          "high": 1877.75
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.78,
+          "deviation": 112.09,
+          "low": 1255.09,
+          "high": 1694.47
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-can-odi-2026-12-14-cricket-0.2.0-draft",
+      "fixtureId": "nep-can-odi-2026-12-14",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.703502
+        },
+        {
+          "id": "Canada",
+          "probability": 0.296498
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.46,
+          "deviation": 105.05,
+          "low": 1310.56,
+          "high": 1722.35
+        },
+        {
+          "personId": "Canada",
+          "rating": 1437.58,
+          "deviation": 138.62,
+          "low": 1165.88,
+          "high": 1709.27
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-nam-odi-2026-12-14-cricket-0.2.0-draft",
+      "fixtureId": "jer-nam-odi-2026-12-14",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.675343
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.324657
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.47,
+          "low": 1095.43,
+          "high": 1947.93
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.18,
+          "deviation": 101.75,
+          "low": 1266.75,
+          "high": 1665.61
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "ita-uga-odi-2026-12-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.347115
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.652885
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.08,
+          "deviation": 205.01,
+          "low": 1074.25,
+          "high": 1877.9
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.48,
+          "deviation": 160.3,
+          "low": 1208.3,
+          "high": 1836.66
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "kuw-uae-odi-2026-12-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.605278
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.394722
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Kuwait",
+          "rating": 1512.91,
+          "deviation": 176.49,
+          "low": 1166.99,
+          "high": 1858.82
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.5,
+          "deviation": 112.29,
+          "low": 1254.41,
+          "high": 1694.59
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "ita-kuw-odi-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.360832
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.639168
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.09,
+          "deviation": 205.16,
+          "low": 1073.98,
+          "high": 1878.21
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.91,
+          "deviation": 176.58,
+          "low": 1166.82,
+          "high": 1859
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "can-jer-odi-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.236131
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.763869
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.72,
+          "deviation": 138.92,
+          "low": 1165.43,
+          "high": 1710.01
+        },
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.58,
+          "low": 1095.22,
+          "high": 1948.14
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "nep-nam-odi-2026-12-18",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.587319
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.412681
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.41,
+          "deviation": 105.38,
+          "low": 1309.86,
+          "high": 1722.96
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.35,
+          "deviation": 102.3,
+          "low": 1265.84,
+          "high": 1666.85
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "uga-uae-odi-2026-12-18",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Uganda",
+          "probability": 0.620423
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.379577
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Uganda",
+          "rating": 1522.67,
+          "deviation": 160.72,
+          "low": 1207.65,
+          "high": 1837.68
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.63,
+          "deviation": 112.55,
+          "low": 1254.03,
+          "high": 1695.24
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "nam-uae-odi-2026-12-20",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.496354
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.503646
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1466.23,
+          "deviation": 102.5,
+          "low": 1265.33,
+          "high": 1667.13
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.41,
+          "deviation": 112.78,
+          "low": 1253.37,
+          "high": 1695.45
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "ita-jer-odi-2026-12-20",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.30399
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.69601
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.8,
+          "deviation": 206.22,
+          "low": 1072.61,
+          "high": 1880.98
+        },
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.69,
+          "low": 1095.01,
+          "high": 1948.35
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "nep-kuw-odi-2026-12-21",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.470958
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.529042
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.89,
+          "deviation": 105.73,
+          "low": 1309.65,
+          "high": 1724.13
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.91,
+          "deviation": 176.75,
+          "low": 1166.48,
+          "high": 1859.34
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "can-uga-odi-2026-12-21",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.271261
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.728739
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.6,
+          "deviation": 139.46,
+          "low": 1164.26,
+          "high": 1710.94
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.67,
+          "deviation": 160.87,
+          "low": 1207.37,
+          "high": 1837.97
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.516225
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.483775
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Australia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1553.3,
+          "deviation": 97.09,
+          "low": 1363.01,
+          "high": 1743.58
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1548.08,
+          "deviation": 98.12,
+          "low": 1355.76,
+          "high": 1740.4
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.521019
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.478981
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Australia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1553.58,
+          "deviation": 97.8,
+          "low": 1361.9,
+          "high": 1745.26
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1544.16,
+          "deviation": 100.14,
+          "low": 1347.88,
+          "high": 1740.44
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-26-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-26",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.520073
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.479927
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Australia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1547.74,
+          "deviation": 99.75,
+          "low": 1352.22,
+          "high": 1743.25
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1540.98,
+          "deviation": 102.03,
+          "low": 1341,
+          "high": 1740.96
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.678968
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.321032
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1583.62,
+          "deviation": 93.88,
+          "low": 1399.62,
+          "high": 1767.63
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1433.63,
+          "deviation": 101.23,
+          "low": 1235.21,
+          "high": 1632.05
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-16",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.676468
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.323532
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1580.79,
+          "deviation": 94.41,
+          "low": 1395.75,
+          "high": 1765.83
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1433.36,
+          "deviation": 101.45,
+          "low": 1234.51,
+          "high": 1632.2
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-19",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.676135
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.323865
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1581.98,
+          "deviation": 94.73,
+          "low": 1396.32,
+          "high": 1767.64
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.03,
+          "deviation": 102.1,
+          "low": 1234.91,
+          "high": 1635.15
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-22",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672997
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327003
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1578.73,
+          "deviation": 95.5,
+          "low": 1391.55,
+          "high": 1765.91
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.59,
+          "deviation": 102.4,
+          "low": 1234.89,
+          "high": 1636.29
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-24",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672956
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327044
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1578.73,
+          "deviation": 95.66,
+          "low": 1391.23,
+          "high": 1766.23
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.59,
+          "deviation": 102.55,
+          "low": 1234.59,
+          "high": 1636.58
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672891
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327109
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1578.73,
+          "deviation": 95.91,
+          "low": 1390.75,
+          "high": 1766.7
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.59,
+          "deviation": 102.78,
+          "low": 1234.15,
+          "high": 1637.03
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.460382
+        },
+        {
+          "id": "England",
+          "probability": 0.539618
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "England",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1574.91,
+          "deviation": 104,
+          "low": 1371.07,
+          "high": 1778.75
+        },
+        {
+          "personId": "England",
+          "rating": 1620.66,
+          "deviation": 94.33,
+          "low": 1435.77,
+          "high": 1805.55
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-26",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.460679
+        },
+        {
+          "id": "England",
+          "probability": 0.539321
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "England",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1577.54,
+          "deviation": 105.95,
+          "low": 1369.87,
+          "high": 1785.2
+        },
+        {
+          "personId": "England",
+          "rating": 1624.24,
+          "deviation": 96.09,
+          "low": 1435.91,
+          "high": 1812.58
+        }
+      ],
+      "replay": false
     }
   ],
-  "evaluations": [],
+  "evaluations": [
+    {
+      "id": "eval-pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "sa-aus-test-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "South Africa",
+      "brier": 0.43208,
+      "logLoss": 0.625117,
+      "correct": true,
+      "probabilityOfActual": 0.535199,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.535199,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1525661"
+    },
+    {
+      "id": "eval-pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.458173,
+      "logLoss": 0.651295,
+      "correct": true,
+      "probabilityOfActual": 0.52137,
+      "favouriteId": "India",
+      "favouriteProbability": 0.52137,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539434"
+    },
+    {
+      "id": "eval-pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Namibia",
+      "brier": 0.57878,
+      "logLoss": 0.772082,
+      "correct": false,
+      "probabilityOfActual": 0.46205,
+      "favouriteId": "Ireland",
+      "favouriteProbability": 0.53795,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1558233"
+    },
+    {
+      "id": "eval-pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Netherlands",
+      "brier": 0.315297,
+      "logLoss": 0.505921,
+      "correct": true,
+      "probabilityOfActual": 0.60295,
+      "favouriteId": "Netherlands",
+      "favouriteProbability": 0.60295,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1559564"
+    },
+    {
+      "id": "eval-pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "predictionId": "pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "fixtureId": "ban-wi-test-2026-10-28",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "West Indies",
+      "brier": 0.522078,
+      "logLoss": 0.715229,
+      "correct": false,
+      "probabilityOfActual": 0.48908,
+      "favouriteId": "Bangladesh",
+      "favouriteProbability": 0.51092,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1553295"
+    },
+    {
+      "id": "eval-pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "predictionId": "pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-10-29",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.390203,
+      "logLoss": 0.582864,
+      "correct": true,
+      "probabilityOfActual": 0.558297,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.558297,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1559565"
+    },
+    {
+      "id": "eval-pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-30",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "New Zealand",
+      "brier": 0.549638,
+      "logLoss": 0.742825,
+      "correct": false,
+      "probabilityOfActual": 0.475768,
+      "favouriteId": "India",
+      "favouriteProbability": 0.524232,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539435"
+    },
+    {
+      "id": "eval-pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-30",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Ireland",
+      "brier": 0.425771,
+      "logLoss": 0.618773,
+      "correct": true,
+      "probabilityOfActual": 0.538605,
+      "favouriteId": "Ireland",
+      "favouriteProbability": 0.538605,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1558234"
+    },
+    {
+      "id": "eval-pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "predictionId": "pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "fixtureId": "uae-ned-odi-2026-10-31",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.591857,
+      "logLoss": 0.785247,
+      "correct": false,
+      "probabilityOfActual": 0.456007,
+      "favouriteId": "Netherlands",
+      "favouriteProbability": 0.543993,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1559566"
+    },
+    {
+      "id": "eval-pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-11-01",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "New Zealand",
+      "brier": 0.55619,
+      "logLoss": 0.749394,
+      "correct": false,
+      "probabilityOfActual": 0.472653,
+      "favouriteId": "India",
+      "favouriteProbability": 0.527347,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539436"
+    },
+    {
+      "id": "eval-pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-11-01",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Namibia",
+      "brier": 0.580775,
+      "logLoss": 0.774088,
+      "correct": false,
+      "probabilityOfActual": 0.461124,
+      "favouriteId": "Ireland",
+      "favouriteProbability": 0.538876,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1558235"
+    },
+    {
+      "id": "eval-pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "predictionId": "pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-11-02",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Netherlands",
+      "brier": 0.316157,
+      "logLoss": 0.506819,
+      "correct": true,
+      "probabilityOfActual": 0.602409,
+      "favouriteId": "Netherlands",
+      "favouriteProbability": 0.602409,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1559567"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.439463,
+      "logLoss": 0.632532,
+      "correct": true,
+      "probabilityOfActual": 0.531245,
+      "favouriteId": "India",
+      "favouriteProbability": 0.531245,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539437"
+    },
+    {
+      "id": "eval-pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "predictionId": "pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-11-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.392314,
+      "logLoss": 0.585003,
+      "correct": true,
+      "probabilityOfActual": 0.557104,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.557104,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1559568"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.446072,
+      "logLoss": 0.639165,
+      "correct": true,
+      "probabilityOfActual": 0.527733,
+      "favouriteId": "India",
+      "favouriteProbability": 0.527733,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539438"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-13",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "New Zealand",
+      "brier": 0.565191,
+      "logLoss": 0.758426,
+      "correct": false,
+      "probabilityOfActual": 0.468403,
+      "favouriteId": "India",
+      "favouriteProbability": 0.531597,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539440"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-15",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.43328,
+      "logLoss": 0.626323,
+      "correct": true,
+      "probabilityOfActual": 0.534554,
+      "favouriteId": "India",
+      "favouriteProbability": 0.534554,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539441"
+    }
+  ],
   "models": [
     {
       "id": "cricket-0.2.0-draft",
@@ -2301,10 +5920,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 0,
-      "accuracy": null,
-      "brier": null,
-      "logLoss": null,
+      "n": 17,
+      "accuracy": 0.5882352941176471,
+      "brier": 0.4701952527681177,
+      "logLoss": 0.6630060598961678,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -2350,17 +5969,17 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 0,
-          "meanPredicted": null,
-          "observed": null
+          "count": 15,
+          "meanPredicted": 0.5346014666666666,
+          "observed": 0.5333333333333333
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 0,
-          "meanPredicted": null,
-          "observed": null
+          "count": 2,
+          "meanPredicted": 0.6026795,
+          "observed": 1
         },
         {
           "label": "0.7–0.8",
