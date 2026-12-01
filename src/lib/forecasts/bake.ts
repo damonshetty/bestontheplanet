@@ -216,10 +216,8 @@ export function bakeForecastSnapshot(root = process.cwd()) {
 
   const fixtures = new Map(track.fixtures.map((fixture) => [fixture.id, fixture]))
   const evaluations = new Map(track.evaluations.map((evaluation) => [evaluation.predictionId, evaluation]))
-  // Public pages show the 26 forecasts locked on 25 Oct 2026, which is the set already
-  // published and now scored. Later private locks stay in data/live/track.json.
   const locked = track.predictions
-    .filter((prediction) => prediction.locked && prediction.lockedAt.startsWith('2026-10-25'))
+    .filter((prediction) => prediction.locked)
     .map((prediction) => {
       const fixture = fixtures.get(prediction.fixtureId)
       if (!fixture) throw new Error(`no fixture for ${prediction.id}`)
@@ -384,11 +382,11 @@ export function bakeForecastSnapshot(root = process.cwd()) {
       },
     },
     locked,
-    scored: locked.filter((row) => row.evaluation).length,
+    scored: track.evaluations.length,
     trackRecord: {
-      locked: locked.length,
-      scored: locked.filter((row) => row.evaluation).length,
-      favouritesWon: locked.filter((row) => Boolean(row.evaluation && row.evaluation.favouriteId === row.evaluation.actualId)).length,
+      locked: track.predictions.filter((prediction) => prediction.locked).length,
+      scored: track.evaluations.length,
+      favouritesWon: track.evaluations.filter((evaluation) => evaluation.favouriteId === evaluation.actualId).length,
       cricket: (() => {
         const row = track.scoreboard.find((item) => item.sport === 'cricket' && item.n > 0)
         return row

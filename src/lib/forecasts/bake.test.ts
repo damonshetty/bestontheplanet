@@ -16,7 +16,7 @@ describe('published forecast snapshot', () => {
   it('holds model probabilities only, every locked row sums to 1, and nothing is scored that was not', () => {
     const text = JSON.stringify(committed)
     expect(text).not.toMatch(/\b(odds|bookmaker|decimalPrice|price)\b/i)
-    expect(committed.locked.length).toBe(26)
+    expect(committed.locked.length).toBe(72)
     for (const row of committed.locked) {
       const sum = row.probabilities.reduce((total: number, outcome: { probability: number }) => total + outcome.probability, 0)
       expect(Math.abs(sum - 1)).toBeLessThan(1e-6)

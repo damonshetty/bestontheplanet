@@ -1611,11 +1611,1253 @@
       "fixtureCheckedOn": "2026-10-25",
       "resultRecorded": false,
       "evaluation": null
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 1st ODI",
+      "event": "Bangladesh tour of South Africa",
+      "format": "odi",
+      "venue": "Buffalo Park, East London",
+      "startsAt": "2026-12-01T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.609503
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.390497
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs England, 5th T20I",
+      "event": "England tour of Australia",
+      "format": "t20",
+      "venue": "Manuka Oval, Canberra",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.412412
+        },
+        {
+          "id": "England",
+          "probability": 0.587588
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Uganda, 2nd ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.375187
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.624813
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Italy, 1st ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.621876
+        },
+        {
+          "id": "Italy",
+          "probability": 0.378124
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 2nd ODI",
+      "event": "Bangladesh tour of South Africa",
+      "format": "odi",
+      "venue": "St George's Park Cricket Ground, Gqeberha",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.619284
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.380716
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Kuwait, 4th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.284921
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.715079
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs United Arab Emirates, 3rd ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.671791
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.328209
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Namibia, 6th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.45447
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.54553
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Uganda, 5th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.456228
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.543772
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs United Arab Emirates, 8th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.369166
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.630834
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs Kuwait, 7th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.572935
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.427065
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 3rd ODI",
+      "event": "Bangladesh tour of South Africa",
+      "format": "odi",
+      "venue": "Newlands Cricket Ground, Cape Town",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.616011
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.383989
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 1st Test",
+      "event": "World Test Championship, New Zealand tour of Australia",
+      "format": "test",
+      "venue": "Perth Stadium, Perth",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.516225
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.483775
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Italy, 9th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.427335
+        },
+        {
+          "id": "Italy",
+          "probability": 0.572665
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs Uganda, 10th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.561672
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.438328
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Kuwait vs Namibia, 12th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.609491
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.390509
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs United Arab Emirates, 11th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.582778
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.417222
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 1st T20I",
+      "event": "Bangladesh tour of South Africa",
+      "format": "t20",
+      "venue": "De Beers Diamond Oval, Kimberley",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.621564
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.378436
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Namibia, 14th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.371668
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.628332
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Jersey, 13th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.396162
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.603838
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 2nd T20I",
+      "event": "Bangladesh tour of South Africa",
+      "format": "t20",
+      "venue": "Willowmoore Park, Benoni",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.626841
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.373159
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 1st ODI",
+      "event": "Sri Lanka tour of India",
+      "format": "odi",
+      "venue": "ACA–VDCA Cricket Stadium, Visakhapatnam",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.678968
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.321032
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ita-uae-odi-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs United Arab Emirates, 16th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.451702
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.548298
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-kuw-uga-odi-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Kuwait vs Uganda, 15th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.486869
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.513131
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 3rd T20I",
+      "event": "Bangladesh tour of South Africa",
+      "format": "t20",
+      "venue": "Centurion Park, Centurion",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.623536
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.376464
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-jer-nam-odi-2026-12-14-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs Namibia, 18th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.675343
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.324657
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nep-can-odi-2026-12-14-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Canada, 17th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.703502
+        },
+        {
+          "id": "Canada",
+          "probability": 0.296498
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Uganda, 19th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.347115
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.652885
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Kuwait vs United Arab Emirates, 20th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.605278
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.394722
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 2nd ODI",
+      "event": "Sri Lanka tour of India",
+      "format": "odi",
+      "venue": "M. Chinnaswamy Stadium, Bengaluru",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.676468
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.323532
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 2nd Test",
+      "event": "World Test Championship, New Zealand tour of Australia",
+      "format": "test",
+      "venue": "Adelaide Oval, Adelaide",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.521019
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.478981
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Jersey, 22nd ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.236131
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.763869
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Kuwait, 21st ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.360832
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.639168
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 1st Test",
+      "event": "World Test Championship, England tour of South Africa",
+      "format": "test",
+      "venue": "Wanderers Stadium, Johannesburg",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.460382
+        },
+        {
+          "id": "England",
+          "probability": 0.539618
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Namibia, 23rd ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.587319
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.412681
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Uganda vs United Arab Emirates, 24th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Uganda",
+          "probability": 0.620423
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.379577
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 3rd ODI",
+      "event": "Sri Lanka tour of India",
+      "format": "odi",
+      "venue": "Narendra Modi Stadium, Ahmedabad",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.676135
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.323865
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Jersey, 26th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.30399
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.69601
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs United Arab Emirates, 25th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.496354
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.503646
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Uganda, 28th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.271261
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.728739
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Kuwait, 27th ODI",
+      "event": "2026 Cricket World Cup Qualifier Play-off",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.470958
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.529042
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 1st T20I",
+      "event": "Sri Lanka tour of India",
+      "format": "t20",
+      "venue": "Niranjan Shah Stadium, Rajkot",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672997
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327003
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 2nd T20I",
+      "event": "Sri Lanka tour of India",
+      "format": "t20",
+      "venue": "Barabati Stadium, Cuttack",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672956
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327044
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 3rd Test",
+      "event": "World Test Championship, New Zealand tour of Australia",
+      "format": "test",
+      "venue": "Melbourne Cricket Ground, Melbourne",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.520073
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.479927
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 2nd Test",
+      "event": "World Test Championship, England tour of South Africa",
+      "format": "test",
+      "venue": "Centurion Park, Centurion",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.460679
+        },
+        {
+          "id": "England",
+          "probability": 0.539321
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 3rd T20I",
+      "event": "Sri Lanka tour of India",
+      "format": "t20",
+      "venue": "Maharashtra Cricket Association Stadium, Pune",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672891
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327109
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
     }
   ],
   "scored": 17,
   "trackRecord": {
-    "locked": 26,
+    "locked": 72,
     "scored": 17,
     "favouritesWon": 10,
     "cricket": {

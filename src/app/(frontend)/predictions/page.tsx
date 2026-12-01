@@ -63,9 +63,11 @@ export default function PredictionsPage() {
                 {' '}
                 On the {count(trackRecord.cricket.n)} scored rows, the favourite won{' '}
                 {count(trackRecord.favouritesWon)} times (accuracy {pct(trackRecord.cricket.accuracy)}). Brier is{' '}
-                {fixed(trackRecord.cricket.brier)} and log loss is {fixed(trackRecord.cricket.logLoss)}. Nine of the 26 locks are still unscored: five Afghanistan matches are withheld by Cricsheet, two
+                {fixed(trackRecord.cricket.brier)} and log loss is {fixed(trackRecord.cricket.logLoss)}. Nine of the
+                original 26 October locks are still unscored: five Afghanistan matches are withheld by Cricsheet, two
                 Tests were drawn (this model does not score a draw), and two New Zealand v India matches were not in the
-                1 Dec 2026 Cricsheet file. No result was invented for them.
+                1 Dec 2026 Cricsheet file. No result was invented for them. The December fixtures have not been scored
+                yet.
               </>
             ) : (
               <>
