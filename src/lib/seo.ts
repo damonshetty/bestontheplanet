@@ -1,20 +1,26 @@
 import type { Metadata } from 'next'
 
+import { forcesAllNoindex, pathIsAllowlisted } from './indexing-policy'
 import { absoluteUrl } from './site'
 
 type Env = Record<string, string | undefined>
 
 export type RobotsDirective = { index: boolean; follow: boolean }
 
+const NOINDEX: RobotsDirective = { index: false, follow: false }
+const INDEX: RobotsDirective = { index: true, follow: true }
+
 /**
  * Robots for one page. A page's robots replace the layout's, so every route
- * must use this helper. While SITE_NOINDEX is on, a page that would otherwise
- * be indexed still gets noindex.
+ * must use this helper. Pass `path` so the allowlist can decide. Without a
+ * path, only an explicit public build (`SITE_NOINDEX=false`) indexes, and the
+ * kill switch always wins. `indexable: false` stays noindex either way.
  */
-export function siteRobots(indexable?: boolean, env: Env = process.env): RobotsDirective {
-  const siteNoindex = env.SITE_NOINDEX !== 'false'
-  const noindex = siteNoindex || indexable === false
-  return { index: !noindex, follow: !noindex }
+export function siteRobots(indexable?: boolean, env: Env = process.env, path?: string): RobotsDirective {
+  if (forcesAllNoindex(env) || indexable === false) return NOINDEX
+  if (path) return pathIsAllowlisted(path, env) ? INDEX : NOINDEX
+  if (env.SITE_NOINDEX === 'false') return INDEX
+  return NOINDEX
 }
 
 export function robotsMetaContent(robots: RobotsDirective): string {
@@ -35,7 +41,7 @@ export function pageMetadata(
     title,
     description: options.description,
     alternates: { canonical: absoluteUrl(options.path) },
-    robots: siteRobots(options.indexable, env),
+    robots: siteRobots(options.indexable, env, options.path),
     openGraph: {
       title,
       description: options.description,

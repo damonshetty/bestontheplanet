@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
+import { pathIsIndexable, REQUEST_PATH_HEADER } from './lib/indexing-policy'
 import { readonlyBlocks, readonlyRefusal } from './lib/readonly'
 
 export function proxy(request: NextRequest) {
@@ -10,8 +11,10 @@ export function proxy(request: NextRequest) {
       accept.includes('application/json') || contentType.includes('application/json') || request.headers.has('next-action')
     return readonlyRefusal(wantsJson)
   }
-  const response = NextResponse.next()
-  if (process.env.SITE_NOINDEX !== 'false') {
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set(REQUEST_PATH_HEADER, request.nextUrl.pathname)
+  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  if (!pathIsIndexable(request.nextUrl.pathname)) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   }
   return response

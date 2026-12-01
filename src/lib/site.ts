@@ -12,6 +12,12 @@ export function showMcpFooterLink(env: Env = process.env): boolean {
   return true
 }
 
+/**
+ * True unless SITE_NOINDEX is exactly `false`. This is the "not a full public
+ * build" flag used by the demo guard, the admin link and the embed. Per-URL
+ * indexing is separate: the homepage can be indexable while this is still true.
+ * See indexing-policy.ts.
+ */
 export function isNoindex(): boolean {
   return process.env.SITE_NOINDEX !== 'false'
 }

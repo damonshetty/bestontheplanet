@@ -4,7 +4,7 @@ Live, current-form rankings of who is the best in a field **right now**. Each sp
 
 This is a personal, pre-launch project by Damon Shetty, operated in the United Kingdom. The repository is private: [github.com/damonshetty/bestontheplanet](https://github.com/damonshetty/bestontheplanet). It is intended as a portfolio piece as well as a product. The planned launch categories are snooker, darts, cricket, Formula 1 and chess. Their scoring configs are still **drafts**. The seeded names (Demo Player A and the rest) are fictional and can be removed with one command.
 
-The public site asks search engines not to index it until `SITE_NOINDEX` is set to exactly `false`.
+Search engines may index the homepage only, until more paths are added to `INDEXABLE_PATHS`. `SITE_NOINDEX=all` (or `true`) forces every page noindex again.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ Forecasts are a separate pipeline from the public ranking. `/predictions` and an
 - Once a result is in, the locked forecast is scored with multiclass Brier score and log loss (and a sole-pick accuracy that ignores ties for the favourite).
 - `npm run predict`, `npm run backtest` and `npm run retune` run this loop. A new model version is stored only when held-out log loss falls by at least 0.01 on at least two held-out events. Promotion of a model to the public forecast page is a separate decision; some later study versions remain unpromoted.
 
-While `SITE_NOINDEX` is on, prediction pages stay hidden from search engines with the rest of the site.
+Prediction pages stay `noindex`. They are not on the default allowlist, and the page sets `indexable: false`.
 
 ## Data sources and licensing
 
@@ -62,7 +62,7 @@ Do not invent real results to fill a page. If a figure was not published, leave 
 
 ## Search indexing and demonstration data
 
-`SITE_NOINDEX` defaults to on. Anything other than exactly `false` sends `noindex` (meta robots and an `X-Robots-Tag` header) and an empty sitemap. Leave it on until launch is approved.
+Indexing is an allowlist. The code default is `/` only. Set `INDEXABLE_PATHS=/,/cricket` or `INDEXABLE_PATHS=/,/cricket,/chess` to open a section, then rebuild. `SITE_NOINDEX=all` or `true` forces every page noindex again (meta robots, `X-Robots-Tag`, `Disallow: /`, empty sitemap). While the allowlist is on, `/robots.txt` allows crawling so a noindex page can still be fetched, and `/sitemap.xml` lists only the indexable URLs. A local copy of `.env.example` keeps `SITE_NOINDEX=true`. The Cloudflare Pages snapshot unsets it.
 
 People, results, quiz questions, prediction models and several related collections carry an `isDemo` flag. `npm run seed` creates a fictional demonstration, including locked replay forecasts, so the UI can be reviewed without real results.
 
@@ -113,7 +113,7 @@ The app is at [http://127.0.0.1:4317](http://127.0.0.1:4317). The admin is at [h
 | `PAYLOAD_DB_PUSH` | `true` applies schema changes on boot. Use that locally. Set `false` in production and run migrations. |
 | `PAYLOAD_SECRET` | Payload signing secret. Long and random. |
 | `SITE_URL` | Public origin, no trailing slash. Used for canonicals and structured data. |
-| `SITE_NOINDEX` | Anything other than exactly `false` sends `noindex` and an empty sitemap. Default on. |
+| `SITE_NOINDEX` | Kill switch. `all`, `force`, `true`, `on`, or `1` noindexes every page. Unset uses `INDEXABLE_PATHS`. |
 | `ADMIN_EMAIL` | First admin user, created by `npm run seed` if none exists. |
 | `ADMIN_PASSWORD` | At least 12 characters. |
 
@@ -134,7 +134,7 @@ From a new machine, with this repository and a Postgres backup (or an empty data
 
 1. Install Node.js 22 and Docker.
 2. Clone the repository and `npm install`.
-3. Copy `.env.example` to `.env`. Set `DATABASE_URL`, `PAYLOAD_SECRET`, `SITE_URL`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Keep `SITE_NOINDEX=true` until launch is approved.
+3. Copy `.env.example` to `.env`. Set `DATABASE_URL`, `PAYLOAD_SECRET`, `SITE_URL`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Keep `SITE_NOINDEX=true` on a private local preview. The Pages snapshot leaves it unset so only the homepage is indexable.
 4. `docker compose up -d` for local Postgres, or point `DATABASE_URL` at Supabase and set `DATABASE_SSL=true` and `PAYLOAD_DB_PUSH=false`.
 5. On a fresh production database: `npm run payload migrate`. Locally, `PAYLOAD_DB_PUSH=true` updates the schema on boot.
 6. `npm run seed` on an empty editorial database. On a restored backup, skip the seed.

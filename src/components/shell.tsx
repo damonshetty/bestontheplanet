@@ -1,21 +1,25 @@
 import Link from 'next/link'
 
 import { measurementId, trackingFooterLine } from '@/lib/analytics/ga'
+import { forcesAllNoindex, pathIsIndexable } from '@/lib/indexing-policy'
 import { operatorName } from '@/lib/operator'
 import { forecastsPublic, publicWidgetEnabled } from '@/lib/settings'
-
 import { isNoindex, showAdminLink, showMcpFooterLink, SITE_NAME } from '@/lib/site'
 
 import { CookieSettingsLink } from './cookie-banner'
 import { SearchButton } from './search-button'
 
-export function PreviewBanner() {
-  if (!isNoindex()) return null
-  return (
-    <p className="preview">
-      Private preview. Every page asks search engines not to index this site.
-    </p>
-  )
+export function PreviewBanner({ path }: { path?: string }) {
+  if (path && pathIsIndexable(path)) return null
+  if (forcesAllNoindex() || !path) {
+    if (!isNoindex()) return null
+    return (
+      <p className="preview">
+        Private preview. Every page asks search engines not to index this site.
+      </p>
+    )
+  }
+  return <p className="preview">This page asks search engines not to index it.</p>
 }
 
 const NAV = [

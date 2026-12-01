@@ -4,7 +4,7 @@ This is a plan only. Nothing here has been applied. Do not sign up, spend money,
 
 `npm start` runs a custom production server (`server.mjs`), not `next start`. The server reads `PORT` (and falls back to 4317) and binds `0.0.0.0`. Hosts that set `PORT` for you, including Render and Railway, can use `npm start` as the start command after `npm run build`.
 
-Keep `SITE_NOINDEX=true`, `BOTP_READONLY=on`, and forecasts private until a later, separate decision. Never commit `.env` files or secrets.
+The Cloudflare Pages snapshot leaves `SITE_NOINDEX` unset, so only the homepage is indexable. Set `SITE_NOINDEX=all` (or `true`) to force every page noindex again. Add a section with `INDEXABLE_PATHS=/,/cricket` or `INDEXABLE_PATHS=/,/cricket,/chess`. Keep `BOTP_READONLY=on`. Never commit `.env` files or secrets.
 
 ## Hosts
 
@@ -50,7 +50,7 @@ Copy `.env.example`. Required on a host:
 | `PAYLOAD_SECRET` | Long random string. |
 | `PAYLOAD_DB_PUSH` | Keep `false`. Schema changes go through reviewed migrations after a backup. |
 | `SITE_URL` | Public URL, no trailing slash, for example `https://bestontheplanet.org`. |
-| `SITE_NOINDEX` | Keep `true` until a later yes. A public build also needs `OPERATOR_NAME` and `OPERATOR_EMAIL`. |
+| `SITE_NOINDEX` | Kill switch. `all` or `true` noindexes every page. Leave unset on the Pages snapshot so the homepage (or `INDEXABLE_PATHS`) can be indexed. `false` is a public build and also needs `OPERATOR_NAME` and `OPERATOR_EMAIL`. |
 | `BOTP_READONLY` | Keep `on`. |
 | `BOTP_ENABLED_SPORTS` | `chess,cricket` for the agreed launch scope. |
 | `BOTP_PUBLIC_RESULTS` | `off`. |
@@ -102,10 +102,10 @@ A local Docker Desktop preview of this same v1 setup, including the licensed imp
 
 1. Take a backup (below).
 2. Create a staging service and a staging database (Supabase Free is fine here).
-3. Set the environment from the table above, with a staging `SITE_URL`, `SITE_NOINDEX=true`, and `BOTP_READONLY=on`.
+3. Set the environment from the table above, with a staging `SITE_URL` and `BOTP_READONLY=on`. For a private Node staging host set `SITE_NOINDEX=true`. For the Pages snapshot leave `SITE_NOINDEX` unset.
 4. Run `npm ci`, `npm run build`, and `npm start` on the host, or let the host do that from `main`. Next.js is pinned to 16.4.6 so a vulnerable 16.4.3 release does not stop the build. The security check stays on (`experimental.agentUpgrade` is `security`).
 5. Restore a copy of the local rankings database, or run `npm run seed`, `npm run clear-demo`, `npm run import:licensed -- --enable --commit`, then `npm run recompute -- --category chess` and `npm run recompute -- --category cricket`.
-6. Check the staging URL by hand: home, `/chess`, `/cricket`, `/about`, `/methodology`, `/privacy`, `/terms`. Confirm `/snooker`, `/darts` and `/formula-1` are 404, forecasts are not public, and every page still asks search engines not to index.
+6. Check the staging URL by hand: home, `/chess`, `/cricket`, `/about`, `/methodology`, `/privacy`, `/terms`. Confirm `/snooker`, `/darts` and `/formula-1` are 404. On the Pages snapshot the homepage has no `noindex` meta, `/chess`, `/cricket` and a player page still do, `/robots.txt` allows `/`, and `/sitemap.xml` lists only the homepage. A host with `SITE_NOINDEX=true` still noindexes every page.
 7. Only after that review, and an explicit yes, point DNS and put a live service in front of a database that will not pause.
 
 ## Backups
@@ -122,7 +122,7 @@ Keep at least the latest good dump on the PC before any live change.
 
 1. Point DNS back at the previous host, or redeploy the last known-good image/commit, depending on what failed.
 2. If the database was changed, restore the last good dump (`pg_restore --clean --if-exists --no-owner --no-acl`) after confirming the sha256 still matches.
-3. Confirm `SITE_NOINDEX` is still `true` unless a later decision says otherwise.
+3. Confirm `SITE_NOINDEX` is whatever that host should be using. `all` or `true` hides every page. Unset means the allowlist (homepage only, unless `INDEXABLE_PATHS` says otherwise).
 4. Tell Damon what was rolled back and which backup was used.
 
 A failed staging deploy should be rolled back or discarded without touching the live domain.
