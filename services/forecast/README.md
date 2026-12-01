@@ -2,7 +2,7 @@
 
 A .NET 8 forecast service for chess and cricket. Private mode locks a forecast in Postgres and scores it when a result arrives on Service Bus. Public mode serves a read-only snapshot of model probabilities for a later demonstration on Azure Container Apps. It does not need Postgres at runtime. The public copy, the token gate, and the Azure plan are described in `docs/ai-showcase.md`.
 
-The Next.js app does not call this service unless `BOTP_TRY_FORECASTS=on`. The Terraform under `services/forecast/infra/terraform` is the earlier private sketch. The plan that matches the public demonstration is `infra/azure`, and it has not been applied.
+The Next.js site calls this service only when `BOTP_FORECAST_API` is exactly `on` and `NEXT_PUBLIC_FORECAST_API` is an https origin. Both stay unset, so the site keeps the baked snapshot. The Terraform under `services/forecast/infra/terraform` is the earlier private sketch. The plan that matches the public demonstration is `infra/azure`. It reads the existing environment `cae-golf-assist` and has not been applied. The steps are in `docs/azure-deploy.md`.
 
 ## What it does
 

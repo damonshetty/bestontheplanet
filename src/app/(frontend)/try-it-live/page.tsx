@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { TryForecastsLive } from '@/components/try-forecasts-live'
+import { forecastApiBase } from '@/lib/forecasts/api-flag'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
 import { count, fixed, pct } from '@/lib/forecasts/public'
 import { BAKED_UPCOMING_PATH, loadServiceSnapshot } from '@/lib/forecasts/service-snapshot'
@@ -17,10 +18,12 @@ export const metadata = pageMetadata({
 })
 
 const OUTCOME: Record<string, string> = { side_a: 'Side A', side_b: 'Side B', draw: 'Draw' }
+const FORMAT: Record<string, string> = { test: 'Test', odi: 'ODI', t20: 'T20I' }
 
 export default async function TryItLivePage() {
   if (!forecastsPublic()) notFound()
   const snapshot = await loadServiceSnapshot()
+  const endpoint = forecastApiBase()
   return (
     <article>
       <p className="kicker">Forecasts · the API</p>
@@ -29,43 +32,43 @@ export default async function TryItLivePage() {
       <ForecastLinks current="/try-it-live" />
       <div className="prose">
         <p>
-          The forecast service is a small read-only API. Its <code>/forecasts/upcoming</code> route returns locked model
-          probabilities, the disclaimer and a BeGambleAware link. It is not hosted yet, so the button below reads the same
-          answer from a snapshot baked into this site when it was built.
+          The forecast service is a small read-only API. Its <code>/forecasts/upcoming</code> route returns the same{' '}
+          {count(snapshot.upcoming.length)} locked model probabilities as the <Link href="/predictions">forecasts page</Link>,
+          the disclaimer and a BeGambleAware link.
         </p>
         <p>
-          <strong>The rows are the service’s test fixture.</strong> “chess-p01” and the other names are placeholders, not
-          real players, and the scores below are from that synthetic test set. Real locked forecasts are on the{' '}
-          <Link href="/predictions">forecasts page</Link>.
+          {endpoint
+            ? 'The button calls the hosted forecast API.'
+            : 'The button reads a snapshot baked into this site. The hosted API stays off until a build sets BOTP_FORECAST_API to on and an https address.'}
         </p>
         <p className="meta">
           Snapshot generated {formatUkDateTime(snapshot.generatedAt)}. Publication: {snapshot.publication}.
         </p>
       </div>
-      <TryForecastsLive endpoint={process.env.NEXT_PUBLIC_FORECAST_API ?? ''} baked={BAKED_UPCOMING_PATH} />
+      <TryForecastsLive endpoint={endpoint} baked={BAKED_UPCOMING_PATH} />
       <section className="forecast-section">
-        <h2>Upcoming rows in the snapshot</h2>
+        <h2>Locked forecasts</h2>
         <div className="scroll-x">
           <table className="stat-table">
             <thead>
               <tr>
+                <th scope="col">Starts (UK date)</th>
                 <th scope="col">Match</th>
-                <th scope="col">Starts</th>
-                <th scope="col">Sides</th>
+                <th scope="col">Format</th>
                 <th scope="col">Model probability</th>
                 <th scope="col">Model</th>
+                <th scope="col">Status</th>
               </tr>
             </thead>
             <tbody>
               {snapshot.upcoming.map((row) => (
                 <tr key={row.matchId}>
-                  <th scope="row">
-                    {row.sport} {row.matchId}
-                  </th>
                   <td>{formatUkDate(row.startsAt)}</td>
-                  <td>
-                    {row.sideA} v {row.sideB}
-                  </td>
+                  <th scope="row">
+                    {row.fixture ?? `${row.sideA} v ${row.sideB}`}
+                    {row.venue ? <div className="meta">{row.venue}</div> : null}
+                  </th>
+                  <td>{row.format ? (FORMAT[row.format] ?? row.format) : '—'}</td>
                   <td>
                     {row.outcomes.map((outcome) => (
                       <div key={outcome.id}>
@@ -73,8 +76,13 @@ export default async function TryItLivePage() {
                       </div>
                     ))}
                   </td>
+                  <td>{row.modelVersion}</td>
                   <td>
-                    {row.modelName} v{row.modelVersion}
+                    {row.status === 'scored'
+                      ? row.correct
+                        ? 'Scored: favourite was right'
+                        : 'Scored: favourite missed'
+                      : 'Not scored yet'}
                   </td>
                 </tr>
               ))}
@@ -83,10 +91,10 @@ export default async function TryItLivePage() {
         </div>
       </section>
       <section className="forecast-section">
-        <h2>Scored rows in the test fixture</h2>
+        <h2>Scored track record</h2>
         <div className="scroll-x">
           <table className="stat-table">
-            <caption>Synthetic held-out windows. Not real matches, and not the backtest on the technical page.</caption>
+            <caption>The scored locked rows. The longer backtest is on the technical page.</caption>
             <thead>
               <tr>
                 <th scope="col">Sport</th>

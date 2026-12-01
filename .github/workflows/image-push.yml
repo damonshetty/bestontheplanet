@@ -1,0 +1,44 @@
+name: Push images to GHCR
+
+# Disabled unless someone runs it from the Actions tab AND the repository
+# variable BOTP_PUSH_IMAGES is exactly true. A push to a branch does not run
+# this workflow. It does not deploy to Azure.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  push:
+    if: vars.BOTP_PUSH_IMAGES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Require the GHCR token
+        env:
+          GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+        run: |
+          if [ -z "$GHCR_TOKEN" ]; then
+            echo "Add the repository secret GHCR_TOKEN before pushing. It needs write:packages. Do not paste it into the repository."
+            exit 1
+          fi
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GHCR_TOKEN }}
+
+      - name: Build and push the forecast image
+        run: |
+          docker build -f services/forecast/Dockerfile.public -t ghcr.io/damonshetty/bestontheplanet-forecast:demo services
+          docker push ghcr.io/damonshetty/bestontheplanet-forecast:demo
+
+      - name: Build and push the MCP image
+        run: |
+          docker build -f services/mcp/Dockerfile -t ghcr.io/damonshetty/bestontheplanet-mcp:demo services
+          docker push ghcr.io/damonshetty/bestontheplanet-mcp:demo

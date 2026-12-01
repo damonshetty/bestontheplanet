@@ -1,8 +1,13 @@
 name: Deploy static site to Cloudflare Pages
 
-# Manual only. A push does not deploy, and nothing here creates a Cloudflare
-# account or project. Damon adds the two secrets himself before deploy=true.
+# A push does not deploy, and nothing here creates a Cloudflare account or
+# project. Damon adds the two secrets himself before deploy=true.
+# The Monday schedule is off until the repository variable BOTP_SCHEDULED_PAGES
+# is exactly true, and even then it builds only when the locked track or the
+# forecast snapshot changed in the last 8 days.
 on:
+  schedule:
+    - cron: '20 6 * * 1'
   workflow_dispatch:
     inputs:
       site_url:
@@ -21,7 +26,39 @@ permissions:
   actions: write
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.decide.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULED: ${{ vars.BOTP_SCHEDULED_PAGES }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$SCHEDULED" != "true" ]; then
+            echo "Scheduled Pages deploy is off. Set the repository variable BOTP_SCHEDULED_PAGES to true to enable the Monday build."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git log --since='8 days ago' --format=%H -- data/live/track.json services/forecast/snapshot/public.json | grep -q .; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new scores in the last 8 days. Skipping the Pages build."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          fi
+
   snapshot:
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     # The snapshot now saves every linked page (several thousand), not the
     # first 480, so the crawl takes longer than before.

@@ -9,6 +9,7 @@ terraform {
   }
 }
 
+# No backend. State stays in the Cloud Shell home directory. Do not commit it.
 provider "azurerm" {
   features {}
 }

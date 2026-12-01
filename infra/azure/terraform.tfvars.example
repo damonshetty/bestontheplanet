@@ -1,10 +1,11 @@
-# Copy to terraform.tfvars only on a machine that will plan or apply.
-# Do not commit terraform.tfvars. The token values below are blanks on purpose.
-
-budget_email = "damon@example.com"
-
-# ghcr_username       = ""
+# Copy to terraform.tfvars only inside Cloud Shell if you do not want to retype
+# secrets for a second apply (the kill switch, for example).
+# terraform.tfvars is gitignored. Do not commit it. Do not put a real email in git.
+#
 # ghcr_token          = ""
 # forecast_api_token  = ""
 # mcp_api_token       = ""
-# enable_custom_domains = false
+# budget_email        = ""
+# budget_amount       = 10
+# kill_switch         = false
+# nightly_refresh_enabled = false

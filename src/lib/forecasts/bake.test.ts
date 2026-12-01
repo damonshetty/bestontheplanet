@@ -4,6 +4,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { bakeForecastSnapshot } from './bake'
+import { FORECASTS } from './public'
 
 describe('published forecast snapshot', () => {
   const committed = JSON.parse(readFileSync(path.resolve('src/lib/forecasts/public-data.json'), 'utf8'))
@@ -40,5 +41,21 @@ describe('published forecast snapshot', () => {
     expect(committed.chessDatesRerun.heldOut.engine.logLoss).toBe(chessDates.heldOut.engine.logLoss)
     expect(committed.chessDatesRerun.heldOut.engine.counted).toBe(627)
     expect(committed.chessDatesRerun.previous.heldOut.engine.counted).toBe(611)
+  })
+
+  it('matches the forecast service snapshot the Try it live page reads', () => {
+    const service = JSON.parse(readFileSync(path.resolve('services/forecast/snapshot/public.json'), 'utf8')) as {
+      containsBookmakerOdds: boolean
+      disclaimer: string
+      upcoming: { matchId: string; outcomes: { id: string; probability: number }[] }[]
+      trackRecord: unknown[]
+    }
+    expect(service.containsBookmakerOdds).toBe(false)
+    expect(service.disclaimer).toBe('For demonstration only, not betting advice. 18+ if you gamble')
+    expect(service.upcoming.map((row) => row.matchId)).toEqual(FORECASTS.locked.map((row) => row.id))
+    expect(service.trackRecord).toHaveLength(FORECASTS.scored)
+    for (const [index, row] of service.upcoming.entries()) {
+      expect(row.outcomes).toEqual(FORECASTS.locked[index]?.probabilities)
+    }
   })
 })

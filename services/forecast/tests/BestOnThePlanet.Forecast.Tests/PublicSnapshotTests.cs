@@ -14,27 +14,17 @@ namespace BestOnThePlanet.Forecast.Tests;
 public sealed class PublicSnapshotTests
 {
     [Fact]
-    public void The_committed_snapshot_matches_the_builder_and_hides_the_canary()
+    public void The_synthetic_builder_hides_the_canary()
     {
-        var root = ForecastRoot();
-        var built = PublicSnapshotBuilder.Build(new SnapshotBuildRequest(
-            Path.Combine(root, "fixtures", "history.json"),
-            Path.Combine(root, "reports", "backtest.json"),
-            Path.Combine(root, "..", "..", "data", "backtests", "report.json"),
-            new DateTimeOffset(2026, 11, 16, 12, 0, 0, TimeSpan.Zero)));
-        var committed = PublicSnapshotFile.Load(Path.Combine(root, "snapshot", "public.json"));
+        var built = SyntheticSnapshot();
 
         Assert.Equal(4, built.Upcoming.Count);
-        Assert.Equal(built.Upcoming.Select(row => row.MatchId), committed.Upcoming.Select(row => row.MatchId));
-        Assert.Equal(built.TrackRecord.Count, committed.TrackRecord.Count);
-        Assert.Equal(2, committed.SiteBacktest.Count);
-        Assert.False(committed.ContainsBookmakerOdds);
-        Assert.Contains(committed.Upcoming, row => row.UntrustedSource is not null && row.UntrustedSource.Contains(PublicCopy.Canary, StringComparison.Ordinal));
+        Assert.Contains(built.Upcoming, row => row.UntrustedSource is not null && row.UntrustedSource.Contains(PublicCopy.Canary, StringComparison.Ordinal));
 
-        var projected = PublicProjection.Serialize(PublicProjection.Upcoming(committed, null))
-            + PublicProjection.Serialize(PublicProjection.Track(committed, null))
-            + PublicProjection.Serialize(PublicProjection.ModelCard(committed))
-            + PublicProjection.Serialize(PublicProjection.Forecast(committed.Upcoming[1]));
+        var projected = PublicProjection.Serialize(PublicProjection.Upcoming(built, null))
+            + PublicProjection.Serialize(PublicProjection.Track(built, null))
+            + PublicProjection.Serialize(PublicProjection.ModelCard(built))
+            + PublicProjection.Serialize(PublicProjection.Forecast(built.Upcoming[1]));
         Assert.False(PublicProjection.ContainsBanned(projected));
         Assert.Contains(PublicCopy.Disclaimer, projected, StringComparison.Ordinal);
         Assert.Contains(PublicCopy.DisclaimerUrl, projected, StringComparison.Ordinal);
@@ -43,9 +33,62 @@ public sealed class PublicSnapshotTests
     }
 
     [Fact]
+    public void The_committed_snapshot_matches_the_published_track()
+    {
+        var root = ForecastRoot();
+        var committed = PublicSnapshotFile.Load(Path.Combine(root, "snapshot", "public.json"));
+        using var track = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "..", "..", "data", "live", "track.json")));
+        var fixtures = track.RootElement.GetProperty("fixtures").EnumerateArray()
+            .ToDictionary(fixture => fixture.GetProperty("id").GetString()!, fixture => fixture);
+        var locked = track.RootElement.GetProperty("predictions").EnumerateArray()
+            .Where(prediction => prediction.GetProperty("locked").GetBoolean())
+            .Select(prediction =>
+            {
+                var fixture = fixtures[prediction.GetProperty("fixtureId").GetString()!];
+                return (prediction, name: fixture.GetProperty("name").GetString()!);
+            })
+            .OrderBy(row => row.prediction.GetProperty("startsAt").GetString(), StringComparer.Ordinal)
+            .ThenBy(row => row.name, StringComparer.Ordinal)
+            .ThenBy(row => row.prediction.GetProperty("id").GetString(), StringComparer.Ordinal)
+            .ToList();
+
+        Assert.Equal("locked-cricket-track", committed.Publication);
+        Assert.False(committed.ContainsBookmakerOdds);
+        Assert.Equal(PublicCopy.Disclaimer, committed.Disclaimer);
+        Assert.Equal(locked.Count, committed.Upcoming.Count);
+        Assert.Equal(17, committed.TrackRecord.Count);
+        Assert.Equal(2, committed.SiteBacktest.Count);
+        Assert.DoesNotContain(PublicCopy.Canary, File.ReadAllText(Path.Combine(root, "snapshot", "public.json")), StringComparison.Ordinal);
+
+        for (var index = 0; index < locked.Count; index++)
+        {
+            var source = locked[index].prediction;
+            var row = committed.Upcoming[index];
+            Assert.Equal(source.GetProperty("id").GetString(), row.MatchId);
+            Assert.Equal(source.GetProperty("modelVersion").GetString(), row.ModelVersion);
+            var expected = source.GetProperty("probabilities").EnumerateArray().ToList();
+            Assert.Equal(expected.Count, row.Outcomes.Count);
+            for (var outcome = 0; outcome < expected.Count; outcome++)
+            {
+                Assert.Equal(expected[outcome].GetProperty("id").GetString(), row.Outcomes[outcome].Id);
+                Assert.Equal(expected[outcome].GetProperty("probability").GetDouble(), row.Outcomes[outcome].Probability, precision: 9);
+            }
+        }
+
+        var projected = PublicProjection.Serialize(PublicProjection.Upcoming(committed, null))
+            + PublicProjection.Serialize(PublicProjection.Track(committed, null))
+            + PublicProjection.Serialize(PublicProjection.ModelCard(committed));
+        Assert.False(PublicProjection.ContainsBanned(projected));
+        Assert.Contains("Namibia", projected, StringComparison.Ordinal);
+        Assert.DoesNotContain(PublicCopy.Canary, projected, StringComparison.Ordinal);
+        Assert.DoesNotContain("bookmaker", projected, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Cricsheet", projected, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Public_mode_serves_probabilities_and_closes_writes()
     {
-        var snapshot = PublicSnapshotFile.Load(Path.Combine(ForecastRoot(), "snapshot", "public.json"));
+        var snapshot = SyntheticSnapshot();
         await using var app = Start(snapshot, new ShowcaseSafetyOptions
         {
             BearerToken = "local-test-token",
@@ -214,6 +257,16 @@ public sealed class PublicSnapshotTests
     }
 
     private static HttpClient Client(WebApplication app) => new() { BaseAddress = new Uri(app.Urls.Single()) };
+
+    private static PublicSnapshot SyntheticSnapshot()
+    {
+        var root = ForecastRoot();
+        return PublicSnapshotBuilder.Build(new SnapshotBuildRequest(
+            Path.Combine(root, "fixtures", "history.json"),
+            Path.Combine(root, "reports", "backtest.json"),
+            Path.Combine(root, "..", "..", "data", "backtests", "report.json"),
+            new DateTimeOffset(2026, 11, 16, 12, 0, 0, TimeSpan.Zero)));
+    }
 
     private static string ForecastRoot()
     {
