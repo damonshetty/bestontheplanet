@@ -1,11 +1,20 @@
 name: Deploy static site to Cloudflare Pages
 
-# A push does not deploy, and nothing here creates a Cloudflare account or
-# project. Damon adds the two secrets himself before deploy=true.
-# The Monday schedule is off until the repository variable BOTP_SCHEDULED_PAGES
-# is exactly true, and even then it builds only when the locked track or the
-# forecast snapshot changed in the last 8 days.
+# A push deploys only when it changes the public forecast files and the
+# repository variable BOTP_PAGES_ON_REFRESH is exactly true. Leave that unset.
+# Nothing here creates a Cloudflare account or project. Damon adds the two
+# secrets himself before a deploy. The Monday schedule is off until the
+# repository variable BOTP_SCHEDULED_PAGES is exactly true, and even then it
+# builds only when the locked track or the forecast snapshot changed in the
+# last 8 days. It does not upload to Cloudflare. Use one of the two switches.
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - data/live/track.json
+      - services/forecast/snapshot/public.json
+      - src/lib/forecasts/public-data.json
   schedule:
     - cron: '20 6 * * 1'
   workflow_dispatch:
@@ -27,10 +36,13 @@ permissions:
 
 jobs:
   gate:
+    # A data push does not start a runner unless the Pages switch is on.
+    if: github.event_name != 'push' || vars.BOTP_PAGES_ON_REFRESH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       proceed: ${{ steps.decide.outputs.proceed }}
+      deploy: ${{ steps.decide.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,22 +51,27 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULED: ${{ vars.BOTP_SCHEDULED_PAGES }}
+          DEPLOY_INPUT: ${{ inputs.deploy }}
         run: |
+          proceed=false
+          deploy=false
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            echo "proceed=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ "$SCHEDULED" != "true" ]; then
+            proceed=true
+            if [ "$DEPLOY_INPUT" = "true" ]; then
+              deploy=true
+            fi
+          elif [ "$EVENT_NAME" = "push" ]; then
+            proceed=true
+            deploy=true
+          elif [ "$SCHEDULED" != "true" ]; then
             echo "Scheduled Pages deploy is off. Set the repository variable BOTP_SCHEDULED_PAGES to true to enable the Monday build."
-            echo "proceed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if git log --since='8 days ago' --format=%H -- data/live/track.json services/forecast/snapshot/public.json | grep -q .; then
-            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          elif git log --since='8 days ago' --format=%H -- data/live/track.json services/forecast/snapshot/public.json | grep -q .; then
+            proceed=true
           else
             echo "No new scores in the last 8 days. Skipping the Pages build."
-            echo "proceed=false" >> "$GITHUB_OUTPUT"
           fi
+          echo "proceed=$proceed" >> "$GITHUB_OUTPUT"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
   snapshot:
     needs: gate
@@ -126,7 +143,8 @@ jobs:
         env:
           RAW_SITE_URL: ${{ inputs.site_url }}
         run: |
-          url="${RAW_SITE_URL%/}"
+          url="${RAW_SITE_URL:-https://bestontheplanet.org}"
+          url="${url%/}"
           case "$url" in
             https://*) ;;
             *)
@@ -146,7 +164,7 @@ jobs:
       # does not, because the full copy is large and artifact storage on a
       # private repository is limited. The deployed site is the record.
       - name: Upload the static snapshot
-        if: ${{ !inputs.deploy }}
+        if: needs.gate.outputs.deploy != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: static-export
@@ -155,7 +173,7 @@ jobs:
           retention-days: 3
 
       - name: Require Cloudflare secrets
-        if: inputs.deploy
+        if: needs.gate.outputs.deploy == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -178,7 +196,7 @@ jobs:
           fi
 
       - name: Create the Pages project if needed
-        if: inputs.deploy
+        if: needs.gate.outputs.deploy == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -199,7 +217,7 @@ jobs:
           exit "$status"
 
       - name: Deploy to Cloudflare Pages
-        if: inputs.deploy
+        if: needs.gate.outputs.deploy == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

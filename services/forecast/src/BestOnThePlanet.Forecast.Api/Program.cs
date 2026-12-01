@@ -16,7 +16,7 @@ var testing = builder.Environment.IsEnvironment("Testing");
 var snapshotMode = !testing && string.Equals(builder.Configuration["FORECAST_MODE"], "snapshot", StringComparison.OrdinalIgnoreCase);
 if (snapshotMode)
 {
-    builder.Services.AddSingleton(PublicSnapshotFile.Load(builder.Configuration["FORECAST_SNAPSHOT_PATH"]));
+    builder.Services.AddSingleton(new PublicSnapshotSource(PublicSnapshotFile.Load(builder.Configuration["FORECAST_SNAPSHOT_PATH"])));
 }
 else
 {

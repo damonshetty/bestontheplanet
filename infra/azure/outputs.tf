@@ -38,3 +38,11 @@ output "kill_switch" {
 output "nightly_refresh_enabled" {
   value = var.nightly_refresh_enabled
 }
+
+output "nightly_writer" {
+  value = var.nightly_writer
+}
+
+output "forecast_snapshot_reload" {
+  value = var.forecast_snapshot_reload
+}

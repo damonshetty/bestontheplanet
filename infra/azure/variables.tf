@@ -52,7 +52,7 @@ variable "mcp_image" {
 
 variable "refresh_image" {
   type        = string
-  description = "Image for the optional nightly refresh. The job is off unless nightly_refresh_enabled is true, and this image is not built by CI."
+  description = "Image for the optional nightly refresh. The job is off unless nightly_refresh_enabled is true. The image-push workflow builds it when BOTP_PUSH_IMAGES is true. CI builds it and does not push it."
   default     = "ghcr.io/damonshetty/bestontheplanet-live:demo"
 }
 
@@ -159,8 +159,58 @@ variable "kill_switch" {
 
 variable "nightly_refresh_enabled" {
   type        = bool
-  description = "Create the nightly Cricsheet refresh job. Off by default. The job does not deploy the site."
+  description = "Create the nightly refresh job. Off by default. When true, the job commits scores to the repository. It does not deploy by itself."
   default     = false
+}
+
+variable "nightly_writer" {
+  type        = string
+  description = "How the nightly job commits. Empty while the job is off. pat uses github_contents_write_token. app uses the GitHub App id, installation id and private key. Do not commit those secrets."
+  default     = ""
+
+  validation {
+    condition     = contains(["", "pat", "app"], var.nightly_writer)
+    error_message = "nightly_writer must be empty, pat, or app."
+  }
+}
+
+variable "github_contents_write_token" {
+  type        = string
+  description = "Fine-grained PAT for this repository only, Contents read and write, nothing else. Used only when nightly_writer is pat. Stored in Key Vault. Empty while the job is off, so plan does not ask for it."
+  default     = ""
+  sensitive   = true
+}
+
+variable "github_app_id" {
+  type        = string
+  description = "GitHub App id. Used only when nightly_writer is app. Not a secret. The app is installed on this repository with Contents read and write only."
+  default     = ""
+}
+
+variable "github_app_installation_id" {
+  type        = string
+  description = "GitHub App installation id for this repository. Used only when nightly_writer is app."
+  default     = ""
+}
+
+variable "github_app_private_key" {
+  type        = string
+  description = "GitHub App private key PEM. Used only when nightly_writer is app. Stored in Key Vault. Empty while that mode is off."
+  default     = ""
+  sensitive   = true
+}
+
+variable "forecast_snapshot_reload" {
+  type        = bool
+  description = "When true, ca-forecast reloads services/forecast/snapshot/public.json from the repository once an hour. Off by default, so the app keeps the snapshot baked into the image."
+  default     = false
+}
+
+variable "github_contents_read_token" {
+  type        = string
+  description = "Fine-grained PAT for this repository only, Contents read only. Used only when forecast_snapshot_reload is true. Stored in Key Vault. Do not reuse the write token."
+  default     = ""
+  sensitive   = true
 }
 
 variable "budget_amount" {

@@ -1,0 +1,166 @@
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+
+import { bakeForecastSnapshot } from '../lib/forecasts/bake'
+import {
+  COMMIT_MESSAGE,
+  commitFiles,
+  FastForwardError,
+  githubRequest,
+  readBranchFiles,
+  resolveWriteToken,
+} from '../lib/live/github'
+import { runLiveJob, type LiveJobResult } from '../lib/live/job'
+import { chooseCommitFiles, COMMIT_PATHS, SYNC_PATHS, type FileMap } from '../lib/live/persist'
+import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
+
+import { flag } from './import-shared'
+
+const REPOSITORY = process.env.GITHUB_REPOSITORY || 'damonshetty/bestontheplanet'
+const BRANCH = process.env.GITHUB_BRANCH || 'main'
+
+/**
+ * Nightly refresh. A dry run scores the files already on disk, writes nothing
+ * back to git, and does not read a token. The Azure job omits --dry-run.
+ */
+async function main() {
+  const dryRun = process.argv.includes('--dry-run') || process.env.REFRESH_DRY_RUN === 'true'
+  const source = process.cwd()
+  const root = dryRun ? await copyWorkTree(source) : source
+  try {
+    const summary = dryRun ? await runDry(root) : await runLive(root)
+    console.log(JSON.stringify(summary))
+  } finally {
+    if (dryRun) await rm(root, { recursive: true, force: true })
+  }
+}
+
+async function runDry(root: string) {
+  const before = await readLocal(root, COMMIT_PATHS)
+  const result = await runAndBake(root, true)
+  const files = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
+  return report({ dryRun: true, pushed: false, commit: null, files, result })
+}
+
+async function runLive(root: string) {
+  const writer = process.env.NIGHTLY_WRITER || 'pat'
+  const token = await resolveWriteToken({
+    dryRun: false,
+    writer,
+    pat: process.env.GITHUB_CONTENTS_TOKEN,
+    appId: process.env.GITHUB_APP_ID,
+    installationId: process.env.GITHUB_APP_INSTALLATION_ID,
+    privateKey: process.env.GITHUB_APP_PRIVATE_KEY,
+  })
+  if (!token) throw new Error('No write token. Refusing to score and then throw the result away.')
+  const request = githubRequest(token)
+  let parent = await readBranchFiles(request, REPOSITORY, BRANCH, [...SYNC_PATHS])
+  await writeMap(root, parent.files)
+  const before = pick(parent.files, COMMIT_PATHS)
+  let result = await runAndBake(root, false)
+  let chosen = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
+  if (chosen.length === 0) {
+    return report({ dryRun: false, pushed: false, commit: null, files: [], result })
+  }
+  try {
+    const sha = await push(request, parent.sha, root, chosen)
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result })
+  } catch (error) {
+    if (!(error instanceof FastForwardError)) throw error
+    console.error('branch moved; scoring once more and pushing only if it is still a fast-forward')
+    parent = await readBranchFiles(request, REPOSITORY, BRANCH, [...SYNC_PATHS])
+    await writeMap(root, parent.files)
+    const againBefore = pick(parent.files, COMMIT_PATHS)
+    const retried = await runAndBake(root, false)
+    chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
+    if (chosen.length === 0) return report({ dryRun: false, pushed: false, commit: null, files: [], result: retried })
+    const sha = await push(request, parent.sha, root, chosen)
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: retried })
+  }
+}
+
+async function push(request: ReturnType<typeof githubRequest>, parentSha: string, root: string, files: string[]) {
+  const contents = await readLocal(root, files)
+  return commitFiles({
+    request,
+    repository: REPOSITORY,
+    branch: BRANCH,
+    parentSha,
+    message: COMMIT_MESSAGE,
+    files: files.map((file) => {
+      const content = contents[file]
+      if (content === undefined) throw new Error(`Missing ${file} after the refresh.`)
+      return { path: file, content }
+    }),
+  })
+}
+
+async function runAndBake(root: string, dryRun: boolean): Promise<LiveJobResult> {
+  const result = await runLiveJob({
+    root,
+    now: flag('--now'),
+    skipImport: dryRun || process.argv.includes('--skip-import'),
+    skipDiscover: dryRun || process.argv.includes('--skip-discover'),
+    skipRetune: dryRun || process.argv.includes('--skip-retune'),
+    quiet: true,
+  })
+  const baked = bakeForecastSnapshot(root)
+  await mkdir(path.dirname(path.join(root, 'src/lib/forecasts/public-data.json')), { recursive: true })
+  await writeFile(path.join(root, 'src/lib/forecasts/public-data.json'), `${JSON.stringify(baked, null, 2)}\n`)
+  writePublishedSnapshot(root)
+  return result
+}
+
+function report(input: { dryRun: boolean; pushed: boolean; commit: string | null; files: string[]; result: LiveJobResult }) {
+  return {
+    dryRun: input.dryRun,
+    pushed: input.pushed,
+    commit: input.commit,
+    files: input.files,
+    evaluated: input.result.evaluated.length,
+    locked: input.result.locked.length,
+    missed: input.result.missed.length,
+    fixturesAdded: input.result.fixturesAdded.length,
+    warnings: input.result.warnings.length,
+    disclaimer: PUBLIC_DISCLAIMER,
+    skipped: input.dryRun ? ['import', 'discover', 'retune'] : [],
+  }
+}
+
+async function copyWorkTree(source: string): Promise<string> {
+  const root = await mkdtemp(path.join(tmpdir(), 'botp-refresh-'))
+  for (const file of SYNC_PATHS) {
+    const dest = path.join(root, file)
+    await mkdir(path.dirname(dest), { recursive: true })
+    await cp(path.join(source, file), dest)
+  }
+  return root
+}
+
+async function readLocal(root: string, files: readonly string[]): Promise<FileMap> {
+  const out: FileMap = {}
+  for (const file of files) {
+    out[file] = await readFile(path.join(root, file), 'utf8')
+  }
+  return out
+}
+
+async function writeMap(root: string, files: Record<string, string>) {
+  for (const [file, content] of Object.entries(files)) {
+    const dest = path.join(root, file)
+    await mkdir(path.dirname(dest), { recursive: true })
+    await writeFile(dest, content)
+  }
+}
+
+function pick(files: Record<string, string>, paths: readonly string[]): FileMap {
+  const out: FileMap = {}
+  for (const file of paths) out[file] = files[file]
+  return out
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error)
+  process.exit(1)
+})

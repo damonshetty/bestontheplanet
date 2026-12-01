@@ -33,6 +33,7 @@
     "import:backtest:cricsheet": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-backtest-cricsheet.ts",
     "import:backtest:lichess": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-backtest-lichess.ts",
     "live": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/live.ts",
+    "refresh:nightly": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/refresh-nightly.ts",
     "live:fixture": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/live-fixture.ts",
     "live:approve": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/live-approve.ts",
     "live:report": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/live-report.ts",

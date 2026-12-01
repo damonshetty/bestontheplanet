@@ -35,6 +35,24 @@ check "warm_choice" {
   }
 }
 
+check "nightly_writer" {
+  assert {
+    condition = !var.nightly_refresh_enabled || (
+      var.nightly_writer == "pat" && length(var.github_contents_write_token) >= 20
+      ) || (
+      var.nightly_writer == "app" && length(var.github_app_id) > 0 && length(var.github_app_installation_id) > 0 && length(var.github_app_private_key) > 40
+    )
+    error_message = "The nightly job stays off unless nightly_writer is pat or app and the matching secret is set. Do not commit the secret."
+  }
+}
+
+check "snapshot_read_token" {
+  assert {
+    condition     = !var.forecast_snapshot_reload || length(var.github_contents_read_token) >= 20
+    error_message = "forecast_snapshot_reload needs github_contents_read_token, a fine-grained PAT for this repository with Contents read only. Do not commit it, and do not reuse the write token."
+  }
+}
+
 locals {
   cors_origins = join(",", var.cors_allowed_origins)
   kill_value   = var.kill_switch ? "true" : "false"
@@ -124,6 +142,30 @@ resource "azurerm_key_vault_secret" "mcp_api_token" {
   depends_on   = [azurerm_role_assignment.deployer_secrets]
 }
 
+resource "azurerm_key_vault_secret" "github_contents_write" {
+  count        = var.nightly_refresh_enabled && var.nightly_writer == "pat" ? 1 : 0
+  name         = "github-contents-write-token"
+  value        = var.github_contents_write_token
+  key_vault_id = azurerm_key_vault.main.id
+  depends_on   = [azurerm_role_assignment.deployer_secrets]
+}
+
+resource "azurerm_key_vault_secret" "github_app_private_key" {
+  count        = var.nightly_refresh_enabled && var.nightly_writer == "app" ? 1 : 0
+  name         = "github-app-private-key"
+  value        = var.github_app_private_key
+  key_vault_id = azurerm_key_vault.main.id
+  depends_on   = [azurerm_role_assignment.deployer_secrets]
+}
+
+resource "azurerm_key_vault_secret" "github_contents_read" {
+  count        = var.forecast_snapshot_reload ? 1 : 0
+  name         = "github-contents-read-token"
+  value        = var.github_contents_read_token
+  key_vault_id = azurerm_key_vault.main.id
+  depends_on   = [azurerm_role_assignment.deployer_secrets]
+}
+
 resource "azurerm_key_vault_secret" "app_insights" {
   name         = "appinsights-connection-string"
   value        = azurerm_application_insights.main.connection_string
@@ -159,6 +201,15 @@ resource "azurerm_container_app" "forecast" {
     name                = "appinsights-connection-string"
     identity            = azurerm_user_assigned_identity.apps.id
     key_vault_secret_id = azurerm_key_vault_secret.app_insights.versionless_id
+  }
+
+  dynamic "secret" {
+    for_each = var.forecast_snapshot_reload ? [1] : []
+    content {
+      name                = "github-contents-read-token"
+      identity            = azurerm_user_assigned_identity.apps.id
+      key_vault_secret_id = azurerm_key_vault_secret.github_contents_read[0].versionless_id
+    }
   }
 
   registry {
@@ -283,6 +334,38 @@ resource "azurerm_container_app" "forecast" {
       env {
         name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
         secret_name = "appinsights-connection-string"
+      }
+
+      dynamic "env" {
+        for_each = var.forecast_snapshot_reload ? [1] : []
+        content {
+          name  = "FORECAST_SNAPSHOT_RELOAD"
+          value = "github"
+        }
+      }
+
+      dynamic "env" {
+        for_each = var.forecast_snapshot_reload ? [1] : []
+        content {
+          name  = "FORECAST_GITHUB_REPO"
+          value = "damonshetty/bestontheplanet"
+        }
+      }
+
+      dynamic "env" {
+        for_each = var.forecast_snapshot_reload ? [1] : []
+        content {
+          name  = "FORECAST_SNAPSHOT_GITHUB_PATH"
+          value = "services/forecast/snapshot/public.json"
+        }
+      }
+
+      dynamic "env" {
+        for_each = var.forecast_snapshot_reload ? [1] : []
+        content {
+          name        = "FORECAST_GITHUB_TOKEN"
+          secret_name = "github-contents-read-token"
+        }
       }
 
       liveness_probe {
@@ -504,9 +587,9 @@ resource "azurerm_container_app" "mcp" {
   depends_on = [azurerm_role_assignment.apps_secrets]
 }
 
-# Off unless nightly_refresh_enabled is true. A run refreshes Cricsheet and
-# rescores inside the job container. That disk is thrown away, so the public
-# site and the snapshot image do not change by themselves.
+# Off unless nightly_refresh_enabled is true. A run refreshes Cricsheet, scores
+# finished matches, locks new fixtures, and commits the result to the repository.
+# 05:20 UTC is before the Monday Pages check at 06:20, so that check sees the commit.
 resource "azurerm_container_app_job" "refresh" {
   count                        = var.nightly_refresh_enabled ? 1 : 0
   name                         = "caj-cricsheet-refresh"
@@ -528,6 +611,24 @@ resource "azurerm_container_app_job" "refresh" {
     key_vault_secret_id = azurerm_key_vault_secret.ghcr_token.versionless_id
   }
 
+  dynamic "secret" {
+    for_each = var.nightly_writer == "pat" ? [1] : []
+    content {
+      name                = "github-contents-write-token"
+      identity            = azurerm_user_assigned_identity.apps.id
+      key_vault_secret_id = azurerm_key_vault_secret.github_contents_write[0].versionless_id
+    }
+  }
+
+  dynamic "secret" {
+    for_each = var.nightly_writer == "app" ? [1] : []
+    content {
+      name                = "github-app-private-key"
+      identity            = azurerm_user_assigned_identity.apps.id
+      key_vault_secret_id = azurerm_key_vault_secret.github_app_private_key[0].versionless_id
+    }
+  }
+
   registry {
     server               = "ghcr.io"
     username             = var.ghcr_username
@@ -535,8 +636,8 @@ resource "azurerm_container_app_job" "refresh" {
   }
 
   schedule_trigger_config {
-    # 06:20 UTC. NCRONTAB is six fields: second minute hour day month weekday.
-    cron_expression          = "0 20 6 * * *"
+    # 05:20 UTC. NCRONTAB is six fields: second minute hour day month weekday.
+    cron_expression          = "0 20 5 * * *"
     parallelism              = 1
     replica_completion_count = 1
   }
@@ -549,7 +650,7 @@ resource "azurerm_container_app_job" "refresh" {
       memory = "1Gi"
 
       command = ["npm"]
-      args    = ["run", "live"]
+      args    = ["run", "refresh:nightly"]
 
       env {
         name  = "RAG_PROVIDER"
@@ -559,6 +660,58 @@ resource "azurerm_container_app_job" "refresh" {
       env {
         name  = "AZURE_OPENAI_ENABLED"
         value = "false"
+      }
+
+      env {
+        name  = "SITE_NOINDEX"
+        value = "true"
+      }
+
+      env {
+        name  = "NIGHTLY_WRITER"
+        value = var.nightly_writer
+      }
+
+      env {
+        name  = "GITHUB_REPOSITORY"
+        value = "damonshetty/bestontheplanet"
+      }
+
+      env {
+        name  = "GITHUB_BRANCH"
+        value = "main"
+      }
+
+      dynamic "env" {
+        for_each = var.nightly_writer == "pat" ? [1] : []
+        content {
+          name        = "GITHUB_CONTENTS_TOKEN"
+          secret_name = "github-contents-write-token"
+        }
+      }
+
+      dynamic "env" {
+        for_each = var.nightly_writer == "app" ? [1] : []
+        content {
+          name  = "GITHUB_APP_ID"
+          value = var.github_app_id
+        }
+      }
+
+      dynamic "env" {
+        for_each = var.nightly_writer == "app" ? [1] : []
+        content {
+          name  = "GITHUB_APP_INSTALLATION_ID"
+          value = var.github_app_installation_id
+        }
+      }
+
+      dynamic "env" {
+        for_each = var.nightly_writer == "app" ? [1] : []
+        content {
+          name        = "GITHUB_APP_PRIVATE_KEY"
+          secret_name = "github-app-private-key"
+        }
       }
     }
   }

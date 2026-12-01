@@ -82,7 +82,7 @@ Read the plan before you type `yes`:
 - `azurerm_container_app_environment.shared` is a data source. It is not in the "will be created" list, and nothing is destroyed in `rg-ukgolfmap-uk-south`.
 - New resources sit in `rg-bestontheplanet-uk-south`: the two apps, one user-assigned managed identity, a Key Vault, a Log Analytics workspace with a 0.1 GB daily cap, workspace-based Application Insights, and a budget of 10.
 - Each app is 0.25 vCPU, 0.5 GiB, maximum 1 replica. The minimum is `min_replicas`, which defaults to 0. A `terraform.tfvars` value of 1 keeps one replica of each app warm.
-- `caj-cricsheet-refresh` is absent. The nightly job is off.
+- `caj-cricsheet-refresh` is absent. The nightly job is off. Section 13 is how you turn it on later. Do not turn it on in this first apply.
 - `kill_switch` is false, so the public ingress stays open.
 
 ## 6. Apply
@@ -109,7 +109,7 @@ This is a second token, for GitHub Actions, with **write:packages**. The pull to
 4. Leave the repository variable `BOTP_PUSH_IMAGES` unset. The push workflow then does nothing, even if you press Run.
 5. When you actually want the images in GHCR: **Variables** → **New repository variable**. Name `BOTP_PUSH_IMAGES`, value `true`. Then **Actions** → **Push images to GHCR** → **Run workflow**.
 
-That workflow does not run on a git push. CI still builds the images on the runner and does not push them. Push the images before you expect the apps to start, or the first revision will fail to pull `ghcr.io/damonshetty/bestontheplanet-forecast:demo` and `ghcr.io/damonshetty/bestontheplanet-mcp:demo`.
+That workflow does not run on a git push. CI still builds the images on the runner, including the refresh image, and does not push them. Push the images before you expect the apps to start, or the first revision will fail to pull `ghcr.io/damonshetty/bestontheplanet-forecast:demo` and `ghcr.io/damonshetty/bestontheplanet-mcp:demo`. The nightly job, once you turn it on, also needs `ghcr.io/damonshetty/bestontheplanet-live:demo`. The same workflow pushes that image. Leave it until section 13.
 
 A second apply is not required after the push if the apps are already created. Restart the revision from the portal, or run apply again, so Azure pulls the new image.
 
@@ -187,7 +187,120 @@ The Monday Pages workflow does not set either. The Pages workflow is manual, and
 
 ## 13. Nightly refresh
 
-Leave `nightly_refresh_enabled` false. Setting it to true adds a Container Apps job, `caj-cricsheet-refresh`, at 06:20 UTC, which would run `npm run live`. That image is not built or pushed by the image workflow. The job's disk is thrown away when it finishes, so it does not update the website or the snapshot the apps are serving. Keep scoring on your machine with `npm run live`, then commit, the way [docs/live/schedule.md](live/schedule.md) describes.
+Leave this off until the two apps are up and you have read the cost notes below. The default apply does not create the job.
+
+When you turn it on, `caj-cricsheet-refresh` starts at 05:20 UTC, an hour before the Monday Pages check at 06:20 UTC. A run that finishes inside that hour is on `main` before the Monday checkout. The Monday workflow stays off unless `BOTP_SCHEDULED_PAGES` is `true`. One run does all of this:
+
+1. Reads the latest `main` from GitHub, so it does not score the copy baked into the image.
+2. Refreshes the Cricsheet zips and rebuilds `data/backtests/cricket.json`. Chess broadcasts come from Lichess, the same as `npm run live`.
+3. Scores finished matches against the forecasts already locked. A hit or a miss and the log loss are written once. The locked probabilities are not edited.
+4. Locks a forecast for each new fixture whose start is still ahead. Cricket fixtures still come from `data/live/admin-fixtures.json`. The job does not invent a fixture.
+5. Writes `src/lib/forecasts/public-data.json` and `services/forecast/snapshot/public.json`.
+6. Commits those files when the scores, the fixtures, or the refreshed files actually changed. A run that only moves a timestamp does not commit. The author is `Grok Bot <damonshetty@users.noreply.github.com>`. The push is a fast-forward. If `main` moved, the job scores once more and tries again. It does not force-push.
+7. Stops. It does not call the Cloudflare API. A commit that changes the public forecast files can start the Pages workflow, and only when you set the repository variable below.
+
+The public pages stay probabilities only. The disclaimer stays "For demonstration only, not betting advice. 18+ if you gamble" and the link stays `https://www.begambleaware.org/`. `SITE_NOINDEX` stays on. The job does not set `BOTP_FORECAST_API`.
+
+### Where the result is saved
+
+Two places could hold the result.
+
+**Commit to this repository.** A fine-grained personal access token, or a GitHub App, limited to `damonshetty/bestontheplanet`, with Contents read and write and nothing else. The token sits in Key Vault. The existing Pages workflow already builds the site from these files. There is no new Azure resource and no storage charge. The locked track stays in git, which is the record you already review.
+
+**Azure Blob Storage that `ca-forecast` reads.** UK South Blob Storage, Hot LRS, is $0.0192 per GB-month, and writes are $0.059 per 10,000 operations (retail prices read on 1 Dec 2026). A few megabytes and one write a night is under one cent a month. The static site would still be stale, because Cloudflare Pages reads the repository, not a blob. The button on Try it live reads the baked file unless you also set `BOTP_FORECAST_API`. A blob would be a second copy of the track.
+
+The job commits to the repository. Blob storage is not created. The site visitors see is the Pages snapshot of the committed files. `ca-forecast` keeps serving the snapshot baked into its image until you either push a new image or turn on the reload below, which reads the same committed file. It does not read a blob.
+
+### What already runs, and how they share the track
+
+Nothing in `.github/workflows` scores on a schedule. The only cron is the Monday Pages workflow, `20 6 * * 1`, and it does nothing until the repository variable `BOTP_SCHEDULED_PAGES` is exactly `true`. Even then it only builds, and only if `data/live/track.json` or `services/forecast/snapshot/public.json` changed in the last 8 days. It does not upload to Cloudflare. A manual run with `deploy` ticked does upload.
+
+[docs/live/schedule.md](live/schedule.md) is a local command, not a server cron. If you or an assistant also run `npm run live` and commit, you are a second writer. The scoring itself is safe to repeat: an existing lock is not replaced, and an evaluation is written once. The git push is the part that can clash. While the Azure job is on, leave the track to the job. The job will not overwrite a commit that landed first. If both of you push in the same minute, one of you retries. Do not force-push.
+
+Use one Pages switch. If the nightly job is on, set `BOTP_PAGES_ON_REFRESH` and leave `BOTP_SCHEDULED_PAGES` unset. If you would rather build on Monday only, leave `BOTP_PAGES_ON_REFRESH` unset and set `BOTP_SCHEDULED_PAGES`. Setting both builds twice on a Monday when the files changed.
+
+### Tokens
+
+Create these yourself. Do not put them in a file in the repository, and do not pass them with `-var` on the command line. `infra/azure/terraform.tfvars` is gitignored. Create it in Cloud Shell only.
+
+Pick one writer.
+
+**Personal access token.** GitHub → Settings → Developer settings → Fine-grained personal access tokens. Repository access: only `damonshetty/bestontheplanet`. Permissions: Contents, Read and write. No other permission. This token cannot start a workflow. Pages starts because of the commit, when the variable below is set, using the `GITHUB_TOKEN` already on the workflow.
+
+**GitHub App.** A GitHub App installed on this repository only. Repository permission: Contents, Read and write. Nothing else. Note the App id and the installation id (the number in the installation URL). Generate a private key and download the PEM. The job mints a short-lived installation token each run. You do not paste an installation token into Key Vault.
+
+The reload, if you want it, is a second fine-grained token. Same repository. Contents, Read only. Do not reuse the write token on `ca-forecast`. The public app must not hold a token that can push.
+
+Key Vault names, created by apply when the matching switch is on:
+
+| Secret name | When | What you typed |
+| --- | --- | --- |
+| `github-contents-write-token` | `nightly_writer = "pat"` | the Contents read-and-write token |
+| `github-app-private-key` | `nightly_writer = "app"` | the App private key PEM |
+| `github-contents-read-token` | `forecast_snapshot_reload = true` | the Contents read-only token |
+
+The App id and the installation id are not secrets. They are plain settings. The private key and both tokens are Key Vault secrets, read by the managed identity. They are not plain environment values.
+
+### Turn it on
+
+The refresh image has to exist first. Section 7: set `BOTP_PUSH_IMAGES` to `true`, then run **Push images to GHCR**. That pushes the forecast image, the MCP image, and `ghcr.io/damonshetty/bestontheplanet-live:demo`.
+
+Then, from `infra/azure` in Cloud Shell, with the same budget start you used before. Put the secrets in `terraform.tfvars` in Cloud Shell, not in git.
+
+Personal access token:
+
+```hcl
+nightly_refresh_enabled     = true
+nightly_writer              = "pat"
+github_contents_write_token = "paste the token here"
+```
+
+GitHub App, instead of those two secret lines:
+
+```hcl
+nightly_refresh_enabled      = true
+nightly_writer               = "app"
+github_app_id                = "the app id"
+github_app_installation_id   = "the installation id"
+github_app_private_key       = "the PEM, with real line breaks"
+```
+
+Optional, so `ca-forecast` picks up the committed snapshot without a new image. Push the forecast image from this pull request first, or the running image will ignore the setting.
+
+```hcl
+forecast_snapshot_reload   = true
+github_contents_read_token = "paste the read-only token here"
+```
+
+Leave both of those out to keep the baked snapshot.
+
+```bash
+terraform plan -var="budget_start=2026-12-01T00:00:00Z"
+```
+
+Read the plan. You want the job, and the Key Vault secret for the writer you chose. You do not want a storage account. You do not want a new Container Apps environment. Then:
+
+```bash
+terraform apply -var="budget_start=2026-12-01T00:00:00Z"
+```
+
+Pages. Repository → Settings → Secrets and variables → Actions → Variables. To deploy on the night a public file changes, add `BOTP_PAGES_ON_REFRESH` with value `true`. Leave it unset if you do not want a Pages build every such night. The long build is most of the $10 Actions budget if it runs every night. The arithmetic is under Actions minutes below. A night that only refreshes `data/backtests/cricket.json` does not start Pages. CI does not start for a commit that only touches the score files. A pull request still runs CI.
+
+`main` has to accept the push. If a ruleset blocks the token, allow this token or this GitHub App to push to `main`, or the job will fail and commit nothing.
+
+### Turn it off
+
+In the Cloud Shell `terraform.tfvars`:
+
+```hcl
+nightly_refresh_enabled  = false
+nightly_writer           = ""
+forecast_snapshot_reload = false
+```
+
+Apply again. That removes the job and the Key Vault secrets this section created. It does not delete the golf map, and it does not delete commits already on `main`. Then delete the repository variable `BOTP_PAGES_ON_REFRESH`, or set it to anything other than `true`. The next morning nothing runs and nothing deploys.
+
+To stop Pages but keep the nightly commit, delete `BOTP_PAGES_ON_REFRESH` and leave the job. The files still land on `main`. Deploy from the Actions tab when you want the site updated, with `deploy` ticked.
 
 ## Keeping a replica warm
 
@@ -224,7 +337,7 @@ These are list prices, not a quote. Azure retail prices for UK South were read o
 | Key Vault | $0.03 per 10,000 operations. | A handful of secret reads when a replica starts. Well under $1. |
 | Managed identity | No charge. | $0. |
 | Budget alert | The alert itself is not a billed resource. | $0. |
-| Nightly job | Off, so it does not run. | $0. |
+| Nightly job | Off unless section 13 is applied. See the figures under "Nightly job, once it is on". | $0 while it is off. |
 | Azure OpenAI | Not configured. | $0. |
 
 Sources:
@@ -291,6 +404,39 @@ A rough "$7 to $8 a month" is only close to the lower figure, and only when noth
 
 The retail meters are US dollars. The budget on `rg-bestontheplanet-uk-south` is 10 in the subscription's billing currency, with mail at 80% and at 100%. The budget does not stop the apps, and it does not include the golf map's own resource group. If this subscription bills in US dollars, an always-on idle month ($13.39 to $15.55) is above that budget of 10, so the alert should fire. A daytime-only month is about $8.21 if the grant is free for these apps, which can sit under 10, or $10.37 if the grant is already gone, which meets the 100% alert. If the subscription bills in another currency, Azure converts the dollar list price. Look at the currency in Cost Management rather than treating 10 as pounds. This is list price, not a quote.
 
+### Nightly job, once it is on
+
+The job is 0.5 vCPU and 1 GiB. Container Apps jobs are billed as active use for the seconds they run. UK South retail meters, read on 1 Dec 2026 from `https://prices.azure.com/api/retail/prices` (`armRegionName eq 'uksouth'`), same meters as the table above, effective since 2022-06-01:
+
+- Standard vCPU Active Usage: $0.000034 per second
+- Standard Memory Active Usage: $0.000004 per GiB-second
+
+The free grant is one pool for the subscription: 180,000 vCPU-seconds and 360,000 GiB-seconds a month. `cae-golf-assist` is in that same subscription, so the golf map spends the same grant. The two always-on apps in the section above use 1,296,000 vCPU-seconds in a 30-day month, which is 7.2 times the grant. Daytime-only is 864,000 vCPU-seconds, which is also more than the grant. If either of those is applied, or the golf map has already used the grant, the job is billed in full.
+
+A planning figure is 20 minutes a night. A 30-day month of that is 20 × 60 × 30 = 36,000 seconds.
+
+- vCPU-seconds = 0.5 × 36,000 = 18,000
+- GiB-seconds = 1 × 36,000 = 36,000
+- vCPU: 18,000 × 0.000034 = $0.612
+- memory: 36,000 × 0.000004 = $0.144
+- together: **$0.756**
+
+The replica timeout is 60 minutes. If every night ran that long: 60 × 60 × 30 = 108,000 seconds, so 54,000 vCPU-seconds and 108,000 GiB-seconds.
+
+- vCPU: 54,000 × 0.000034 = $1.836
+- memory: 108,000 × 0.000004 = $0.432
+- together: **$2.268**
+
+If nothing else on the subscription has used the grant, 18,000 and 36,000 sit inside 180,000 and 360,000, and the job's compute is $0. Do not plan on that. The golf map shares the grant, and the always-on apps from the warm-replica change already sit over the budget of 10 by themselves ($13.392 if they take the whole grant, $15.552 if the grant is already gone). Adding the job does not pull those apps back under 10. The job on its own, with the grant already gone, is under a dollar at 20 minutes and about $2.27 at the timeout.
+
+There is no storage account. GitHub holds the files. That charge is $0.
+
+Blob Storage was the other place the files could have gone. UK South Blob Storage, Hot LRS, data stored, is $0.0192 per GB-month (retail meter, effective 2016-10-01, still the price on 1 Dec 2026). Writes are $0.059 per 10,000 operations. 0.01 GB × 0.0192 = $0.000192 a month, and 30 writes is far under 10,000 operations, so the blob would be under one cent. It is not used. The reason is the static site, not the price. Pages reads the repository. A blob would not update bestontheplanet.org, and it would be a second copy of the track.
+
+These are list prices in US dollars, not a quote. The budget on the resource group is 10 in the subscription's billing currency.
+
 ## Actions minutes
 
-The account has a $10 Actions budget. The image push does not run on a push to the repository. The Pages deploy does not run on a push either. Its Monday schedule only checks out the repository and stops, unless `BOTP_SCHEDULED_PAGES` is `true` and there are new scores. The Terraform CI job runs `terraform fmt`, `terraform validate`, and `terraform test` (a plan against a mock provider). It does not log in to Azure and it does not run `terraform plan` against the subscription.
+The account has a $10 Actions budget. GitHub's published price for a private-repository Linux minute is $0.008 ([Actions billing](https://docs.github.com/en/billing/managing-billing-for-github-actions/about-billing-for-github-actions)). The image push does not run on a push to the repository. CI does not run when a commit only touches the score files (`data/live/**`, the two backtest files, the forecast snapshot, and `src/lib/forecasts/public-data.json`). A pull request still runs CI.
+
+Pages does not deploy on an ordinary push. It deploys on a push that changes `data/live/track.json`, `services/forecast/snapshot/public.json`, or `src/lib/forecasts/public-data.json` only when the repository variable `BOTP_PAGES_ON_REFRESH` is exactly `true`. Leave it unset. A quiet night that only refreshes the cricket file does not start it. If you do set the variable, and a snapshot build takes 30 minutes, 30 nights is 900 minutes. 900 × $0.008 = $7.20, which is most of the $10 before any other workflow runs. The Monday schedule still only checks out the repository and stops, unless `BOTP_SCHEDULED_PAGES` is `true` and there are new scores, and that Monday run builds an artifact rather than uploading. Use one switch, not both. The Terraform CI job runs `terraform fmt`, `terraform validate`, and `terraform test` (a plan against a mock provider). It does not log in to Azure and it does not run `terraform plan` against the subscription. The check job also dry-runs the refresh. That dry run has no token and does not push.

@@ -237,6 +237,26 @@ public sealed class PublicSnapshotTests
         Assert.Equal("User-agent: *\nDisallow: /\n", (await robots.Content.ReadAsStringAsync()).Replace("\r\n", "\n"));
     }
 
+    [Fact]
+    public void Reload_rejects_prices_and_keeps_the_disclaimer()
+    {
+        var json = File.ReadAllText(Path.Combine(ForecastRoot(), "snapshot", "public.json"));
+        Assert.True(PublicSnapshotFile.TryParse(json, out var parsed, out var error), error);
+        Assert.Equal(PublicCopy.Disclaimer, parsed.Disclaimer);
+        Assert.Equal(PublicCopy.DisclaimerUrl, parsed.DisclaimerUrl);
+        Assert.False(parsed.ContainsBookmakerOdds);
+
+        var priced = json.Replace("\"containsBookmakerOdds\": false", "\"containsBookmakerOdds\": true", StringComparison.Ordinal);
+        Assert.False(PublicSnapshotFile.TryParse(priced, out _, out _));
+
+        var source = new PublicSnapshotSource(parsed);
+        var poisoned = JsonSerializer.Deserialize<PublicSnapshot>(priced, PublicSnapshotFile.JsonOptions);
+        Assert.NotNull(poisoned);
+        Assert.Throws<InvalidDataException>(() => source.Replace(poisoned));
+        Assert.False(source.Current.ContainsBookmakerOdds);
+        Assert.Equal(PublicCopy.Disclaimer, source.Current.Disclaimer);
+    }
+
     private static void AssertNoIndex(HttpResponseMessage response)
     {
         Assert.True(response.Headers.TryGetValues("X-Robots-Tag", out var values));
@@ -247,7 +267,7 @@ public sealed class PublicSnapshotTests
     {
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseUrls("http://127.0.0.1:0");
-        builder.Services.AddSingleton(snapshot);
+        builder.Services.AddSingleton(new PublicSnapshotSource(snapshot));
         builder.Services.AddSingleton(options);
         var app = builder.Build();
         app.UseShowcaseSafety();

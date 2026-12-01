@@ -42,3 +42,8 @@ jobs:
         run: |
           docker build -f services/mcp/Dockerfile -t ghcr.io/damonshetty/bestontheplanet-mcp:demo services
           docker push ghcr.io/damonshetty/bestontheplanet-mcp:demo
+
+      - name: Build and push the refresh image
+        run: |
+          docker build -f Dockerfile.refresh -t ghcr.io/damonshetty/bestontheplanet-live:demo .
+          docker push ghcr.io/damonshetty/bestontheplanet-live:demo
