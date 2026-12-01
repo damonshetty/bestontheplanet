@@ -1,5 +1,7 @@
 #!/bin/sh
-# Build the noindex static snapshot. Used by the Cloudflare Pages workflow.
+# Build the static snapshot. Used by the Cloudflare Pages workflow.
+# Indexing follows INDEXABLE_PATHS (code default: the homepage only).
+# SITE_NOINDEX=all, force, true, on, or 1 forces every page noindex again.
 # Postgres must already be accepting connections. PAYLOAD_SECRET, DATABASE_URL
 # and SITE_URL must be set. Loopback SITE_URL values are rewritten to the
 # public origin when that origin is not itself a loopback address.
@@ -12,7 +14,9 @@ fi
 
 SITE_URL=${SITE_URL%/}
 export SITE_URL
-export SITE_NOINDEX=true
+# Gradual indexing. Unset the kill switch so only INDEXABLE_PATHS is indexable.
+# The code default is the homepage. Set SITE_NOINDEX=all to hide every page again.
+unset SITE_NOINDEX
 export BOTP_READONLY=on
 export BOTP_ENABLED_SPORTS=chess,cricket
 export BOTP_PUBLIC_RESULTS=off

@@ -103,19 +103,25 @@ import sitemap from './sitemap'
 afterEach(() => {
   delete process.env.SITE_NOINDEX
   delete process.env.SITE_URL
+  delete process.env.INDEXABLE_PATHS
 })
 
 describe('sitemap', () => {
-  it('still lists the core pages while the site is noindex', async () => {
+  it('lists nothing while the kill switch forces every page noindex', async () => {
     process.env.SITE_NOINDEX = 'true'
     process.env.SITE_URL = 'https://bestontheplanet.org'
-    const urls = (await sitemap()).map((entry) => entry.url)
-    expect(urls).toContain('https://bestontheplanet.org/')
-    expect(urls).toContain('https://bestontheplanet.org/cricket')
-    expect(urls).not.toContain('https://bestontheplanet.org/cricket/demo-player')
+    expect(await sitemap()).toEqual([])
   })
 
-  it('lists core pages and qualifying rankings once on a public build, after paging past 500 people', async () => {
+  it('lists only the homepage on the default allowlist', async () => {
+    delete process.env.SITE_NOINDEX
+    process.env.SITE_URL = 'https://bestontheplanet.org'
+    const urls = (await sitemap()).map((entry) => entry.url)
+    expect(urls).toEqual(['https://bestontheplanet.org/'])
+  })
+
+  it('lists core pages and qualifying rankings once a section is allowlisted, after paging past 500 people', async () => {
+    process.env.INDEXABLE_PATHS = '/,/methodology,/about,/privacy,/terms,/cricket,/sports'
     process.env.SITE_NOINDEX = 'false'
     process.env.SITE_URL = 'https://bestontheplanet.org'
     const urls = (await sitemap()).map((entry) => entry.url)

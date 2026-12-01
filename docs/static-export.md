@@ -70,7 +70,7 @@ Checked on that server:
 
 ## How to build it
 
-Postgres must already be migrated, and the v1 environment must be set (`SITE_NOINDEX=true`, `BOTP_READONLY=on`, `BOTP_ENABLED_SPORTS=chess,cricket`, the other `BOTP_*` flags off). See [deploy.md](deploy.md).
+Postgres must already be migrated, and the v1 environment must be set (`BOTP_READONLY=on`, `BOTP_ENABLED_SPORTS=chess,cricket`, the other `BOTP_*` flags off). Leave `SITE_NOINDEX` unset so only `INDEXABLE_PATHS` is indexable (the homepage, unless you set the list). `SITE_NOINDEX=all` forces every page noindex again. See [deploy.md](deploy.md) and [adr/0007-noindex-until-launch.md](adr/0007-noindex-until-launch.md).
 
 ```bash
 npm ci
@@ -81,7 +81,7 @@ npm run serve:static -- static-export 4321
 npm run smoke:launch -- --base-url http://127.0.0.1:4321 --mode static --static-dir static-export
 ```
 
-`BOTP_STATIC_EXPORT=on` is only for the process that renders the snapshot. Leave it unset on the ordinary Node server, where the noindex preview still shows the Admin link. An indexable public build (`SITE_NOINDEX=false`) hides that link as well.
+`BOTP_STATIC_EXPORT=on` is only for the process that renders the snapshot. Leave it unset on the ordinary Node server, where a kill-switch preview (`SITE_NOINDEX=true`) still shows the Admin link. An explicit public build (`SITE_NOINDEX=false`) hides that link as well. The snapshot unsets `SITE_NOINDEX`, so the homepage is indexable and the Admin link stays hidden because of `BOTP_STATIC_EXPORT`.
 
 `static-export/` is gitignored. Do not commit it.
 
@@ -94,7 +94,7 @@ Documentation only. No project was created.
 1. Do not set the Pages build command to `npm run build` or `next build`. There is no database on the Pages builder, and `output: 'export'` fails.
 2. Produce `static-export/` on a machine that has the database, using the commands above, with `SITE_URL` set to the public origin.
 3. Create a Pages project whose output is that folder. Direct upload works. A CI job can also upload the folder as the artifact. The Pages build command should be empty, or it should only publish the folder a previous step already built.
-4. Pages reads `_headers` and will send `X-Robots-Tag: noindex, nofollow`. Pages uses `404.html` for unknown paths, which is how `/snooker`, `/admin`, and `/api` stay 404.
+4. Pages reads `_headers`. `X-Robots-Tag: noindex, nofollow` is set for every path except the allowlist (the homepage by default). Pages uses `404.html` for unknown paths, which is how `/snooker`, `/admin`, and `/api` stay 404.
 5. Add the custom domain only after Damon has agreed the host. This file does not do that.
 6. To refresh rankings, repeat step 2 and upload again. There is no runtime database.
 

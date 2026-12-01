@@ -4,6 +4,7 @@ import path from 'node:path'
 import { loadNextBuildEnv } from '../lib/guards/load-env'
 import { continuationPaths } from '../lib/rank-pages'
 import { FORECAST_PAGE_PATHS } from '../lib/forecasts/public'
+import { forcesAllNoindex } from '../lib/indexing-policy'
 import { forecastsPublic } from '../lib/settings'
 import {
   ADMIN_WRITE_PATHS,
@@ -15,8 +16,10 @@ import {
   PUBLIC_WRITE_PATHS,
   checkExportFile,
   checkLaunch,
+  firstPlayerPath,
   htmlSizeLine,
   launchResponseBody,
+  type IndexingMode,
   type LaunchIssue,
   type LaunchMode,
   type PageSnapshot,
@@ -138,6 +141,17 @@ async function main() {
     pages.push(...(await Promise.all(extra.map((urlPath) => fetchPage(urlPath)))))
   }
 
+  const indexing: IndexingMode = forcesAllNoindex() ? 'force-all' : 'allowlist'
+  const samplePaths = ['/predictions', '/chess']
+  const cricketPage = pages.find((entry) => entry.path === '/cricket' && entry.status === 200)
+  const chessPage = pages.find((entry) => entry.path === '/chess' && entry.status === 200)
+  const cricketPlayer = cricketPage ? firstPlayerPath(cricketPage.body, 'cricket') : null
+  const chessPlayer = chessPage ? firstPlayerPath(chessPage.body, 'chess') : null
+  if (cricketPlayer) samplePaths.push(cricketPlayer)
+  if (chessPlayer) samplePaths.push(chessPlayer)
+  const extraSamples = samplePaths.filter((urlPath) => !pages.some((entry) => entry.path === urlPath))
+  if (extraSamples.length > 0) pages.push(...(await Promise.all(extraSamples.map((urlPath) => fetchPage(urlPath)))))
+
   const scanned: { label: string; body: string }[] = pages
     .filter((entry) => entry.status === 200)
     .map((entry) => ({ label: entry.path, body: entry.body }))
@@ -178,7 +192,7 @@ async function main() {
       exportIssues.push(
         ...checkExportFile(
           { label: path.relative(root, entry), body: readFileSync(entry, 'utf8'), html: true },
-          { forbidden, forbidLocalUrls: requirePublicOrigin },
+          { forbidden, forbidLocalUrls: requirePublicOrigin, indexing },
         ),
       )
     }
@@ -201,6 +215,8 @@ async function main() {
 
   const input = {
     mode,
+    indexing,
+    samplePaths,
     forecasts,
     pages,
     headersFile,

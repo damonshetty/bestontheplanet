@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import baseline from '../../../e2e/lighthouse-baseline.json'
 import { people } from '../../seed/catalogue'
-import { NOINDEX_HEADERS_FILE, headersForPath } from './headers'
+import { NOINDEX_HEADERS_FILE, headersForPath, noindexHeadersFile } from './headers'
 import {
   ADMIN_WRITE_PATHS,
   DISABLED_SPORTS,
@@ -27,8 +27,12 @@ function page(path: string, status: number, body: string, headers: Record<string
   return { path, status, body, headers }
 }
 
-function html(title: string, extra = ''): string {
-  return `<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><title>${title}</title></head><body><h1>${title}</h1>${extra}</body></html>`
+function html(title: string, extra = '', robots: string | null = 'noindex, nofollow'): string {
+  const robotsMeta = robots ? `<meta name="robots" content="${robots}">` : ''
+  const home = robots
+    ? ''
+    : '<meta name="description" content="Who is best on the planet right now, scored from verified results. Unofficial live form rankings."><link rel="canonical" href="https://bestontheplanet.org/">'
+  return `<!doctype html><html><head>${robotsMeta}${home}<title>${title}</title></head><body><h1>${title}</h1>${extra}</body></html>`
 }
 
 const HEADS: Record<string, string> = {
@@ -47,16 +51,26 @@ function passing(mode: 'server' | 'static'): LaunchInput {
     const contact = (LEGAL_PAGES as readonly string[]).includes(path)
       ? '<p>A public contact email will appear here before the site is opened to search engines.</p>'
       : ''
+    if (path === '/') return page(path, 200, html(HEADS[path], contact, null), {})
     return page(path, 200, html(HEADS[path], contact), noindex)
   })
   pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft'), noindex))
-  for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) pages.push(page(path, 404, 'missing', noindex))
+  pages.push(page('/cricket/demo-batter-a', 200, html('Demo Batter A'), noindex))
+  for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) {
+    const body = path === '/predictions' ? html('Forecasts and track record') : 'missing'
+    pages.push(page(path, 404, body, noindex))
+  }
   pages.push(page('/compare', 200, html('Compare players'), noindex))
   const player = String.raw`\"kind\":\"player\"`
   for (const path of ['/about', '/compare']) pages.find((entry) => entry.path === path)!.body += player
-  pages.push(page('/robots.txt', 200, 'User-agent: *\nDisallow: /\n'))
+  pages.push(page('/robots.txt', 200, 'User-agent: *\nAllow: /\n\nSitemap: https://bestontheplanet.org/sitemap.xml\n'))
   pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://bestontheplanet.org/</loc></url></urlset>'))
-  const input: LaunchInput = { mode, pages }
+  const input: LaunchInput = {
+    mode,
+    pages,
+    indexing: 'allowlist',
+    samplePaths: ['/predictions', '/cricket/demo-batter-a', '/chess'],
+  }
   if (mode === 'static') {
     input.headersFile = NOINDEX_HEADERS_FILE
     pages.push(page('/admin', 404, 'missing'), page('/api', 404, 'missing'), page('/api/people', 404, 'missing'))
@@ -126,11 +140,40 @@ describe('launch smoke', () => {
 
   it('fails when a public page drops noindex', () => {
     const input = passing('server')
-    const home = input.pages.find((entry) => entry.path === '/')!
-    home.body = home.body.replace('noindex, nofollow', 'index, follow')
+    const cricket = input.pages.find((entry) => entry.path === '/cricket')!
+    cricket.body = cricket.body.replace('noindex, nofollow', 'index, follow')
     const report = checkLaunch(input)
     expect(report.ok).toBe(false)
-    expect(report.issues.some((item) => item.path === '/' && item.message.includes('robots meta'))).toBe(true)
+    expect(report.issues.some((item) => item.path === '/cricket' && item.message.includes('robots meta'))).toBe(true)
+  })
+
+  it('accepts the homepage canonical Next emits without a trailing slash', () => {
+    const input = passing('server')
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body = home.body.replace('https://bestontheplanet.org/', 'https://bestontheplanet.org')
+    expect(checkLaunch(input).ok).toBe(true)
+  })
+
+  it('fails when the homepage is marked noindex', () => {
+    const input = passing('server')
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body = home.body.replace('<title>', '<meta name="robots" content="noindex, nofollow"><title>')
+    home.headers['x-robots-tag'] = 'noindex, nofollow'
+    const report = checkLaunch(input)
+    expect(report.ok).toBe(false)
+    expect(report.issues.some((item) => item.path === '/' && item.message.includes('noindex'))).toBe(true)
+  })
+
+  it('accepts a kill-switch snapshot that noindexes the homepage', () => {
+    const input = passing('server')
+    input.indexing = 'force-all'
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body = home.body.replace('<title>', '<meta name="robots" content="noindex, nofollow"><title>')
+    home.headers['x-robots-tag'] = 'noindex, nofollow'
+    input.pages.find((entry) => entry.path === '/robots.txt')!.body = 'User-agent: *\nDisallow: /\n'
+    input.pages.find((entry) => entry.path === '/sitemap.xml')!.body =
+      '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'
+    expect(checkLaunch(input).ok).toBe(true)
   })
 
   it('fails when demo copy is still on a ranking page', () => {
@@ -317,10 +360,39 @@ describe('page weight', () => {
   })
 })
 
+describe('player link sample', () => {
+  it('reads a cricket player href and skips places', async () => {
+    const { firstPlayerPath } = await import('./smoke')
+    const html =
+      '<a href="/cricket/places/2">Next</a><a href="/cricket/demo-batter-a">Batter</a><a href="/chess/demo-chess-player-a">Chess</a>'
+    expect(firstPlayerPath(html, 'cricket')).toBe('/cricket/demo-batter-a')
+    expect(firstPlayerPath(html, 'chess')).toBe('/chess/demo-chess-player-a')
+  })
+})
+
 describe('headers file', () => {
-  it('applies the generated noindex rule to every path', () => {
-    expect(headersForPath(NOINDEX_HEADERS_FILE, '/')['x-robots-tag']).toMatch(/noindex/)
+  it('does not send X-Robots-Tag for the homepage and does for every other path', () => {
+    expect(headersForPath(NOINDEX_HEADERS_FILE, '/')['x-robots-tag']).toBeUndefined()
+    expect(headersForPath(NOINDEX_HEADERS_FILE, '/index.html')['x-robots-tag']).toBeUndefined()
     expect(headersForPath(NOINDEX_HEADERS_FILE, '/chess')['x-robots-tag']).toMatch(/noindex/)
+    expect(headersForPath(NOINDEX_HEADERS_FILE, '/cricket/demo-batter-a')['x-robots-tag']).toMatch(/noindex/)
+    expect(headersForPath(NOINDEX_HEADERS_FILE, '/predictions')['x-robots-tag']).toMatch(/noindex/)
+  })
+
+  it('drops the header for an allowlisted section and keeps it everywhere else', () => {
+    const file = noindexHeadersFile({ INDEXABLE_PATHS: '/,/cricket,/chess' })
+    expect(headersForPath(file, '/')['x-robots-tag']).toBeUndefined()
+    expect(headersForPath(file, '/cricket')['x-robots-tag']).toBeUndefined()
+    expect(headersForPath(file, '/cricket/someone')['x-robots-tag']).toBeUndefined()
+    expect(headersForPath(file, '/chess/demo-chess-player-a')['x-robots-tag']).toBeUndefined()
+    expect(headersForPath(file, '/predictions')['x-robots-tag']).toMatch(/noindex/)
+  })
+
+  it('sends X-Robots-Tag for the homepage when the kill switch is on', () => {
+    const file = noindexHeadersFile({ SITE_NOINDEX: 'all' })
+    expect(headersForPath(file, '/')['x-robots-tag']).toMatch(/noindex/)
+    expect(headersForPath(file, '/chess')['x-robots-tag']).toMatch(/noindex/)
+    expect(noindexHeadersFile({ SITE_NOINDEX: 'true' })).toBe(file)
   })
 })
 

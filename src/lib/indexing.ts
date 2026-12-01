@@ -5,13 +5,16 @@ import { pickFreshest } from '@/lib/snapshots'
  * Minimum-content gate for search indexing.
  *
  * A page may appear in the sitemap, and may be served without meta robots
- * noindex, only when SITE_NOINDEX is exactly 'false' *and* the page meets the
- * thresholds below. Demo records are never indexable. Utility, game, widget,
- * forecast and query-variant routes stay noindex even on a public build.
+ * noindex, only when it is on the INDEXABLE_PATHS allowlist (see
+ * indexing-policy.ts) *and* it meets the thresholds below. The homepage is
+ * allowlisted by default. Demo records are never indexable. Utility, game,
+ * widget, forecast and query-variant routes set indexable false and stay
+ * noindex even when a parent section is opened.
  *
  * These numbers are a conservative floor for a "rich" page (a short published
- * board plus a meaningful set of sourced results). Raise them before lifting
- * SITE_NOINDEX if a category still looks thin.
+ * board plus a meaningful set of sourced results). Raise them before adding a
+ * section such as /cricket or /chess to INDEXABLE_PATHS if that board still
+ * looks thin. SITE_NOINDEX=all (or true) forces every page noindex again.
  */
 export const MIN_INDEXABLE_RANKED_ENTRIES = 8
 

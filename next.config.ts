@@ -3,8 +3,10 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { forcesAllNoindex } from './src/lib/indexing-policy'
+
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-const noindex = process.env.SITE_NOINDEX !== 'false'
+const forceAllNoindex = forcesAllNoindex(process.env)
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -27,7 +29,10 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   async headers() {
-    if (!noindex) return []
+    // The static export ignores this and uses `_headers` instead. On the Node
+    // server, proxy.ts sets X-Robots-Tag per path. The blanket rule is only
+    // the kill switch, so an allowlisted homepage is not given the header here.
+    if (!forceAllNoindex) return []
     return [
       {
         source: '/:path*',

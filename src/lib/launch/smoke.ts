@@ -1,4 +1,5 @@
 import { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER, FORECAST_PAGE_PATHS } from '../forecasts/public'
+import { pathIsIndexable } from '../indexing-policy'
 import { continuationPaths } from '../rank-pages'
 import { headersForPath } from './headers'
 import { localUrlKinds } from './origins'
@@ -105,8 +106,18 @@ export type LaunchIssue = { path: string; message: string }
 
 export type LaunchMode = 'server' | 'static'
 
+/** `allowlist` is the shipping mode. `force-all` is the SITE_NOINDEX kill switch. */
+export type IndexingMode = 'allowlist' | 'force-all'
+
 export type LaunchInput = {
   mode: LaunchMode
+  /** Defaults to the shipping allowlist. smoke:launch sets this from the server env. */
+  indexing?: IndexingMode
+  /**
+   * Routes that must stay noindex. The live smoke includes /predictions, /chess,
+   * and one cricket player page discovered from the board.
+   */
+  samplePaths?: string[]
   pages: PageSnapshot[]
   writes?: PageSnapshot[]
   forecastReads?: PageSnapshot[]
@@ -135,6 +146,53 @@ function header(page: PageSnapshot, name: string): string {
 export function hasRobotsNoindexMeta(body: string): boolean {
   return /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(body) ||
     /<meta\b[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i.test(body)
+}
+
+export function hasMetaDescription(body: string): boolean {
+  return /<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+/i.test(body) ||
+    /<meta\b[^>]*content=["'][^"']+["'][^>]*name=["']description["']/i.test(body)
+}
+
+/**
+ * An absolute canonical link. Next prints the homepage as the origin with no
+ * trailing slash (`https://bestontheplanet.org`), even when the metadata value
+ * was `https://bestontheplanet.org/`.
+ */
+export function hasCanonicalUrl(body: string): boolean {
+  return /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https?:\/\/[^"']+["']/i.test(body) ||
+    /<link\b[^>]*href=["']https?:\/\/[^"']+["'][^>]*rel=["']canonical["']/i.test(body)
+}
+
+/** First person URL on a ranking page, skipping places, lists and form. */
+export function firstPlayerPath(html: string, sport: string): string | null {
+  const re = new RegExp(`href=["'](/${sport}/([a-z0-9-]+))/?(?:["'#?])`, 'gi')
+  const skip = new Set(['places', 'lists', 'form'])
+  let match: RegExpExecArray | null
+  while ((match = re.exec(html))) {
+    if (skip.has(match[2])) continue
+    return match[1]
+  }
+  return null
+}
+
+function indexingMode(input: LaunchInput): IndexingMode {
+  return input.indexing ?? 'allowlist'
+}
+
+function indexingEnv(mode: IndexingMode): Record<string, string | undefined> {
+  return {
+    SITE_NOINDEX: mode === 'force-all' ? 'all' : 'allowlist',
+    INDEXABLE_PATHS: process.env.INDEXABLE_PATHS,
+  }
+}
+
+function pageIsIndexable(path: string, mode: IndexingMode): boolean {
+  return pathIsIndexable(path, indexingEnv(mode))
+}
+
+export function isHomeExport(label: string): boolean {
+  const norm = label.replace(/\\/g, '/').replace(/^\.\//, '')
+  return norm === 'index.html'
 }
 
 /**
@@ -188,9 +246,21 @@ function requirePage(issues: LaunchIssue[], pages: Map<string, PageSnapshot>, pa
 }
 
 function checkNoindex(issues: LaunchIssue[], page: PageSnapshot, input: LaunchInput) {
+  const indexable = pageIsIndexable(page.path, indexingMode(input))
   const meta = hasRobotsNoindexMeta(page.body)
   const response = /noindex/i.test(header(page, 'x-robots-tag'))
   const file = input.headersFile ? /noindex/i.test(headersForPath(input.headersFile, page.path)['x-robots-tag'] ?? '') : false
+  if (indexable) {
+    if (meta) issue(issues, page.path, 'indexable page still has robots meta noindex')
+    if (response) issue(issues, page.path, 'indexable page sends X-Robots-Tag: noindex')
+    if (file) issue(issues, page.path, 'indexable page is covered by an X-Robots-Tag: noindex header rule')
+    if (page.path === '/') {
+      if (!/<title>[^<]*Best on the planet/i.test(page.body)) issue(issues, page.path, 'homepage title is missing')
+      if (!hasMetaDescription(page.body)) issue(issues, page.path, 'homepage meta description is missing')
+      if (!hasCanonicalUrl(page.body)) issue(issues, page.path, 'homepage canonical URL is missing')
+    }
+    return
+  }
   if (input.mode === 'server') {
     if (!meta) issue(issues, page.path, 'missing robots meta noindex')
     if (!response) issue(issues, page.path, 'missing X-Robots-Tag: noindex')
@@ -198,6 +268,25 @@ function checkNoindex(issues: LaunchIssue[], page: PageSnapshot, input: LaunchIn
   }
   if (!meta) issue(issues, page.path, 'missing robots meta noindex')
   if (!response && !file) issue(issues, page.path, 'static page has no X-Robots-Tag header and _headers does not set one')
+}
+
+function checkSamples(issues: LaunchIssue[], pages: Map<string, PageSnapshot>, input: LaunchInput) {
+  const mode = indexingMode(input)
+  const samples = input.samplePaths ?? []
+  if (mode === 'allowlist') {
+    if (!samples.includes('/predictions')) issue(issues, '/predictions', 'sample did not include /predictions')
+    if (!samples.some((path) => path === '/chess' || path.startsWith('/chess/'))) {
+      issue(issues, '/chess', 'sample did not include a chess page')
+    }
+    if (!samples.some((path) => /^\/cricket\/[a-z0-9-]+$/i.test(path))) {
+      issue(issues, '/cricket', 'sample did not include a cricket player page')
+    }
+  }
+  for (const path of samples) {
+    const page = requirePage(issues, pages, path)
+    if (!page) continue
+    checkNoindex(issues, page, input)
+  }
 }
 
 function checkSecrets(issues: LaunchIssue[], input: LaunchInput) {
@@ -277,19 +366,38 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     }
   }
 
+  checkSamples(issues, pages, input)
+
   const robots = requirePage(issues, pages, '/robots.txt')
+  const sitemap = requirePage(issues, pages, '/sitemap.xml')
+  const mode = indexingMode(input)
   if (robots) {
     if (robots.status !== 200) issue(issues, '/robots.txt', `expected 200, got ${robots.status}`)
-    if (!/disallow:\s*\//i.test(robots.body)) issue(issues, '/robots.txt', 'expected Disallow: / while noindex is on')
+    if (mode === 'force-all') {
+      if (!/disallow:\s*\//i.test(robots.body)) issue(issues, '/robots.txt', 'expected Disallow: / while the kill switch is on')
+      if (/sitemap:/i.test(robots.body)) issue(issues, '/robots.txt', 'robots.txt advertises the sitemap while the kill switch is on')
+    } else {
+      if (/disallow\s*:/i.test(robots.body)) {
+        issue(issues, '/robots.txt', 'Disallow would stop a crawler from reading noindex meta tags')
+      }
+      if (!/allow\s*:\s*\//i.test(robots.body)) issue(issues, '/robots.txt', 'expected Allow: / so the homepage can be crawled')
+      if (!/sitemap\s*:/i.test(robots.body)) issue(issues, '/robots.txt', 'robots.txt does not advertise the sitemap')
+    }
   }
-
-  const sitemap = requirePage(issues, pages, '/sitemap.xml')
   if (sitemap) {
     if (sitemap.status !== 200) issue(issues, '/sitemap.xml', `expected 200, got ${sitemap.status}`)
-    // The sitemap lists the real pages even while noindex is on, so it is never an empty file.
-    // robots.txt still disallows everything and does not point at it; every page stays noindex.
-    if (!/<loc[\s>]/i.test(sitemap.body)) issue(issues, '/sitemap.xml', 'sitemap lists no URLs')
-    if (robots && /sitemap:/i.test(robots.body)) issue(issues, '/robots.txt', 'robots.txt advertises the sitemap while noindex is on')
+    const locs = [...sitemap.body.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map((match) => match[1].trim())
+    if (mode === 'force-all') {
+      if (locs.length > 0) issue(issues, '/sitemap.xml', 'sitemap lists URLs while the kill switch is on')
+    } else {
+      if (locs.length !== 1) issue(issues, '/sitemap.xml', `sitemap should list only the homepage, found ${locs.length}`)
+      if (locs[0] && !locs[0].endsWith('/')) issue(issues, '/sitemap.xml', 'homepage URL does not end with /')
+      for (const loc of locs) {
+        if (/\/(predictions|cricket|chess)(\/|$)/i.test(loc)) {
+          issue(issues, '/sitemap.xml', `sitemap lists a noindex URL: ${loc}`)
+        }
+      }
+    }
   }
 
   for (const page of input.pages) {
@@ -300,8 +408,19 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
 
   if (input.mode === 'static') {
     if (!input.headersFile) issue(issues, '_headers', 'static snapshot has no _headers file')
-    else if (!/noindex/i.test(headersForPath(input.headersFile, '/')['x-robots-tag'] ?? '')) {
-      issue(issues, '_headers', '/* does not set X-Robots-Tag: noindex')
+    else if (mode === 'force-all') {
+      if (!/noindex/i.test(headersForPath(input.headersFile, '/')['x-robots-tag'] ?? '')) {
+        issue(issues, '_headers', 'kill switch does not set X-Robots-Tag: noindex on /')
+      }
+    } else {
+      if (/noindex/i.test(headersForPath(input.headersFile, '/')['x-robots-tag'] ?? '')) {
+        issue(issues, '_headers', 'homepage still gets X-Robots-Tag: noindex')
+      }
+      for (const path of ['/chess', '/predictions', '/cricket/demo-batter-a']) {
+        if (!/noindex/i.test(headersForPath(input.headersFile, path)['x-robots-tag'] ?? '')) {
+          issue(issues, '_headers', `${path} does not get X-Robots-Tag: noindex`)
+        }
+      }
     }
     for (const path of ['/admin', '/api', '/api/people']) {
       const page = requirePage(issues, pages, path)
@@ -351,7 +470,10 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   }
 
   for (const file of input.exportedHtml ?? []) {
-    if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
+    const home = indexingMode(input) === 'allowlist' && isHomeExport(file.label)
+    if (home) {
+      if (hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'homepage robots meta is noindex')
+    } else if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
   }
 
   for (const path of SIZED_PAGES) requirePage(issues, pages, path)
@@ -408,7 +530,7 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
  */
 export function checkExportFile(
   file: { label: string; body: string; html: boolean },
-  options: { forbidden?: string[]; forbidLocalUrls?: boolean },
+  options: { forbidden?: string[]; forbidLocalUrls?: boolean; indexing?: IndexingMode },
 ): LaunchIssue[] {
   const issues: LaunchIssue[] = []
   const secrets = (options.forbidden ?? []).map((value) => value.trim()).filter((value) => value.length >= 8)
@@ -420,7 +542,15 @@ export function checkExportFile(
     const kinds = localUrlKinds(file.body)
     if (kinds.length) issue(issues, file.label, `local URL remains (${kinds.join(', ')})`)
   }
-  if (file.html && !hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
+  if (file.html) {
+    const home = (options.indexing ?? 'allowlist') === 'allowlist' && isHomeExport(file.label)
+    if (home) {
+      if (hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'homepage robots meta is noindex')
+      if (!/<title>[^<]*Best on the planet/i.test(file.body)) issue(issues, file.label, 'homepage title is missing')
+      if (!hasMetaDescription(file.body)) issue(issues, file.label, 'homepage meta description is missing')
+      if (!hasCanonicalUrl(file.body)) issue(issues, file.label, 'homepage canonical URL is missing')
+    } else if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
+  }
   return issues
 }
 

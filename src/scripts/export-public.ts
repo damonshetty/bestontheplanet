@@ -13,7 +13,7 @@ import {
   PAGES_MAX_FILES,
   personRoute,
 } from '../lib/launch/crawl'
-import { NOINDEX_HEADERS_FILE } from '../lib/launch/headers'
+import { noindexHeadersFile } from '../lib/launch/headers'
 import { notFoundHtml } from '../lib/launch/not-found-page'
 import { isLocalSiteUrl, stripAdminLink, toPublicOrigin } from '../lib/launch/origins'
 import { enabledSportSlugs } from '../lib/sports'
@@ -196,7 +196,7 @@ async function main() {
   const notFound = notFoundHtml({ sports })
   await save('404.html', Buffer.from(notFound))
   linkIndex.add('/404.html', documentLinks(notFound))
-  await writeFile(path.join(outDir, '_headers'), NOINDEX_HEADERS_FILE)
+  await writeFile(path.join(outDir, '_headers'), noindexHeadersFile(process.env))
   if (publish) console.log(`rewrote loopback origins to ${publish}`)
 
   const files = await listFiles(outDir)
