@@ -153,9 +153,14 @@ export function hasMetaDescription(body: string): boolean {
     /<meta\b[^>]*content=["'][^"']+["'][^>]*name=["']description["']/i.test(body)
 }
 
+/**
+ * An absolute canonical link. Next prints the homepage as the origin with no
+ * trailing slash (`https://bestontheplanet.org`), even when the metadata value
+ * was `https://bestontheplanet.org/`.
+ */
 export function hasCanonicalUrl(body: string): boolean {
-  return /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https?:\/\/[^"']+\/["']/i.test(body) ||
-    /<link\b[^>]*href=["']https?:\/\/[^"']+\/["'][^>]*rel=["']canonical["']/i.test(body)
+  return /<link\b[^>]*rel=["']canonical["'][^>]*href=["']https?:\/\/[^"']+["']/i.test(body) ||
+    /<link\b[^>]*href=["']https?:\/\/[^"']+["'][^>]*rel=["']canonical["']/i.test(body)
 }
 
 /** First person URL on a ranking page, skipping places, lists and form. */

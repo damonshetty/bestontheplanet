@@ -147,6 +147,13 @@ describe('launch smoke', () => {
     expect(report.issues.some((item) => item.path === '/cricket' && item.message.includes('robots meta'))).toBe(true)
   })
 
+  it('accepts the homepage canonical Next emits without a trailing slash', () => {
+    const input = passing('server')
+    const home = input.pages.find((entry) => entry.path === '/')!
+    home.body = home.body.replace('https://bestontheplanet.org/', 'https://bestontheplanet.org')
+    expect(checkLaunch(input).ok).toBe(true)
+  })
+
   it('fails when the homepage is marked noindex', () => {
     const input = passing('server')
     const home = input.pages.find((entry) => entry.path === '/')!
