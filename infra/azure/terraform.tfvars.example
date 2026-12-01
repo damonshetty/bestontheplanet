@@ -9,3 +9,7 @@
 # budget_amount       = 10
 # kill_switch         = false
 # nightly_refresh_enabled = false
+# 0 scales to zero (the default). 1 keeps one replica of each app warm.
+# Set 1 here if you already ran: az containerapp update --min-replicas 1
+# Otherwise the next apply puts both apps back to 0.
+# min_replicas        = 1

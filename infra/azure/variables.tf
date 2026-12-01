@@ -125,12 +125,12 @@ variable "rate_limit_window_seconds" {
 
 variable "min_replicas" {
   type        = number
-  description = "Minimum replicas. Stays 0 so an idle app scales to zero."
+  description = "Minimum replicas on both ca-forecast and ca-mcp. 0 scales to zero. 1 keeps one replica of each app running so the first request is not a cold start. Put 1 in terraform.tfvars if you already set this with az containerapp update, or the next apply sets it back to 0."
   default     = 0
 
   validation {
-    condition     = var.min_replicas == 0
-    error_message = "This demo scales to zero. min_replicas stays 0."
+    condition     = var.min_replicas == 0 || var.min_replicas == 1
+    error_message = "min_replicas must be 0 or 1. max_replicas stays 1."
   }
 }
 
