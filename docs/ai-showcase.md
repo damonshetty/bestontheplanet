@@ -109,35 +109,11 @@ docker compose up --build
 
 ## Azure later, from Cloud Shell
 
-Do not run this until Damon has agreed the subscription and the £10 budget. `terraform apply` is not part of this change, and CI does not apply it.
+Do not run this until Damon has agreed the subscription and the budget. `terraform apply` is not part of CI.
 
-```bash
-git clone https://github.com/damonshetty/bestontheplanet.git
-cd bestontheplanet
-git checkout <this-branch>
-cd infra/azure
-terraform init
-terraform plan \
-  -var="ghcr_username=YOUR_GITHUB_USER" \
-  -var="ghcr_token=YOUR_READ_PACKAGES_TOKEN" \
-  -var="forecast_api_token=A_LONG_RANDOM_TOKEN" \
-  -var="mcp_api_token=A_SECOND_LONG_RANDOM_TOKEN" \
-  -var="budget_email=you@example.com"
-```
+The steps are in [docs/azure-deploy.md](azure-deploy.md). The plan reads the existing Container Apps environment `cae-golf-assist` in `rg-ukgolfmap-uk-south`. It does not create `cae-bestontheplanet-demo` or any other environment. The free trial allows one environment per region.
 
-Prefer omitting `-var` for the secrets and letting Terraform prompt, so the values are not stored in shell history. `terraform.tfvars` is gitignored.
-
-When the plan looks right:
-
-```bash
-terraform apply
-```
-
-The module creates a resource group `rg-bestontheplanet-uk-south` in `uksouth`, a Log Analytics workspace with a 1 GB daily cap and 30-day retention, a Container Apps environment, and two container apps. Each app scales from 0 to 1 replica and has external ingress. The registry password and the bearer tokens are Container Apps secrets. Custom domains are off unless `-var="enable_custom_domains=true"` and both certificate ids are set.
-
-Postgres and Service Bus are not in this module. Comments in `infra/azure/main.tf` say where they would go for the private mode.
-
-`terraform plan` against Azure needs a logged-in Azure account. This repository run did not have one, so plan was not executed against a subscription. `terraform fmt` and `terraform validate` were run here. Validate checks the configuration. It does not contact Azure. Plan needs credentials because the Azure provider logs in before it can build a plan.
+Postgres and Service Bus are not in this plan. Azure OpenAI stays off.
 
 ## DNS
 
@@ -156,22 +132,11 @@ The site itself stays on its existing host. These records are only the two subdo
 
 ## Cost note
 
-These are estimates, not a quote. Prices move, and a stopped revision can still incur a small environment charge.
-
-| Piece | Estimate |
-| --- | --- |
-| Container Apps environment, consumption, scale to zero, two apps idle | about £0 to £3 in a quiet month |
-| A few hours of 0.25 vCPU and 0.5 GiB while someone clicks through the demo | well under £1 |
-| Log Analytics, 1 GB daily cap, 30-day retention, light probe traffic | about £0 to £2 |
-| Budget alert | no charge for the alert itself |
-| Postgres and Service Bus | not created, so £0 in v1 |
-| Azure OpenAI | not called, so £0 |
-
-The budget alert is £10 per month on the resource group, at 80% and at 100%, to `budget_email`. The cap is there so a forgotten replica or a log spike is noticed before it costs more than a meal. It is an estimate that the resources above should sit inside that £10, not a promise from Azure.
+The current estimate, with sources, is in [docs/azure-deploy.md](azure-deploy.md). The apps join the existing consumption environment and scale to zero, so a quiet month should sit inside the free allowances. The budget on the new resource group defaults to 10 in the subscription currency. Postgres, Service Bus and Azure OpenAI are not created.
 
 ## Image push
 
-CI builds both images and does not push them. The `showcase-push` job is `if: false`. To turn it on later, see the comment in `.github/workflows/ci.yml`: a branch condition, a repository variable, a `GHCR_TOKEN` secret with `write:packages`, and the login steps. Do not commit the token.
+CI builds both images and does not push them. The push workflow is `.github/workflows/image-push.yml`. It does not run on a push. It runs only from the Actions tab, and only when the repository variable `BOTP_PUSH_IMAGES` is exactly `true`. The token is the repository secret `GHCR_TOKEN` with `write:packages`. Do not commit the token. The steps are in `docs/azure-deploy.md`.
 
 ## Browser simulation
 
@@ -186,7 +151,7 @@ PR #32 (`cursor/launch-check-static-export-81a7`) is the static-site launch and 
 
 No edit was made to `shell.tsx`, `layout.tsx`, `predictions/page.tsx`, `methodology/forecasting/page.tsx`, `next.config.ts`, `package.json`, `settings.ts`, `site.ts`, or `src/scripts/export-public.ts`. At the time the page was off unless `BOTP_TRY_FORECASTS=on`.
 
-Wired on 30 Nov 2026: `/try-it-live` is on whenever `BOTP_PUBLIC_FORECASTS=on` (`BOTP_TRY_FORECASTS` is no longer read), it is linked from every forecast page, and the static copy bakes the service's `/forecasts/upcoming` answer at `/forecast-data/upcoming.json`. The button calls `NEXT_PUBLIC_FORECAST_API` when that is set and the baked file otherwise. The hosted API (CORS allow-list, image push, DNS) is still to do, with the MCP demo.
+Wired on 30 Nov 2026: `/try-it-live` is on whenever `BOTP_PUBLIC_FORECASTS=on` (`BOTP_TRY_FORECASTS` is no longer read), it is linked from every forecast page, and the static copy bakes the service's `/forecasts/upcoming` answer at `/forecast-data/upcoming.json`. The button calls `NEXT_PUBLIC_FORECAST_API` only when `BOTP_FORECAST_API` is exactly `on` and that address is an https origin. Otherwise it reads the baked file. The hosted API stays off until those are set at build time. See `docs/azure-deploy.md`.
 
 A root `.dockerignore` was not added, so it does not collide with the Dockerfile #32 adds.
 
@@ -211,7 +176,7 @@ The in-process eval gate is golden 15/15 and red team 33/33 (`services/mcp/eval/
 
 ## Open decisions for Damon
 
-- The snapshot's scored rows are the synthetic fixture's held-out windows, plus the published site backtest summary. They are not a live feed of named players. Replacing them with a fresh export is a later edit to the snapshot, not a new service.
+- `services/forecast/snapshot/public.json` is the locked cricket track the site publishes. The synthetic fixture remains at `services/mcp/fixtures/forecast-snapshot.json` for the evals and the playground.
 - Custom domains stay off until the DNS records and certificates exist.
 - Image push and `terraform apply` stay off until you say yes.
 - The £10 budget email has no default. You enter it at plan time.

@@ -1,72 +1,193 @@
+variable "location" {
+  type        = string
+  description = "Region for the new resources. Must match cae-golf-assist. The free trial allows one Container Apps environment per region, so this plan does not create another."
+  default     = "uksouth"
+}
+
 variable "resource_group_name" {
   type        = string
-  description = "Resource group for the public demonstration."
+  description = "Resource group created for Best on the Planet. The golf map group is only read, so its environment is left alone."
   default     = "rg-bestontheplanet-uk-south"
 }
 
-variable "location" {
+variable "container_app_environment_name" {
   type        = string
-  description = "Azure region. The default is UK South."
-  default     = "uksouth"
+  description = "Existing Container Apps environment. This plan reads it. It does not create one."
+  default     = "cae-golf-assist"
+
+  validation {
+    condition     = var.container_app_environment_name == "cae-golf-assist"
+    error_message = "Reuse cae-golf-assist. Do not point this plan at a new environment."
+  }
+}
+
+variable "container_app_environment_resource_group_name" {
+  type        = string
+  description = "Resource group that already holds cae-golf-assist."
+  default     = "rg-ukgolfmap-uk-south"
+
+  validation {
+    condition     = var.container_app_environment_resource_group_name == "rg-ukgolfmap-uk-south"
+    error_message = "cae-golf-assist lives in rg-ukgolfmap-uk-south."
+  }
+}
+
+variable "allow_other_subscription" {
+  type        = bool
+  description = "Leave false. True skips the check that the signed-in subscription is named Azure subscription 1."
+  default     = false
 }
 
 variable "forecast_image" {
   type        = string
-  description = "Forecast image. Nothing is pushed until the registry step is enabled."
+  description = "Forecast image. Nothing is pushed until the image workflow is enabled."
   default     = "ghcr.io/damonshetty/bestontheplanet-forecast:demo"
 }
 
 variable "mcp_image" {
   type        = string
-  description = "MCP image. Nothing is pushed until the registry step is enabled."
+  description = "MCP image. Nothing is pushed until the image workflow is enabled."
   default     = "ghcr.io/damonshetty/bestontheplanet-mcp:demo"
+}
+
+variable "refresh_image" {
+  type        = string
+  description = "Image for the optional nightly refresh. The job is off unless nightly_refresh_enabled is true, and this image is not built by CI."
+  default     = "ghcr.io/damonshetty/bestontheplanet-live:demo"
 }
 
 variable "ghcr_username" {
   type        = string
-  description = "GitHub username or org that can pull the images. Entered at the prompt. Not stored in git."
-  sensitive   = true
+  description = "GitHub username that can pull the images. Entered at the prompt. Not stored in git."
+  default     = "damonshetty"
 }
 
 variable "ghcr_token" {
   type        = string
-  description = "GitHub personal access token with read:packages. Entered at the prompt. Not stored in git."
+  description = "GitHub personal access token with read:packages, used only to pull images. Entered at the prompt. Stored in Key Vault, not in git."
   sensitive   = true
 }
 
 variable "forecast_api_token" {
   type        = string
-  description = "Bearer token for forecast admin, evaluation and price routes. Entered at the prompt."
+  description = "Bearer token for the forecast routes that stay closed in snapshot mode. Entered at the prompt. Stored in Key Vault, not in git."
   sensitive   = true
 }
 
 variable "mcp_api_token" {
   type        = string
-  description = "Bearer token used only when MCP_REQUIRE_TOKEN is true."
+  description = "Bearer token used only if MCP_REQUIRE_TOKEN is later set true. Entered at the prompt. Stored in Key Vault, not in git."
   sensitive   = true
 }
 
 variable "mcp_allowed_hosts" {
   type        = string
-  description = "Optional semicolon-separated Host allow-list for the MCP server. Empty keeps the image default of localhost and loopback. Set this to include mcp.bestontheplanet.org before that name is served."
-  default     = ""
+  description = "Semicolon-separated Host allow-list for the MCP server. * lets the Azure hostname through. After the first apply, set this to the mcp_fqdn output plus mcp.bestontheplanet.org if you use that name."
+  default     = "*"
 }
 
 variable "mcp_require_token" {
   type        = bool
-  description = "Damon chose a public MCP server, so this stays false. True would require a bearer token on /mcp. Either way, every response sends X-Robots-Tag: noindex, nofollow."
+  description = "The MCP read tools are public, so this stays false. Either way, every response sends X-Robots-Tag: noindex, nofollow."
   default     = false
+}
+
+variable "cors_allowed_origins" {
+  type        = list(string)
+  description = "Browser origins allowed to call the two apps. Localhost is not included."
+  default = [
+    "https://bestontheplanet.org",
+    "https://www.bestontheplanet.org",
+  ]
+
+  validation {
+    condition     = length(var.cors_allowed_origins) > 0 && alltrue([for origin in var.cors_allowed_origins : startswith(origin, "https://")])
+    error_message = "CORS origins must be https addresses."
+  }
+}
+
+variable "rate_limit_per_ip" {
+  type        = number
+  description = "Requests per client address per window. The address is the first X-Forwarded-For value, and only when the peer is the Container Apps ingress."
+  default     = 60
+
+  validation {
+    condition     = var.rate_limit_per_ip >= 1 && var.rate_limit_per_ip <= 600
+    error_message = "Per-client limit must be between 1 and 600."
+  }
+}
+
+variable "rate_limit_window_seconds" {
+  type        = number
+  description = "Length of the per-client rate-limit window."
+  default     = 60
+}
+
+variable "min_replicas" {
+  type        = number
+  description = "Minimum replicas. Stays 0 so an idle app scales to zero."
+  default     = 0
+
+  validation {
+    condition     = var.min_replicas == 0
+    error_message = "This demo scales to zero. min_replicas stays 0."
+  }
+}
+
+variable "max_replicas" {
+  type        = number
+  description = "Maximum replicas. Stays 1."
+  default     = 1
+
+  validation {
+    condition     = var.max_replicas == 1
+    error_message = "This demo runs at most one replica."
+  }
+}
+
+variable "kill_switch" {
+  type        = bool
+  description = "When true, both apps return 503 for data routes and close their public ingress. Health checks stay up. Apply again with false to bring them back."
+  default     = false
+}
+
+variable "nightly_refresh_enabled" {
+  type        = bool
+  description = "Create the nightly Cricsheet refresh job. Off by default. The job does not deploy the site."
+  default     = false
+}
+
+variable "budget_amount" {
+  type        = number
+  description = "Monthly budget in the subscription's billing currency. Default 10, meant as £10. A free-trial subscription often bills in US dollars, so confirm the currency in Cost Management before you rely on the figure."
+  default     = 10
+
+  validation {
+    condition     = var.budget_amount > 0 && var.budget_amount <= 10
+    error_message = "Keep the monthly budget at 10 or less."
+  }
 }
 
 variable "budget_email" {
   type        = string
-  description = "Address that receives the £10 monthly budget notifications."
+  description = "Address that receives the budget notifications. No default. Type it at the prompt. Do not commit it."
+  sensitive   = true
+
+  validation {
+    condition     = can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.budget_email))
+    error_message = "budget_email must look like an email address. Do not commit the address."
+  }
 }
 
 variable "budget_start" {
   type        = string
-  description = "UTC start of the budget, on the first day of a month."
+  description = "UTC start of the budget, on the first day of the current or a future month."
   default     = "2026-12-01T00:00:00Z"
+
+  validation {
+    condition     = can(regex("^[0-9]{4}-[0-9]{2}-01T00:00:00Z$", var.budget_start))
+    error_message = "budget_start must be midnight UTC on the first of a month, for example 2026-12-01T00:00:00Z."
+  }
 }
 
 variable "enable_custom_domains" {
@@ -89,6 +210,22 @@ variable "mcp_certificate_id" {
 
 variable "log_daily_quota_gb" {
   type        = number
-  description = "Log Analytics daily ingestion cap."
-  default     = 1
+  description = "Log Analytics daily ingestion cap for the new workspace. The default is a tenth of a gigabyte so a noisy day stops itself."
+  default     = 0.1
+
+  validation {
+    condition     = var.log_daily_quota_gb > 0 && var.log_daily_quota_gb <= 1
+    error_message = "Keep the daily log cap at 1 GB or less."
+  }
+}
+
+variable "key_vault_name" {
+  type        = string
+  description = "Globally unique Key Vault name. Change it if Azure says the name is taken."
+  default     = "kv-botp-uks-demo"
+
+  validation {
+    condition     = length(var.key_vault_name) >= 3 && length(var.key_vault_name) <= 24 && can(regex("^[a-zA-Z][a-zA-Z0-9-]+$", var.key_vault_name))
+    error_message = "Key Vault names are 3 to 24 letters, digits and hyphens, and start with a letter."
+  }
 }

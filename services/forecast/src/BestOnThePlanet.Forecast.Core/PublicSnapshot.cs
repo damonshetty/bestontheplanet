@@ -95,6 +95,13 @@ public sealed class SnapshotForecast
 
     public string SideB { get; set; } = "";
 
+    /// <summary>Match title from the published track. Omitted on the synthetic fixture.</summary>
+    public string? Fixture { get; set; }
+
+    public string? Format { get; set; }
+
+    public string? Venue { get; set; }
+
     public List<SnapshotOutcome> Outcomes { get; set; } = [];
 
     public string? Actual { get; set; }
@@ -271,6 +278,9 @@ public static class PublicProjection
         status = row.Status,
         model = new { name = row.ModelName, version = row.ModelVersion, role = "champion" },
         sides = new { sideA = row.SideA, sideB = row.SideB },
+        fixture = row.Fixture,
+        format = row.Format,
+        venue = row.Venue,
         outcomes = row.Outcomes.Select(outcome => new { id = outcome.Id, probability = outcome.Probability }),
         actual = row.Actual,
         brier = row.Brier,
@@ -323,7 +333,7 @@ public static class PublicProjection
         disclaimer = PublicCopy.Disclaimer,
         disclaimerUrl = PublicCopy.DisclaimerUrl,
         model = snapshot.ModelCard,
-        syntheticCalibration = snapshot.Calibration,
+        calibration = snapshot.Calibration,
         siteBacktest = snapshot.SiteBacktest.Select(row => new
         {
             row.Sport,

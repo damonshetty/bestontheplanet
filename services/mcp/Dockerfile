@@ -6,6 +6,7 @@ WORKDIR /src
 COPY mcp/Directory.Build.props mcp/global.json mcp/
 COPY mcp/src/ mcp/src/
 COPY mcp/fixtures/ mcp/fixtures/
+COPY forecast/snapshot/public.json forecast/snapshot/public.json
 COPY observability/BestOnThePlanet.Telemetry/ observability/BestOnThePlanet.Telemetry/
 COPY observability/BestOnThePlanet.ServiceDefaults/ observability/BestOnThePlanet.ServiceDefaults/
 RUN dotnet publish mcp/src/BestOnThePlanet.Mcp.Server/BestOnThePlanet.Mcp.Server.csproj -c Release -o /app /p:UseAppHost=false
@@ -16,6 +17,9 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
 RUN apk add --no-cache wget icu-libs
 WORKDIR /app
 COPY --from=build --chown=app:app /app ./
+# The published locked track. Local compose and the evals keep the synthetic fixture below.
+# Azure sets FORECAST_SNAPSHOT_PATH to this file.
+COPY --from=build --chown=app:app /src/forecast/snapshot/public.json /app/snapshot/public.json
 USER app
 ENV RAG_PROVIDER=mock \
     AZURE_OPENAI_ENABLED=false \

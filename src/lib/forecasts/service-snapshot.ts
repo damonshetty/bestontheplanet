@@ -2,20 +2,24 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 /**
- * The forecast service's public snapshot (services/forecast/snapshot/public.json),
- * trimmed to what the service's /forecasts/upcoming route returns. The players in
- * it are the service's synthetic test fixture, not real people.
+ * The forecast service's public snapshot (services/forecast/snapshot/public.json).
+ * The rows are the locked cricket forecasts the site publishes. Probabilities only.
  */
 export type ServiceForecast = {
   matchId: string
   sport: string
   startsAt: string
   lockedAt: string
+  status: string
   modelName: string
   modelVersion: string
+  fixture: string | null
+  format: string | null
+  venue: string | null
   sideA: string
   sideB: string
   outcomes: { id: string; probability: number }[]
+  correct: boolean | null
 }
 
 export type ServiceSnapshot = {
@@ -43,11 +47,16 @@ export async function loadServiceSnapshot(): Promise<ServiceSnapshot> {
       sport: row.sport,
       startsAt: row.startsAt,
       lockedAt: row.lockedAt,
+      status: row.status,
       modelName: row.modelName,
       modelVersion: row.modelVersion,
+      fixture: row.fixture ?? null,
+      format: row.format ?? null,
+      venue: row.venue ?? null,
       sideA: row.sideA,
       sideB: row.sideB,
       outcomes: row.outcomes.map((outcome) => ({ id: outcome.id, probability: outcome.probability })),
+      correct: typeof row.correct === 'boolean' ? row.correct : null,
     })),
     calibration: parsed.calibration.map((row) => ({
       sport: row.sport,

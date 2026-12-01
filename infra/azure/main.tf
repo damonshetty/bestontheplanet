@@ -1,6 +1,53 @@
+# Reads the existing Container Apps environment. Does not create one, and does
+# not import it into this state. An import would let a later apply change the
+# golf map environment. See docs/azure-deploy.md.
+
+data "azurerm_client_config" "current" {}
+
+data "azurerm_subscription" "current" {}
+
+data "azurerm_container_app_environment" "shared" {
+  name                = var.container_app_environment_name
+  resource_group_name = var.container_app_environment_resource_group_name
+}
+
+check "subscription_name" {
+  assert {
+    condition     = var.allow_other_subscription || data.azurerm_subscription.current.display_name == "Azure subscription 1"
+    error_message = "Sign in to the subscription named Azure subscription 1, or set allow_other_subscription only if you mean a different one."
+  }
+}
+
+check "custom_domain_certificates" {
+  assert {
+    condition     = !var.enable_custom_domains || (length(var.forecast_certificate_id) > 0 && length(var.mcp_certificate_id) > 0)
+    error_message = "Custom domains need forecast_certificate_id and mcp_certificate_id."
+  }
+}
+
+locals {
+  cors_origins = join(",", var.cors_allowed_origins)
+  kill_value   = var.kill_switch ? "true" : "false"
+  # Closing the public ingress takes the apps off the internet. The process
+  # kill switch still answers health checks and returns 503 for data routes.
+  public_ingress = !var.kill_switch
+}
+
 resource "azurerm_resource_group" "main" {
   name     = var.resource_group_name
   location = var.location
+
+  tags = {
+    project = "bestontheplanet"
+    purpose = "public-forecast-demo"
+  }
+}
+
+resource "azurerm_user_assigned_identity" "apps" {
+  name                = "id-bestontheplanet"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  tags                = azurerm_resource_group.main.tags
 }
 
 resource "azurerm_log_analytics_workspace" "main" {
@@ -10,29 +57,98 @@ resource "azurerm_log_analytics_workspace" "main" {
   sku                 = "PerGB2018"
   retention_in_days   = 30
   daily_quota_gb      = var.log_daily_quota_gb
+  tags                = azurerm_resource_group.main.tags
 }
 
-resource "azurerm_container_app_environment" "main" {
-  name                       = "cae-bestontheplanet-demo"
+resource "azurerm_application_insights" "main" {
+  name                = "appi-bestontheplanet"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  workspace_id        = azurerm_log_analytics_workspace.main.id
+  application_type    = "web"
+  tags                = azurerm_resource_group.main.tags
+}
+
+resource "azurerm_key_vault" "main" {
+  name                       = var.key_vault_name
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  rbac_authorization_enabled = true
+  purge_protection_enabled   = false
+  soft_delete_retention_days = 7
+  tags                       = azurerm_resource_group.main.tags
+}
+
+resource "azurerm_role_assignment" "deployer_secrets" {
+  scope                = azurerm_key_vault.main.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = data.azurerm_client_config.current.object_id
+}
+
+resource "azurerm_role_assignment" "apps_secrets" {
+  scope                = azurerm_key_vault.main.id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id         = azurerm_user_assigned_identity.apps.principal_id
+}
+
+resource "azurerm_key_vault_secret" "ghcr_token" {
+  name         = "ghcr-token"
+  value        = var.ghcr_token
+  key_vault_id = azurerm_key_vault.main.id
+  depends_on   = [azurerm_role_assignment.deployer_secrets]
+}
+
+resource "azurerm_key_vault_secret" "forecast_api_token" {
+  name         = "forecast-api-token"
+  value        = var.forecast_api_token
+  key_vault_id = azurerm_key_vault.main.id
+  depends_on   = [azurerm_role_assignment.deployer_secrets]
+}
+
+resource "azurerm_key_vault_secret" "mcp_api_token" {
+  name         = "mcp-api-token"
+  value        = var.mcp_api_token
+  key_vault_id = azurerm_key_vault.main.id
+  depends_on   = [azurerm_role_assignment.deployer_secrets]
+}
+
+resource "azurerm_key_vault_secret" "app_insights" {
+  name         = "appinsights-connection-string"
+  value        = azurerm_application_insights.main.connection_string
+  key_vault_id = azurerm_key_vault.main.id
+  depends_on   = [azurerm_role_assignment.deployer_secrets]
 }
 
 resource "azurerm_container_app" "forecast" {
   name                         = "ca-forecast"
   resource_group_name          = azurerm_resource_group.main.name
-  container_app_environment_id = azurerm_container_app_environment.main.id
+  container_app_environment_id = data.azurerm_container_app_environment.shared.id
   revision_mode                = "Single"
+  tags                         = azurerm_resource_group.main.tags
 
-  secret {
-    name  = "ghcr-token"
-    value = var.ghcr_token
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.apps.id]
   }
 
   secret {
-    name  = "forecast-api-token"
-    value = var.forecast_api_token
+    name                = "ghcr-token"
+    identity            = azurerm_user_assigned_identity.apps.id
+    key_vault_secret_id = azurerm_key_vault_secret.ghcr_token.versionless_id
+  }
+
+  secret {
+    name                = "forecast-api-token"
+    identity            = azurerm_user_assigned_identity.apps.id
+    key_vault_secret_id = azurerm_key_vault_secret.forecast_api_token.versionless_id
+  }
+
+  secret {
+    name                = "appinsights-connection-string"
+    identity            = azurerm_user_assigned_identity.apps.id
+    key_vault_secret_id = azurerm_key_vault_secret.app_insights.versionless_id
   }
 
   registry {
@@ -42,13 +158,20 @@ resource "azurerm_container_app" "forecast" {
   }
 
   ingress {
-    external_enabled = true
+    external_enabled = local.public_ingress
     target_port      = 8080
     transport        = "auto"
 
     traffic_weight {
       latest_revision = true
       percentage      = 100
+    }
+
+    cors {
+      allowed_origins    = var.cors_allowed_origins
+      allowed_methods    = ["GET", "HEAD", "OPTIONS"]
+      allowed_headers    = ["Accept", "Content-Type", "Authorization", "traceparent"]
+      max_age_in_seconds = 600
     }
 
     dynamic "custom_domain" {
@@ -62,8 +185,8 @@ resource "azurerm_container_app" "forecast" {
   }
 
   template {
-    min_replicas = 0
-    max_replicas = 1
+    min_replicas = var.min_replicas
+    max_replicas = var.max_replicas
 
     container {
       name   = "forecast"
@@ -87,8 +210,43 @@ resource "azurerm_container_app" "forecast" {
       }
 
       env {
+        name  = "FORECAST_CORS_ORIGINS"
+        value = local.cors_origins
+      }
+
+      env {
+        name  = "FORECAST_RATE_PER_IP"
+        value = tostring(var.rate_limit_per_ip)
+      }
+
+      env {
+        name  = "FORECAST_RATE_WINDOW_SECONDS"
+        value = tostring(var.rate_limit_window_seconds)
+      }
+
+      env {
+        name  = "PUBLIC_KILL_SWITCH"
+        value = local.kill_value
+      }
+
+      env {
+        name  = "FORECAST_KILL_SWITCH"
+        value = local.kill_value
+      }
+
+      env {
+        name  = "BOTP_OTEL_EXPORTER"
+        value = "azure"
+      }
+
+      env {
         name        = "FORECAST_API_TOKEN"
         secret_name = "forecast-api-token"
+      }
+
+      env {
+        name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+        secret_name = "appinsights-connection-string"
       }
 
       liveness_probe {
@@ -104,22 +262,38 @@ resource "azurerm_container_app" "forecast" {
       }
     }
   }
+
+  depends_on = [azurerm_role_assignment.apps_secrets]
 }
 
 resource "azurerm_container_app" "mcp" {
   name                         = "ca-mcp"
   resource_group_name          = azurerm_resource_group.main.name
-  container_app_environment_id = azurerm_container_app_environment.main.id
+  container_app_environment_id = data.azurerm_container_app_environment.shared.id
   revision_mode                = "Single"
+  tags                         = azurerm_resource_group.main.tags
 
-  secret {
-    name  = "ghcr-token"
-    value = var.ghcr_token
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.apps.id]
   }
 
   secret {
-    name  = "mcp-api-token"
-    value = var.mcp_api_token
+    name                = "ghcr-token"
+    identity            = azurerm_user_assigned_identity.apps.id
+    key_vault_secret_id = azurerm_key_vault_secret.ghcr_token.versionless_id
+  }
+
+  secret {
+    name                = "mcp-api-token"
+    identity            = azurerm_user_assigned_identity.apps.id
+    key_vault_secret_id = azurerm_key_vault_secret.mcp_api_token.versionless_id
+  }
+
+  secret {
+    name                = "appinsights-connection-string"
+    identity            = azurerm_user_assigned_identity.apps.id
+    key_vault_secret_id = azurerm_key_vault_secret.app_insights.versionless_id
   }
 
   registry {
@@ -129,13 +303,20 @@ resource "azurerm_container_app" "mcp" {
   }
 
   ingress {
-    external_enabled = true
+    external_enabled = local.public_ingress
     target_port      = 5090
     transport        = "auto"
 
     traffic_weight {
       latest_revision = true
       percentage      = 100
+    }
+
+    cors {
+      allowed_origins    = var.cors_allowed_origins
+      allowed_methods    = ["GET", "HEAD", "POST", "OPTIONS"]
+      allowed_headers    = ["Accept", "Content-Type", "Authorization", "traceparent"]
+      max_age_in_seconds = 600
     }
 
     dynamic "custom_domain" {
@@ -149,8 +330,8 @@ resource "azurerm_container_app" "mcp" {
   }
 
   template {
-    min_replicas = 0
-    max_replicas = 1
+    min_replicas = var.min_replicas
+    max_replicas = var.max_replicas
 
     container {
       name   = "mcp"
@@ -183,29 +364,69 @@ resource "azurerm_container_app" "mcp" {
         value = "true"
       }
 
-      # Chosen setting: the MCP server is public. Leave mcp_require_token false.
-      # Indexing is blocked in the app (X-Robots-Tag and /robots.txt), not by a token.
       env {
         name  = "MCP_REQUIRE_TOKEN"
         value = var.mcp_require_token ? "true" : "false"
       }
 
-      dynamic "env" {
-        for_each = var.mcp_allowed_hosts == "" ? [] : [var.mcp_allowed_hosts]
-        content {
-          name  = "MCP_ALLOWED_HOSTS"
-          value = env.value
-        }
+      env {
+        name  = "MCP_ALLOWED_HOSTS"
+        value = var.mcp_allowed_hosts
+      }
+
+      env {
+        name  = "MCP_CORS_ORIGINS"
+        value = local.cors_origins
+      }
+
+      env {
+        name  = "MCP_HTTP_RATE_PER_IP"
+        value = tostring(var.rate_limit_per_ip)
+      }
+
+      env {
+        name  = "MCP_HTTP_RATE_WINDOW_SECONDS"
+        value = tostring(var.rate_limit_window_seconds)
+      }
+
+      env {
+        name  = "MCP_RATE_LIMIT"
+        value = tostring(var.rate_limit_per_ip)
+      }
+
+      env {
+        name  = "MCP_RATE_WINDOW_SECONDS"
+        value = tostring(var.rate_limit_window_seconds)
+      }
+
+      env {
+        name  = "PUBLIC_KILL_SWITCH"
+        value = local.kill_value
+      }
+
+      env {
+        name  = "MCP_KILL_SWITCH"
+        value = local.kill_value
       }
 
       env {
         name  = "FORECAST_SNAPSHOT_PATH"
-        value = "/app/fixtures/forecast-snapshot.json"
+        value = "/app/snapshot/public.json"
+      }
+
+      env {
+        name  = "BOTP_OTEL_EXPORTER"
+        value = "azure"
       }
 
       env {
         name        = "MCP_API_TOKEN"
         secret_name = "mcp-api-token"
+      }
+
+      env {
+        name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+        secret_name = "appinsights-connection-string"
       }
 
       liveness_probe {
@@ -221,12 +442,76 @@ resource "azurerm_container_app" "mcp" {
       }
     }
   }
+
+  depends_on = [azurerm_role_assignment.apps_secrets]
+}
+
+# Off unless nightly_refresh_enabled is true. A run refreshes Cricsheet and
+# rescores inside the job container. That disk is thrown away, so the public
+# site and the snapshot image do not change by themselves.
+resource "azurerm_container_app_job" "refresh" {
+  count                        = var.nightly_refresh_enabled ? 1 : 0
+  name                         = "caj-cricsheet-refresh"
+  location                     = azurerm_resource_group.main.location
+  resource_group_name          = azurerm_resource_group.main.name
+  container_app_environment_id = data.azurerm_container_app_environment.shared.id
+  replica_timeout_in_seconds   = 3600
+  replica_retry_limit          = 0
+  tags                         = azurerm_resource_group.main.tags
+
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.apps.id]
+  }
+
+  secret {
+    name                = "ghcr-token"
+    identity            = azurerm_user_assigned_identity.apps.id
+    key_vault_secret_id = azurerm_key_vault_secret.ghcr_token.versionless_id
+  }
+
+  registry {
+    server               = "ghcr.io"
+    username             = var.ghcr_username
+    password_secret_name = "ghcr-token"
+  }
+
+  schedule_trigger_config {
+    # 06:20 UTC. NCRONTAB is six fields: second minute hour day month weekday.
+    cron_expression          = "0 20 6 * * *"
+    parallelism              = 1
+    replica_completion_count = 1
+  }
+
+  template {
+    container {
+      name   = "refresh"
+      image  = var.refresh_image
+      cpu    = 0.5
+      memory = "1Gi"
+
+      command = ["npm"]
+      args    = ["run", "live"]
+
+      env {
+        name  = "RAG_PROVIDER"
+        value = "mock"
+      }
+
+      env {
+        name  = "AZURE_OPENAI_ENABLED"
+        value = "false"
+      }
+    }
+  }
+
+  depends_on = [azurerm_role_assignment.apps_secrets]
 }
 
 resource "azurerm_consumption_budget_resource_group" "demo" {
   name              = "budget-bestontheplanet-demo"
   resource_group_id = azurerm_resource_group.main.id
-  amount            = 10
+  amount            = var.budget_amount
   time_grain        = "Monthly"
 
   time_period {
@@ -245,21 +530,5 @@ resource "azurerm_consumption_budget_resource_group" "demo" {
     threshold      = 100
     operator       = "GreaterThan"
     contact_emails = [var.budget_email]
-  }
-}
-
-# Postgres is not part of v1. The private forecast mode would add a
-# flexible server (or Azure Database for PostgreSQL) in this resource group,
-# a private DNS zone, and a connection string secret on ca-forecast.
-# The public snapshot mode does not need it.
-#
-# Service Bus is not part of v1. Result ingestion would add a Basic namespace
-# and a match-results queue, plus a worker container app with ingress turned
-# off. The public snapshot does not consume the queue.
-
-check "custom_domain_certificates" {
-  assert {
-    condition     = !var.enable_custom_domains || (length(var.forecast_certificate_id) > 0 && length(var.mcp_certificate_id) > 0)
-    error_message = "Custom domains need forecast_certificate_id and mcp_certificate_id."
   }
 }

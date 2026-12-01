@@ -8,7 +8,7 @@ using BestOnThePlanet.Mcp.Core;
 
 var repo = FindRepo(AppContext.BaseDirectory);
 Environment.SetEnvironmentVariable("MCP_FIXTURE_PATH", Path.Combine(repo, "services", "mcp", "fixtures", "rankings.json"));
-Environment.SetEnvironmentVariable("FORECAST_SNAPSHOT_PATH", Path.Combine(repo, "services", "forecast", "snapshot", "public.json"));
+Environment.SetEnvironmentVariable("FORECAST_SNAPSHOT_PATH", Path.Combine(repo, "services", "mcp", "fixtures", "forecast-snapshot.json"));
 
 var destination = Path.Combine(repo, "src", "lib", "playground", "replies.json");
 var check = args.Contains("--check");
@@ -137,7 +137,7 @@ static async Task<Dictionary<string, JsonElement>> HttpEnvelopes(string repo, Ca
     start.Environment["RAG_PROVIDER"] = "mock";
     start.Environment["AZURE_OPENAI_ENABLED"] = "false";
     start.Environment["MCP_FIXTURE_PATH"] = Path.Combine(repo, "services", "mcp", "fixtures", "rankings.json");
-    start.Environment["FORECAST_SNAPSHOT_PATH"] = Path.Combine(repo, "services", "forecast", "snapshot", "public.json");
+    start.Environment["FORECAST_SNAPSHOT_PATH"] = Path.Combine(repo, "services", "mcp", "fixtures", "forecast-snapshot.json");
     start.Environment.Remove("MCP_REQUIRE_TOKEN");
 
     using var process = Process.Start(start) ?? throw new InvalidOperationException("The MCP server did not start.");

@@ -169,12 +169,11 @@ jobs:
       - name: Do not push
         run: echo "Images stay on this runner. Push is a separate disabled job."
 
-  # Push stays off until Damon says yes. To enable it:
-  # 1. Change `if` below to a real condition, for example
-  #    github.ref == 'refs/heads/main' && vars.BOTP_PUSH_IMAGES == 'true'.
-  # 2. Add a repository secret GHCR_TOKEN with write:packages.
-  # 3. Uncomment the login and push steps.
-  # 4. Do not put the token in the workflow file.
+  # Push stays off on every CI run. The manual workflow is
+  # .github/workflows/image-push.yml. It runs only from the Actions tab, and
+  # only when the repository variable BOTP_PUSH_IMAGES is exactly true.
+  # Add a repository secret GHCR_TOKEN with write:packages. Do not put the token
+  # in a workflow file.
   showcase-push:
     if: false
     runs-on: ubuntu-latest
@@ -189,3 +188,21 @@ jobs:
       #     password: ${{ secrets.GHCR_TOKEN }}
       # - run: docker push ghcr.io/damonshetty/bestontheplanet-forecast:demo
       # - run: docker push ghcr.io/damonshetty/bestontheplanet-mcp:demo
+
+  # Format and validate only. No Azure login, no backend, no apply.
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Check formatting
+        working-directory: infra/azure
+        run: terraform fmt -check -recursive
+      - name: Validate without Azure
+        working-directory: infra/azure
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate

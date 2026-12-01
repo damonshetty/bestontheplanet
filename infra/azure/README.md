@@ -1,7 +1,7 @@
 # Azure plan
 
-This directory is a plan for a later demonstration. Do not run `terraform apply` until Damon has agreed the subscription and the £10 budget. CI does not apply it, and this repository does not contain Azure credentials.
+Do not run `terraform apply` until you have read [docs/azure-deploy.md](../../docs/azure-deploy.md) and agreed the budget. CI does not apply this, and this repository does not contain Azure credentials.
 
-The commands, the DNS records and the cost estimates are in `docs/ai-showcase.md`.
+This directory reads the existing Container Apps environment `cae-golf-assist` in `rg-ukgolfmap-uk-south`. It does not create a new environment. Do not `terraform import` that environment: an import would let a later apply change the golf map.
 
-`terraform validate` checks the files. `terraform plan` also needs an Azure login, which this preparation does not have.
+`terraform validate` checks the files and does not contact Azure. `terraform plan` needs an Azure login.
