@@ -2,8 +2,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
+import { ForecastResults } from '@/components/forecast-results'
+import { ForecastSummary } from '@/components/forecast-summary'
 import { DraftFlag } from '@/components/shell'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
+import { toResultRows, unscoredDrawIds, type LockedForecast } from '@/lib/forecasts/results-table'
+import { loadTestDrawRecords } from '@/lib/forecasts/unscored-draws'
 import { FORECASTS, count, fixed, pct } from '@/lib/forecasts/public'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
@@ -15,11 +19,24 @@ export const metadata = pageMetadata({
   indexable: false,
 })
 
-const FORMAT: Record<string, string> = { test: 'Test', odi: 'ODI', t20: 'T20I' }
-
 export default function PredictionsPage() {
   if (!forecastsPublic()) notFound()
   const { locked, scored, models, walkForward020, checked, trackRecord } = FORECASTS
+  const forecasts = locked.map(
+    (row): LockedForecast => ({
+      id: row.id,
+      sport: row.sport,
+      fixture: row.fixture,
+      event: row.event,
+      format: row.format,
+      venue: row.venue,
+      startsAt: row.startsAt,
+      modelVersion: row.modelVersion,
+      probabilities: row.probabilities,
+      evaluation: row.evaluation ? { correct: row.evaluation.correct, logLoss: row.evaluation.logLoss } : null,
+    }),
+  )
+  const rows = toResultRows(forecasts, unscoredDrawIds(forecasts, loadTestDrawRecords()))
   const cricket = walkForward020.cricket
   const coin = cricket.baselines.find((row) => row.name === 'Coin flip')
   const lockedOn = [...new Set(locked.map((row) => row.lockedAt))]
@@ -34,6 +51,7 @@ export default function PredictionsPage() {
       <DraftFlag status="draft" />
       <ForecastDisclaimer />
       <ForecastLinks current="/predictions" />
+      <ForecastSummary rows={rows} />
       <div className="prose">
         <p>
           Each row below is a probability the model wrote down before the match started. It is stored with the time it was
@@ -97,48 +115,7 @@ export default function PredictionsPage() {
 
       <section className="forecast-section" id="locked">
         <h2>Locked forecasts</h2>
-        <div className="scroll-x">
-          <table className="stat-table">
-            <caption>Win probability for each side. A Test can also be drawn; this model does not price a draw, so a drawn Test is not scored.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Starts (UK date)</th>
-                <th scope="col">Match</th>
-                <th scope="col">Format</th>
-                <th scope="col">Model probability</th>
-                <th scope="col">Model</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {locked.map((row) => (
-                <tr key={row.id}>
-                  <td>{formatUkDate(row.startsAt)}</td>
-                  <td>
-                    {row.fixture}
-                    {row.venue ? <div className="meta">{row.venue}</div> : null}
-                  </td>
-                  <td>{row.format ? (FORMAT[row.format] ?? row.format) : '—'}</td>
-                  <td>
-                    {row.probabilities.map((outcome) => (
-                      <div key={outcome.id}>
-                        {outcome.id} {pct(outcome.probability)}
-                      </div>
-                    ))}
-                  </td>
-                  <td>{row.modelVersion}</td>
-                  <td>
-                    {row.evaluation
-                      ? row.evaluation.correct
-                        ? 'Scored: favourite was right'
-                        : 'Scored: favourite missed'
-                      : 'Not scored yet'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ForecastResults rows={rows} />
       </section>
 
       <section className="forecast-section prose">
