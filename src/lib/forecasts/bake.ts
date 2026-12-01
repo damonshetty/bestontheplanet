@@ -123,7 +123,23 @@ export function bakeForecastSnapshot(root = process.cwd()) {
       startsAt: string
       probabilities: { id: string; probability: number }[]
     }[]
-    evaluations: unknown[]
+    evaluations: {
+      predictionId: string
+      fixtureId: string
+      actualId: string
+      correct: boolean
+      brier: number
+      logLoss: number
+      favouriteId: string
+    }[]
+    scoreboard: {
+      sport: string
+      role: string
+      n: number
+      accuracy: number | null
+      brier: number | null
+      logLoss: number | null
+    }[]
     models: {
       id: string
       sport: string
@@ -145,6 +161,35 @@ export function bakeForecastSnapshot(root = process.cwd()) {
     root,
     'data/official-ranks/fide-standard.json',
   )
+
+  const chessDates = read<{
+    checkedOn: string
+    note: string
+    split: {
+      rule: string
+      trainFrom: string
+      trainTo: string
+      trainDates: number
+      heldOutFrom: string
+      heldOutTo: string
+      heldOutDates: number
+    }
+    sample: { records: number; from: string; to: string; checkedOn: string }
+    allGames: {
+      engine: Score
+      baselines: { coinFlip: Score; drawRate: Score; fideLogistic: Score }
+    }
+    heldOut: {
+      engine: Score
+      baselines: { coinFlip: Score; drawRate: Score; fideLogistic: Score }
+      contextFit: Record<string, unknown> | null
+    }
+    previous: {
+      checkedOn: string
+      allGames: { engine: Score; baselines: { coinFlip: Score; drawRate: Score; fideLogistic: Score } }
+      heldOut: { engine: Score }
+    }
+  }>(root, 'data/backtests/report-0.3.1-chess-dates-2026-12-01.json')
 
   const bySport = (sport: string) => {
     const row = report.find((entry) => entry.sport === sport)
@@ -170,11 +215,13 @@ export function bakeForecastSnapshot(root = process.cwd()) {
   })
 
   const fixtures = new Map(track.fixtures.map((fixture) => [fixture.id, fixture]))
+  const evaluations = new Map(track.evaluations.map((evaluation) => [evaluation.predictionId, evaluation]))
   const locked = track.predictions
     .filter((prediction) => prediction.locked)
     .map((prediction) => {
       const fixture = fixtures.get(prediction.fixtureId)
       if (!fixture) throw new Error(`no fixture for ${prediction.id}`)
+      const evaluation = evaluations.get(prediction.id)
       return {
         id: prediction.id,
         sport: prediction.sport,
@@ -191,6 +238,15 @@ export function bakeForecastSnapshot(root = process.cwd()) {
         fixtureCredit: fixture.credit ?? null,
         fixtureCheckedOn: fixture.checkedOn,
         resultRecorded: fixture.resultId !== null,
+        evaluation: evaluation
+          ? {
+              actualId: evaluation.actualId,
+              correct: evaluation.correct,
+              brier: evaluation.brier,
+              logLoss: evaluation.logLoss,
+              favouriteId: evaluation.favouriteId,
+            }
+          : null,
       }
     })
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.fixture.localeCompare(b.fixture))
@@ -202,10 +258,12 @@ export function bakeForecastSnapshot(root = process.cwd()) {
       'data/backtests/report.json',
       'data/backtests/report-0.3.json',
       'data/backtests/report-0.3.1.json',
+      'data/backtests/report-0.3.1-chess-dates-2026-12-01.json',
       'data/live/track.json',
       'docs/backtests/real-data-2026-10.md',
       'docs/backtests/method-0.3.0-2026-10.md',
       'docs/backtests/method-0.3.1-2026-11.md',
+      'docs/backtests/method-0.3.1-chess-dates-2026-12-01.md',
       'docs/methodology/changelog.md',
     ],
     checked: {
@@ -214,6 +272,7 @@ export function bakeForecastSnapshot(root = process.cwd()) {
       report031: r031.checkedOn,
       trackUpdatedAt: track.updatedAt,
       chessDatesFixedOn: chessFile.checkedOn,
+      chessDatesRerunOn: chessDates.checkedOn,
     },
     fide: {
       body: fide.body,
@@ -293,8 +352,48 @@ export function bakeForecastSnapshot(root = process.cwd()) {
       chessContext: model.parameters.forecast.chessContext === true,
       cricketContext: model.parameters.forecast.cricketContext === true,
     })),
+    chessDatesRerun: {
+      checkedOn: chessDates.checkedOn,
+      note: chessDates.note,
+      split: chessDates.split,
+      sample: chessDates.sample,
+      allGames: {
+        engine: score(chessDates.allGames.engine),
+        coinFlip: score(chessDates.allGames.baselines.coinFlip),
+        drawRate: score(chessDates.allGames.baselines.drawRate),
+        fideLogistic: score(chessDates.allGames.baselines.fideLogistic),
+      },
+      heldOut: {
+        engine: score(chessDates.heldOut.engine),
+        coinFlip: score(chessDates.heldOut.baselines.coinFlip),
+        drawRate: score(chessDates.heldOut.baselines.drawRate),
+        fideLogistic: score(chessDates.heldOut.baselines.fideLogistic),
+        contextFit: chessDates.heldOut.contextFit,
+      },
+      previous: {
+        checkedOn: chessDates.previous.checkedOn,
+        allGames: {
+          engine: score(chessDates.previous.allGames.engine),
+          coinFlip: score(chessDates.previous.allGames.baselines.coinFlip),
+          drawRate: score(chessDates.previous.allGames.baselines.drawRate),
+          fideLogistic: score(chessDates.previous.allGames.baselines.fideLogistic),
+        },
+        heldOut: { engine: score(chessDates.previous.heldOut.engine) },
+      },
+    },
     locked,
     scored: track.evaluations.length,
+    trackRecord: {
+      locked: track.predictions.filter((prediction) => prediction.locked).length,
+      scored: track.evaluations.length,
+      favouritesWon: track.evaluations.filter((evaluation) => evaluation.favouriteId === evaluation.actualId).length,
+      cricket: (() => {
+        const row = track.scoreboard.find((item) => item.sport === 'cricket' && item.n > 0)
+        return row
+          ? { n: row.n, accuracy: row.accuracy, brier: row.brier, logLoss: row.logLoss }
+          : null
+      })(),
+    },
   }
 }
 

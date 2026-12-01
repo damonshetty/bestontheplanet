@@ -2,6 +2,10 @@
 
 The public demonstration stays on **0.2.0-draft**. Study version **0.3.0-draft** is cricket and chess only. From 1 Nov 2026 the private chess forecast champion is **0.3.0-draft**. Cricket’s private champion stays **0.2.0-draft**. A promotion does not rewrite a locked prediction. Real-data scores stay in `docs/backtests/`.
 
+## 2026-12-01 (date re-run and live scores)
+
+Chess 0.3.0-draft was re-run on the per-game dates fixed on 29 Nov 2026, with the same published K and the same calendar split. The new figures are in [method-0.3.1-chess-dates-2026-12-01.md](../backtests/method-0.3.1-chess-dates-2026-12-01.md). They replace the pre-fix 0.3.0 numbers on the backtests page. The live champions are unchanged. 17 of the 26 cricket forecasts locked on 25 Oct 2026 were scored from a Cricsheet refresh; 46 December men’s internationals were locked before they started. No chess pairing was pre-registered: no elite classical round-robin starting within about four weeks had a confirmed full player list on Lichess or Wikipedia before round 1. Details are in [scoring-2026-12-01.md](../live/scoring-2026-12-01.md).
+
 ## 0.2.0-draft (2026-10-24)
 
 Elo point rating, K scaled by event tier, Glicko-2 rating deviation, 12-month window, six-month half-life. Cricket format weights are Test 1, ODI 0.75, T20 0.55, on one shared rating. Chess Davidson ν is fixed: classical 0.55, rapid 0.35, blitz 0.22, bullet 0.12. No home term. No White first-move term. Test draws are stored and not scored. `npm run retune` searches K (16, 24, 32), half-life (4, 6, 9 months) and recent-weight factor (0.8, 1, 1.25). A new model version needs a held-out log-loss gain of at least 0.01 on at least two events.

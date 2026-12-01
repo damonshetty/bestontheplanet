@@ -48,6 +48,8 @@ export function baselineReport(input: {
   config: ScoringConfig
   events: ScoredEvent[]
   context: Map<string, MatchContext>
+  /** When set, earlier events still update walk-forward rates, but only these dates enter the scores. */
+  scoreDates?: ReadonlySet<string>
 }): BaselineMetrics[] {
   const events = [...input.events].sort((a, b) => a.date.localeCompare(b.date) || a.eventId.localeCompare(b.eventId))
   const higherEngine: Row[] = []
@@ -88,28 +90,33 @@ export function baselineReport(input: {
       openDate = event.date
     }
     const context = input.context.get(event.sourceEventId)
+    const selected = !input.scoreDates || input.scoreDates.has(event.date)
     const width = Math.max(1, event.forecast.outcomes.length)
-    coin.push({ probabilities: event.forecast.outcomes.map(() => 1 / width), actualIndex: event.actualIndex })
-    higherEngine.push({ probabilities: higherRated(event), actualIndex: event.actualIndex })
-    ratingOnly.push({ probabilities: ratingOnlyProbabilities(event, input.config), actualIndex: event.actualIndex })
+    if (selected) {
+      coin.push({ probabilities: event.forecast.outcomes.map(() => 1 / width), actualIndex: event.actualIndex })
+      higherEngine.push({ probabilities: higherRated(event), actualIndex: event.actualIndex })
+      ratingOnly.push({ probabilities: ratingOnlyProbabilities(event, input.config), actualIndex: event.actualIndex })
+    }
 
     if (input.sport === 'cricket') {
       const probabilities = homeProbabilities(event, context?.homeId ?? null, homeWins, awayWins)
-      home.push({ probabilities, actualIndex: event.actualIndex })
+      if (selected) home.push({ probabilities, actualIndex: event.actualIndex })
       if (context?.homeId && event.forecast.outcomes.some((outcome) => outcome.id === context.homeId)) {
-        homeOnly.push({ probabilities, actualIndex: event.actualIndex })
+        if (selected) homeOnly.push({ probabilities, actualIndex: event.actualIndex })
         pendingHome.push(event.actualId === context.homeId)
       }
     } else {
-      fideLogistic.push({
-        probabilities: fideProbabilities(event, input.config, context),
-        actualIndex: event.actualIndex,
-      })
-      fideHardRows.push({ probabilities: fideHard(event, context), actualIndex: event.actualIndex })
-      drawRate.push({
-        probabilities: drawRateProbabilities(event, context, whiteWins, draws, blackWins),
-        actualIndex: event.actualIndex,
-      })
+      if (selected) {
+        fideLogistic.push({
+          probabilities: fideProbabilities(event, input.config, context),
+          actualIndex: event.actualIndex,
+        })
+        fideHardRows.push({ probabilities: fideHard(event, context), actualIndex: event.actualIndex })
+        drawRate.push({
+          probabilities: drawRateProbabilities(event, context, whiteWins, draws, blackWins),
+          actualIndex: event.actualIndex,
+        })
+      }
       const outcome = chessOutcome(event, context)
       if (outcome) pendingChess.push(outcome)
     }

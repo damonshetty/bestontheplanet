@@ -1,6 +1,6 @@
 {
   "schema": "live-admin-fixtures/1",
-  "credit": "Teams, dates and venues checked on 2026-10-25 against the English Wikipedia article \"International cricket in 2026–27\", CC BY-SA 4.0. https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327 Wikipedia did not publish a clock time. startsAt is 00:00 UTC on the listed date, which is before a morning start in New Zealand, Namibia, the UAE, Bangladesh and South Africa. The row is an admin entry, not a scrape of a forbidden site.",
+  "credit": "Teams, dates and venues checked on 2026-10-25 against the English Wikipedia article \"International cricket in 2026\u201327\", CC BY-SA 4.0. https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327 Wikipedia did not publish a clock time. startsAt is 00:00 UTC on the listed date, which is before a morning start in New Zealand, Namibia, the UAE, Bangladesh and South Africa. The row is an admin entry, not a scrape of a forbidden site. December 2026 men's internationals were added on 2026-11-30 from the same article, still CC BY-SA 4.0. Only fixtures with a confirmed date and two named teams were kept. The 4th Australia\u2013New Zealand Test and the 3rd South Africa\u2013England Test start in January 2027 and were left out. startsAt is again 00:00 UTC on the listed date. Qualifier Play-off homeId is null, as for the earlier UAE tri-series.",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -9,14 +9,20 @@
       "eventName": "World Test Championship, Australia tour of South Africa",
       "startsAt": "2026-10-27T00:00:00.000Z",
       "entrants": [
-        { "personId": "South Africa", "side": "a" },
-        { "personId": "Australia", "side": "b" }
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Australia",
+          "side": "b"
+        }
       ],
       "cricketFormat": "test",
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Newlands Cricket Ground",
       "city": "Cape Town"
     },
@@ -27,14 +33,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-10-27T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "t20",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Wellington Regional Stadium",
       "city": "Wellington"
     },
@@ -45,14 +57,20 @@
       "eventName": "Ireland tour of Namibia",
       "startsAt": "2026-10-27T00:00:00.000Z",
       "entrants": [
-        { "personId": "Namibia", "side": "a" },
-        { "personId": "Ireland", "side": "b" }
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "Namibia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "High Performance Oval",
       "city": "Windhoek"
     },
@@ -63,14 +81,20 @@
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-10-27T00:00:00.000Z",
       "entrants": [
-        { "personId": "Netherlands", "side": "a" },
-        { "personId": "Oman", "side": "b" }
+        {
+          "personId": "Netherlands",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -81,14 +105,20 @@
       "eventName": "Zimbabwe against Afghanistan in the United Arab Emirates",
       "startsAt": "2026-10-27T00:00:00.000Z",
       "entrants": [
-        { "personId": "Zimbabwe", "side": "a" },
-        { "personId": "Afghanistan", "side": "b" }
+        {
+          "personId": "Zimbabwe",
+          "side": "a"
+        },
+        {
+          "personId": "Afghanistan",
+          "side": "b"
+        }
       ],
       "cricketFormat": "t20",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -99,14 +129,20 @@
       "eventName": "World Test Championship, West Indies tour of Bangladesh",
       "startsAt": "2026-10-28T00:00:00.000Z",
       "entrants": [
-        { "personId": "Bangladesh", "side": "a" },
-        { "personId": "West Indies", "side": "b" }
+        {
+          "personId": "Bangladesh",
+          "side": "a"
+        },
+        {
+          "personId": "West Indies",
+          "side": "b"
+        }
       ],
       "cricketFormat": "test",
       "homeId": "Bangladesh",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Sher-e-Bangla National Cricket Stadium",
       "city": "Dhaka"
     },
@@ -117,14 +153,20 @@
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-10-29T00:00:00.000Z",
       "entrants": [
-        { "personId": "United Arab Emirates", "side": "a" },
-        { "personId": "Oman", "side": "b" }
+        {
+          "personId": "United Arab Emirates",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -135,14 +177,20 @@
       "eventName": "Zimbabwe against Afghanistan in the United Arab Emirates",
       "startsAt": "2026-10-29T00:00:00.000Z",
       "entrants": [
-        { "personId": "Zimbabwe", "side": "a" },
-        { "personId": "Afghanistan", "side": "b" }
+        {
+          "personId": "Zimbabwe",
+          "side": "a"
+        },
+        {
+          "personId": "Afghanistan",
+          "side": "b"
+        }
       ],
       "cricketFormat": "t20",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -153,14 +201,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-10-30T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "t20",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Eden Park",
       "city": "Auckland"
     },
@@ -171,14 +225,20 @@
       "eventName": "Ireland tour of Namibia",
       "startsAt": "2026-10-30T00:00:00.000Z",
       "entrants": [
-        { "personId": "Namibia", "side": "a" },
-        { "personId": "Ireland", "side": "b" }
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "Namibia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "High Performance Oval",
       "city": "Windhoek"
     },
@@ -189,14 +249,20 @@
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-10-31T00:00:00.000Z",
       "entrants": [
-        { "personId": "United Arab Emirates", "side": "a" },
-        { "personId": "Netherlands", "side": "b" }
+        {
+          "personId": "United Arab Emirates",
+          "side": "a"
+        },
+        {
+          "personId": "Netherlands",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -207,14 +273,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-01T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "t20",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Seddon Park",
       "city": "Hamilton"
     },
@@ -225,14 +297,20 @@
       "eventName": "Ireland tour of Namibia",
       "startsAt": "2026-11-01T00:00:00.000Z",
       "entrants": [
-        { "personId": "Namibia", "side": "a" },
-        { "personId": "Ireland", "side": "b" }
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "Namibia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "High Performance Oval",
       "city": "Windhoek"
     },
@@ -243,14 +321,20 @@
       "eventName": "Zimbabwe against Afghanistan in the United Arab Emirates",
       "startsAt": "2026-11-01T00:00:00.000Z",
       "entrants": [
-        { "personId": "Zimbabwe", "side": "a" },
-        { "personId": "Afghanistan", "side": "b" }
+        {
+          "personId": "Zimbabwe",
+          "side": "a"
+        },
+        {
+          "personId": "Afghanistan",
+          "side": "b"
+        }
       ],
       "cricketFormat": "t20",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -261,14 +345,20 @@
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-11-02T00:00:00.000Z",
       "entrants": [
-        { "personId": "Netherlands", "side": "a" },
-        { "personId": "Oman", "side": "b" }
+        {
+          "personId": "Netherlands",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -279,14 +369,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-04T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Eden Park",
       "city": "Auckland"
     },
@@ -297,14 +393,20 @@
       "eventName": "2026 United Arab Emirates Tri-Nation Series",
       "startsAt": "2026-11-04T00:00:00.000Z",
       "entrants": [
-        { "personId": "United Arab Emirates", "side": "a" },
-        { "personId": "Oman", "side": "b" }
+        {
+          "personId": "United Arab Emirates",
+          "side": "a"
+        },
+        {
+          "personId": "Oman",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -315,14 +417,20 @@
       "eventName": "Afghanistan tour of United Arab Emirates",
       "startsAt": "2026-11-05T00:00:00.000Z",
       "entrants": [
-        { "personId": "Afghanistan", "side": "a" },
-        { "personId": "Zimbabwe", "side": "b" }
+        {
+          "personId": "Afghanistan",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
       ],
       "cricketFormat": "test",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -333,14 +441,20 @@
       "eventName": "World Test Championship, West Indies tour of Bangladesh",
       "startsAt": "2026-11-05T00:00:00.000Z",
       "entrants": [
-        { "personId": "Bangladesh", "side": "a" },
-        { "personId": "West Indies", "side": "b" }
+        {
+          "personId": "Bangladesh",
+          "side": "a"
+        },
+        {
+          "personId": "West Indies",
+          "side": "b"
+        }
       ],
       "cricketFormat": "test",
       "homeId": "Bangladesh",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Sylhet International Cricket Stadium",
       "city": "Sylhet"
     },
@@ -351,14 +465,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-07T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Wellington Regional Stadium",
       "city": "Wellington"
     },
@@ -369,14 +489,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-10T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Seddon Park",
       "city": "Hamilton"
     },
@@ -387,14 +513,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-13T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Bay Oval",
       "city": "Tauranga"
     },
@@ -405,14 +537,20 @@
       "eventName": "Afghanistan tour of United Arab Emirates",
       "startsAt": "2026-11-13T00:00:00.000Z",
       "entrants": [
-        { "personId": "Afghanistan", "side": "a" },
-        { "personId": "Zimbabwe", "side": "b" }
+        {
+          "personId": "Afghanistan",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
       ],
       "cricketFormat": "test",
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -423,14 +561,20 @@
       "eventName": "India tour of New Zealand",
       "startsAt": "2026-11-15T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "odi",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Bay Oval",
       "city": "Tauranga"
     },
@@ -441,14 +585,20 @@
       "eventName": "World Test Championship, India tour of New Zealand",
       "startsAt": "2026-11-19T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "test",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Basin Reserve",
       "city": "Wellington"
     },
@@ -459,16 +609,1126 @@
       "eventName": "World Test Championship, India tour of New Zealand",
       "startsAt": "2026-11-27T00:00:00.000Z",
       "entrants": [
-        { "personId": "New Zealand", "side": "a" },
-        { "personId": "India", "side": "b" }
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "India",
+          "side": "b"
+        }
       ],
       "cricketFormat": "test",
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
       "venue": "Hagley Oval",
       "city": "Christchurch"
+    },
+    {
+      "id": "aus-eng-t20-2026-12-02",
+      "sport": "cricket",
+      "name": "Australia vs England, 5th T20I",
+      "eventName": "England tour of Australia",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Manuka Oval",
+      "city": "Canberra"
+    },
+    {
+      "id": "sa-ban-odi-2026-12-01",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 1st ODI",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-01T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Buffalo Park",
+      "city": "East London"
+    },
+    {
+      "id": "sa-ban-odi-2026-12-04",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 2nd ODI",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "St George's Park Cricket Ground",
+      "city": "Gqeberha"
+    },
+    {
+      "id": "sa-ban-odi-2026-12-07",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 3rd ODI",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Newlands Cricket Ground",
+      "city": "Cape Town"
+    },
+    {
+      "id": "sa-ban-t20-2026-12-10",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 1st T20I",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "De Beers Diamond Oval",
+      "city": "Kimberley"
+    },
+    {
+      "id": "sa-ban-t20-2026-12-12",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 2nd T20I",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Willowmoore Park",
+      "city": "Benoni"
+    },
+    {
+      "id": "sa-ban-t20-2026-12-13",
+      "sport": "cricket",
+      "name": "South Africa vs Bangladesh, 3rd T20I",
+      "eventName": "Bangladesh tour of South Africa",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "Bangladesh",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Centurion Park",
+      "city": "Centurion"
+    },
+    {
+      "id": "nep-ita-odi-2026-12-04",
+      "sport": "cricket",
+      "name": "Nepal vs Italy, 1st ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Italy",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "nam-uga-odi-2026-12-04",
+      "sport": "cricket",
+      "name": "Namibia vs Uganda, 2nd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "jer-uae-odi-2026-12-05",
+      "sport": "cricket",
+      "name": "Jersey vs United Arab Emirates, 3rd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "can-kuw-odi-2026-12-05",
+      "sport": "cricket",
+      "name": "Canada vs Kuwait, 4th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "nep-uga-odi-2026-12-06",
+      "sport": "cricket",
+      "name": "Nepal vs Uganda, 5th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "ita-nam-odi-2026-12-06",
+      "sport": "cricket",
+      "name": "Italy vs Namibia, 6th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "jer-kuw-odi-2026-12-07",
+      "sport": "cricket",
+      "name": "Jersey vs Kuwait, 7th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "can-uae-odi-2026-12-07",
+      "sport": "cricket",
+      "name": "Canada vs United Arab Emirates, 8th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "can-ita-odi-2026-12-09",
+      "sport": "cricket",
+      "name": "Canada vs Italy, 9th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Italy",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "jer-uga-odi-2026-12-09",
+      "sport": "cricket",
+      "name": "Jersey vs Uganda, 10th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "nep-uae-odi-2026-12-10",
+      "sport": "cricket",
+      "name": "Nepal vs United Arab Emirates, 11th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "kuw-nam-odi-2026-12-10",
+      "sport": "cricket",
+      "name": "Kuwait vs Namibia, 12th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Kuwait",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "nep-jer-odi-2026-12-12",
+      "sport": "cricket",
+      "name": "Nepal vs Jersey, 13th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Jersey",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "can-nam-odi-2026-12-12",
+      "sport": "cricket",
+      "name": "Canada vs Namibia, 14th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "kuw-uga-odi-2026-12-13",
+      "sport": "cricket",
+      "name": "Kuwait vs Uganda, 15th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Kuwait",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "ita-uae-odi-2026-12-13",
+      "sport": "cricket",
+      "name": "Italy vs United Arab Emirates, 16th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "nep-can-odi-2026-12-14",
+      "sport": "cricket",
+      "name": "Nepal vs Canada, 17th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Canada",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "jer-nam-odi-2026-12-14",
+      "sport": "cricket",
+      "name": "Jersey vs Namibia, 18th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Jersey",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "ita-uga-odi-2026-12-15",
+      "sport": "cricket",
+      "name": "Italy vs Uganda, 19th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "kuw-uae-odi-2026-12-15",
+      "sport": "cricket",
+      "name": "Kuwait vs United Arab Emirates, 20th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Kuwait",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "ita-kuw-odi-2026-12-17",
+      "sport": "cricket",
+      "name": "Italy vs Kuwait, 21st ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "can-jer-odi-2026-12-17",
+      "sport": "cricket",
+      "name": "Canada vs Jersey, 22nd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Jersey",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "nep-nam-odi-2026-12-18",
+      "sport": "cricket",
+      "name": "Nepal vs Namibia, 23rd ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Namibia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "uga-uae-odi-2026-12-18",
+      "sport": "cricket",
+      "name": "Uganda vs United Arab Emirates, 24th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Uganda",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "nam-uae-odi-2026-12-20",
+      "sport": "cricket",
+      "name": "Namibia vs United Arab Emirates, 25th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Namibia",
+          "side": "a"
+        },
+        {
+          "personId": "United Arab Emirates",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "ita-jer-odi-2026-12-20",
+      "sport": "cricket",
+      "name": "Italy vs Jersey, 26th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Italy",
+          "side": "a"
+        },
+        {
+          "personId": "Jersey",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "nep-kuw-odi-2026-12-21",
+      "sport": "cricket",
+      "name": "Nepal vs Kuwait, 27th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Nepal",
+          "side": "a"
+        },
+        {
+          "personId": "Kuwait",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Tribhuvan University International Cricket Ground",
+      "city": "Kirtipur"
+    },
+    {
+      "id": "can-uga-odi-2026-12-21",
+      "sport": "cricket",
+      "name": "Canada vs Uganda, 28th ODI",
+      "eventName": "2026 Cricket World Cup Qualifier Play-off",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Canada",
+          "side": "a"
+        },
+        {
+          "personId": "Uganda",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": null,
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Mulpani International Cricket Ground",
+      "city": "Mulpani"
+    },
+    {
+      "id": "aus-nz-test-2026-12-09",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 1st Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Perth Stadium",
+      "city": "Perth"
+    },
+    {
+      "id": "aus-nz-test-2026-12-17",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 2nd Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Adelaide Oval",
+      "city": "Adelaide"
+    },
+    {
+      "id": "aus-nz-test-2026-12-26",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 3rd Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Melbourne Cricket Ground",
+      "city": "Melbourne"
+    },
+    {
+      "id": "ind-sl-odi-2026-12-13",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 1st ODI",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "ACA\u2013VDCA Cricket Stadium",
+      "city": "Visakhapatnam"
+    },
+    {
+      "id": "ind-sl-odi-2026-12-16",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 2nd ODI",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "M. Chinnaswamy Stadium",
+      "city": "Bengaluru"
+    },
+    {
+      "id": "ind-sl-odi-2026-12-19",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 3rd ODI",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Narendra Modi Stadium",
+      "city": "Ahmedabad"
+    },
+    {
+      "id": "ind-sl-t20-2026-12-22",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 1st T20I",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Niranjan Shah Stadium",
+      "city": "Rajkot"
+    },
+    {
+      "id": "ind-sl-t20-2026-12-24",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 2nd T20I",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Barabati Stadium",
+      "city": "Cuttack"
+    },
+    {
+      "id": "ind-sl-t20-2026-12-27",
+      "sport": "cricket",
+      "name": "India vs Sri Lanka, 3rd T20I",
+      "eventName": "Sri Lanka tour of India",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Maharashtra Cricket Association Stadium",
+      "city": "Pune"
+    },
+    {
+      "id": "sa-eng-test-2026-12-17",
+      "sport": "cricket",
+      "name": "South Africa vs England, 1st Test",
+      "eventName": "World Test Championship, England tour of South Africa",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Wanderers Stadium",
+      "city": "Johannesburg"
+    },
+    {
+      "id": "sa-eng-test-2026-12-26",
+      "sport": "cricket",
+      "name": "South Africa vs England, 2nd Test",
+      "eventName": "World Test Championship, England tour of South Africa",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-11-30",
+      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "venue": "Centurion Park",
+      "city": "Centurion"
     }
   ]
 }

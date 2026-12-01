@@ -1,0 +1,276 @@
+{
+  "checkedOn": "2026-12-01",
+  "publication": "backtest-only",
+  "note": "Chess 0.3.0-draft re-run on 2026-12-01 on per-game dates fixed on 2026-11-29. Published K 24, half-life 6 months, recent-weight 1. The White and slope grids were not searched. The calendar split matches the 1 Nov 2026 study (train dates on or before 2025-10-27, held-out dates on or after 2025-10-31). This file does not replace report-0.3.1.json.",
+  "heldOutGrid": "Published K 24, half-life 6 months, recent-weight 1. The 27-point grid was not searched.",
+  "split": {
+    "rule": "Same calendar bounds as data/backtests/report-0.3.1.json, not a fresh 25% of unique dates.",
+    "trainFrom": "2023-10-12",
+    "trainTo": "2025-10-01",
+    "trainDates": 150,
+    "heldOutFrom": "2025-11-01",
+    "heldOutTo": "2026-10-25",
+    "heldOutDates": 83,
+    "previous": {
+      "checkedOn": "2026-11-01",
+      "trainFrom": "2023-10-12",
+      "trainTo": "2025-10-27",
+      "trainDates": 129,
+      "heldOutFrom": "2025-10-31",
+      "heldOutTo": "2026-10-25",
+      "heldOutDates": 43
+    }
+  },
+  "sample": {
+    "records": 2270,
+    "from": "2023-10-01",
+    "to": "2026-10-25",
+    "checkedOn": "2026-11-29",
+    "sourceIndexUrl": "https://lichess.org/api",
+    "licence": "Lichess data, CC0. https://lichess.org/ Broadcast PGN from https://lichess.org/api."
+  },
+  "allGames": {
+    "engine": {
+      "name": "Engine 0.3.0-draft",
+      "counted": 2270,
+      "accuracy": 0.5665198237885463,
+      "brier": 0.5772854896656332,
+      "logLoss": 0.9662306505410933,
+      "note": "Walk-forward 0.3.0-draft on per-game dates rechecked on 2026-11-29. White\u2019s offset and the draw curve use only earlier games. The cold start is the published classical \u03bd. The White and slope grids were not searched again."
+    },
+    "baselines": {
+      "coinFlip": {
+        "name": "Coin flip",
+        "counted": 2270,
+        "accuracy": 0,
+        "brier": 0.6666666666666808,
+        "logLoss": 1.098612288668112,
+        "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+      },
+      "drawRate": {
+        "name": "Draw-rate",
+        "counted": 2270,
+        "accuracy": 0.5682819383259912,
+        "brier": 0.5787499393474519,
+        "logLoss": 0.9704943179496046,
+        "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+      },
+      "fideLogistic": {
+        "name": "FIDE logistic",
+        "counted": 2270,
+        "accuracy": 0.28766519823788544,
+        "brier": 0.7568762236165614,
+        "logLoss": 1.2533482864764574,
+        "note": "Davidson probabilities from those broadcast Elos and the draft classical draw \u03bd. The \u03bd was not fit on this sample."
+      }
+    },
+    "allBaselines": [
+      {
+        "name": "Higher engine rating",
+        "counted": 2270,
+        "accuracy": 0.23744493392070484,
+        "brier": 1.460352422907489,
+        "logLoss": 25.294021098936774,
+        "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+      },
+      {
+        "name": "Rating-only logistic",
+        "counted": 2270,
+        "accuracy": 0.23744493392070484,
+        "brier": 0.7672056821661548,
+        "logLoss": 1.270786372375016,
+        "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw \u03bd."
+      },
+      {
+        "name": "Coin flip",
+        "counted": 2270,
+        "accuracy": 0,
+        "brier": 0.6666666666666808,
+        "logLoss": 1.098612288668112,
+        "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+      },
+      {
+        "name": "Higher FIDE rating",
+        "counted": 2270,
+        "accuracy": 0.28766519823788544,
+        "brier": 1.42136563876652,
+        "logLoss": 24.5584425299243,
+        "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+      },
+      {
+        "name": "FIDE logistic",
+        "counted": 2270,
+        "accuracy": 0.28766519823788544,
+        "brier": 0.7568762236165614,
+        "logLoss": 1.2533482864764574,
+        "note": "Davidson probabilities from those broadcast Elos and the draft classical draw \u03bd. The \u03bd was not fit on this sample."
+      },
+      {
+        "name": "Draw-rate",
+        "counted": 2270,
+        "accuracy": 0.5682819383259912,
+        "brier": 0.5787499393474519,
+        "logLoss": 0.9704943179496046,
+        "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+      }
+    ],
+    "contextFit": {
+      "mode": "expanding",
+      "matchesUsed": 2270,
+      "whiteElo": 120,
+      "nu0": 2.4,
+      "nuSlope": 3
+    }
+  },
+  "heldOut": {
+    "engine": {
+      "name": "Default held-out",
+      "counted": 627,
+      "accuracy": 0.6156299840510366,
+      "brier": 0.5491723681432671,
+      "logLoss": 0.92551667666237,
+      "note": "Published K, half-life and recent-weight factor. Structural White offset and draw slope are frozen on the training prefix."
+    },
+    "baselines": {
+      "coinFlip": {
+        "name": "Coin flip",
+        "counted": 627,
+        "accuracy": 0,
+        "brier": 0.6666666666666716,
+        "logLoss": 1.0986122886681222,
+        "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+      },
+      "drawRate": {
+        "name": "Draw-rate",
+        "counted": 627,
+        "accuracy": 0.6156299840510366,
+        "brier": 0.5491577128420002,
+        "logLoss": 0.9310713110827934,
+        "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+      },
+      "fideLogistic": {
+        "name": "FIDE logistic",
+        "counted": 627,
+        "accuracy": 0.2535885167464115,
+        "brier": 0.7772350057829785,
+        "logLoss": 1.2852947216397683,
+        "note": "Davidson probabilities from those broadcast Elos and the draft classical draw \u03bd. The \u03bd was not fit on this sample."
+      }
+    },
+    "allBaselines": [
+      {
+        "name": "Higher engine rating",
+        "counted": 627,
+        "accuracy": 0.22328548644338117,
+        "brier": 1.5063795853269537,
+        "logLoss": 26.179005667861947,
+        "note": "Unique pick is the higher pre-match site Elo. Equal ratings split the two sides and are not a unique pick. Chess leaves the draw at probability 0."
+      },
+      {
+        "name": "Rating-only logistic",
+        "counted": 627,
+        "accuracy": 0.22328548644338117,
+        "brier": 0.7824863544900075,
+        "logLoss": 1.296135342064149,
+        "note": "Davidson probabilities from the pre-match site Elos. No recent-form blend and no deviation shrink. Chess uses the draft draw \u03bd."
+      },
+      {
+        "name": "Coin flip",
+        "counted": 627,
+        "accuracy": 0,
+        "brier": 0.6666666666666716,
+        "logLoss": 1.0986122886681222,
+        "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+      },
+      {
+        "name": "Higher FIDE rating",
+        "counted": 627,
+        "accuracy": 0.2535885167464115,
+        "brier": 1.4872408293460926,
+        "logLoss": 25.7261590488102,
+        "note": "Unique pick is the higher Elo printed on the broadcast game. That Elo is not the site rating. Equal Elos are not a pick."
+      },
+      {
+        "name": "FIDE logistic",
+        "counted": 627,
+        "accuracy": 0.2535885167464115,
+        "brier": 0.7772350057829785,
+        "logLoss": 1.2852947216397683,
+        "note": "Davidson probabilities from those broadcast Elos and the draft classical draw \u03bd. The \u03bd was not fit on this sample."
+      },
+      {
+        "name": "Draw-rate",
+        "counted": 627,
+        "accuracy": 0.6156299840510366,
+        "brier": 0.5491577128420002,
+        "logLoss": 0.9310713110827934,
+        "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+      }
+    ],
+    "contextFit": {
+      "mode": "frozen",
+      "matchesUsed": 1643,
+      "whiteElo": 120,
+      "nu0": 2.4,
+      "nuSlope": 1.5
+    }
+  },
+  "previous": {
+    "source": "data/backtests/report-0.3.1.json",
+    "checkedOn": "2026-11-01",
+    "sampleCheckedOn": "2026-10-25",
+    "allGames": {
+      "engine": {
+        "name": "Engine 0.3.0-draft",
+        "counted": 2270,
+        "accuracy": 0.5665198237885463,
+        "brier": 0.577325531716042,
+        "logLoss": 0.9665209679566736,
+        "note": "Walk-forward 0.3.0-draft. White\u2019s offset and the draw curve use only earlier games. The cold start is the published classical \u03bd. The White and slope grids are the widened November 2026 search."
+      },
+      "baselines": {
+        "coinFlip": {
+          "name": "Coin flip",
+          "counted": 2270,
+          "accuracy": 0,
+          "brier": 0.6666666666666808,
+          "logLoss": 1.098612288668112,
+          "note": "Uniform over the model's 3 outcomes. A random pick hits 0.333 of results in expectation. Unique-pick accuracy is 0.000 because the probabilities are level."
+        },
+        "drawRate": {
+          "name": "Draw-rate",
+          "counted": 2270,
+          "accuracy": 0.5682819383259912,
+          "brier": 0.5787450464870163,
+          "logLoss": 0.970499275233957,
+          "note": "Walk-forward share of White wins, draws and Black wins, with one pseudo-count each. Games on the same day share the rate from earlier dates."
+        },
+        "fideLogistic": {
+          "name": "FIDE logistic",
+          "counted": 2270,
+          "accuracy": 0.28766519823788544,
+          "brier": 0.7568762236165612,
+          "logLoss": 1.2533482864764574,
+          "note": "Davidson probabilities from those broadcast Elos and the draft classical draw \u03bd. The \u03bd was not fit on this sample."
+        }
+      }
+    },
+    "heldOut": {
+      "engine": {
+        "name": "Default held-out",
+        "counted": 611,
+        "accuracy": 0.613747954173486,
+        "brier": 0.5501821241864459,
+        "logLoss": 0.9272956467092189,
+        "note": "Published K, half-life and recent-weight factor."
+      },
+      "contextFit": {
+        "mode": "frozen",
+        "matchesUsed": 1659,
+        "whiteElo": 120,
+        "nu0": 2.4,
+        "nuSlope": 1.5
+      }
+    }
+  }
+}

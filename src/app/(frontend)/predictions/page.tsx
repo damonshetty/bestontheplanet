@@ -19,7 +19,7 @@ const FORMAT: Record<string, string> = { test: 'Test', odi: 'ODI', t20: 'T20I' }
 
 export default function PredictionsPage() {
   if (!forecastsPublic()) notFound()
-  const { locked, scored, models, walkForward020, checked } = FORECASTS
+  const { locked, scored, models, walkForward020, checked, trackRecord } = FORECASTS
   const cricket = walkForward020.cricket
   const coin = cricket.baselines.find((row) => row.name === 'Coin flip')
   const lockedOn = [...new Set(locked.map((row) => row.lockedAt))]
@@ -45,7 +45,7 @@ export default function PredictionsPage() {
           {first ? formatUkDate(first.startsAt) : '—'} to {last ? formatUkDate(last.startsAt) : '—'}. They were locked{' '}
           {lockedOn.length === 1 ? `at ${formatUkDateTime(lockedOn[0])}` : `at ${lockedOn.length} different times`} by{' '}
           {models020.join(', ')}. The fixtures come from the English Wikipedia article on international cricket in 2026–27
-          (CC BY-SA 4.0), checked on {first ? formatUkDate(first.fixtureCheckedOn) : '—'}.
+          (CC BY-SA 4.0), checked on 25 Oct and 30 Nov 2026.
         </p>
       </div>
 
@@ -56,10 +56,26 @@ export default function PredictionsPage() {
             <strong>
               {count(locked.length)} locked, {count(scored)} scored.
             </strong>{' '}
-            A forecast is scored with Brier and log loss when the daily job reads its result from Cricsheet. The forecast
-            file was last written on {formatUkDate(checked.trackUpdatedAt)}, and no result has been scored against these
-            rows yet. So there is no hit rate to show for them, and none is estimated here. The rows say “not scored yet”
-            until a result is read.
+            A forecast is scored with Brier and log loss when a local run of the scoring job reads its result from
+            Cricsheet. The forecast file was last written on {formatUkDate(checked.trackUpdatedAt)}.
+            {trackRecord.cricket && trackRecord.cricket.n > 0 ? (
+              <>
+                {' '}
+                On the {count(trackRecord.cricket.n)} scored rows, the favourite won{' '}
+                {count(trackRecord.favouritesWon)} times (accuracy {pct(trackRecord.cricket.accuracy)}). Brier is{' '}
+                {fixed(trackRecord.cricket.brier)} and log loss is {fixed(trackRecord.cricket.logLoss)}. Nine of the
+                original 26 October locks are still unscored: five Afghanistan matches are withheld by Cricsheet, two
+                Tests were drawn (this model does not score a draw), and two New Zealand v India matches were not in the
+                1 Dec 2026 Cricsheet file. No result was invented for them. The December fixtures have not been scored
+                yet.
+              </>
+            ) : (
+              <>
+                {' '}
+                No result has been scored against these rows yet, so there is no hit rate to show, and none is estimated
+                here.
+              </>
+            )}
           </p>
           <p>
             What the same cricket model scored on past matches is in the{' '}
@@ -71,7 +87,9 @@ export default function PredictionsPage() {
           {chessChampion ? (
             <p>
               Chess forecasts use {chessChampion.id} from {formatUkDate(chessChampion.promotedAt ?? '')}. No chess game has
-              been locked yet: when the first rows were locked, the classical broadcast rounds had no pairings.
+              been locked yet. On 1 Dec 2026 the next elite classical round-robins on Lichess and Wikipedia were checked;
+              none that starts within about four weeks had a confirmed full player list before round 1, so no pairing was
+              pre-registered.
             </p>
           ) : null}
         </div>
@@ -109,7 +127,13 @@ export default function PredictionsPage() {
                     ))}
                   </td>
                   <td>{row.modelVersion}</td>
-                  <td>{row.resultRecorded ? 'Result recorded' : 'Not scored yet'}</td>
+                  <td>
+                    {row.evaluation
+                      ? row.evaluation.correct
+                        ? 'Scored: favourite was right'
+                        : 'Scored: favourite missed'
+                      : 'Not scored yet'}
+                  </td>
                 </tr>
               ))}
             </tbody>
