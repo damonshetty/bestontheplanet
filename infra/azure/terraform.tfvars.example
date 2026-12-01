@@ -9,6 +9,15 @@
 # budget_amount       = 10
 # kill_switch         = false
 # nightly_refresh_enabled = false
+# How the job commits. pat or app. Leave empty while the job is off.
+# nightly_writer = "pat"
+# github_contents_write_token = ""
+# github_app_id = ""
+# github_app_installation_id = ""
+# github_app_private_key = ""
+# ca-forecast reloads the committed snapshot. Off keeps the image file.
+# forecast_snapshot_reload = false
+# github_contents_read_token = ""
 # 0 scales to zero (the default). 1 keeps one replica of each app warm all day
 # and all night. Set 1 here if you already ran: az containerapp update --min-replicas 1
 # Otherwise the next apply puts both apps back to 0.

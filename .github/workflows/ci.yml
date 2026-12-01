@@ -2,6 +2,14 @@ name: CI
 
 on:
   push:
+    # A nightly commit that only updates scores does not start this workflow.
+    # Pull requests still run it. Pages deploys from its own workflow.
+    paths-ignore:
+      - 'data/live/**'
+      - 'data/backtests/cricket.json'
+      - 'data/backtests/chess.json'
+      - 'services/forecast/snapshot/public.json'
+      - 'src/lib/forecasts/public-data.json'
   pull_request:
 
 permissions:
@@ -36,6 +44,28 @@ jobs:
         run: npm run lint
       - name: Test
         run: npm test
+      - name: Dry-run the nightly refresh
+        env:
+          GITHUB_CONTENTS_TOKEN: ''
+          GITHUB_APP_PRIVATE_KEY: ''
+          GHCR_TOKEN: ''
+          REFRESH_DRY_RUN: 'true'
+        run: |
+          npm run --silent refresh:nightly -- --dry-run > /tmp/refresh-dry-run.json
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            const text = readFileSync('/tmp/refresh-dry-run.json', 'utf8').trim()
+            const report = JSON.parse(text.slice(text.lastIndexOf('\n') + 1))
+            if (report.dryRun !== true || report.pushed !== false) {
+              console.error(report)
+              process.exit(1)
+            }
+            if (report.disclaimer !== 'For demonstration only, not betting advice. 18+ if you gamble') {
+              console.error(report)
+              process.exit(1)
+            }
+            console.log('dry-run ok', 'evaluated', report.evaluated, 'files', report.files.length)
+          "
 
   # Phone-width journey, axe, and Lighthouse. Uses the fictional seed, which is
   # what this job can build without downloading Cricsheet. The HTML byte cap in
@@ -160,6 +190,8 @@ jobs:
         run: docker build -f services/forecast/Dockerfile.public -t botp-forecast:local services
       - name: Build the MCP image
         run: docker build -f services/mcp/Dockerfile -t botp-mcp:local services
+      - name: Build the refresh image
+        run: docker build -f Dockerfile.refresh -t botp-live:local .
       - name: Prove fullwidth normalisation inside the image
         run: docker run --rm --entrypoint dotnet botp-mcp:local BestOnThePlanet.Mcp.Server.dll --check-normalisation
       - name: Prove loopback health when the public host is configured alone

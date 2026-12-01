@@ -4,7 +4,11 @@ Private track only. The public site keeps the fictional demonstration and `noind
 
 ## Schedule
 
-This job is **not** installed as a server cron, and it is **not** on a GitHub Actions schedule. The block below is only an example. A daily Actions run would spend the $10 budget, so scores and new locks are run locally and then committed with `npm run bake:forecasts`. After the 26 cricket forecasts were locked on 25 Oct 2026, nobody ran the job again until 1 Dec 2026; the 1 Nov `runs.jsonl` entry is the chess 0.3.0-draft promotion, not a scoring run. See [scoring-2026-12-01.md](scoring-2026-12-01.md).
+This block is an example of the command. It is not installed as a server cron on a machine you own, and there is no GitHub Actions schedule that scores. A daily Actions run would spend the $10 budget.
+
+The Azure job `caj-cricsheet-refresh` runs the same command, and it is off until `nightly_refresh_enabled` is set. The steps to turn it on, and the cost, are in [docs/azure-deploy.md](../azure-deploy.md). While that job is on, it is the writer of `data/live/track.json`. Do not also commit the track from a laptop in the same hour. The scoring is safe to repeat. The push is a fast-forward, so the two writers do not overwrite each other, and the job does not force-push. The job runs at 05:20 UTC. The Monday Pages check, if you turn that on, is 06:20 UTC and sees the commit. Leave `BOTP_SCHEDULED_PAGES` unset if you set `BOTP_PAGES_ON_REFRESH`, or Monday builds as well as the night's deploy.
+
+Until the Azure job is on, scores and new locks are run locally and then committed with `npm run bake:forecasts`. After the 26 cricket forecasts were locked on 25 Oct 2026, nobody ran the job again until 1 Dec 2026; the 1 Nov `runs.jsonl` entry is the chess 0.3.0-draft promotion, not a scoring run. See [scoring-2026-12-01.md](scoring-2026-12-01.md).
 
 When it is run, do it once a day after midnight UTC, so a match dated today has already passed the lock deadline and yesterday’s results are in the open files.
 

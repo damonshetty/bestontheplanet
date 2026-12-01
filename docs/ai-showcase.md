@@ -136,7 +136,7 @@ The current estimate, with sources, is in [docs/azure-deploy.md](azure-deploy.md
 
 ## Image push
 
-CI builds both images and does not push them. The push workflow is `.github/workflows/image-push.yml`. It does not run on a push. It runs only from the Actions tab, and only when the repository variable `BOTP_PUSH_IMAGES` is exactly `true`. The token is the repository secret `GHCR_TOKEN` with `write:packages`. Do not commit the token. The steps are in `docs/azure-deploy.md`.
+CI builds the forecast image, the MCP image and the refresh image, and does not push them. The push workflow is `.github/workflows/image-push.yml`. It does not run on a push. It runs only from the Actions tab, and only when the repository variable `BOTP_PUSH_IMAGES` is exactly `true`. The token is the repository secret `GHCR_TOKEN` with `write:packages`. Do not commit the token. The steps are in `docs/azure-deploy.md`.
 
 ## Browser simulation
 

@@ -184,6 +184,35 @@ public sealed class SiteBacktestSummary
     public List<SnapshotBucket> Calibration { get; set; } = [];
 }
 
+/// <summary>
+/// The snapshot the public host is serving. A reload replaces the reference.
+/// Requests keep the previous snapshot when the new file is refused.
+/// </summary>
+public sealed class PublicSnapshotSource
+{
+    private PublicSnapshot _current;
+
+    public PublicSnapshotSource(PublicSnapshot initial)
+    {
+        ArgumentNullException.ThrowIfNull(initial);
+        _current = initial;
+    }
+
+    public PublicSnapshot Current => Volatile.Read(ref _current);
+
+    public void Replace(PublicSnapshot next)
+    {
+        ArgumentNullException.ThrowIfNull(next);
+        var json = JsonSerializer.Serialize(next, PublicSnapshotFile.JsonOptions);
+        if (!PublicSnapshotFile.TryParse(json, out var parsed, out var error))
+        {
+            throw new InvalidDataException(error);
+        }
+
+        Volatile.Write(ref _current, parsed);
+    }
+}
+
 public static class PublicSnapshotFile
 {
     public static readonly JsonSerializerOptions JsonOptions = new()
@@ -197,21 +226,63 @@ public static class PublicSnapshotFile
 
     public static PublicSnapshot Load(string? configuredPath = null)
     {
-        var path = Resolve(configuredPath);
-        var snapshot = JsonSerializer.Deserialize<PublicSnapshot>(File.ReadAllText(path), JsonOptions)
-            ?? throw new InvalidDataException($"Snapshot at {path} was empty.");
-        if (!string.Equals(snapshot.Disclaimer, PublicCopy.Disclaimer, StringComparison.Ordinal)
-            || !string.Equals(snapshot.DisclaimerUrl, PublicCopy.DisclaimerUrl, StringComparison.Ordinal))
-        {
-            throw new InvalidDataException("The snapshot disclaimer does not match the public copy.");
-        }
+        return Parse(File.ReadAllText(Resolve(configuredPath)));
+    }
 
-        if (snapshot.ContainsBookmakerOdds)
+    public static PublicSnapshot Parse(string json)
+    {
+        if (!TryParse(json, out var snapshot, out var error))
         {
-            throw new InvalidDataException("The public snapshot must not contain bookmaker prices.");
+            throw new InvalidDataException(error);
         }
 
         return snapshot;
+    }
+
+    public static bool TryParse(string json, out PublicSnapshot snapshot, out string error)
+    {
+        snapshot = null!;
+        error = "";
+        PublicSnapshot? parsed;
+        try
+        {
+            parsed = JsonSerializer.Deserialize<PublicSnapshot>(json, JsonOptions);
+        }
+        catch (JsonException)
+        {
+            error = "The snapshot was not valid JSON.";
+            return false;
+        }
+
+        if (parsed is null)
+        {
+            error = "The snapshot was empty.";
+            return false;
+        }
+
+        if (!string.Equals(parsed.Disclaimer, PublicCopy.Disclaimer, StringComparison.Ordinal)
+            || !string.Equals(parsed.DisclaimerUrl, PublicCopy.DisclaimerUrl, StringComparison.Ordinal))
+        {
+            error = "The snapshot disclaimer does not match the public copy.";
+            return false;
+        }
+
+        if (parsed.ContainsBookmakerOdds)
+        {
+            error = "The public snapshot must not contain bookmaker prices.";
+            return false;
+        }
+
+        // The flag name itself contains a banned fragment. Check the rest of the file.
+        var body = json.Replace("\"containsBookmakerOdds\"", "\"pricesFlag\"", StringComparison.OrdinalIgnoreCase);
+        if (PublicProjection.ContainsBanned(body))
+        {
+            error = "The snapshot contains wording the public copy does not allow.";
+            return false;
+        }
+
+        snapshot = parsed;
+        return true;
     }
 
     public static string Resolve(string? configuredPath)
