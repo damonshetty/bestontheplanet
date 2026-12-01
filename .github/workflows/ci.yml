@@ -210,3 +210,8 @@ jobs:
         run: |
           terraform init -backend=false -input=false
           terraform validate
+      # terraform plan against Azure needs a login and the Key Vault token.
+      # terraform test plans with a mock provider instead, so CI stays logged out.
+      - name: Plan with a mock provider
+        working-directory: infra/azure
+        run: terraform test
