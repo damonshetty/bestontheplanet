@@ -145,6 +145,12 @@ variable "max_replicas" {
   }
 }
 
+variable "daytime_warm" {
+  type        = bool
+  description = "When true, both apps keep one replica from 07:00 to 23:00 Europe/London and can scale to zero overnight if min_replicas is 0. Off by default. Do not combine with min_replicas = 1."
+  default     = false
+}
+
 variable "kill_switch" {
   type        = bool
   description = "When true, both apps return 503 for data routes and close their public ingress. Health checks stay up. Apply again with false to bring them back."

@@ -25,6 +25,16 @@ check "custom_domain_certificates" {
   }
 }
 
+# min_replicas is a floor for every hour. The cron rule cannot go below it,
+# so min_replicas = 1 already means always-on and daytime_warm would not
+# scale to zero overnight.
+check "warm_choice" {
+  assert {
+    condition     = !(var.daytime_warm && var.min_replicas == 1)
+    error_message = "min_replicas = 1 keeps one replica all night, so daytime_warm cannot scale to zero. Set min_replicas = 0 to use the 07:00-23:00 rule, or set daytime_warm = false to stay warm around the clock."
+  }
+}
+
 locals {
   cors_origins = join(",", var.cors_allowed_origins)
   kill_value   = var.kill_switch ? "true" : "false"
@@ -188,6 +198,32 @@ resource "azurerm_container_app" "forecast" {
     min_replicas = var.min_replicas
     max_replicas = var.max_replicas
 
+    # Defining a cron rule replaces the platform's implicit HTTP rule, so the
+    # HTTP rule is repeated here. Ten concurrent requests is Azure's default.
+    # The replica count is the higher of the rules, then clamped to min and max.
+    # Outside 07:00-23:00 London the cron rule asks for 0 and HTTP can still wake one replica.
+    dynamic "custom_scale_rule" {
+      for_each = var.daytime_warm ? [1] : []
+      content {
+        name             = "daytime"
+        custom_rule_type = "cron"
+        metadata = {
+          timezone        = "Europe/London"
+          start           = "0 7 * * *"
+          end             = "0 23 * * *"
+          desiredReplicas = "1"
+        }
+      }
+    }
+
+    dynamic "http_scale_rule" {
+      for_each = var.daytime_warm ? [1] : []
+      content {
+        name                = "http"
+        concurrent_requests = "10"
+      }
+    }
+
     container {
       name   = "forecast"
       image  = var.forecast_image
@@ -332,6 +368,28 @@ resource "azurerm_container_app" "mcp" {
   template {
     min_replicas = var.min_replicas
     max_replicas = var.max_replicas
+
+    dynamic "custom_scale_rule" {
+      for_each = var.daytime_warm ? [1] : []
+      content {
+        name             = "daytime"
+        custom_rule_type = "cron"
+        metadata = {
+          timezone        = "Europe/London"
+          start           = "0 7 * * *"
+          end             = "0 23 * * *"
+          desiredReplicas = "1"
+        }
+      }
+    }
+
+    dynamic "http_scale_rule" {
+      for_each = var.daytime_warm ? [1] : []
+      content {
+        name                = "http"
+        concurrent_requests = "10"
+      }
+    }
 
     container {
       name   = "mcp"

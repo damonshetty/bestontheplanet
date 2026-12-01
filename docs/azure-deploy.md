@@ -189,15 +189,28 @@ The Monday Pages workflow does not set either. The Pages workflow is manual, and
 
 Leave `nightly_refresh_enabled` false. Setting it to true adds a Container Apps job, `caj-cricsheet-refresh`, at 06:20 UTC, which would run `npm run live`. That image is not built or pushed by the image workflow. The job's disk is thrown away when it finishes, so it does not update the website or the snapshot the apps are serving. Keep scoring on your machine with `npm run live`, then commit, the way [docs/live/schedule.md](live/schedule.md) describes.
 
-## Keeping one replica warm
+## Keeping a replica warm
 
-`az containerapp update --min-replicas 1` keeps a replica running so an interviewer does not wait for a cold start. Terraform does not know about that manual change. The variable `min_replicas` defaults to 0, and both `ca-forecast` and `ca-mcp` use it. The next `terraform apply` sets the minimum back to 0 unless you record the same choice in the gitignored `infra/azure/terraform.tfvars`:
+`az containerapp update --min-replicas 1` keeps a replica running so an interviewer does not wait for a cold start. Terraform does not know about that manual change. `min_replicas` defaults to 0, and both `ca-forecast` and `ca-mcp` use it. The next `terraform apply` sets the minimum back to 0 unless the gitignored `infra/azure/terraform.tfvars` says otherwise.
+
+Two choices. Use one of them.
+
+Always on, including overnight:
 
 ```hcl
 min_replicas = 1
 ```
 
-Maximum stays 1. With the minimum at 1, neither app scales to zero. Each replica is 0.25 vCPU and 0.5 GiB and is billed for every second it exists. While nobody is calling it, Azure bills the idle rate. A request, or CPU use above 0.01 vCPU, is billed at the active rate for that time. The working `ghcr_token` reminder still applies: that same apply must be given the token you set with `az containerapp registry set`.
+Daytime only, 07:00 to 23:00 UK time (the end is the start of the off period), then scale to zero overnight:
+
+```hcl
+min_replicas  = 0
+daytime_warm  = true
+```
+
+`daytime_warm` adds a cron scale rule (`Europe/London`, `0 7 * * *` to `0 23 * * *`, one replica) and keeps the normal HTTP rule (10 concurrent requests, which is Azure's default). The replica count is whichever rule asks for more, then clamped between the minimum and the maximum of 1. During the day the cron rule asks for 1 even with no traffic. Overnight it asks for 0, and a real request can still wake one replica through the HTTP rule.
+
+Do not set both `min_replicas = 1` and `daytime_warm = true`. The minimum is a floor for every hour, so the cron rule cannot go below it and the app stays up overnight. `terraform plan` stops with that combination. The working `ghcr_token` reminder still applies to that apply: use the token you set with `az containerapp registry set`.
 
 ## What it should cost
 
@@ -253,8 +266,31 @@ Idle rate, if nothing else on the subscription uses the grant, so these two apps
 
 A 31-day month is 2,678,400 seconds, so the same idle sum is $16.0704 with no grant left and $13.9104 if these apps take the whole grant. Any second Azure treats as active (a request, or CPU above 0.01 vCPU) is $0.000034 per vCPU-second instead of $0.000004. A quiet interview month is mostly the idle figure.
 
-The retail meters are US dollars. The budget on `rg-bestontheplanet-uk-south` is 10 in the subscription's billing currency, with mail at 80% and at 100%. The budget does not stop the apps, and it does not include the golf map's own resource group. If this subscription bills in US dollars, $13.39 to $16.07 is above that budget of 10, so the alert should fire. If it bills in another currency, Azure converts the dollar list price. Look at the currency in Cost Management rather than treating 10 as pounds. This is list price, not a quote.
+A rough "$10 to $12 a month" for both apps always on is low against these meters. The checked idle total is **$13.392** if the free grant is still entirely available, and **$15.552** for a 30-day month if the golf map (or anything else on the subscription) has already used the grant.
+
+### Daytime only (`daytime_warm = true`, `min_replicas = 0`)
+
+07:00 to 23:00 is 16 hours. A 30-day month of that window is 30 × 16 × 3,600 = 1,728,000 seconds. Both apps:
+
+- vCPU-seconds = 2 × 0.25 × 1,728,000 = 864,000
+- GiB-seconds = 2 × 0.5 × 1,728,000 = 1,728,000
+
+Idle rate if the grant is already used:
+
+- vCPU: 864,000 × 0.000004 = $3.456
+- memory: 1,728,000 × 0.000004 = $6.912
+- together: $10.368
+
+Idle rate if these two apps take the whole grant:
+
+- vCPU: (864,000 − 180,000) × 0.000004 = 684,000 × 0.000004 = $2.736
+- memory: (1,728,000 − 360,000) × 0.000004 = 1,368,000 × 0.000004 = $5.472
+- together: $8.208
+
+A rough "$7 to $8 a month" is only close to the lower figure, and only when nothing else has spent the grant. If the golf map has already used it, the same 16-hour days are **$10.368**. Overnight seconds are not in these totals. A request overnight is billed at the active rate for the time that replica is awake, which this idle sum does not include.
+
+The retail meters are US dollars. The budget on `rg-bestontheplanet-uk-south` is 10 in the subscription's billing currency, with mail at 80% and at 100%. The budget does not stop the apps, and it does not include the golf map's own resource group. If this subscription bills in US dollars, an always-on idle month ($13.39 to $15.55) is above that budget of 10, so the alert should fire. A daytime-only month is about $8.21 if the grant is free for these apps, which can sit under 10, or $10.37 if the grant is already gone, which meets the 100% alert. If the subscription bills in another currency, Azure converts the dollar list price. Look at the currency in Cost Management rather than treating 10 as pounds. This is list price, not a quote.
 
 ## Actions minutes
 
-The account has a $10 Actions budget. The image push does not run on a push to the repository. The Pages deploy does not run on a push either. Its Monday schedule only checks out the repository and stops, unless `BOTP_SCHEDULED_PAGES` is `true` and there are new scores. The new CI job runs `terraform fmt` and `terraform validate` only.
+The account has a $10 Actions budget. The image push does not run on a push to the repository. The Pages deploy does not run on a push either. Its Monday schedule only checks out the repository and stops, unless `BOTP_SCHEDULED_PAGES` is `true` and there are new scores. The Terraform CI job runs `terraform fmt`, `terraform validate`, and `terraform test` (a plan against a mock provider). It does not log in to Azure and it does not run `terraform plan` against the subscription.
