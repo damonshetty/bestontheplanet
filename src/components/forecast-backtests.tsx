@@ -4,6 +4,7 @@ import {
   accuracyPercent,
   CHESS_HELD_OUT,
   CHESS_SPLIT,
+  PROMOTED_VERSION_RECORD,
   EXPERIMENT_BY_FORMAT,
   EXPERIMENT_FORMATS,
   EXPERIMENT_SCORES,
@@ -119,9 +120,7 @@ export function HistoricalBacktests() {
         </p>
         <p>
           The rating model and this search are TypeScript in this repository. They are not a third-party AI model and
-          they do not call a paid forecast API. A promoted version is kept in data/live/track.json with its label, its
-          parameters, the promotion date and the held-out gain. The nightly job commits that file to GitHub when the run
-          changes it.
+          they do not call a paid forecast API. {PROMOTED_VERSION_RECORD}
         </p>
       </div>
 

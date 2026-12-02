@@ -9,6 +9,7 @@ import {
   accuracyPercent,
   CHESS_HELD_OUT,
   CHESS_SPLIT,
+  PROMOTED_VERSION_RECORD,
   EXPERIMENT_BY_FORMAT,
   EXPERIMENT_SCORES,
   EXPERIMENT_SPLIT,
@@ -221,9 +222,7 @@ describe('forecast summary backtests', () => {
     expect(text).toContain('not fine-tuning a pre-trained model')
     expect(text).toContain('built from scratch from public results')
     expect(text).toContain('Python with scikit-learn LogisticRegression')
-    expect(text).toContain('data/live/track.json')
-    expect(text).toContain('promotion date and the held-out gain')
-    expect(text).toContain('commits that file to GitHub when the run changes it')
+    expect(text).toContain(PROMOTED_VERSION_RECORD)
     expect(text).toContain('time-based split')
     expect(text).toContain('cricket 0.2.0-draft')
     expect(text).toContain('not logistic regression')

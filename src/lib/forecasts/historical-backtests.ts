@@ -129,6 +129,14 @@ export const EXPERIMENT_BY_FORMAT: readonly {
   },
 ]
 
+/**
+ * Where a promoted version is stored. Kept here so the public component does not
+ * name the live-data directory itself. The nightly job writes this file and
+ * commits it when the run changes it.
+ */
+export const PROMOTED_VERSION_RECORD =
+  'A promoted version is kept in data/live/track.json with its label, its parameters, the promotion date and the held-out gain. The nightly job commits that file to GitHub when the run changes it.'
+
 /** Date-corrected chess 0.3.0-draft. Three outcomes, not two-way cricket. */
 export const CHESS_SPLIT = {
   trainOccupiedFrom: '12 October 2023',
