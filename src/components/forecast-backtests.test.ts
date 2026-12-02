@@ -1,0 +1,156 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+
+import { describe, expect, it } from 'vitest'
+
+import { ForecastSummary } from '@/components/forecast-summary'
+import { FORECASTS } from '@/lib/forecasts/public'
+import {
+  EXPERIMENT_BY_FORMAT,
+  EXPERIMENT_SCORES,
+  EXPERIMENT_SPLIT,
+  TEACHING_SCORES,
+  TEACHING_SPLIT,
+} from '@/lib/forecasts/historical-backtests'
+import { toResultRows, unscoredDrawIds, type LockedForecast } from '@/lib/forecasts/results-table'
+import { loadTestDrawRecords } from '@/lib/forecasts/unscored-draws'
+
+const BETTING_WORDS = /\b(odds|bookmakers?|bookies|tips?|tipsters?|value bets?|stakes?|wagers?|payouts?|accumulators?|bet now|free bets?)\b/i
+const UNSCORED_METHODS = /\b(ridge|lasso|random forest|gradient boosting)\b/i
+
+function visible(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function tables(html: string): { caption: string; text: string }[] {
+  return html
+    .split('<table')
+    .slice(1)
+    .map((part) => {
+      const chunk = part.split('</table>')[0] ?? ''
+      const caption = chunk.match(/<caption>([\s\S]*?)<\/caption>/)?.[1] ?? ''
+      return { caption: visible(caption), text: visible(chunk) }
+    })
+}
+
+describe('historical backtest figures', () => {
+  it('keeps the teaching scores and the one-event coin-flip Brier', () => {
+    expect(TEACHING_SPLIT).toMatchObject({
+      trainFrom: '27 June 2002',
+      trainTo: '29 December 2025',
+      trainN: '6,127',
+      cutoff: '31 December 2025',
+      testFrom: '4 January 2026',
+      testTo: '24 November 2026',
+      testN: '679',
+    })
+    expect(TEACHING_SCORES.map((row) => [row.model, row.logLoss, row.brier, row.picked])).toEqual([
+      ['Elo rating-only', '0.6217', '0.2167', '430/679 (63.3%)'],
+      ['Logistic (rating gap + home flag)', '0.6152', '0.2136', '443/679 (65.2%)'],
+      ['Platt scaling of the Elo logit', '0.6222', '0.2168', '427/679 (62.9%)'],
+      ['Coin flip', '0.6931', '0.2500', '—'],
+    ])
+  })
+
+  it('keeps the 0.2.0-draft experiment scores and the missed 0.01 rule', () => {
+    expect(EXPERIMENT_SPLIT).toMatchObject({
+      testFrom: '26 January 2026',
+      testTo: '14 October 2026',
+      testN: '602',
+      adoptedGain: '0.0049',
+      adoptionBar: '0.01',
+    })
+    expect(EXPERIMENT_SCORES.map((row) => [row.model, row.accuracy, row.brier, row.logLoss, row.gain])).toEqual([
+      ['0.2.0-draft', '0.5897', '0.4658', '0.6578', '—'],
+      ['Home', '0.6030', '0.4637', '0.6556', '0.0022'],
+      ['Calib', '0.5897', '0.4635', '0.6546', '0.0032'],
+      ['Both (home plus temperature)', '0.6030', '0.4619', '0.6529', '0.0049'],
+    ])
+    expect(EXPERIMENT_BY_FORMAT.map((row) => [row.model, row.test, row.odi, row.t20i])).toEqual([
+      [
+        '0.2.0-draft',
+        { accuracy: '0.4706', brier: '0.5029', logLoss: '0.6959' },
+        { accuracy: '0.5432', brier: '0.4899', logLoss: '0.6832' },
+        { accuracy: '0.6012', brier: '0.4607', logLoss: '0.6525' },
+      ],
+      [
+        'Home',
+        { accuracy: '0.5294', brier: '0.4851', logLoss: '0.6780' },
+        { accuracy: '0.5556', brier: '0.4905', logLoss: '0.6850' },
+        { accuracy: '0.6131', brier: '0.4587', logLoss: '0.6502' },
+      ],
+      [
+        'Calib',
+        { accuracy: '0.4706', brier: '0.5090', logLoss: '0.7020' },
+        { accuracy: '0.5432', brier: '0.4897', logLoss: '0.6828' },
+        { accuracy: '0.6012', brier: '0.4577', logLoss: '0.6485' },
+      ],
+      [
+        'Both (home plus temperature)',
+        { accuracy: '0.5294', brier: '0.4843', logLoss: '0.6771' },
+        { accuracy: '0.5556', brier: '0.4888', logLoss: '0.6826' },
+        { accuracy: '0.6131', brier: '0.4568', logLoss: '0.6473' },
+      ],
+    ])
+  })
+})
+
+describe('forecast summary backtests', () => {
+  const locked = FORECASTS.locked as unknown as LockedForecast[]
+  const rows = toResultRows(locked, unscoredDrawIds(locked, loadTestDrawRecords()))
+  const html = renderToStaticMarkup(createElement(ForecastSummary, { rows }))
+  const text = visible(html)
+  const [live, teaching, experiment, byFormat] = tables(html)
+
+  it('leaves the locked-forecast table first and unchanged in its caption', () => {
+    expect(live?.caption).toBe('Scored forecasts by format. All results, not the filtered rows.')
+    expect(live?.text).toContain('Log loss against a coin flip')
+    expect(live?.text).toContain('58.8%')
+    expect(live?.text).not.toContain('0.6217')
+    expect(live?.text).not.toContain('0.6578')
+    const captionAt = html.indexOf('Scored forecasts by format. All results, not the filtered rows.')
+    const backtestAt = html.indexOf('id="historical-backtests"')
+    expect(captionAt).toBeGreaterThan(-1)
+    expect(backtestAt).toBeGreaterThan(captionAt)
+  })
+
+  it('labels the new material as historical backtests and keeps the studies apart', () => {
+    expect(text).toContain('Historical backtests')
+    expect(text).toContain('Not the locked forecasts in the table above')
+    expect(teaching?.caption).toContain('n=679')
+    expect(teaching?.caption).toContain('One-event Brier')
+    expect(teaching?.caption).toContain('not the live engine')
+    expect(teaching?.text).toContain('0.6217')
+    expect(teaching?.text).toContain('430/679 (63.3%)')
+    expect(teaching?.text).not.toContain('0.6578')
+    expect(experiment?.caption).toContain('n=602')
+    expect(experiment?.caption).toContain('Two-way Brier')
+    expect(experiment?.caption).toContain('0.2.0-draft')
+    expect(experiment?.text).toContain('0.6529')
+    expect(experiment?.text).toContain('0.0049')
+    expect(experiment?.text).not.toContain('0.6217')
+    expect(byFormat?.caption).toContain('Test n=17')
+    expect(byFormat?.caption).toContain('ODI n=81')
+    expect(byFormat?.caption).toContain('T20I n=504')
+    expect(byFormat?.caption).toContain('not a third sample')
+    expect(byFormat?.text).toContain('0.6959')
+    expect(byFormat?.text).not.toContain('0.6217')
+  })
+
+  it('states the interview points and withholds unpublished comparisons', () => {
+    expect(text).toContain('time-based split')
+    expect(text).toContain('cricket 0.2.0-draft')
+    expect(text).toContain('not logistic regression')
+    expect(text).toContain('already close to calibrated')
+    expect(text).toContain('under the 0.01 adoption rule')
+    expect(text).toContain('was not adopted')
+    expect(text).toContain('one-event score')
+    expect(text).toContain('two-way score')
+    expect(text).not.toMatch(BETTING_WORDS)
+    expect(text).not.toMatch(UNSCORED_METHODS)
+    expect(text.toLowerCase()).not.toMatch(/bookmaker|decimal price|value bet/)
+  })
+})
