@@ -93,6 +93,29 @@ export function HistoricalBacktests() {
         </table>
       </div>
 
+      <div className="prose" id="how-the-model-learns">
+        <h4>How the model learns</h4>
+        <p>
+          When the nightly job runs, it refreshes Cricsheet results and reads finished classical Lichess broadcasts from
+          the last 14 days, where both players are at 2500 or above. It rebuilds the Elo-style ratings from results dated
+          before each match, locks a forecast only if the start is still ahead, and scores a finished match once. That
+          rating update is part of the run. Nobody enters a new rating by hand.
+        </p>
+        <p>
+          It then tries 27 settings: K of 16, 24 or 32, a half-life of 4, 6 or 9 months, and a recent weight of 0.8, 1 or
+          1.25. Those settings are scored on the earlier training dates. The winner is promoted only when the later
+          held-out log loss improves by at least 0.01, on at least two held-out matches. Otherwise the current version
+          stays. A step such as 0.2.0-draft to 0.2.1-draft does not edit a forecast that is already locked. Cricket and
+          chess both go through this check.
+        </p>
+        <p>
+          Home advantage, a calibration step, and a switch to logistic regression are not in that search. They stay
+          experiments until someone decides to adopt one. The rating model and this search are TypeScript in this
+          repository, tuned on public results. They are not a third-party AI model and they do not call a paid forecast
+          API. The logistic table below is a separate lesson, not this job.
+        </p>
+      </div>
+
       <div className="prose">
         <h4>Technical summary</h4>
         <p>
