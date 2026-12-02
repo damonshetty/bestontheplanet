@@ -1,0 +1,95 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { readFileSync } from 'node:fs'
+
+import { describe, expect, it } from 'vitest'
+
+import { ForecastChallengers } from '@/components/forecast-challengers'
+import { CHALLENGERS } from '@/lib/forecasts/challengers'
+import { FORECASTS } from '@/lib/forecasts/public'
+import { metadata } from '@/app/(frontend)/predictions/page'
+
+const BETTING = /\b(odds|bookmakers?|bookies|tips?|tipsters?|wagers?|stakes?|payouts?|bet now|free bets?)\b/i
+
+describe('committed challenger snapshot', () => {
+  const cricket = CHALLENGERS.studies.find((study) => study.sport === 'cricket')
+  const chess = CHALLENGERS.studies.find((study) => study.sport === 'chess')
+  const logistic = cricket?.models.find((model) => model.role === 'challenger')
+  const chessLogistic = chess?.models.find((model) => model.role === 'challenger')
+
+  it('scores the published held-out windows and does not clear the 0.01 bar', () => {
+    expect(CHALLENGERS.promotion).toBe('manual-only')
+    expect(cricket).toMatchObject({
+      trainFrom: '2002-06-27',
+      trainTo: '2025-12-29',
+      trainN: 6127,
+      cutoff: '2025-12-31',
+      testFrom: '2026-01-04',
+      testTo: '2026-11-24',
+      testN: 679,
+      homeUsed: true,
+      championVersion: '0.2.0-draft',
+    })
+    expect(chess).toMatchObject({
+      trainN: 1643,
+      cutoff: '2025-10-27',
+      testFrom: '2025-11-01',
+      testTo: '2026-10-25',
+      testN: 627,
+      homeUsed: false,
+      championVersion: '0.3.0-draft',
+    })
+    expect(logistic?.beatsChampionBy001).toBe(false)
+    expect(logistic?.logLossGainVsChampion ?? 0).toBeLessThan(0.01)
+    expect(logistic?.logLossGainVsChampion ?? 0).toBeGreaterThan(0)
+    expect(chessLogistic?.beatsChampionBy001).toBe(false)
+    expect(cricket?.models.map((model) => model.overall.n)).toEqual([679, 679, 679])
+    expect(chess?.models.map((model) => model.overall.n)).toEqual([627, 627, 627, 627])
+    const formats = ['test', 'odi', 't20']
+    for (const format of formats) {
+      const counts = cricket?.models.map((model) => model.byFormat.find((slice) => slice.format === format)?.metrics.n)
+      expect(new Set(counts).size).toBe(1)
+    }
+  })
+
+  it('copies locked champion probabilities and keeps challenger probabilities in range', () => {
+    const locked = new Map(FORECASTS.locked.map((row) => [row.id, row]))
+    expect(CHALLENGERS.matches).toHaveLength(FORECASTS.locked.length)
+    for (const match of CHALLENGERS.matches) {
+      const source = locked.get(match.id)
+      expect(source?.probabilities.map((outcome) => [outcome.id, outcome.probability])).toEqual(
+        match.sides.map((side) => [side.id, side.champion]),
+      )
+      const sum = match.sides.reduce((total, side) => total + side.logistic, 0)
+      expect(sum).toBeCloseTo(1, 6)
+      expect(match.sides.every((side) => side.logistic > 0 && side.logistic < 1)).toBe(true)
+    }
+  })
+
+  it('renders probabilities only, and the forecasts page stays noindex', () => {
+    const html = renderToStaticMarkup(createElement(ForecastChallengers, { report: CHALLENGERS }))
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toContain('0.6580')
+    expect(text).toContain('0.6507')
+    expect(text).toContain('0.9253')
+    expect(text).toContain('0.9268')
+    expect(text).toContain('1.0986')
+    expect(text).toContain('0.9310')
+    expect(text).toContain('Test')
+    expect(text).toContain('ODI')
+    expect(text).toContain('T20I')
+    expect(text).toContain('Classical')
+    expect(text).toContain('does not lower held-out log loss by 0.01')
+    expect(text).toContain('Promotion is manual only')
+    expect(text).not.toMatch(BETTING)
+    expect(metadata.robots).toMatchObject({ index: false, follow: false })
+    const source = readFileSync('src/app/(frontend)/predictions/page.tsx', 'utf8')
+    expect(source).toContain('ForecastDisclaimer')
+    expect(source).toContain('ForecastChallengers')
+    expect(source).toContain('indexable: false')
+    const shadow = readFileSync('data/live/challengers.json', 'utf8')
+    expect(shadow).toContain('"altersLockedForecasts": false')
+    expect(shadow).toContain('"promotion": "manual-only"')
+    expect(readFileSync('data/live/track.json', 'utf8')).not.toContain('logistic-rating-gap')
+  })
+})

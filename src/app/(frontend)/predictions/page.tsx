@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ForecastChallengers } from '@/components/forecast-challengers'
 import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { ForecastResults } from '@/components/forecast-results'
 import { ForecastSummary } from '@/components/forecast-summary'
@@ -8,6 +9,7 @@ import { DraftFlag } from '@/components/shell'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
 import { toResultRows, unscoredDrawIds, type LockedForecast } from '@/lib/forecasts/results-table'
 import { loadTestDrawRecords } from '@/lib/forecasts/unscored-draws'
+import { CHALLENGERS } from '@/lib/forecasts/challengers'
 import { FORECASTS, count, fixed, pct } from '@/lib/forecasts/public'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
@@ -52,6 +54,7 @@ export default function PredictionsPage() {
       <ForecastDisclaimer />
       <ForecastLinks current="/predictions" />
       <ForecastSummary rows={rows} />
+      <ForecastChallengers report={CHALLENGERS} />
       <div className="prose">
         <p>
           Each row below is a probability the model wrote down before the match started. It is stored with the time it was
