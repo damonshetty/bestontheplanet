@@ -1,6 +1,9 @@
 import { Fragment } from 'react'
 
 import {
+  accuracyPercent,
+  CHESS_HELD_OUT,
+  CHESS_SPLIT,
   EXPERIMENT_BY_FORMAT,
   EXPERIMENT_FORMATS,
   EXPERIMENT_SCORES,
@@ -15,7 +18,7 @@ import {
 function ScoreCells({ accuracy, brier, logLoss }: { accuracy: string; brier: string; logLoss: string }) {
   return (
     <>
-      <td className="num">{accuracy}</td>
+      <td className="num">{accuracyPercent(accuracy)}</td>
       <td className="num">{brier}</td>
       <td className="num">{logLoss}</td>
     </>
@@ -32,6 +35,65 @@ export function HistoricalBacktests() {
         probability.
       </p>
       <div className="prose">
+        <h4>How the backtest is done</h4>
+        <p>
+          This is a time-based backtest. The model is fit on earlier matches only, then scored on later matches it did
+          not see. A match in the held-out window is never used to fit the model that is scored on it.
+        </p>
+        <p>
+          Three studies are below. Each has its own training dates, its own held-out dates and its own baseline. They
+          were not scored on the same matches. Cricket percentages are two-way, a win for one side or the other. Chess
+          is further down and is scored on three outcomes, so a chess percentage is not the same kind of hit rate.
+        </p>
+      </div>
+      <div className="scroll-x">
+        <table className="stat-table">
+          <caption>
+            Training dates and held-out dates. Each row is its own time-based backtest, not one combined sample.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Study</th>
+              <th scope="col">Training</th>
+              <th scope="col">Held-out</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Teaching comparison</th>
+              <td>
+                {TEACHING_SPLIT.trainFrom} to {TEACHING_SPLIT.trainTo} ({TEACHING_SPLIT.trainN} decisive matches).
+                Cut-off {TEACHING_SPLIT.cutoff}.
+              </td>
+              <td>
+                {TEACHING_SPLIT.testFrom} to {TEACHING_SPLIT.testTo} ({TEACHING_SPLIT.testN})
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Cricket home and calibration</th>
+              <td>
+                {EXPERIMENT_SPLIT.trainFrom} to {EXPERIMENT_SPLIT.trainTo} ({EXPERIMENT_SPLIT.trainN} scoreable matches)
+              </td>
+              <td>
+                {EXPERIMENT_SPLIT.testFrom} to {EXPERIMENT_SPLIT.testTo} ({EXPERIMENT_SPLIT.testN})
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Chess 0.3.0-draft</th>
+              <td>
+                Occupied dates {CHESS_SPLIT.trainOccupiedFrom} to {CHESS_SPLIT.trainOccupiedTo}. Calendar cut: games on
+                or before {CHESS_SPLIT.calendarTrainThrough}.
+              </td>
+              <td>
+                Occupied dates {CHESS_SPLIT.heldOutOccupiedFrom} to {CHESS_SPLIT.heldOutOccupiedTo} ({CHESS_SPLIT.heldOutN}{' '}
+                games). Calendar cut: games on or after {CHESS_SPLIT.calendarHeldOutFrom}.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="prose">
         <h4>Technical summary</h4>
         <p>
           The live cricket model is Elo, version cricket 0.2.0-draft, not logistic regression. A change is scored on a
@@ -47,9 +109,9 @@ export function HistoricalBacktests() {
         <p>
           That teaching Elo is a simplified rating-only model. It is not a bit-for-bit replay of the live engine, and its{' '}
           {TEACHING_SPLIT.testN} matches are not the {EXPERIMENT_SPLIT.testN} matches in the 0.2.0-draft experiment. Brier
-          in the teaching table is the one-event score, where a coin flip is 0.2500. Brier in the experiment, and the
-          Brier stored on locked rows, is the two-way score, where a coin flip is 0.5. The two Brier numbers are not
-          interchangeable. These are model probabilities only.
+          in the teaching table is the one-event score, where a coin flip is 0.2500. Brier in the cricket experiment, and
+          the Brier stored on locked rows, is the two-way score, where a coin flip is 0.5. The two Brier numbers are not
+          interchangeable. Chess, below, is a third study and uses three outcomes. These are model probabilities only.
         </p>
       </div>
 
@@ -63,13 +125,16 @@ export function HistoricalBacktests() {
           {TEACHING_SPLIT.testFrom} to {TEACHING_SPLIT.testTo} ({TEACHING_SPLIT.testN} decisive matches). Lower log loss
           and lower one-event Brier are better.
         </p>
+        <p>
+          The saved results for this comparison are not split by format. There is no Test, ODI or T20I breakdown here.
+        </p>
       </div>
       <div className="scroll-x">
         <table className="stat-table">
           <caption>
             Teaching comparison, time-based split. Held-out decisive matches {TEACHING_SPLIT.testFrom} to{' '}
             {TEACHING_SPLIT.testTo}, n={TEACHING_SPLIT.testN}. Baseline: simplified Elo, rating only, not the live
-            engine. One-event Brier (a coin flip is 0.2500).
+            engine. One-event Brier (a coin flip is 0.2500). Not split by format.
           </caption>
           <thead>
             <tr>
@@ -171,12 +236,20 @@ export function HistoricalBacktests() {
         loss moved from {EXPERIMENT_TRAIN_LOG_LOSS.baseline} to {EXPERIMENT_TRAIN_LOG_LOSS.both} for Both, a similar gap.
       </p>
 
+      <h4 id="backtest-by-format">Accuracy by format</h4>
+      <div className="prose">
+        <p>
+          Accuracy here is the saved rate, shown as a percentage, so the formats can be compared. A higher percentage
+          means the favourite was right more often. The sample size stays in the column heading. T20Is are{' '}
+          {EXPERIMENT_FORMATS[2].n} of {EXPERIMENT_SPLIT.testN}, so they dominate the headline. Tests are{' '}
+          {EXPERIMENT_FORMATS[0].n} matches, a small sample.
+        </p>
+      </div>
       <div className="scroll-x">
         <table className="stat-table">
           <caption>
-            Same experiment, by format. Test n={EXPERIMENT_FORMATS[0].n}, ODI n={EXPERIMENT_FORMATS[1].n}, T20I n={EXPERIMENT_FORMATS[2].n}. These are the {EXPERIMENT_SPLIT.testN} held-out matches above, not a third sample.
-            T20Is are {EXPERIMENT_FORMATS[2].n} of {EXPERIMENT_SPLIT.testN}, so they dominate the headline. Tests are{' '}
-            {EXPERIMENT_FORMATS[0].n} matches. Brier is two-way.
+            Same cricket experiment, by format. Test n={EXPERIMENT_FORMATS[0].n}, ODI n={EXPERIMENT_FORMATS[1].n}, T20I n={EXPERIMENT_FORMATS[2].n}. These are the {EXPERIMENT_SPLIT.testN} held-out matches above, not a third sample.
+            Accuracy is the saved figure as a percentage. Brier is two-way.
           </caption>
           <thead>
             <tr>
@@ -212,6 +285,61 @@ export function HistoricalBacktests() {
                 <ScoreCells {...row.test} />
                 <ScoreCells {...row.odi} />
                 <ScoreCells {...row.t20i} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h4 id="backtest-chess">Chess, date-corrected held-out</h4>
+      <div className="prose">
+        <p>
+          This block is chess, not cricket. Chess is scored on three outcomes: White win, draw, or Black win. A
+          percentage here is how often the highest of those three probabilities was the result. It is not the same kind
+          of hit rate as the two-way cricket tables above.
+        </p>
+        <p>
+          The model is chess 0.3.0-draft. It was fit on earlier games only. Training occupied dates run from{' '}
+          {CHESS_SPLIT.trainOccupiedFrom} to {CHESS_SPLIT.trainOccupiedTo}. The calendar cut is training on or before{' '}
+          {CHESS_SPLIT.calendarTrainThrough}, and held-out on or after {CHESS_SPLIT.calendarHeldOutFrom}. No game falls
+          on those two cut days, so the held-out games that were actually played run from {CHESS_SPLIT.heldOutOccupiedFrom} to{' '}
+          {CHESS_SPLIT.heldOutOccupiedTo} ({CHESS_SPLIT.heldOutN} games). Lower log loss is better.
+        </p>
+        <p>
+          Engine accuracy is {accuracyPercent(CHESS_HELD_OUT[0].accuracy)} (saved figure {CHESS_HELD_OUT[0].accuracy}), the
+          same hit rate as the draw-rate baseline. The engine log loss is lower, {CHESS_HELD_OUT[0].logLoss} against{' '}
+          {CHESS_HELD_OUT[1].logLoss}. The three-way coin has no single favourite, so it has no hit rate in this table. Its
+          log loss is {CHESS_HELD_OUT[2].logLoss}. This backtest did not change the live chess model.
+        </p>
+      </div>
+      <div className="scroll-x">
+        <table className="stat-table">
+          <caption>
+            Chess 0.3.0-draft, time-based held-out, n={CHESS_SPLIT.heldOutN}. Three outcomes: White win, draw, Black
+            win. Occupied held-out dates {CHESS_SPLIT.heldOutOccupiedFrom} to {CHESS_SPLIT.heldOutOccupiedTo}. Not a
+            cricket sample. Accuracy is the saved figure as a percentage.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" className="num">
+                n
+              </th>
+              <th scope="col" className="num">
+                Accuracy
+              </th>
+              <th scope="col" className="num">
+                Log loss
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {CHESS_HELD_OUT.map((row) => (
+              <tr key={row.model}>
+                <th scope="row">{row.model}</th>
+                <td className="num">{row.n}</td>
+                <td className="num">{row.accuracy ? accuracyPercent(row.accuracy) : '—'}</td>
+                <td className="num">{row.logLoss}</td>
               </tr>
             ))}
           </tbody>

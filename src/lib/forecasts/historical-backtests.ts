@@ -1,9 +1,20 @@
 /**
  * Historical backtest figures for the forecasts page.
- * Copied from the teaching comparison and the 0.2.0-draft home/temperature
- * experiment. The two studies do not share a sample or a baseline.
+ * Three separate studies: a teaching Elo comparison, a cricket 0.2.0-draft
+ * home and temperature experiment, and a date-corrected chess 0.3.0-draft
+ * held-out. They do not share a sample or a baseline.
  * Brier definitions differ and must stay labelled.
  */
+
+/** Saved accuracy such as 0.6131, shown as 61.3%. One decimal place. */
+export function accuracyPercent(decimal: string): string {
+  const match = /^(\d+)\.(\d+)$/.exec(decimal)
+  if (!match) return '—'
+  const whole = Number(match[1])
+  const frac = Number((match[2] + '0000').slice(0, 4))
+  const milli = Math.round((whole * 10000 + frac) / 10)
+  return `${(milli / 10).toFixed(1)}%`
+}
 
 export const TEACHING_SPLIT = {
   trainFrom: '27 June 2002',
@@ -117,3 +128,22 @@ export const EXPERIMENT_BY_FORMAT: readonly {
     t20i: { accuracy: '0.6131', brier: '0.4568', logLoss: '0.6473' },
   },
 ]
+
+/** Date-corrected chess 0.3.0-draft. Three outcomes, not two-way cricket. */
+export const CHESS_SPLIT = {
+  trainOccupiedFrom: '12 October 2023',
+  trainOccupiedTo: '1 October 2025',
+  calendarTrainThrough: '27 October 2025',
+  calendarHeldOutFrom: '31 October 2025',
+  heldOutOccupiedFrom: '1 November 2025',
+  heldOutOccupiedTo: '25 October 2026',
+  heldOutN: '627',
+} as const
+
+/** Held-out chess scores. Accuracy stays the saved decimal; the page shows it as a percentage. */
+export const CHESS_HELD_OUT = [
+  { model: 'Engine 0.3.0-draft', n: '627', accuracy: '0.6156', logLoss: '0.9255' },
+  { model: 'Draw-rate baseline', n: '627', accuracy: '0.6156', logLoss: '0.9311' },
+  { model: 'Three-way coin', n: '627', accuracy: null, logLoss: '1.0986' },
+  { model: 'FIDE logistic', n: '627', accuracy: '0.2536', logLoss: '1.2853' },
+] as const

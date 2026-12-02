@@ -6,6 +6,9 @@ import { describe, expect, it } from 'vitest'
 import { ForecastSummary } from '@/components/forecast-summary'
 import { FORECASTS } from '@/lib/forecasts/public'
 import {
+  accuracyPercent,
+  CHESS_HELD_OUT,
+  CHESS_SPLIT,
   EXPERIMENT_BY_FORMAT,
   EXPERIMENT_SCORES,
   EXPERIMENT_SPLIT,
@@ -69,6 +72,30 @@ describe('historical backtest figures', () => {
       ['Calib', '0.5897', '0.4635', '0.6546', '0.0032'],
       ['Both (home plus temperature)', '0.6030', '0.4619', '0.6529', '0.0049'],
     ])
+    expect(EXPERIMENT_BY_FORMAT.map((row) => [row.model, accuracyPercent(row.t20i.accuracy), accuracyPercent(row.odi.accuracy), accuracyPercent(row.test.accuracy)])).toEqual([
+      ['0.2.0-draft', '60.1%', '54.3%', '47.1%'],
+      ['Home', '61.3%', '55.6%', '52.9%'],
+      ['Calib', '60.1%', '54.3%', '47.1%'],
+      ['Both (home plus temperature)', '61.3%', '55.6%', '52.9%'],
+    ])
+    expect(accuracyPercent('0.6131')).toBe('61.3%')
+    expect(accuracyPercent('0.6156')).toBe('61.6%')
+    expect(accuracyPercent('0.2536')).toBe('25.4%')
+    expect(CHESS_SPLIT).toMatchObject({
+      trainOccupiedFrom: '12 October 2023',
+      trainOccupiedTo: '1 October 2025',
+      calendarTrainThrough: '27 October 2025',
+      calendarHeldOutFrom: '31 October 2025',
+      heldOutOccupiedFrom: '1 November 2025',
+      heldOutOccupiedTo: '25 October 2026',
+      heldOutN: '627',
+    })
+    expect(CHESS_HELD_OUT.map((row) => [row.model, row.accuracy, row.logLoss])).toEqual([
+      ['Engine 0.3.0-draft', '0.6156', '0.9255'],
+      ['Draw-rate baseline', '0.6156', '0.9311'],
+      ['Three-way coin', null, '1.0986'],
+      ['FIDE logistic', '0.2536', '1.2853'],
+    ])
     expect(EXPERIMENT_BY_FORMAT.map((row) => [row.model, row.test, row.odi, row.t20i])).toEqual([
       [
         '0.2.0-draft',
@@ -103,7 +130,13 @@ describe('forecast summary backtests', () => {
   const rows = toResultRows(locked, unscoredDrawIds(locked, loadTestDrawRecords()))
   const html = renderToStaticMarkup(createElement(ForecastSummary, { rows }))
   const text = visible(html)
-  const [live, teaching, experiment, byFormat] = tables(html)
+  const rendered = tables(html)
+  const live = rendered[0]
+  const dates = rendered.find((table) => table.caption.includes('Training dates and held-out dates'))
+  const teaching = rendered.find((table) => table.caption.startsWith('Teaching comparison'))
+  const experiment = rendered.find((table) => table.caption.startsWith('Experiment on cricket'))
+  const byFormat = rendered.find((table) => table.caption.startsWith('Same cricket experiment, by format'))
+  const chess = rendered.find((table) => table.caption.startsWith('Chess 0.3.0-draft'))
 
   it('leaves the locked-forecast table first and unchanged in its caption', () => {
     expect(live?.caption).toBe('Scored forecasts by format. All results, not the filtered rows.')
@@ -137,10 +170,40 @@ describe('forecast summary backtests', () => {
     expect(byFormat?.caption).toContain('T20I n=504')
     expect(byFormat?.caption).toContain('not a third sample')
     expect(byFormat?.text).toContain('0.6959')
+    expect(byFormat?.text).toContain('61.3%')
+    expect(byFormat?.text).toContain('60.1%')
+    expect(byFormat?.text).toContain('47.1%')
+    expect(byFormat?.text).not.toContain('0.6131')
     expect(byFormat?.text).not.toContain('0.6217')
+    expect(teaching?.text).toContain('Not split by format')
+    expect(teaching?.text).not.toContain('T20I')
+    expect(teaching?.text).not.toContain('61.3%')
+    expect(dates?.text).toContain('27 June 2002 to 29 December 2025')
+    expect(dates?.text).toContain('6,127')
+    expect(dates?.text).toContain('31 December 2025')
+    expect(dates?.text).toContain('4 January 2026 to 24 November 2026')
+    expect(dates?.text).toContain('1 October 2023 to 25 January 2026')
+    expect(dates?.text).toContain('1,576')
+    expect(dates?.text).toContain('26 January 2026 to 14 October 2026')
+    expect(dates?.text).toContain('12 October 2023 to 1 October 2025')
+    expect(dates?.text).toContain('27 October 2025')
+    expect(dates?.text).toContain('1 November 2025 to 25 October 2026')
+    expect(dates?.text).toContain('31 October 2025')
+    expect(chess?.text).toContain('61.6%')
+    expect(chess?.text).toContain('25.4%')
+    expect(chess?.text).toContain('0.9255')
+    expect(chess?.text).toContain('0.9311')
+    expect(chess?.text).toContain('1.0986')
+    expect(chess?.text).toContain('1.2853')
+    expect(chess?.text).toContain('Three outcomes')
+    expect(chess?.caption).toContain('Not a cricket sample')
   })
 
   it('states the interview points and withholds unpublished comparisons', () => {
+    expect(text).toContain('This is a time-based backtest. The model is fit on earlier matches only, then scored on later matches it did not see.')
+    expect(text).toContain('not split by format')
+    expect(text).toContain('three outcomes')
+    expect(text).toContain('not the same kind of hit rate')
     expect(text).toContain('time-based split')
     expect(text).toContain('cricket 0.2.0-draft')
     expect(text).toContain('not logistic regression')
