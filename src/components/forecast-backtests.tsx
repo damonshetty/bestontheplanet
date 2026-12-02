@@ -109,10 +109,19 @@ export function HistoricalBacktests() {
           chess both go through this check.
         </p>
         <p>
+          This is not fine-tuning a pre-trained model. Ratings are built from scratch from public results, and then a few
+          settings are tuned.
+        </p>
+        <p>
           Home advantage, a calibration step, and a switch to logistic regression are not in that search. They stay
-          experiments until someone decides to adopt one. The rating model and this search are TypeScript in this
-          repository, tuned on public results. They are not a third-party AI model and they do not call a paid forecast
-          API. The logistic table below is a separate lesson, not this job.
+          experiments until someone decides to adopt one. The logistic table below is a separate lesson, written in
+          Python with scikit-learn LogisticRegression. It is not this job.
+        </p>
+        <p>
+          The rating model and this search are TypeScript in this repository. They are not a third-party AI model and
+          they do not call a paid forecast API. A promoted version is kept in data/live/track.json with its label, its
+          parameters, the promotion date and the held-out gain. The nightly job commits that file to GitHub when the run
+          changes it.
         </p>
       </div>
 
