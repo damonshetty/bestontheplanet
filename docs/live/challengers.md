@@ -29,10 +29,10 @@ The 0.01 held-out log-loss bar is reported. Clearing it does not promote the cha
 
 ## Files
 
-`npm run challengers` writes:
+`npm run challengers` writes two files. Only the second is committed.
 
-- `data/live/challengers.json` — shadow scores, coefficients and one row per held-out match. `promotion` is `manual-only`. `altersLockedForecasts` is false.
-- `src/lib/forecasts/challenger-public.json` — the summary and the locked side-by-side rows the forecasts page reads.
+- `data/live/challengers.json` — a local shadow: coefficients and one row per held-out match. It is gitignored. The page and the tests do not read it. Run the command again to rebuild it. `promotion` is `manual-only` and `altersLockedForecasts` is false.
+- `src/lib/forecasts/challenger-public.json` — the summary and the locked side-by-side rows. The forecasts page imports this file, and the tests check it.
 
 The command does not write `data/live/track.json`.
 
