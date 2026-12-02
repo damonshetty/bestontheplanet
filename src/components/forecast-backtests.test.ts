@@ -13,6 +13,7 @@ import {
   EXPERIMENT_BY_FORMAT,
   EXPERIMENT_SCORES,
   EXPERIMENT_SPLIT,
+  TEACHING_ENGINE_NOTE,
   TEACHING_SCORES,
   TEACHING_SPLIT,
 } from '@/lib/forecasts/historical-backtests'
@@ -177,6 +178,10 @@ describe('forecast summary backtests', () => {
     expect(byFormat?.text).not.toContain('0.6131')
     expect(byFormat?.text).not.toContain('0.6217')
     expect(teaching?.text).toContain('Not split by format')
+    expect(text).toContain(TEACHING_ENGINE_NOTE)
+    expect(text).toContain('59.2%')
+    expect(text).toContain('0.6580')
+    expect(text).toContain('60.1% and 0.6507')
     expect(teaching?.text).not.toContain('T20I')
     expect(teaching?.text).not.toContain('61.3%')
     expect(dates?.text).toContain('27 June 2002 to 29 December 2025')

@@ -48,6 +48,13 @@ export const TEACHING_SCORES = [
   { model: 'Coin flip', n: '679', logLoss: '0.6931', brier: '0.2500', picked: '—', best: false },
 ] as const
 
+/**
+ * The 65.2% and 0.6152 row is the Python lesson, not the live champion.
+ * Live-engine figures are the 0.2.0-draft scores on the same 679 matches.
+ */
+export const TEACHING_ENGINE_NOTE =
+  'The 65.2% and the log loss 0.6152 come from a simplified Elo built in the Python scikit-learn lesson, not from the live engine. On these same 679 held-out matches, the live champion 0.2.0-draft scores 59.2% accuracy and 0.6580 log loss. Logistic regression built in the site code scores 60.1% and 0.6507.'
+
 /** Training-window log loss, rounded as in the lesson note. Not the test table. */
 export const TEACHING_TRAIN_LOG_LOSS = { elo: '0.633', logistic: '0.625', n: '6,127' } as const
 

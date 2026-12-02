@@ -10,6 +10,7 @@ import {
   EXPERIMENT_SCORES,
   EXPERIMENT_SPLIT,
   EXPERIMENT_TRAIN_LOG_LOSS,
+  TEACHING_ENGINE_NOTE,
   TEACHING_PLATT,
   TEACHING_SCORES,
   TEACHING_SPLIT,
@@ -159,6 +160,7 @@ export function HistoricalBacktests() {
         <p>
           The saved results for this comparison are not split by format. There is no Test, ODI or T20I breakdown here.
         </p>
+        <p>{TEACHING_ENGINE_NOTE}</p>
       </div>
       <div className="scroll-x">
         <table className="stat-table">
