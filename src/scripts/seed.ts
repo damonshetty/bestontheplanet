@@ -1,7 +1,7 @@
 import type { RequiredDataFromCollectionSlug } from 'payload'
 
 import { categoryCopy, methods } from '../seed/methods'
-import { DEMO_AS_OF, EARLIER_AS_OF, hubs, matches, people, races, sources } from '../seed/catalogue'
+import { DEMO_AS_OF, EARLIER_AS_OF, hubs, matches, people, races, rankingSourceUrls, sources } from '../seed/catalogue'
 import { recomputeCategory } from '../lib/recompute'
 import { slugify } from '../lib/text'
 
@@ -81,9 +81,9 @@ async function main() {
       decayHalfLifeMonths: config.decayHalfLifeMonths,
       minActivity: config.minActivity,
       scoringConfig: config,
-      approvedSources: [sourceIds.get('https://example.com/demo'), sourceIds.get('https://cricsheet.org/'), sourceIds.get('https://www.wikidata.org/')].filter(
-        (value): value is number => typeof value === 'number',
-      ),
+      approvedSources: rankingSourceUrls
+        .map((url) => sourceIds.get(url))
+        .filter((value): value is number => typeof value === 'number'),
     })
     categoryIds.set(slug, id)
   }
