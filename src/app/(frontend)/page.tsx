@@ -89,8 +89,7 @@ export default async function HomePage() {
           </>
         )}
         <p>
-          <Link href="/methodology">How the score works</Link> is published.{' '}
-          <Link href="/about">About this ranking</Link> says who runs the site, and what it will not claim.
+          See <Link href="/methodology">how the score works</Link>, or read <Link href="/about">about this ranking</Link>.
         </p>
       </section>
       <section>
