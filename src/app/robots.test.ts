@@ -24,6 +24,12 @@ describe('robots.txt', () => {
     expect(JSON.stringify(body)).not.toMatch(/disallow/i)
   })
 
+  it('advertises the apex sitemap when SITE_URL uses www', () => {
+    process.env.SITE_NOINDEX = 'allowlist'
+    process.env.SITE_URL = 'https://www.bestontheplanet.org'
+    expect(robots()).toMatchObject({ sitemap: 'https://bestontheplanet.org/sitemap.xml' })
+  })
+
   it('blocks the whole site when the kill switch is on', () => {
     process.env.SITE_NOINDEX = 'all'
     expect(robots()).toEqual({ rules: { userAgent: '*', disallow: '/' } })

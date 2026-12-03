@@ -412,7 +412,11 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
       const env = indexingEnv(mode)
       for (const loc of locs) {
         const path = sitemapLocPath(loc)
-        if (path === '/' && !loc.endsWith('/')) issue(issues, '/sitemap.xml', 'homepage URL does not end with /')
+        if (/:\/\/www\./i.test(loc)) issue(issues, '/sitemap.xml', `sitemap URL uses www: ${loc}`)
+        if (path === '/' && loc.endsWith('/')) {
+          issue(issues, '/sitemap.xml', 'homepage sitemap URL has a trailing slash; the canonical is the bare origin')
+        }
+        if (path !== '/' && loc.endsWith('/')) issue(issues, '/sitemap.xml', `sitemap URL has a trailing slash: ${loc}`)
         if (!path || !pathIsAllowlisted(path, env)) {
           issue(issues, '/sitemap.xml', `sitemap lists a URL off the allowlist: ${loc}`)
         }

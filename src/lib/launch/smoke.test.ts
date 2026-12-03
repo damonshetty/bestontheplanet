@@ -32,7 +32,7 @@ function html(title: string, extra = '', robots: string | null = 'noindex, nofol
   const robotsMeta = robots ? `<meta name="robots" content="${robots}">` : ''
   const home = robots
     ? ''
-    : '<meta name="description" content="Who is best on the planet right now, scored from verified results. Unofficial live form rankings."><link rel="canonical" href="https://bestontheplanet.org/">'
+    : '<meta name="description" content="Who is best on the planet right now, scored from verified results. Unofficial live form rankings."><link rel="canonical" href="https://bestontheplanet.org">'
   return `<!doctype html><html><head>${robotsMeta}${home}<title>${title}</title></head><body><h1>${title}</h1>${extra}</body></html>`
 }
 
@@ -65,8 +65,8 @@ function passing(mode: 'server' | 'static'): LaunchInput {
   const player = String.raw`\"kind\":\"player\"`
   for (const path of ['/about', '/compare']) pages.find((entry) => entry.path === path)!.body += player
   pages.push(page('/robots.txt', 200, 'User-agent: *\nAllow: /\n\nSitemap: https://bestontheplanet.org/sitemap.xml\n'))
-  const sitemapLocs = ['/', '/methodology', '/methodology/forecasting', '/about']
-    .map((path) => `<url><loc>https://bestontheplanet.org${path === '/' ? '/' : path}</loc></url>`)
+  const sitemapLocs = ['', '/methodology', '/methodology/forecasting', '/methodology/backtests', '/about']
+    .map((path) => `<url><loc>https://bestontheplanet.org${path}</loc></url>`)
     .join('')
   pages.push(
     page(

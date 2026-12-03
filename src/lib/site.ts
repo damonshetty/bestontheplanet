@@ -57,6 +57,41 @@ export function absoluteUrl(path: string): string {
   return `${base}${path.startsWith('/') ? path : `/${path}`}`
 }
 
+/**
+ * Origin used in canonicals and the sitemap. `www.bestontheplanet.org` is the
+ * apex. Any other host, including a local preview, is left as given.
+ * A caller that omits `SITE_URL` falls through to the process environment,
+ * matching `siteUrl()`.
+ */
+export function publicOrigin(env: Env = process.env): string {
+  const source = env.SITE_URL != null && env.SITE_URL.trim() !== '' ? env : process.env
+  const raw = (source.SITE_URL || 'http://127.0.0.1:4317').trim().replace(/\/$/, '')
+  try {
+    const url = new URL(raw)
+    if (url.hostname.toLowerCase() === 'www.bestontheplanet.org') {
+      url.hostname = 'bestontheplanet.org'
+      url.protocol = 'https:'
+    }
+    return url.origin
+  } catch {
+    return raw
+  }
+}
+
+/**
+ * The canonical form pages declare. The homepage is the origin with no
+ * trailing slash (`https://bestontheplanet.org`). Every other path has no
+ * trailing slash either.
+ */
+export function canonicalUrl(path: string, env: Env = process.env): string {
+  const origin = publicOrigin(env)
+  const bare = (path || '/').split('?')[0]?.split('#')[0] ?? ''
+  if (!bare || bare === '/') return origin
+  const withSlash = bare.startsWith('/') ? bare : `/${bare}`
+  const normalized = withSlash.length > 1 && withSlash.endsWith('/') ? withSlash.slice(0, -1) : withSlash
+  return `${origin}${normalized}`
+}
+
 /** True while the server renders pages for the static copy (BOTP_STATIC_EXPORT=on). */
 export function isStaticExport(env: Env = process.env): boolean {
   return env.BOTP_STATIC_EXPORT === 'on'

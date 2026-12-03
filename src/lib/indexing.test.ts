@@ -129,6 +129,7 @@ describe('buildSitemapPaths', () => {
     expect(paths).toContain('/')
     expect(paths).toContain('/methodology')
     expect(paths).toContain('/methodology/forecasting')
+    expect(paths).toContain('/methodology/backtests')
     expect(paths).toContain('/about')
     expect(paths).toContain('/privacy')
     expect(paths).toContain('/terms')

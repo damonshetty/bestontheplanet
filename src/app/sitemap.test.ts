@@ -7,6 +7,8 @@ import {
   NEVER_INDEX_PATHS,
   SITEMAP_PAGE_SIZE,
 } from '@/lib/indexing'
+import { pathIsIndexable } from '@/lib/indexing-policy'
+import { canonicalUrl } from '@/lib/site'
 
 const richRanked = Array.from({ length: MIN_INDEXABLE_RANKED_ENTRIES }, (_, index) => ({
   personCode: `P${index + 1}`,
@@ -55,7 +57,7 @@ vi.mock('@/lib/data', () => ({
     ],
     hubs: [{ id: 1, slug: 'sports', kind: 'hub', parent: null }],
   }),
-  getMethods: async () => [{ slug: 'cricket-v0-2-0' }],
+  getMethods: async () => [{ slug: 'chess-form-v0-2-0-draft' }, { slug: 'cricket-form-v0-2-0-draft' }],
   db: async () => ({
     find: async (args: { collection: string; page?: number; limit?: number }) => {
       const page = args.page ?? 1
@@ -106,6 +108,51 @@ afterEach(() => {
   delete process.env.INDEXABLE_PATHS
 })
 
+/**
+ * Routes the public app can render. A path stays out of the indexable set when
+ * the page forces noindex or the allowlist rejects it. The sitemap test below
+ * fails when that set and the sitemap locs diverge.
+ */
+const PUBLIC_PATHS = [
+  '/',
+  '/about',
+  '/methodology',
+  '/methodology/forecasting',
+  '/methodology/backtests',
+  '/methodology/chess-form-v0-2-0-draft',
+  '/methodology/cricket-form-v0-2-0-draft',
+  '/privacy',
+  '/terms',
+  '/chess',
+  '/cricket',
+  '/cricket/real-player',
+  '/cricket/places/2',
+  '/cricket/lists/provisional',
+  '/cricket/lists/inactive',
+  '/sports',
+  '/mind-sports',
+  '/predictions',
+  '/predictions/model-card',
+  '/search',
+  '/compare',
+  '/games',
+  '/quizzes',
+] as const
+
+function pageForcesNoindex(path: string): boolean {
+  if (NEVER_INDEX_PATHS.some((entry) => path === entry || path.startsWith(`${entry}/`))) return true
+  if (/\/places\/\d+$/.test(path)) return true
+  if (/\/lists\/(?:provisional|inactive)(?:\/\d+)?$/.test(path)) return true
+  return false
+}
+
+/** Paths that would be served index, follow for the current env. */
+function indexableUrlSet(env: Record<string, string | undefined> = process.env): string[] {
+  return PUBLIC_PATHS.filter((path) => pathIsIndexable(path, env, pageForcesNoindex(path) ? false : undefined)).map((path) =>
+    canonicalUrl(path, env),
+  )
+}
+
 describe('sitemap', () => {
   it('lists nothing while the kill switch forces every page noindex', async () => {
     process.env.SITE_NOINDEX = 'true'
@@ -113,21 +160,27 @@ describe('sitemap', () => {
     expect(await sitemap()).toEqual([])
   })
 
-  it('lists the default allowlist, including methodology children that pass the gates', async () => {
+  it('lists exactly the indexable URLs, in the canonical apex form', async () => {
     delete process.env.SITE_NOINDEX
-    process.env.SITE_URL = 'https://bestontheplanet.org'
+    delete process.env.INDEXABLE_PATHS
+    process.env.SITE_URL = 'https://www.bestontheplanet.org'
     const urls = (await sitemap()).map((entry) => entry.url)
+    const indexable = indexableUrlSet(process.env)
     expect(urls).toEqual([
-      'https://bestontheplanet.org/',
+      'https://bestontheplanet.org',
       'https://bestontheplanet.org/methodology',
       'https://bestontheplanet.org/methodology/forecasting',
+      'https://bestontheplanet.org/methodology/backtests',
       'https://bestontheplanet.org/about',
-      'https://bestontheplanet.org/methodology/cricket-v0-2-0',
+      'https://bestontheplanet.org/methodology/chess-form-v0-2-0-draft',
+      'https://bestontheplanet.org/methodology/cricket-form-v0-2-0-draft',
     ])
-    expect(urls).not.toContain('https://bestontheplanet.org/privacy')
-    expect(urls).not.toContain('https://bestontheplanet.org/terms')
-    expect(urls).not.toContain('https://bestontheplanet.org/cricket')
-    expect(urls).not.toContain('https://bestontheplanet.org/predictions')
+    expect([...urls].sort()).toEqual([...indexable].sort())
+    for (const url of urls) {
+      expect(url.startsWith('https://bestontheplanet.org')).toBe(true)
+      expect(url.includes('://www.')).toBe(false)
+      expect(url.endsWith('/')).toBe(false)
+    }
   })
 
   it('lists core pages and qualifying rankings once a section is allowlisted, after paging past 500 people', async () => {
@@ -135,15 +188,17 @@ describe('sitemap', () => {
     process.env.SITE_NOINDEX = 'false'
     process.env.SITE_URL = 'https://bestontheplanet.org'
     const urls = (await sitemap()).map((entry) => entry.url)
-    expect(urls).toContain('https://bestontheplanet.org/')
+    expect(urls).toContain('https://bestontheplanet.org')
     expect(urls).toContain('https://bestontheplanet.org/methodology')
     expect(urls).toContain('https://bestontheplanet.org/methodology/forecasting')
+    expect(urls).toContain('https://bestontheplanet.org/methodology/backtests')
     expect(urls).toContain('https://bestontheplanet.org/about')
     expect(urls).toContain('https://bestontheplanet.org/privacy')
     expect(urls).toContain('https://bestontheplanet.org/terms')
     expect(urls).toContain('https://bestontheplanet.org/cricket')
     expect(urls).toContain('https://bestontheplanet.org/sports')
-    expect(urls).toContain('https://bestontheplanet.org/methodology/cricket-v0-2-0')
+    expect(urls).toContain('https://bestontheplanet.org/methodology/chess-form-v0-2-0-draft')
+    expect(urls).toContain('https://bestontheplanet.org/methodology/cricket-form-v0-2-0-draft')
     expect(urls).toContain('https://bestontheplanet.org/cricket/real-player')
     expect(urls).not.toContain('https://bestontheplanet.org/thin-sport')
     expect(urls).not.toContain('https://bestontheplanet.org/cricket/demo-player')
@@ -155,6 +210,8 @@ describe('sitemap', () => {
     }
     expect(MIN_INDEXABLE_PERSON_RESULTS).toBe(3)
     expect(new Set(urls).size).toBe(urls.length)
-    expect(urls.every((url) => url.startsWith('https://bestontheplanet.org/'))).toBe(true)
+    expect(urls.every((url) => url.startsWith('https://bestontheplanet.org'))).toBe(true)
+    expect(urls.every((url) => !url.includes('://www.'))).toBe(true)
+    expect([...urls].sort()).toEqual([...indexableUrlSet(process.env)].sort())
   })
 })
