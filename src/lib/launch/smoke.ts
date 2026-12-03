@@ -1,4 +1,5 @@
 import { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER, FORECAST_PAGE_PATHS } from '../forecasts/public'
+import { fictionalSourceMarkersIn } from '../provenance'
 import { CORE_INDEXABLE_PATHS } from '../indexing'
 import { pathIsAllowlisted, pathIsIndexable } from '../indexing-policy'
 import { continuationPaths } from '../rank-pages'
@@ -553,15 +554,18 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
 
 /**
  * The per-file checks for one exported file: configured secrets, credential
- * patterns, loopback URLs, and (for HTML) the robots meta. The smoke script
- * runs this one file at a time, because the full export is well over a
- * gigabyte and does not fit in memory at once.
+ * patterns, the fictional demonstration ledger, loopback URLs, and (for HTML)
+ * the robots meta. The smoke script runs this one file at a time, because the
+ * full export is well over a gigabyte and does not fit in memory at once.
  */
 export function checkExportFile(
   file: { label: string; body: string; html: boolean },
   options: { forbidden?: string[]; forbidLocalUrls?: boolean; indexing?: IndexingMode },
 ): LaunchIssue[] {
   const issues: LaunchIssue[] = []
+  for (const marker of fictionalSourceMarkersIn(file.body)) {
+    issue(issues, file.label, `fictional source still visible: ${marker}`)
+  }
   const secrets = (options.forbidden ?? []).map((value) => value.trim()).filter((value) => value.length >= 8)
   secrets.forEach((secret, index) => {
     if (file.body.includes(secret)) issue(issues, file.label, `forbidden string ${index + 1} found`)

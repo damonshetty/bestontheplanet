@@ -423,6 +423,34 @@ describe('checkExportFile', () => {
     expect(messages).toMatch(/local URL remains/)
     expect(messages).toMatch(/missing robots meta noindex/)
   })
+
+  it('flags the demonstration ledger in an exported page', async () => {
+    const { checkExportFile } = await import('./smoke')
+    const issues = checkExportFile(
+      {
+        label: 'cricket/index.html',
+        body: '<html><meta name="robots" content="noindex"><a href="https://example.com/demo">Demonstration ledger</a> · Fictional. Not a real source. · demonstration source</html>',
+        html: true,
+      },
+      {},
+    )
+    const messages = issues.map((entry) => entry.message)
+    expect(messages).toContain('fictional source still visible: Demonstration ledger')
+    expect(messages).toContain('fictional source still visible: example.com/demo')
+  })
+
+  it('accepts a ranking page that lists only the real sources', async () => {
+    const { checkExportFile } = await import('./smoke')
+    const issues = checkExportFile(
+      {
+        label: 'chess/index.html',
+        body: '<html><meta name="robots" content="noindex"><ul><li><a href="https://cricsheet.org/">Cricsheet</a> · Open Data Commons Attribution License (ODC-By)</li><li><a href="https://www.wikidata.org/">Wikidata</a> · CC0</li></ul><p>For demonstration only, not betting advice. 18+ if you gamble</p></html>',
+        html: true,
+      },
+      {},
+    )
+    expect(issues.filter((entry) => entry.message.startsWith('fictional source'))).toEqual([])
+  })
 })
 
 describe('forecast page copy', async () => {
