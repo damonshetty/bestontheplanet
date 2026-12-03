@@ -18,15 +18,24 @@ describe('siteRobots', () => {
     expect(robotsMetaContent(siteRobots(true, env, '/'))).toBe('noindex, nofollow')
   })
 
-  it('indexes only the homepage when SITE_NOINDEX is unset', () => {
+  it('indexes the default allowlist when SITE_NOINDEX is unset', () => {
     expect(siteRobots(true, {})).toEqual({ index: false, follow: false })
     expect(siteRobots(true, {}, '/')).toEqual({ index: true, follow: true })
+    expect(siteRobots(true, {}, '/methodology')).toEqual({ index: true, follow: true })
+    expect(siteRobots(true, {}, '/methodology/forecasting')).toEqual({ index: true, follow: true })
+    expect(siteRobots(true, {}, '/methodology/backtests')).toEqual({ index: true, follow: true })
+    expect(siteRobots(true, {}, '/about')).toEqual({ index: true, follow: true })
     expect(siteRobots(true, {}, '/cricket')).toEqual({ index: false, follow: false })
     expect(siteRobots(true, {}, '/cricket/demo-batter-a')).toEqual({ index: false, follow: false })
     expect(siteRobots(true, {}, '/chess')).toEqual({ index: false, follow: false })
+    expect(siteRobots(true, {}, '/predictions')).toEqual({ index: false, follow: false })
+    expect(siteRobots(true, {}, '/privacy')).toEqual({ index: false, follow: false })
+    expect(siteRobots(true, {}, '/terms')).toEqual({ index: false, follow: false })
     expect(siteRobots(false, {}, '/')).toEqual({ index: false, follow: false })
+    expect(siteRobots(false, {}, '/methodology/backtests')).toEqual({ index: false, follow: false })
     expect(robotsMetaContent(siteRobots(true, {}, '/cricket'))).toBe('noindex, nofollow')
     expect(robotsMetaContent(siteRobots(true, {}, '/'))).toBe('index, follow')
+    expect(robotsMetaContent(siteRobots(true, {}, '/about'))).toBe('index, follow')
   })
 
   it('does not index a page just because SITE_NOINDEX is false', () => {

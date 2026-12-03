@@ -8,7 +8,8 @@ import { absoluteUrl } from '@/lib/site'
 export const dynamic = 'force-dynamic'
 
 /**
- * Lists only URLs that may be indexed. The default allowlist is the homepage.
+ * Lists only URLs that may be indexed. The default allowlist is `/`,
+ * `/methodology` and `/about` (a section also covers its children).
  * The kill switch writes an empty urlset. Content gates in collectSitemapPaths
  * still drop thin, demo and never-index routes inside an opened section.
  */

@@ -51,7 +51,7 @@ export function headersForPath(text: string, urlPath: string): Record<string, st
 /**
  * Cloudflare Pages `_headers`. `/*` sets `X-Robots-Tag` everywhere, then each
  * allowlisted path detaches it. The kill switch leaves the header on `/` too.
- * Pass `{}` for the code default (homepage only). `export:public` passes `process.env`.
+ * Pass `{}` for the code default (`/`, `/methodology`, `/about`). `export:public` passes `process.env`.
  */
 export function noindexHeadersFile(env: Record<string, string | undefined> = {}): string {
   const lines = [
@@ -72,5 +72,5 @@ export function noindexHeadersFile(env: Record<string, string | undefined> = {})
   return `${lines.join('\n')}\n`
 }
 
-/** Code default: the homepage is not sent `X-Robots-Tag`. Every other path is. */
+/** Code default: `/`, `/methodology` (and everything under it) and `/about` are not sent `X-Robots-Tag`. Every other path is. */
 export const NOINDEX_HEADERS_FILE = noindexHeadersFile({})

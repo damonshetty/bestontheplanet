@@ -91,8 +91,8 @@ jobs:
     env:
       ADMIN_EMAIL: ci@example.com
       ADMIN_PASSWORD: ci-dummy-admin-password
-      # Shipping indexing: homepage only. The workflow default SITE_NOINDEX=true
-      # is the kill switch and would hide the homepage this job has to prove.
+      # Shipping indexing: the code default allowlist. The workflow default SITE_NOINDEX=true
+      # is the kill switch and would hide the pages this job has to prove.
       SITE_NOINDEX: allowlist
       BOTP_READONLY: 'on'
       BOTP_ENABLED_SPORTS: chess,cricket

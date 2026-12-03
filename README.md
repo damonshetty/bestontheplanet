@@ -4,7 +4,7 @@ Live, current-form rankings of who is the best in a field **right now**. Each sp
 
 This is a personal, pre-launch project by Damon Shetty, operated in the United Kingdom. The repository is private: [github.com/damonshetty/bestontheplanet](https://github.com/damonshetty/bestontheplanet). It is intended as a portfolio piece as well as a product. The planned launch categories are snooker, darts, cricket, Formula 1 and chess. Their scoring configs are still **drafts**. The seeded names (Demo Player A and the rest) are fictional and can be removed with one command.
 
-Search engines may index the homepage only, until more paths are added to `INDEXABLE_PATHS`. `SITE_NOINDEX=all` (or `true`) forces every page noindex again.
+Search engines may index `/`, `/methodology` and `/about`. `/methodology` also covers the pages under it. Other paths stay noindex until they are added to `INDEXABLE_PATHS`. `SITE_NOINDEX=all` (or `true`) forces every page noindex again.
 
 ## Architecture
 
@@ -62,7 +62,7 @@ Do not invent real results to fill a page. If a figure was not published, leave 
 
 ## Search indexing and demonstration data
 
-Indexing is an allowlist. The code default is `/` only. Set `INDEXABLE_PATHS=/,/cricket` or `INDEXABLE_PATHS=/,/cricket,/chess` to open a section, then rebuild. `SITE_NOINDEX=all` or `true` forces every page noindex again (meta robots, `X-Robots-Tag`, `Disallow: /`, empty sitemap). While the allowlist is on, `/robots.txt` allows crawling so a noindex page can still be fetched, and `/sitemap.xml` lists only the indexable URLs. A local copy of `.env.example` keeps `SITE_NOINDEX=true`. The Cloudflare Pages snapshot unsets it.
+Indexing is an allowlist. The code default is `/`, `/methodology` and `/about`. `/` matches only the homepage. Any other entry also matches everything under it, so `/methodology` opens the forecasting and backtest write-ups and each published method page. Set `INDEXABLE_PATHS=/,/methodology,/about,/cricket` (and `/chess` the same way) to open a ranking section, then rebuild. `SITE_NOINDEX=all` or `true` forces every page noindex again (meta robots, `X-Robots-Tag`, `Disallow: /`, empty sitemap). While the allowlist is on, `/robots.txt` allows crawling so a noindex page can still be fetched, and `/sitemap.xml` lists only the indexable URLs that pass the content gates. A local copy of `.env.example` keeps `SITE_NOINDEX=true`. The Cloudflare Pages snapshot unsets it.
 
 People, results, quiz questions, prediction models and several related collections carry an `isDemo` flag. `npm run seed` creates a fictional demonstration, including locked replay forecasts, so the UI can be reviewed without real results.
 
@@ -134,7 +134,7 @@ From a new machine, with this repository and a Postgres backup (or an empty data
 
 1. Install Node.js 22 and Docker.
 2. Clone the repository and `npm install`.
-3. Copy `.env.example` to `.env`. Set `DATABASE_URL`, `PAYLOAD_SECRET`, `SITE_URL`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Keep `SITE_NOINDEX=true` on a private local preview. The Pages snapshot leaves it unset so only the homepage is indexable.
+3. Copy `.env.example` to `.env`. Set `DATABASE_URL`, `PAYLOAD_SECRET`, `SITE_URL`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Keep `SITE_NOINDEX=true` on a private local preview. The Pages snapshot leaves it unset so the default allowlist (`/`, `/methodology`, `/about`) is indexable.
 4. `docker compose up -d` for local Postgres, or point `DATABASE_URL` at Supabase and set `DATABASE_SSL=true` and `PAYLOAD_DB_PUSH=false`.
 5. On a fresh production database: `npm run payload migrate`. Locally, `PAYLOAD_DB_PUSH=true` updates the schema on boot.
 6. `npm run seed` on an empty editorial database. On a restored backup, skip the seed.

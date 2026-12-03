@@ -6,8 +6,8 @@ import { pickFreshest } from '@/lib/snapshots'
  *
  * A page may appear in the sitemap, and may be served without meta robots
  * noindex, only when it is on the INDEXABLE_PATHS allowlist (see
- * indexing-policy.ts) *and* it meets the thresholds below. The homepage is
- * allowlisted by default. Demo records are never indexable. Utility, game,
+ * indexing-policy.ts) *and* it meets the thresholds below. The default
+ * allowlist is `/`, `/methodology` and `/about`. Demo records are never indexable. Utility, game,
  * widget, forecast and query-variant routes set indexable false and stay
  * noindex even when a parent section is opened.
  *

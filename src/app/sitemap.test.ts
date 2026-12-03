@@ -113,11 +113,21 @@ describe('sitemap', () => {
     expect(await sitemap()).toEqual([])
   })
 
-  it('lists only the homepage on the default allowlist', async () => {
+  it('lists the default allowlist, including methodology children that pass the gates', async () => {
     delete process.env.SITE_NOINDEX
     process.env.SITE_URL = 'https://bestontheplanet.org'
     const urls = (await sitemap()).map((entry) => entry.url)
-    expect(urls).toEqual(['https://bestontheplanet.org/'])
+    expect(urls).toEqual([
+      'https://bestontheplanet.org/',
+      'https://bestontheplanet.org/methodology',
+      'https://bestontheplanet.org/methodology/forecasting',
+      'https://bestontheplanet.org/about',
+      'https://bestontheplanet.org/methodology/cricket-v0-2-0',
+    ])
+    expect(urls).not.toContain('https://bestontheplanet.org/privacy')
+    expect(urls).not.toContain('https://bestontheplanet.org/terms')
+    expect(urls).not.toContain('https://bestontheplanet.org/cricket')
+    expect(urls).not.toContain('https://bestontheplanet.org/predictions')
   })
 
   it('lists core pages and qualifying rankings once a section is allowlisted, after paging past 500 people', async () => {
