@@ -38,8 +38,8 @@ export default async function HomePage() {
           Who is best on the planet <em>right now</em>
         </h1>
         <p className="dek">
-          One question for each sport, answered from verified results over a rolling window. The method is published.
-          A People&apos;s rank will sit beside it later, and will not be mixed in.
+          One question for each sport, answered from verified results over a rolling window. A People&apos;s rank will
+          sit beside it later, and will not be mixed in.
         </p>
       </header>
       <DemoFlag on={ordered.some((ranking) => ranking.leaderIsDemo)} />
@@ -88,6 +88,10 @@ export default async function HomePage() {
             </ol>
           </>
         )}
+        <p>
+          <Link href="/methodology">How the score works</Link> is published.{' '}
+          <Link href="/about">About this ranking</Link> says who runs the site, and what it will not claim.
+        </p>
       </section>
       <section>
         <h2 className="section-label">Quizzes and daily games</h2>
