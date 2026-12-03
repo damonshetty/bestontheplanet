@@ -6,8 +6,8 @@ import { pickFreshest } from '@/lib/snapshots'
  *
  * A page may appear in the sitemap, and may be served without meta robots
  * noindex, only when it is on the INDEXABLE_PATHS allowlist (see
- * indexing-policy.ts) *and* it meets the thresholds below. The homepage is
- * allowlisted by default. Demo records are never indexable. Utility, game,
+ * indexing-policy.ts) *and* it meets the thresholds below. The default
+ * allowlist is `/`, `/methodology` and `/about`. Demo records are never indexable. Utility, game,
  * widget, forecast and query-variant routes set indexable false and stay
  * noindex even when a parent section is opened.
  *
@@ -27,8 +27,20 @@ export const MIN_INDEXABLE_PERSON_RESULTS = 3
 /** Payload page size used when collecting sitemap records. The previous hard cap of 500 is no longer a ceiling. */
 export const SITEMAP_PAGE_SIZE = 500
 
-/** Editorial pages that may be indexed on a public build, independent of ranking volume. */
-export const CORE_INDEXABLE_PATHS = ['/', '/methodology', '/methodology/forecasting', '/about', '/privacy', '/terms'] as const
+/**
+ * Editorial pages that may be indexed on a public build, independent of ranking volume.
+ * `/methodology/backtests` is one of these. It is indexable whenever `/methodology`
+ * is, and it has to be listed here or the sitemap omits a page the robots tags allow.
+ */
+export const CORE_INDEXABLE_PATHS = [
+  '/',
+  '/methodology',
+  '/methodology/forecasting',
+  '/methodology/backtests',
+  '/about',
+  '/privacy',
+  '/terms',
+] as const
 
 /**
  * Routes that stay noindex and out of the sitemap. /search is already marked

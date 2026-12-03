@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { organizationJsonLd, showAdminLink, showMcpFooterLink } from './site'
+import { canonicalUrl, organizationJsonLd, publicOrigin, showAdminLink, showMcpFooterLink } from './site'
 
 describe('organizationJsonLd', () => {
   it('omits the founder when the operator name is unset or a placeholder', () => {
@@ -13,6 +13,18 @@ describe('organizationJsonLd', () => {
       '@type': 'Person',
       name: 'Ada Lovelace',
     })
+  })
+})
+
+describe('canonical URLs', () => {
+  it('uses the apex origin and no trailing slash, including for www', () => {
+    const apex = { SITE_URL: 'https://bestontheplanet.org' }
+    const www = { SITE_URL: 'https://www.bestontheplanet.org/' }
+    expect(publicOrigin(apex)).toBe('https://bestontheplanet.org')
+    expect(publicOrigin(www)).toBe('https://bestontheplanet.org')
+    expect(canonicalUrl('/', www)).toBe('https://bestontheplanet.org')
+    expect(canonicalUrl('/methodology/backtests/', www)).toBe('https://bestontheplanet.org/methodology/backtests')
+    expect(canonicalUrl('/about', { SITE_URL: 'http://127.0.0.1:4317' })).toBe('http://127.0.0.1:4317/about')
   })
 })
 

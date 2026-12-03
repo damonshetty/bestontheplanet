@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { forcesAllNoindex } from '@/lib/indexing-policy'
-import { absoluteUrl } from '@/lib/site'
+import { canonicalUrl } from '@/lib/site'
 
 /**
  * Crawlers must be allowed to fetch noindex pages, or they never see the meta
@@ -14,6 +14,6 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: { userAgent: '*', allow: '/' },
-    sitemap: absoluteUrl('/sitemap.xml'),
+    sitemap: canonicalUrl('/sitemap.xml'),
   }
 }
