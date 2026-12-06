@@ -356,6 +356,158 @@ type ServiceReport = {
   sports: Array<{ sport: number; model: string; metrics: { counted: number; accuracy: number; brier: number; logLoss: number } }>
 }
 
+const CALIBRATION_REPORT = {
+  file: 'data/backtests/report-calibration.json',
+  command: 'npm run backtest:calibration',
+} as const
+
+const CALIBRATION_LABEL: Record<string, string> = {
+  champion: 'Calibration on shared matches, uncalibrated champion',
+  platt: 'Calibration on shared matches, Platt scaling',
+  isotonic: 'Calibration on shared matches, isotonic regression',
+  temperature: 'Calibration on shared matches, temperature scaling',
+}
+
+type CalibrationMethod = {
+  method: string
+  n: number
+  logLoss: number
+  brier: number
+  accuracy: number
+  ece: number
+  logLossGain: number | null
+  meetsMargin: boolean | null
+}
+
+type CalibrationSport = {
+  sport: string
+  championId: string
+  version: string
+  classes: number
+  outcomeOrder: string
+  generalisation: string
+  fullWalkForward: {
+    counted: number
+    logLoss: number
+    comparedWith: { file: string; equal: boolean }
+  }
+  evaluation: {
+    from: string | null
+    to: string | null
+    trainingMatchesAtFirstScore: number | null
+    refitCount: number
+    methods: CalibrationMethod[]
+  }
+}
+
+type CalibrationFile = {
+  schema: string
+  generatedAt: string
+  command: string
+  commit: string
+  promoted: boolean
+  signOff: string
+  sports: CalibrationSport[]
+}
+
+function calibrationFile(): CalibrationFile {
+  const report = readRepoJson<CalibrationFile>(CALIBRATION_REPORT.file)
+  if (report.schema !== 'calibration-challengers/1') {
+    throw new Error(`${CALIBRATION_REPORT.file} has schema ${report.schema}.`)
+  }
+  return report
+}
+
+function calibrationSport(sport: 'cricket' | 'chess'): CalibrationSport {
+  const block = calibrationFile().sports.find((entry) => entry.sport === sport)
+  if (!block) throw new Error(`${CALIBRATION_REPORT.file} has no ${sport} block`)
+  return block
+}
+
+export function calibrationMetrics(sport: 'cricket' | 'chess'): MeasuredMetric[] {
+  const report = calibrationFile()
+  const block = calibrationSport(sport)
+  const date = report.generatedAt.slice(0, 10)
+  return block.evaluation.methods.map((method) => {
+    const label = CALIBRATION_LABEL[method.method]
+    if (!label) throw new Error(`Unknown calibration method ${method.method}`)
+    const row = measured(label, {
+      counted: method.n,
+      accuracy: method.accuracy,
+      brier: method.brier,
+      logLoss: method.logLoss,
+    }, {
+      ...CALIBRATION_REPORT,
+      commit: report.commit,
+      date,
+      detail: `Shared matches ${block.evaluation.from} to ${block.evaluation.to}. Earlier matches before the first scored row: ${block.evaluation.trainingMatchesAtFirstScore}. Refits: ${block.evaluation.refitCount}. Full walk-forward n ${block.fullWalkForward.counted}, log loss ${JSON.stringify(block.fullWalkForward.logLoss)}, equal to ${block.fullWalkForward.comparedWith.file}: ${block.fullWalkForward.comparedWith.equal}. Unrounded file values. The champion was not changed.`,
+    })
+    return { ...row, unrounded: true, ece: method.ece, logLossGain: method.logLossGain, meetsMargin: method.meetsMargin }
+  })
+}
+
+export function calibrationLimitation(sport: 'cricket' | 'chess'): string {
+  const block = calibrationSport(sport)
+  const counted = block.evaluation.methods[0]?.n ?? 0
+  const met = block.evaluation.methods.filter((method) => method.meetsMargin)
+  const sample = `${counted.toLocaleString('en-GB')} shared matches from ${block.evaluation.from} to ${block.evaluation.to}`
+  const decision =
+    met.length === 0
+      ? `Platt scaling, isotonic regression and temperature scaling were fit on earlier dates only and scored on the same ${sample}. None lowered log loss by 0.01. None was promoted. A promotion would also need a sign-off from Damon.`
+      : `${met.map((method) => CALIBRATION_LABEL[method.method] ?? method.method).join('; ')} lowered log loss by at least 0.01 on the same ${sample}. None was promoted. A promotion also needs a sign-off from Damon, which this run does not record.`
+  return `${block.outcomeOrder} ${block.generalisation} ${decision}`
+}
+
+export type CalibrationTable = {
+  generatedAt: string
+  command: string
+  commit: string
+  sports: Array<{
+    sport: string
+    championId: string
+    version: string
+    from: string | null
+    to: string | null
+    methods: Array<{
+      label: string
+      n: number
+      logLoss: number
+      brier: number
+      accuracy: number
+      ece: number
+      logLossGain: number | null
+      meetsMargin: boolean | null
+    }>
+  }>
+}
+
+/** The same rows the forecast model card prints. Numbers are the file values. */
+export function calibrationTable(): CalibrationTable {
+  const report = calibrationFile()
+  return {
+    generatedAt: report.generatedAt,
+    command: report.command,
+    commit: report.commit,
+    sports: report.sports.map((block) => ({
+      sport: block.sport,
+      championId: block.championId,
+      version: block.version,
+      from: block.evaluation.from,
+      to: block.evaluation.to,
+      methods: block.evaluation.methods.map((method) => ({
+        label: CALIBRATION_LABEL[method.method] ?? method.method,
+        n: method.n,
+        logLoss: method.logLoss,
+        brier: method.brier,
+        accuracy: method.accuracy,
+        ece: method.ece,
+        logLossGain: method.logLossGain,
+        meetsMargin: method.meetsMargin,
+      })),
+    })),
+  }
+}
+
 export function serviceChampionMetrics(): MeasuredMetric[] {
   const sports = serviceSports()
   const report = readRepoJson<ServiceReport>(SERVICE_BACKTEST.file)

@@ -16,6 +16,10 @@ import { operatorEmail } from '@/lib/operator'
 export const METRIC_HELP =
   'Lower is better for Brier and for log loss. Brier is the squared error of the probabilities. Log loss penalises a low probability on the result that happened. Accuracy is the share of matches where the unique favourite happened. A tie for the favourite is not counted as a hit.'
 
+function exactNumber(value: number): string {
+  return JSON.stringify(value)
+}
+
 function MetricBlock({ metric }: { metric: CardMetric }) {
   if (metric.status === 'not_yet_measured') {
     return (
@@ -31,10 +35,21 @@ function MetricBlock({ metric }: { metric: CardMetric }) {
   return (
     <section>
       <h3>{metric.label}</h3>
-      <p>
-        {count(metric.counted)} scored. Accuracy {pct(metric.accuracy)}. Brier {fixed(metric.brier, 4)}. Log loss{' '}
-        {fixed(metric.logLoss, 4)}.
-      </p>
+      {metric.unrounded ? (
+        <p>
+          {count(metric.counted)} scored. Accuracy {exactNumber(metric.accuracy)}. Brier {exactNumber(metric.brier)}. Log
+          loss {exactNumber(metric.logLoss)}.
+          {metric.ece != null ? <> ECE {exactNumber(metric.ece)}.</> : null}
+          {metric.meetsMargin == null
+            ? ' Uncalibrated champion on the shared matches.'
+            : ` Log-loss gain versus the champion ${exactNumber(metric.logLossGain ?? 0)}. Meets the 0.01 margin: ${metric.meetsMargin ? 'yes' : 'no'}. Not promoted.`}
+        </p>
+      ) : (
+        <p>
+          {count(metric.counted)} scored. Accuracy {pct(metric.accuracy)}. Brier {fixed(metric.brier, 4)}. Log loss{' '}
+          {fixed(metric.logLoss, 4)}.
+        </p>
+      )}
       <p className="meta">
         Source file <code>{source.file}</code>. Command <code>{source.command}</code>. Date in the report {source.date}.
         Commit <code>{source.commit}</code>. {source.detail}

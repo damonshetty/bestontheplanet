@@ -17,6 +17,8 @@ import { modelCard, modelCards, type ModelCard } from './model-cards'
 import { NOT_YET_MEASURED, type MeasuredMetric } from './repo'
 import { enforcedChecks, RISK_REGISTER, testFileUrl } from './risk-register'
 import { GOVERNANCE_INDEXABLE, MODEL_CARDS_PATH, RESPONSIBLE_AI_PATH, RESPONSIBLE_AI_SECTIONS } from './responsible-ai'
+import { promotionAllowed } from '@/lib/predictions/tune'
+
 import { SOURCE_COMMITS } from './metrics'
 
 const root = process.cwd()
@@ -207,6 +209,68 @@ describe('model cards follow the code and the backtest files', () => {
     const chessCard = modelCard('chess-0-3-0-draft')!
     const missing = chessCard.metrics.find((metric) => metric.label === 'Scored locked forecasts on the public track')
     expect(missing?.status).toBe('not_yet_measured')
+  })
+
+  it('copies calibration challengers onto the live forecast cards and does not promote them', () => {
+    const report = readJson('data/backtests/report-calibration.json') as {
+      commit: string
+      command: string
+      generatedAt: string
+      promoted: boolean
+      sports: Array<{
+        sport: 'cricket' | 'chess'
+        evaluation: {
+          methods: Array<{
+            method: string
+            n: number
+            logLoss: number
+            brier: number
+            accuracy: number
+            ece: number
+            logLossGain: number | null
+            meetsMargin: boolean | null
+          }>
+        }
+      }>
+    }
+    expect(report.promoted).toBe(false)
+    expect(report.command).toBe('npm run backtest:calibration')
+    const labels: Record<string, string> = {
+      champion: 'uncalibrated champion',
+      platt: 'Platt scaling',
+      isotonic: 'isotonic regression',
+      temperature: 'temperature scaling',
+    }
+    for (const block of report.sports) {
+      const slug = block.sport === 'cricket' ? 'cricket-0-2-0-draft' : 'chess-0-3-0-draft'
+      const card = modelCard(slug)!
+      const champion = block.evaluation.methods.find((method) => method.method === 'champion')!
+      expect(card.limitations.some((line) => line.includes('None was promoted'))).toBe(true)
+      for (const method of block.evaluation.methods) {
+        const metric = measured(card, labels[method.method])
+        expect(metric.unrounded).toBe(true)
+        expect(metric.counted).toBe(method.n)
+        expect(metric.logLoss).toBe(method.logLoss)
+        expect(metric.brier).toBe(method.brier)
+        expect(metric.accuracy).toBe(method.accuracy)
+        expect(metric.ece).toBe(method.ece)
+        expect(metric.meetsMargin).toBe(method.meetsMargin)
+        expect(metric.source.file).toBe('data/backtests/report-calibration.json')
+        expect(metric.source.commit).toBe(report.commit)
+        expect(metric.source.command).toBe(report.command)
+        expect(metric.source.date).toBe(report.generatedAt.slice(0, 10))
+        if (method.method === 'champion') {
+          expect(method.meetsMargin).toBeNull()
+          continue
+        }
+        const gain = champion.logLoss - method.logLoss
+        expect(method.logLossGain).toBe(gain)
+        expect(method.meetsMargin).toBe(
+          promotionAllowed({ improved: gain > 1e-9, heldOutCount: method.n, gain }),
+        )
+        expect(metric.logLossGain).toBe(gain)
+      }
+    }
   })
 
   it('reads the service backtest from the synthetic report and does not invent a real-match score', () => {
