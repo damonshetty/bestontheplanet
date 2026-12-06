@@ -2,7 +2,7 @@
 
 Live, current-form rankings of who is the best in a field **right now**. Each sport is a category. The public score is built from verified results inside a rolling window, with recency decay and strength of opposition.
 
-This is a personal, pre-launch project by Damon Shetty, operated in the United Kingdom. The repository is private: [github.com/damonshetty/bestontheplanet](https://github.com/damonshetty/bestontheplanet). It is intended as a portfolio piece as well as a product. The planned launch categories are snooker, darts, cricket, Formula 1 and chess. Their scoring configs are still **drafts**. The seeded names (Demo Player A and the rest) are fictional and can be removed with one command.
+This is a personal, pre-launch project by Damon Shetty, operated in the United Kingdom. The repository is [github.com/damonshetty/bestontheplanet](https://github.com/damonshetty/bestontheplanet). It is intended as a portfolio piece as well as a product. The planned launch categories are snooker, darts, cricket, Formula 1 and chess. Their scoring configs are still **drafts**. The seeded names (Demo Player A and the rest) are fictional and can be removed with one command.
 
 Search engines may index `/`, `/methodology` and `/about`. `/methodology` also covers the pages under it. Other paths stay noindex until they are added to `INDEXABLE_PATHS`. `SITE_NOINDEX=all` (or `true`) forces every page noindex again.
 
