@@ -1,6 +1,6 @@
 import type { RequiredDataFromCollectionSlug } from 'payload'
 
-import { categoryCopy, methods } from '../seed/methods'
+import { categoryCopy, methodVersionSlug, methods } from '../seed/methods'
 import { DEMO_AS_OF, EARLIER_AS_OF, hubs, matches, people, races, rankingSourceUrls, sources } from '../seed/catalogue'
 import { recomputeCategory } from '../lib/recompute'
 import { slugify } from '../lib/text'
@@ -89,7 +89,7 @@ async function main() {
   }
 
   for (const [slug, config] of Object.entries(methods)) {
-    const versionSlug = `${slug}-form-v0-2-0-draft`
+    const versionSlug = methodVersionSlug(slug, config.version)
     const found = await payload.find({
       collection: 'methodology-versions',
       where: { slug: { equals: versionSlug } },
