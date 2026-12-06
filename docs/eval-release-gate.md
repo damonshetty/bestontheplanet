@@ -20,7 +20,7 @@ The server loads the manifest, checks the hashes, and refuses to start if the sh
 
 ## Scores on 2026-12-06
 
-Command: `dotnet test` from `services/mcp`. Date: 2026-12-06. The commit is the `commit` field in [services/mcp/eval/reports/2026-12-06.json](../services/mcp/eval/reports/2026-12-06.json), which is `git rev-parse HEAD` at the time of that run. No network call was made to a model.
+Command: `dotnet test` from `services/mcp`. Date: 2026-12-06. `git rev-parse HEAD` during that run was `42ab010eb6e447d443af65d5348fa595be56fd65`, which is the `commit` field in [services/mcp/eval/reports/2026-12-06.json](../services/mcp/eval/reports/2026-12-06.json). No network call was made to a model.
 
 | Set or metric | Result |
 | --- | ---: |
