@@ -12,6 +12,7 @@ import { getCatalogue } from '@/lib/data'
 import { moversAvailable } from '@/lib/movers/load'
 import { condensed, sans, serif } from '@/lib/fonts'
 import { REQUEST_PATH_HEADER } from '@/lib/indexing-policy'
+import { pathForcesNoindex } from '@/lib/monitoring/paths'
 import { robotsMetaContent, siteRobots } from '@/lib/seo'
 import { absoluteUrl, organizationJsonLd, siteUrl } from '@/lib/site'
 
@@ -32,14 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl()),
     title: 'Best on the planet right now',
     description: 'Live form rankings of who is best on the planet right now, scored from verified results.',
-    robots: siteRobots(true, process.env, path ?? '/__unscoped__'),
+    robots: siteRobots(pathForcesNoindex(path ?? '') ? false : true, process.env, path ?? '/__unscoped__'),
   }
 }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const [catalogue, showMovers, path] = await Promise.all([getCatalogue(), moversAvailable(), requestPath()])
   const organization = organizationJsonLd(absoluteUrl('/'))
-  const robots = siteRobots(true, process.env, path ?? '/__unscoped__')
+  const robots = siteRobots(pathForcesNoindex(path ?? '') ? false : true, process.env, path ?? '/__unscoped__')
   const gaId = measurementId()
   return (
     <html

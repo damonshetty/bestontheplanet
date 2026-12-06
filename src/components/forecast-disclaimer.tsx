@@ -19,6 +19,7 @@ const LINKS = [
   ['/predictions', 'Forecasts and track record'],
   ['/predictions/model-card', 'Model card'],
   ['/methodology/backtests', 'Backtests: the technical write-up'],
+  ['/methodology/calibration', 'Calibration and drift'],
   ['/methodology/forecasting', 'How forecasts are made'],
   ['/try-it-live', 'Try it live'],
 ] as const
