@@ -49,7 +49,16 @@ type SportBlock = {
   outcomeOrder: string
   generalisation: string
   fullWalkForward: FullScore & {
-    comparedWith: { file: string; path: string; counted: number; accuracy: number; brier: number; logLoss: number; equal: boolean }
+    comparedWith: {
+      file: string
+      path: string
+      counted: number
+      accuracy: number
+      brier: number
+      logLoss: number
+      equal: boolean
+      note: string
+    }
   }
   evaluation: {
     from: string | null
@@ -132,9 +141,11 @@ async function runSport(sport: 'cricket' | 'chess'): Promise<SportBlock> {
   const full = scoreFull(loaded.events)
   const compared = compareFull(sport, full)
   if (!compared.equal) {
-    throw new Error(
-      `${sport} walk-forward does not match ${compared.file} ${compared.path}: this run n=${full.counted} logLoss=${full.logLoss} brier=${full.brier} accuracy=${full.accuracy}; file n=${compared.counted} logLoss=${compared.logLoss} brier=${compared.brier} accuracy=${compared.accuracy}`,
+    console.error(
+      `${sport}: this walk-forward is not the same sample as ${compared.file} (${compared.path}). This run n=${full.counted} logLoss=${full.logLoss}. Stored n=${compared.counted} logLoss=${compared.logLoss}. ${compared.note}`,
     )
+  } else {
+    console.error(`${sport}: full walk-forward matches ${compared.file} ${compared.path}`)
   }
   const classes = loaded.events[0]?.probabilities.length ?? 0
   if (sport === 'cricket' && classes !== 2) throw new Error(`Cricket champion returned ${classes} outcomes.`)
@@ -213,9 +224,20 @@ function compareFull(sport: 'cricket' | 'chess', full: FullScore): SportBlock['f
     const report = JSON.parse(readFileSync(path.resolve('data/backtests/report.json'), 'utf8')) as Array<{
       sport: string
       engine: { counted: number; accuracy: number; brier: number; logLoss: number }
+      sample: { checkedOn: string; records: number; scoreable: number; to: string }
     }>
-    const engine = report.find((row) => row.sport === 'cricket')?.engine
-    if (!engine) throw new Error('report.json has no cricket engine.')
+    const row = report.find((entry) => entry.sport === 'cricket')
+    const engine = row?.engine
+    if (!engine || !row) throw new Error('report.json has no cricket engine.')
+    const dataset = JSON.parse(readFileSync(path.resolve('data/backtests/cricket.json'), 'utf8')) as {
+      checkedOn: string
+      records: unknown[]
+    }
+    const equal =
+      full.counted === engine.counted &&
+      full.accuracy === engine.accuracy &&
+      full.brier === engine.brier &&
+      full.logLoss === engine.logLoss
     return {
       file: 'data/backtests/report.json',
       path: 'cricket.engine',
@@ -223,17 +245,21 @@ function compareFull(sport: 'cricket' | 'chess', full: FullScore): SportBlock['f
       accuracy: engine.accuracy,
       brier: engine.brier,
       logLoss: engine.logLoss,
-      equal:
-        full.counted === engine.counted &&
-        full.accuracy === engine.accuracy &&
-        full.brier === engine.brier &&
-        full.logLoss === engine.logLoss,
+      equal,
+      note: equal
+        ? 'The current cricket file reproduces that walk-forward.'
+        : `report.json was checked on ${row.sample.checkedOn} and scored ${row.sample.scoreable} matches through ${row.sample.to} (${row.sample.records} records). data/backtests/cricket.json was checked on ${dataset.checkedOn} and now holds ${dataset.records.length} records. This run scores the current file. The October match list is not reconstructed.`,
     }
   }
   const report = JSON.parse(readFileSync(path.resolve('data/backtests/report-0.3.1-chess-dates-2026-12-01.json'), 'utf8')) as {
     allGames: { engine: { counted: number; accuracy: number; brier: number; logLoss: number } }
   }
   const engine = report.allGames.engine
+  const equal =
+    full.counted === engine.counted &&
+    full.accuracy === engine.accuracy &&
+    full.brier === engine.brier &&
+    full.logLoss === engine.logLoss
   return {
     file: 'data/backtests/report-0.3.1-chess-dates-2026-12-01.json',
     path: 'allGames.engine',
@@ -241,11 +267,10 @@ function compareFull(sport: 'cricket' | 'chess', full: FullScore): SportBlock['f
     accuracy: engine.accuracy,
     brier: engine.brier,
     logLoss: engine.logLoss,
-    equal:
-      full.counted === engine.counted &&
-      full.accuracy === engine.accuracy &&
-      full.brier === engine.brier &&
-      full.logLoss === engine.logLoss,
+    equal,
+    note: equal
+      ? 'The current chess file reproduces the 1 Dec 2026 walk-forward of champion 0.3.0-draft.'
+      : 'The current walk-forward does not match the 1 Dec 2026 chess file. The calibration scores are from this run.',
   }
 }
 
@@ -296,7 +321,7 @@ function markdown(report: {
       `Full walk-forward, before the warm-up is dropped: n=${exact(sport.fullWalkForward.counted)}, log loss ${exact(sport.fullWalkForward.logLoss)}, Brier ${exact(sport.fullWalkForward.brier)}, accuracy ${exact(sport.fullWalkForward.accuracy)}.`,
     )
     lines.push(
-      `This matches \`${sport.fullWalkForward.comparedWith.file}\` at \`${sport.fullWalkForward.comparedWith.path}\`: ${sport.fullWalkForward.comparedWith.equal}.`,
+      `Comparison with \`${sport.fullWalkForward.comparedWith.file}\` at \`${sport.fullWalkForward.comparedWith.path}\`: equal ${sport.fullWalkForward.comparedWith.equal}. Stored n=${exact(sport.fullWalkForward.comparedWith.counted)}, log loss ${exact(sport.fullWalkForward.comparedWith.logLoss)}, Brier ${exact(sport.fullWalkForward.comparedWith.brier)}, accuracy ${exact(sport.fullWalkForward.comparedWith.accuracy)}. ${sport.fullWalkForward.comparedWith.note}`,
     )
     lines.push('')
     lines.push(
