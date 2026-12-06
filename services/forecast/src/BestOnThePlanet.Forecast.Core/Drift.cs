@@ -4,8 +4,11 @@ namespace BestOnThePlanet.Forecast.Core;
 /// Population stability index and rolling means.
 /// The definitions match <c>src/lib/monitoring/metrics.ts</c>.
 /// PSI below 0.10 is no significant shift. From 0.10 up to 0.25 is moderate and does not alert.
-/// 0.25 or above alerts when both windows have at least 30 rows.
-/// A bin share below 0.0001 is raised to 0.0001 before the logarithm.
+/// 0.25 or above alerts when the reference window has at least 30 rows and the recent
+/// window meets its minimum. That minimum is 30 for cricket and 200 for chess.
+/// Fewer recent rows is insufficient data and does not alert.
+/// Numeric bins are deciles of the reference sample only, applied unchanged to the recent sample.
+/// An empty bin is kept. A share below 0.0001 is raised to 0.0001 before the logarithm and is not renormalised.
 /// Rolling Brier alerts when a complete window is strictly greater than the baseline plus 0.05.
 /// The public monitor file is written by the site job from real forecasts. This class does not read the synthetic fixture.
 /// </summary>
@@ -15,6 +18,9 @@ public static class Drift
     public const double PsiAlertAt = 0.25;
     public const double PsiShareFloor = 0.0001;
     public const int PsiMinimumEachWindow = 30;
+
+    /// <summary>Recent-window minimum for chess. Cricket keeps <see cref="PsiMinimumEachWindow"/>.</summary>
+    public const int ChessRecentMinimum = 200;
     public const double BrierMargin = 0.05;
 
     public static string Band(double psi)
@@ -81,10 +87,10 @@ public static class Drift
         return (counted, oldestFirst.Count >= window, sum / counted);
     }
 
-    public static bool PsiAlert(double? psi, int referenceCount, int recentCount)
+    public static bool PsiAlert(double? psi, int referenceCount, int recentCount, int minimumRecent = PsiMinimumEachWindow)
     {
         if (psi is null || !double.IsFinite(psi.Value)) return false;
-        if (referenceCount < PsiMinimumEachWindow || recentCount < PsiMinimumEachWindow) return false;
+        if (referenceCount < PsiMinimumEachWindow || recentCount < minimumRecent) return false;
         return psi.Value >= PsiAlertAt;
     }
 

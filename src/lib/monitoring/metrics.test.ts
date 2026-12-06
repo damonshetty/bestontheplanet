@@ -10,6 +10,7 @@ import {
   numericBinCounts,
   populationStability,
   psiBand,
+  PSI_RECENT_MINIMUM,
   psiShouldAlert,
   quantileEdges,
   rollingMean,
@@ -59,10 +60,26 @@ describe('population stability index', () => {
     expect(psiBand(0.1)).toBe('moderate')
     expect(psiBand(0.249)).toBe('moderate')
     expect(psiBand(0.25)).toBe('shift')
+    expect(PSI_RECENT_MINIMUM.cricket).toBe(30)
+    expect(PSI_RECENT_MINIMUM.chess).toBe(200)
     expect(psiShouldAlert({ psi: 0.25, referenceCount: 30, recentCount: 30 })).toBe(true)
     expect(psiShouldAlert({ psi: 0.249, referenceCount: 100, recentCount: 100 })).toBe(false)
     expect(psiShouldAlert({ psi: 4, referenceCount: 1000, recentCount: 29 })).toBe(false)
     expect(psiShouldAlert({ psi: null, referenceCount: 100, recentCount: 100 })).toBe(false)
+    expect(psiShouldAlert({ psi: 4, referenceCount: 1643, recentCount: 199, minimumRecent: 200 })).toBe(false)
+    expect(psiShouldAlert({ psi: 4, referenceCount: 1643, recentCount: 50, minimumRecent: PSI_RECENT_MINIMUM.chess })).toBe(false)
+    expect(psiShouldAlert({ psi: 0.25, referenceCount: 1643, recentCount: 200, minimumRecent: 200 })).toBe(true)
+    expect(psiShouldAlert({ psi: 0.249, referenceCount: 1643, recentCount: 200, minimumRecent: 200 })).toBe(false)
+  })
+
+  it('cuts deciles from the reference sample and leaves those cuts unchanged for the recent sample', () => {
+    const reference = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    const recent = [100, 100, 100]
+    const bins = numericBinCounts(reference, recent, 5)
+    expect(bins.edges).toEqual(quantileEdges([...reference].sort((left, right) => left - right), 5))
+    expect(bins.edges).toEqual([3, 5, 7, 9])
+    expect(bins.recent).toEqual([0, 0, 0, 0, 3])
+    expect(bins.recent.reduce((sum, count) => sum + count, 0)).toBe(recent.length)
   })
 })
 

@@ -68,4 +68,28 @@ describe('committed calibration monitor', () => {
     expect(report.issue.body).toContain('Backtest, not the locked forecasts')
     expect(report.issue.title).toBe('Calibration drift monitor')
   })
+
+  it('does not alert on chess when the recent window is under 200 rows', () => {
+    const report = publishCalibration()
+    expect(report.thresholds.psiRecentMinimum).toEqual({ cricket: 30, chess: 200 })
+    const chess = report.drift.features.filter((feature) => feature.sport === 'chess')
+    expect(chess.length).toBe(3)
+    for (const feature of chess) {
+      expect(feature.minimumRecent).toBe(200)
+      expect(feature.recent.count).toBeLessThan(200)
+      expect(feature.band).toBe('insufficient-data')
+      expect(feature.alert).toBe(false)
+      expect(feature.reason).toContain('insufficient data')
+      expect(feature.reason).toContain(`${feature.recent.count.toLocaleString('en-GB')} rows`)
+    }
+    const format = report.drift.features.find((feature) => feature.name === 'Cricket match format')
+    expect(format?.minimumRecent).toBe(30)
+    expect(format?.recent.count).toBeGreaterThanOrEqual(30)
+    expect(format?.band).toBe('moderate')
+    expect(format?.alert).toBe(false)
+    expect(report.alert).toBe(false)
+    expect(report.issue.body).toContain('insufficient data')
+    expect(report.issue.body).toContain('No threshold is crossed')
+    expect(report.issue.body).not.toContain('A threshold is crossed')
+  })
 })

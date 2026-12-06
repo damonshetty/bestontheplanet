@@ -10,14 +10,19 @@
  * - from 0.10 up to but not including 0.25: moderate shift, recorded, no issue
  * - 0.25 or above: large shift
  *
- * A bin share below 0.0001 is raised to 0.0001 before the logarithm, so an empty
- * bin is defined. Shares are not renormalised after that floor.
- *
  * PSI = sum (recentShare - referenceShare) * ln(recentShare / referenceShare).
  * The reference share is the training window. The recent share is the later window.
  *
- * An alert also needs at least 30 rows in each window. A smaller window is reported
- * and does not open an issue.
+ * Numeric bins are deciles of the reference (training) window only. Those cuts are
+ * applied unchanged to the recent window. A recent value below the first cut, or
+ * on and above the last cut, stays in the end bins. An empty bin is kept.
+ * A bin share below 0.0001 is raised to 0.0001 before the logarithm, so an empty
+ * bin is defined. Shares are not renormalised after that floor.
+ *
+ * The recent window has a per-sport minimum before PSI can open an issue.
+ * Cricket needs 30 recent rows, the same floor as before. Chess needs 200.
+ * Below that minimum the feature is insufficient data: the count is reported
+ * and it does not alert. The reference window still needs 30 rows for every sport.
  *
  * Rolling Brier is the mean of the last 30 or last 90 resolved forecasts, oldest
  * first. The window is complete only when that many forecasts have resolved.
@@ -29,7 +34,15 @@
 export const PSI_STABLE_BELOW = 0.1
 export const PSI_ALERT_AT = 0.25
 export const PSI_SHARE_FLOOR = 0.0001
+/** Reference window, every sport. Cricket's recent window uses this same 30. */
 export const PSI_MINIMUM_EACH_WINDOW = 30
+/** Recent-window minimum before PSI can alert. Cricket stays at 30. Chess needs 200. */
+export const PSI_RECENT_MINIMUM = {
+  cricket: PSI_MINIMUM_EACH_WINDOW,
+  chess: 200,
+} as const
+
+export type PsiSport = keyof typeof PSI_RECENT_MINIMUM
 export const NUMERIC_BINS = 10
 export const RECENT_DAYS = 90
 export const ROLLING_WINDOWS = [30, 90] as const
@@ -120,9 +133,16 @@ export function populationStability(reference: number[], recent: number[]): numb
   return psi
 }
 
-export function psiShouldAlert(input: { psi: number | null; referenceCount: number; recentCount: number }): boolean {
+export function psiShouldAlert(input: {
+  psi: number | null
+  referenceCount: number
+  recentCount: number
+  /** Recent-window minimum. Defaults to cricket's 30. Chess passes 200. */
+  minimumRecent?: number
+}): boolean {
+  const minimumRecent = input.minimumRecent ?? PSI_RECENT_MINIMUM.cricket
   if (input.psi == null || !Number.isFinite(input.psi)) return false
-  if (input.referenceCount < PSI_MINIMUM_EACH_WINDOW || input.recentCount < PSI_MINIMUM_EACH_WINDOW) return false
+  if (input.referenceCount < PSI_MINIMUM_EACH_WINDOW || input.recentCount < minimumRecent) return false
   return input.psi >= PSI_ALERT_AT
 }
 

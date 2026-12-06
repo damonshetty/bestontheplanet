@@ -17,7 +17,7 @@ A challenger is promoted only when, on the **same locked forecasts**, its Brier 
 
 Brier and log loss match `src/lib/predictions/metrics.ts`. Brier is the multiclass sum of squared errors. Log loss is the natural log of the probability on the outcome that happened, floored at `1e-15`. A tie for the favourite is not counted as a correct pick. Calibration bins are on the favourite's probability.
 
-Rolling means and the population stability index are in `Drift.cs` and match `src/lib/monitoring/metrics.ts`. PSI below 0.10 is no significant shift. From 0.10 up to 0.25 is moderate. 0.25 or above is a large shift, and it alerts only when both windows have at least 30 rows. A bin share below 0.0001 is raised to 0.0001 before the logarithm. A complete rolling Brier alerts when it is more than 0.05 above the published baseline. The public file is written by the site job from real forecasts. This service does not publish the synthetic fixture as that file.
+Rolling means and the population stability index are in `Drift.cs` and match `src/lib/monitoring/metrics.ts`. PSI below 0.10 is no significant shift. From 0.10 up to 0.25 is moderate. 0.25 or above is a large shift. Cricket alerts only when both windows have at least 30 rows. Chess alerts only when the recent window has at least 200 rows; fewer is insufficient data and does not alert. Numeric bins are deciles of the reference sample, applied unchanged to the recent sample. An empty bin is kept. A bin share below 0.0001 is raised to 0.0001 before the logarithm. A complete rolling Brier alerts when it is more than 0.05 above the published baseline. The public file is written by the site job from real forecasts. This service does not publish the synthetic fixture as that file.
 
 ## Architecture
 

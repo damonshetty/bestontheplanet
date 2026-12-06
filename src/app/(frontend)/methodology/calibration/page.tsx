@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { ReliabilityDiagram, bandText, scoreText } from '@/components/reliability-diagram'
+import { ReliabilityDiagram, bandText, psiCell, scoreText } from '@/components/reliability-diagram'
 import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { count, pct } from '@/lib/forecasts/public'
 import { formatUkDate } from '@/lib/format'
@@ -141,9 +141,11 @@ export default function CalibrationPage() {
         <h2>Input drift</h2>
         <p>
           Population stability index compares a recent window with the training window. Under 0.10 is no significant
-          shift. From 0.10 up to 0.25 is a moderate shift and does not open an issue. 0.25 or above opens one issue when
-          both windows have at least 30 rows. A bin share below 0.0001 is raised to 0.0001 so the logarithm is defined.
-          Numeric bins are deciles of the training window.
+          shift. From 0.10 up to 0.25 is a moderate shift and does not open an issue. 0.25 or above opens one issue only
+          when the recent window is large enough: 30 rows for cricket, 200 rows for chess. Fewer recent rows is
+          insufficient data, and the table says so with the count. It does not open an issue. Numeric bins are the
+          deciles of the training window, applied unchanged to the recent window. An empty bin is kept. A bin share
+          below 0.0001 is raised to 0.0001 so the logarithm is defined, and the shares are not scaled back to 1.
         </p>
         <div className="scroll-x">
           <table className="stat-table forecast-summary-table">
@@ -177,7 +179,7 @@ export default function CalibrationPage() {
                     {formatUkDate(feature.recent.from)} – {formatUkDate(feature.recent.to)}
                   </td>
                   <td className="num">{count(feature.recent.count)}</td>
-                  <td className="num">{scoreText(feature.psi)}</td>
+                  <td className="num">{psiCell(feature)}</td>
                   <td>{bandText(feature.band)}</td>
                 </tr>
               ))}

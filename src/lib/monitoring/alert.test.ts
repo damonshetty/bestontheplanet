@@ -19,6 +19,7 @@ const report: CalibrationReport = {
     psiAlertAt: 0.25,
     psiShareFloor: 0.0001,
     psiMinimumEachWindow: 30,
+    psiRecentMinimum: { cricket: 30, chess: 200 },
     numericBins: 10,
     recentDays: 90,
     rollingWindows: [30, 90],
@@ -84,6 +85,8 @@ const report: CalibrationReport = {
     features: [
       {
         name: 'Cricket match format',
+        sport: 'cricket',
+        minimumRecent: 30,
         detail: 'Test, ODI or T20.',
         source: 'data/backtests/cricket.json',
         kind: 'categorical',

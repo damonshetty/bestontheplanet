@@ -9,6 +9,7 @@ import {
   NUMERIC_BINS,
   PSI_ALERT_AT,
   PSI_MINIMUM_EACH_WINDOW,
+  PSI_RECENT_MINIMUM,
   PSI_SHARE_FLOOR,
   PSI_STABLE_BELOW,
   RECENT_DAYS,
@@ -22,6 +23,7 @@ import {
   psiShouldAlert,
   rollingMean,
   type PsiBand,
+  type PsiSport,
 } from './metrics'
 
 /**
@@ -93,13 +95,16 @@ export type DriftBin = {
 
 export type DriftFeature = {
   name: string
+  sport: PsiSport
   detail: string
   source: string
   kind: 'categorical' | 'numeric'
+  /** Recent rows required before this sport's PSI can open an issue. */
+  minimumRecent: number
   reference: { role: 'training window'; from: string; to: string; count: number }
   recent: { role: 'last 90 days'; from: string; to: string; count: number }
   psi: number | null
-  band: PsiBand | 'not-computed'
+  band: PsiBand | 'insufficient-data' | 'not-computed'
   alert: boolean
   reason: string
   bins: DriftBin[]
@@ -133,6 +138,7 @@ export type CalibrationReport = {
     psiAlertAt: number
     psiShareFloor: number
     psiMinimumEachWindow: number
+    psiRecentMinimum: { cricket: number; chess: number }
     numericBins: number
     recentDays: number
     rollingWindows: number[]
@@ -296,6 +302,7 @@ function formatLabel(key: string): string {
 
 function featureFromCounts(input: {
   name: string
+  sport: PsiSport
   detail: string
   source: string
   kind: 'categorical' | 'numeric'
@@ -305,17 +312,21 @@ function featureFromCounts(input: {
   reference: number[]
   recent: number[]
 }): DriftFeature {
+  const minimumRecent = PSI_RECENT_MINIMUM[input.sport]
   const referenceCount = input.reference.reduce((sum, count) => sum + count, 0)
   const recentCount = input.recent.reduce((sum, count) => sum + count, 0)
   const psi = populationStability(input.reference, input.recent)
-  const band = psi == null ? 'not-computed' : psiBand(psi)
-  const alert = psiShouldAlert({ psi, referenceCount, recentCount })
+  const insufficient = recentCount < minimumRecent
+  const band = psi == null ? 'not-computed' : insufficient ? 'insufficient-data' : psiBand(psi)
+  const alert = psiShouldAlert({ psi, referenceCount, recentCount, minimumRecent })
   const countText = `Reference ${referenceCount.toLocaleString('en-GB')} (${input.referenceWindow.from} to ${input.referenceWindow.to}). Recent ${recentCount.toLocaleString('en-GB')} (${input.recentWindow.from} to ${input.recentWindow.to}).`
   let reason: string
   if (psi == null) {
     reason = `${input.name} has an empty window, so PSI is not computed. ${countText}`
-  } else if (referenceCount < PSI_MINIMUM_EACH_WINDOW || recentCount < PSI_MINIMUM_EACH_WINDOW) {
-    reason = `${input.name} PSI is ${fmt(psi, 3)}. A window is short of ${PSI_MINIMUM_EACH_WINDOW}, so this does not open an issue. ${countText}`
+  } else if (insufficient) {
+    reason = `${input.name} has insufficient data. The recent window has ${recentCount.toLocaleString('en-GB')} rows. This sport needs at least ${minimumRecent.toLocaleString('en-GB')} recent rows before PSI can open an issue. ${countText}`
+  } else if (referenceCount < PSI_MINIMUM_EACH_WINDOW) {
+    reason = `${input.name} PSI is ${fmt(psi, 3)}. The reference window is short of ${PSI_MINIMUM_EACH_WINDOW}, so this does not open an issue. ${countText}`
   } else if (band === 'stable') {
     reason = `${input.name} PSI is ${fmt(psi, 3)}, below ${PSI_STABLE_BELOW.toFixed(2)}. No significant shift. ${countText}`
   } else if (band === 'moderate') {
@@ -325,9 +336,11 @@ function featureFromCounts(input: {
   }
   return {
     name: input.name,
+    sport: input.sport,
     detail: input.detail,
     source: input.source,
     kind: input.kind,
+    minimumRecent,
     reference: { role: 'training window', ...input.referenceWindow, count: referenceCount },
     recent: { role: 'last 90 days', ...input.recentWindow, count: recentCount },
     psi,
@@ -523,6 +536,7 @@ export function buildCalibrationReport(root = process.cwd()): CalibrationReport 
     categoricalFeature(
       {
         name: 'Cricket match format',
+        sport: 'cricket',
         detail: 'Test, ODI or T20 on the stored match. This is an input the cricket forecast uses.',
         source: CRICKET_FILE,
         referenceWindow: cricketTrain,
@@ -534,6 +548,7 @@ export function buildCalibrationReport(root = process.cwd()): CalibrationReport 
     categoricalFeature(
       {
         name: 'Cricket home side recorded',
+        sport: 'cricket',
         detail: 'Whether the match file names a home side. A blank home side stays neutral in the forecast.',
         source: CRICKET_FILE,
         referenceWindow: cricketTrain,
@@ -545,7 +560,8 @@ export function buildCalibrationReport(root = process.cwd()): CalibrationReport 
     numericFeature(
       {
         name: 'Chess White rating',
-        detail: 'Published White rating on the stored game. Decile cuts come from the training window.',
+        sport: 'chess',
+        detail: 'Published White rating on the stored game. Decile cuts come from the training window and are applied unchanged to the recent games.',
         source: CHESS_FILE,
         referenceWindow: chessTrain,
         recentWindow: chessRecent,
@@ -556,7 +572,8 @@ export function buildCalibrationReport(root = process.cwd()): CalibrationReport 
     numericFeature(
       {
         name: 'Chess Black rating',
-        detail: 'Published Black rating on the stored game. Decile cuts come from the training window.',
+        sport: 'chess',
+        detail: 'Published Black rating on the stored game. Decile cuts come from the training window and are applied unchanged to the recent games.',
         source: CHESS_FILE,
         referenceWindow: chessTrain,
         recentWindow: chessRecent,
@@ -567,7 +584,8 @@ export function buildCalibrationReport(root = process.cwd()): CalibrationReport 
     numericFeature(
       {
         name: 'Chess rating gap',
-        detail: 'Absolute gap between the published White and Black ratings.',
+        sport: 'chess',
+        detail: 'Absolute gap between the published White and Black ratings. Decile cuts come from the training window.',
         source: CHESS_FILE,
         referenceWindow: chessTrain,
         recentWindow: chessRecent,
@@ -593,11 +611,12 @@ export function buildCalibrationReport(root = process.cwd()): CalibrationReport 
       psiAlertAt: PSI_ALERT_AT,
       psiShareFloor: PSI_SHARE_FLOOR,
       psiMinimumEachWindow: PSI_MINIMUM_EACH_WINDOW,
+      psiRecentMinimum: { cricket: PSI_RECENT_MINIMUM.cricket, chess: PSI_RECENT_MINIMUM.chess },
       numericBins: NUMERIC_BINS,
       recentDays: RECENT_DAYS,
       rollingWindows: [...ROLLING_WINDOWS],
       brierMargin: BRIER_ALERT_MARGIN,
-      note: 'PSI below 0.10 is no significant shift. From 0.10 up to 0.25 is a moderate shift and does not open an issue. 0.25 or above opens an issue when both windows have at least 30 rows. A bin share below 0.0001 is raised to 0.0001 so the logarithm is defined. Rolling Brier alerts when a complete window of 30 or 90 resolved forecasts is more than 0.05 above that model’s published walk-forward Brier. A shorter window is shown and does not alert.',
+      note: 'PSI below 0.10 is no significant shift. From 0.10 up to 0.25 is a moderate shift and does not open an issue. 0.25 or above opens an issue only when the recent window is large enough: 30 rows for cricket and 200 rows for chess. The reference window still needs 30 rows. Fewer recent rows is insufficient data and does not open an issue. Numeric bins are deciles of the training window, applied unchanged to the recent window. An empty bin is kept. A bin share below 0.0001 is raised to 0.0001 so the logarithm is defined, and the shares are not scaled back to 1. Rolling Brier alerts when a complete window of 30 or 90 resolved forecasts is more than 0.05 above that model’s published walk-forward Brier. A shorter window is shown and does not alert.',
     },
     sources: [
       { path: TRACK_FILE, role: 'Locked forecasts and the results they were scored against' },

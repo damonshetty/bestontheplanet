@@ -49,6 +49,11 @@ public sealed class DriftTests
         Assert.True(Drift.PsiAlert(0.25, 30, 30));
         Assert.False(Drift.PsiAlert(0.249, 100, 100));
         Assert.False(Drift.PsiAlert(4, 1000, 29));
+        Assert.Equal(200, Drift.ChessRecentMinimum);
+        Assert.False(Drift.PsiAlert(4, 1643, 199, Drift.ChessRecentMinimum));
+        Assert.False(Drift.PsiAlert(4, 1643, 50, Drift.ChessRecentMinimum));
+        Assert.True(Drift.PsiAlert(0.25, 1643, 200, Drift.ChessRecentMinimum));
+        Assert.False(Drift.PsiAlert(0.249, 1643, 200, Drift.ChessRecentMinimum));
     }
 
     [Fact]

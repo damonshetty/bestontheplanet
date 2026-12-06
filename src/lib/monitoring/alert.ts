@@ -64,8 +64,8 @@ function featureSection(feature: DriftFeature): string[] {
     feature.detail,
     '',
     `- Source: ${feature.source}`,
-    `- PSI: ${fmt(feature.psi)}`,
-    `- Band: ${feature.band}`,
+    `- ${feature.band === 'insufficient-data' ? `Reading: insufficient data (${feature.recent.count.toLocaleString('en-GB')} recent rows; ${feature.minimumRecent.toLocaleString('en-GB')} required)` : `PSI: ${fmt(feature.psi)}`}`,
+    `- Band: ${feature.band === 'insufficient-data' ? 'insufficient data' : feature.band}`,
     `- Alert: ${feature.alert ? 'yes' : 'no'}`,
     `- ${feature.reason}`,
     '',
@@ -123,8 +123,10 @@ export function buildIssueBody(report: CalibrationReport): string {
     '| --- | ---: | --- | ---: | ---: | --- |',
   )
   for (const feature of report.drift.features) {
+    const psiCell = feature.band === 'insufficient-data' ? 'insufficient data' : fmt(feature.psi)
+    const bandCell = feature.band === 'insufficient-data' ? 'insufficient data' : feature.band
     lines.push(
-      `| ${feature.name} | ${fmt(feature.psi)} | ${feature.band} | ${feature.reference.count} | ${feature.recent.count} | ${feature.alert ? 'yes' : 'no'} |`,
+      `| ${feature.name} | ${psiCell} | ${bandCell} | ${feature.reference.count} | ${feature.recent.count} | ${feature.alert ? 'yes' : 'no'} |`,
     )
   }
   lines.push('')

@@ -121,7 +121,13 @@ export function bandText(band: string): string {
   if (band === 'stable') return 'No significant shift'
   if (band === 'moderate') return 'Moderate shift'
   if (band === 'shift') return 'Large shift'
+  if (band === 'insufficient-data') return 'Insufficient data'
   return 'Not computed'
+}
+
+export function psiCell(feature: { band: string; psi: number | null }): string {
+  if (feature.band === 'insufficient-data') return 'insufficient data'
+  return scoreText(feature.psi)
 }
 
 export function scoreText(value: number | null, digits = 3): string {
