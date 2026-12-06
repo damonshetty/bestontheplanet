@@ -158,6 +158,18 @@ jobs:
       - name: Ranking MCP eval gate
         working-directory: services/mcp
         run: dotnet test
+      # The test compares live scores with eval/baseline.json. A prompt, model
+      # setting, or retrieval change fails the job when a release metric drops.
+      # Updating the baseline is a committed file change. The test does not rewrite it.
+      - name: Print the eval diff
+        if: always()
+        working-directory: services/mcp
+        run: |
+          if [ -f eval/reports/diff.txt ]; then
+            cat eval/reports/diff.txt
+          else
+            echo "no diff table"
+          fi
       - name: Publish the eval scorecard JSON
         uses: actions/upload-artifact@v4
         with:

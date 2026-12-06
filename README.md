@@ -76,7 +76,7 @@ A public build (`SITE_NOINDEX=false`) runs the `prebuild` script (`src/scripts/d
 
 ## Tests and checks
 
-There is no GitHub Actions workflow in this repository yet. Locally:
+GitHub Actions runs `.github/workflows/ci.yml`, including the MCP eval gate. Locally:
 
 ```bash
 npm test          # Vitest
@@ -85,6 +85,10 @@ npm run typecheck # tsc --noEmit
 ```
 
 The suite covers the rating and forecast maths (including Glicko-2, Brier and log loss), locking, retune promotion rules, importers, search, the demo guard, and the sitemap's noindex behaviour.
+
+## Prompt release gate
+
+The rankings `ask` prompt and its model settings are versioned under `services/mcp/prompts`. CI compares each eval run with `services/mcp/eval/baseline.json` and fails if a release metric drops. The dated scorecard from the 2026-12-06 run is [services/mcp/eval/reports/2026-12-06.md](services/mcp/eval/reports/2026-12-06.md). How the gate works is in [docs/eval-release-gate.md](docs/eval-release-gate.md).
 
 ## Local setup
 

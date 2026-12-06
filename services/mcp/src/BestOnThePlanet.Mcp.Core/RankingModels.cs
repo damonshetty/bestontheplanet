@@ -73,7 +73,9 @@ public sealed record HealthInfo(
     string RagProvider,
     bool LiveLlmCalls,
     bool ContainsDemoData,
-    IReadOnlyList<string> Tools);
+    IReadOnlyList<string> Tools,
+    string PromptVersion,
+    string ModelId);
 
 public static class ToolNames
 {

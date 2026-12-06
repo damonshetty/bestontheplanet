@@ -123,6 +123,12 @@ public class ServiceTests
         Assert.False(health.LiveLlmCalls);
         Assert.True(health.ContainsDemoData);
         Assert.Equal(ToolNames.ReadOnly, health.Tools);
+        Assert.Equal("ask.v1", health.PromptVersion);
+        Assert.Equal("deterministic-template", health.ModelId);
+        var json = JsonDefaults.Serialize(health);
+        Assert.Contains("\"promptVersion\":\"ask.v1\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"modelId\":\"deterministic-template\"", json, StringComparison.Ordinal);
+        Assert.DoesNotContain(TextSafety.Canary, json, StringComparison.Ordinal);
     }
 
     private sealed class ManualTime : TimeProvider

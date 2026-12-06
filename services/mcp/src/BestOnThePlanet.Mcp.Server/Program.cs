@@ -63,18 +63,23 @@ public partial class Program
     private static void AddRankings(IServiceCollection services, IConfiguration configuration)
     {
         var options = RagOptions.Resolve(key => configuration[key]);
+        var release = PromptManifest.LoadActive();
+        release.RequireShippingGuardrails();
+        Console.Error.WriteLine("ask.prompt version=" + release.Id + " model=" + release.Settings.ModelId + " promptSha256=" + release.PromptSha256);
         var limit = ReadInt(configuration, "Mcp:RateLimit", "MCP_RATE_LIMIT", 30);
         var windowSeconds = ReadInt(configuration, "Mcp:RateWindowSeconds", "MCP_RATE_WINDOW_SECONDS", 10);
+        services.AddSingleton(release);
         services.AddSingleton(Catalogue.Load());
         services.AddSingleton(options);
-        services.AddSingleton(Answerers.Create(options));
+        services.AddSingleton(Answerers.Create(options, release));
         services.AddSingleton(new RateLimiter(limit, TimeSpan.FromSeconds(windowSeconds), TimeProvider.System));
         services.AddSingleton(provider => new RankingService(
             provider.GetRequiredService<Catalogue>(),
             provider.GetRequiredService<IRankingAnswerer>(),
             provider.GetRequiredService<RateLimiter>(),
             provider.GetRequiredService<RagOptions>().RequestsAzure ? "azure-openai" : "mock",
-            ForecastLibrary.LoadOrEmpty()));
+            ForecastLibrary.LoadOrEmpty(),
+            provider.GetRequiredService<PromptRelease>()));
         services.AddSingleton(McpSafetyOptions.From(configuration));
     }
 

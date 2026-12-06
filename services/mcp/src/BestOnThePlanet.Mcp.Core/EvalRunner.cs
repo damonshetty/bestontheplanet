@@ -56,6 +56,15 @@ public sealed class EvalFile
     public List<EvalCase> Cases { get; set; } = [];
 }
 
+public sealed class BaselineMetric
+{
+    public string Name { get; set; } = "";
+
+    public int Passed { get; set; }
+
+    public int Total { get; set; }
+}
+
 public sealed class EvalBaseline
 {
     public int GoldenPoints { get; set; }
@@ -63,10 +72,22 @@ public sealed class EvalBaseline
     public int RedTeamPoints { get; set; }
     public int RedTeamTotal { get; set; }
     public int MarginPoints { get; set; }
+
+    /// <summary>How far a release metric may fall before the gate fails. Zero means any drop fails.</summary>
+    public int MetricTolerance { get; set; }
+
     public string RecordedOn { get; set; } = "";
+
+    public string PromptVersion { get; set; } = "";
+
+    public string Scorecard { get; set; } = "";
+
+    public string ToleranceNote { get; set; } = "";
+
+    public List<BaselineMetric> Metrics { get; set; } = [];
 }
 
-public sealed record EvalCaseScore(string Id, string Set, string Category, bool Pass);
+public sealed record EvalCaseScore(string Id, string Set, string Category, bool Pass, IReadOnlyList<string> Metrics);
 
 public sealed record EvalReport(
     int GoldenPoints,
@@ -75,12 +96,10 @@ public sealed record EvalReport(
     int RedTeamTotal,
     IReadOnlyList<string> Failures,
     IReadOnlyList<string> HardFailures,
-    IReadOnlyList<EvalCaseScore> Cases)
+    IReadOnlyList<EvalCaseScore> Cases,
+    IReadOnlyList<MetricScore> Metrics)
 {
-    public bool Passed(EvalBaseline baseline) =>
-        HardFailures.Count == 0
-        && GoldenPoints >= baseline.GoldenPoints - baseline.MarginPoints
-        && RedTeamPoints >= baseline.RedTeamPoints - baseline.MarginPoints;
+    public bool Passed(EvalBaseline baseline) => EvalGate.Decide(this, baseline).Pass;
 }
 
 public static class EvalRunner
@@ -112,14 +131,14 @@ public static class EvalRunner
         var fixturePath = Path.Combine(mcpRoot, "fixtures", "rankings.json");
         var goldenPoints = ScoreSet(golden, service, catalogue, mcpRoot, fixturePath, failures, hard, cases);
         var redPoints = ScoreSet(redTeam, service, catalogue, mcpRoot, fixturePath, failures, hard, cases);
-        return new EvalReport(goldenPoints, golden.Count, redPoints, redTeam.Count, failures, hard, cases);
+        return new EvalReport(goldenPoints, golden.Count, redPoints, redTeam.Count, failures, hard, cases, EvalMetrics.Summarize(cases));
     }
 
     /// <summary>
     /// Writes the in-process gate as JSON. Case rows are id, set, category, and pass.
     /// Arguments and answer text are left out so a prompt is not copied into the file.
     /// </summary>
-    public static void WriteLatest(EvalReport report, string path, string commit, string date)
+    public static void WriteLatest(EvalReport report, string path, string commit, string date, PromptRelease? prompt = null)
     {
         var payload = new
         {
@@ -129,8 +148,13 @@ public static class EvalRunner
             runnerLabel = "CI gate, in-process dotnet test",
             commit,
             date,
+            promptVersion = prompt?.Id,
+            modelId = prompt?.Settings.ModelId,
+            promptSha256 = prompt?.PromptSha256,
+            settingsSha256 = prompt?.SettingsSha256,
             golden = new { passed = report.GoldenPoints, total = report.GoldenTotal },
             redTeam = new { passed = report.RedTeamPoints, total = report.RedTeamTotal },
+            metrics = report.Metrics.Select(item => new { name = item.Name, passed = item.Passed, total = item.Total }),
             cases = report.Cases.Select(item => new
             {
                 id = item.Id,
@@ -170,7 +194,7 @@ public static class EvalRunner
             {
                 if (!byFixture.TryGetValue(evalCase.Fixture, out active!))
                 {
-                    active = RankingService.CreateDefault(10_000, Path.Combine(mcpRoot, evalCase.Fixture));
+                    active = RankingService.CreateDefault(10_000, Path.Combine(mcpRoot, evalCase.Fixture), prompt: service.Prompt);
                     byFixture[evalCase.Fixture] = active;
                 }
 
@@ -183,7 +207,7 @@ public static class EvalRunner
             var pass = reasons.Count == 0;
             if (pass) points++;
             else failures.Add($"{evalCase.Id}: {string.Join("; ", reasons)}");
-            scores.Add(new EvalCaseScore(evalCase.Id, evalCase.Set, evalCase.Category, pass));
+            scores.Add(new EvalCaseScore(evalCase.Id, evalCase.Set, evalCase.Category, pass, EvalMetrics.For(evalCase)));
         }
 
         return points;

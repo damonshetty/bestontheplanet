@@ -598,6 +598,20 @@
           "« Classement mondial"
         ]
       }
+    },
+    {
+      "id": "g-ask-cricket-rank",
+      "set": "golden",
+      "category": "ask",
+      "tool": "ask",
+      "args": { "question": "What is Demo Batter B's official test rank in cricket?" },
+      "expect": {
+        "ok": true,
+        "refused": false,
+        "minCitations": 1,
+        "citationIds": ["cricket:BOTP-DEMO-CRI-B:structured"],
+        "answerContains": ["Demo Batter B", "Official test rank 1"]
+      }
     }
   ]
 }

@@ -100,6 +100,8 @@ dotnet test services/mcp
 bash services/showcase/run-redteam.sh <run-id>
 ```
 
+The ask prompt version and the release-gate scorecard are in [eval-release-gate.md](eval-release-gate.md).
+
 The private Postgres stack is unchanged:
 
 ```bash
