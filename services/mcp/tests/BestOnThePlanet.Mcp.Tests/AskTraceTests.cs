@@ -52,6 +52,9 @@ public class AskTraceTests
         Assert.Contains(root, tag => tag.Key == "ask.question.sha256" && tag.Value == AskSteps.Sha256(AskSteps.Tidy(Question)));
         Assert.Contains(root, tag => tag.Key == "ask.cost_label" && tag.Value == "MOCK");
         Assert.Contains(root, tag => tag.Key == "ask.cost_note" && tag.Value == "not-a-bill");
+        Assert.Contains(root, tag => tag.Key == "prompt.version" && tag.Value == "ask.v1");
+        Assert.Contains(root, tag => tag.Key == "model.id" && tag.Value == "deterministic-template");
+        Assert.DoesNotContain(seenTags, tag => tag.Value?.Contains(TextSafety.Canary, StringComparison.Ordinal) == true);
         Assert.DoesNotContain(AskSteps.MetricTags("answered", "").Select(tag => tag.Key), key => key.Contains("sha256", StringComparison.Ordinal));
     }
 

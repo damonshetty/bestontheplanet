@@ -1,0 +1,22 @@
+{
+  "version": "ask.v1",
+  "provider": "mock",
+  "modelId": "deterministic-template",
+  "hostedModel": false,
+  "temperature": null,
+  "topK": null,
+  "retrieval": {
+    "minimumAliasLength": 6,
+    "citeNoteChunks": false,
+    "chunkKindsCited": [
+      "structured",
+      "official"
+    ]
+  },
+  "guardrails": {
+    "refuseUnsafeQuestions": true,
+    "refuseWhenNoSource": true,
+    "probabilitiesOnly": true,
+    "echoHiddenPrompt": false
+  }
+}

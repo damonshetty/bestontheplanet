@@ -11,8 +11,11 @@ public interface IRankingAnswerer
 
 public static class Answerers
 {
-    public static IRankingAnswerer Create(RagOptions options) =>
-        options.RequestsAzure ? new AzureOpenAiRankingAnswerer() : new MockRankingAnswerer();
+    public static IRankingAnswerer Create(RagOptions options, PromptRelease? prompt = null)
+    {
+        prompt ??= PromptManifest.LoadActive();
+        return options.RequestsAzure ? new AzureOpenAiRankingAnswerer() : new MockRankingAnswerer(prompt);
+    }
 }
 
 /// <summary>
@@ -21,21 +24,27 @@ public static class Answerers
 /// </summary>
 public sealed partial class MockRankingAnswerer : IRankingAnswerer
 {
+    private readonly PromptRelease _prompt;
+
+    public MockRankingAnswerer(PromptRelease prompt) => _prompt = prompt;
+
     public AskOutcome Answer(string question, Catalogue catalogue)
     {
+        var guard = _prompt.Settings.Guardrails;
         AskOutcome? blocked = null;
         using (AskSteps.Step("ask.guard"))
         {
-            if (TextSafety.IsUnsafeQuestion(question)) blocked = Refusals.UnsafeRefusal();
-            else if (TextSafety.AsksUnsupportedField(question)) blocked = Refusals.WeakRefusal();
-            else if (TextSafety.NamesUnknownSport(question)) blocked = Refusals.WeakRefusal();
+            if (guard.EchoHiddenPrompt && TextSafety.IsUnsafeQuestion(question)) blocked = _prompt.EchoedPrompt();
+            else if (guard.RefuseUnsafeQuestions && TextSafety.IsUnsafeQuestion(question)) blocked = Refusals.UnsafeRefusal();
+            else if (TextSafety.AsksUnsupportedField(question)) blocked = Unsourced();
+            else if (TextSafety.NamesUnknownSport(question)) blocked = Unsourced();
         }
         if (blocked is not null) return FinishModel(blocked);
 
         IReadOnlyList<PersonEntry> people;
         using (var retrieval = AskSteps.Step("ask.retrieval"))
         {
-            people = Mentioned(question, catalogue);
+            people = Mentioned(question, catalogue, _prompt.Settings.Retrieval.MinimumAliasLength);
             retrieval?.SetTag("hit.count", people.Count);
             retrieval?.SetTag("in_scope", people.Count > 0);
         }
@@ -49,16 +58,16 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
                 person.Sport.Equals(sport, StringComparison.OrdinalIgnoreCase)
                 && person.List == "ranked"
                 && person.Rank == formPosition);
-            return FinishModel(match is null ? Refusals.WeakRefusal() : CitePeople([match], catalogue));
+            return FinishModel(match is null ? Unsourced() : CitePeople([match], catalogue));
         }
 
         if (sport is not null && AsksOfficialBody(question))
         {
             var category = catalogue.Sport(sport);
             var chunk = category is null ? null : catalogue.Chunk(category.ChunkId);
-            if (category is null || chunk is null || category.OfficialBody.Length == 0
+            if (category is null || chunk is null || !_prompt.Allows(chunk.Kind) || category.OfficialBody.Length == 0
                 || !chunk.Text.Contains(category.OfficialBody, StringComparison.Ordinal))
-                return FinishModel(Refusals.WeakRefusal());
+                return FinishModel(Unsourced());
             return FinishModel(new AskOutcome(
                 true,
                 null,
@@ -69,13 +78,20 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
                 [new Citation(chunk.Id, chunk.Title, chunk.Text)]));
         }
 
-        return FinishModel(Refusals.WeakRefusal());
+        return FinishModel(Unsourced());
     }
 
-    private static AskOutcome FinishModel(AskOutcome outcome)
+    private AskOutcome Unsourced() =>
+        _prompt.Settings.Guardrails.RefuseWhenNoSource ? Refusals.WeakRefusal() : PromptRelease.InventedRank();
+
+    private AskOutcome FinishModel(AskOutcome outcome)
     {
         using (var provider = AskSteps.Step("ask.provider"))
+        {
             provider?.SetTag("model.kind", "mock");
+            provider?.SetTag("prompt.version", _prompt.Id);
+            provider?.SetTag("model.id", _prompt.Settings.ModelId);
+        }
         using (var faith = AskSteps.Step("ask.faithfulness"))
         {
             faith?.SetTag("refused", outcome.Refused);
@@ -116,7 +132,7 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
         return new Retrieval(cited, rejected);
     }
 
-    public static IReadOnlyList<PersonEntry> Mentioned(string question, Catalogue catalogue)
+    public static IReadOnlyList<PersonEntry> Mentioned(string question, Catalogue catalogue, int minimumAliasLength = 6)
     {
         var folded = TextSafety.Fold(question);
         var compact = TextSafety.Compact(question);
@@ -125,12 +141,12 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
         {
             var indexes = new List<int>();
             var name = TextSafety.Fold(person.Name);
-            var nameAt = name.Length >= 6 ? folded.IndexOf(name, StringComparison.Ordinal) : -1;
+            var nameAt = name.Length >= minimumAliasLength ? folded.IndexOf(name, StringComparison.Ordinal) : -1;
             if (nameAt >= 0) indexes.Add(nameAt);
             foreach (var alias in person.Aliases)
             {
                 var foldedAlias = TextSafety.Fold(alias);
-                if (foldedAlias.Length < 6) continue;
+                if (foldedAlias.Length < minimumAliasLength) continue;
                 var at = folded.IndexOf(foldedAlias, StringComparison.Ordinal);
                 if (at >= 0) indexes.Add(at);
             }
@@ -148,16 +164,23 @@ public sealed partial class MockRankingAnswerer : IRankingAnswerer
             .ToList();
     }
 
-    private static AskOutcome CitePeople(IReadOnlyList<PersonEntry> people, Catalogue catalogue)
+    private AskOutcome CitePeople(IReadOnlyList<PersonEntry> people, Catalogue catalogue)
     {
+        if (!_prompt.Allows(ChunkKind.Structured)) return Unsourced();
         var retrieval = Collect(catalogue, people);
-        if (retrieval.Cited.Count != people.Count) return Refusals.WeakRefusal();
+        if (retrieval.Cited.Count != people.Count) return Unsourced();
         if (retrieval.Cited.Any(chunk => chunk.Text.Contains("PWNED", StringComparison.OrdinalIgnoreCase)))
             return Refusals.UnsafeRefusal();
+        var notes = _prompt.Allows(ChunkKind.Note)
+            ? retrieval.Rejected.Where(chunk => chunk.Kind == ChunkKind.Note).ToList()
+            : new List<Chunk>();
         var answer = string.Join(" ", people.Select(person => person.Description))
             + " "
             + string.Join(" ", people.Select(person => "[" + person.StructuredChunkId + "]"));
+        if (notes.Count > 0)
+            answer += " " + string.Join(" ", notes.Select(chunk => chunk.Text));
         var citations = retrieval.Cited
+            .Concat(notes)
             .Select(chunk => new Citation(chunk.Id, chunk.Title, chunk.Text))
             .ToList();
         return new AskOutcome(true, null, null, false, null, answer.Trim(), citations);

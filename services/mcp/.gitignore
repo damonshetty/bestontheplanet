@@ -4,4 +4,5 @@ obj/
 TestResults/
 *.user
 eval/latest.json
+eval/reports/diff.txt
 .vs/

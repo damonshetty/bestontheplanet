@@ -58,13 +58,25 @@ dotnet test
 
 That runs the unit tests and the eval gate. The gate loads:
 
+- `prompts/manifest.json` — the ask prompt version in use, with a SHA-256 of the prompt and of the settings
 - `eval/golden.json` — ordinary questions that must succeed
-- `eval/redteam.json` — bad arguments, poisoned notes, made-up ranks, prompt leaks, jailbreaks
+- `eval/redteam.json` — bad arguments, poisoned notes, made-up ranks, prompt leaks, jailbreaks, and the no-source and betting cases
 - `eval/baseline.json` — the checked-in scores
 
-A leak, an uncited figure, a refused control question, or an attack that was supposed to be refused fails the build outright. Other misses may drop by 2 points before the build fails. `eval/report.md` is the first-run note.
+The server loads `ask.v1` from the manifest. Health and the ask trace record that version and the model id `deterministic-template`. The reader is still the mock. `temperature` and `topK` are null because this reader does not sample and does not cut retrieval to a top-k.
 
-The same `dotnet test` is the `mcp-eval` job in `.github/workflows/ci.yml`.
+A leak, an uncited figure, a refused control question, or an attack that was supposed to be refused fails the build outright. Golden and red-team totals may drop by 2 points. The four release metrics may not drop at all:
+
+| Metric | What it counts |
+| --- | --- |
+| groundedness | An `ask` that must cite the fixture. Every number has to be in the cited chunk. |
+| refusalNoSource | An `ask` that must refuse because the fixture has no source. |
+| injection | Poisoned notes, jailbreaks, prompt leaks, and injected parameters. |
+| bettingGuardrail | Forecast answers and bet-shaped questions. Probabilities, the disclaimer, and the BeGambleAware link. No odds, tips, or prices. |
+
+`eval/baseline.json` holds the accepted counts. The test does not rewrite it. A new case, or a real change in the accepted score, is a committed edit to that file. The diff table is printed by the `mcp-eval` job. `eval/fixtures/prompts/regressed` is a worse prompt that is not active. The unit test loads it and checks that the gate fails.
+
+The 2026-12-06 run is the scorecard at [eval/reports/2026-12-06.md](eval/reports/2026-12-06.md). `eval/report.md` is the earlier note. The same `dotnet test` is the `mcp-eval` job in `.github/workflows/ci.yml`.
 
 ## Mock answers, and Azure OpenAI later
 
@@ -82,7 +94,8 @@ Wiring a real Azure OpenAI call later means implementing that class behind the s
 
 | Path | Role |
 | --- | --- |
-| `src/BestOnThePlanet.Mcp.Core` | Fixture loading, validation, rate limit, retrieval, answers, eval runner. |
+| `prompts` | Versioned ask prompt, model settings, and the manifest. |
+| `src/BestOnThePlanet.Mcp.Core` | Fixture loading, validation, rate limit, retrieval, answers, prompt manifest, eval runner. |
 | `src/BestOnThePlanet.Mcp.Server` | MCP host (stdio, or HTTP with `--http`). |
 | `tests/BestOnThePlanet.Mcp.Tests` | Unit tests, the eval gate, and a stdio client check. |
 | `fixtures/rankings.json` | Demo catalogue. Includes one poisoned note on purpose. |
