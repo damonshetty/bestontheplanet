@@ -25,8 +25,27 @@ function readJson(relativePath: string): unknown {
   return JSON.parse(readFileSync(path.join(root, relativePath), 'utf8'))
 }
 
-function commitOf(file: string): string {
-  return execSync(`git log -1 --format=%H -- ${file}`, { cwd: root, encoding: 'utf8' }).trim()
+function git(args: string): string {
+  return execSync(`git ${args}`, { cwd: root, encoding: 'utf8' }).trim()
+}
+
+/**
+ * CI checks the repository out with fetch-depth 1. `git log -- file` then
+ * names the only commit it has, which is the pull request, not the commit that
+ * produced the report. The blob hash is of the file itself and does not need
+ * that history.
+ */
+const SOURCE_BLOBS: Record<string, string> = {
+  'data/backtests/report.json': '63b234b6b01f3c73fdc099c998dc0d9dda9bd867',
+  'data/backtests/report-0.3.json': 'eb6f910ad25c8844707532c19afc61567448a9f5',
+  'data/backtests/report-0.3.1.json': '3eb5bd3107d625769d5f1ccef1d10017092dc04c',
+  'data/backtests/report-0.3.1-chess-dates-2026-12-01.json': '0c9a153cd834078f2a40daed568a75793cb15f30',
+  'services/forecast/reports/backtest.json': '97fb6057d34de1394920133f7368ada33bfa43ba',
+  'data/live/track.json': '03c0a5c0d2d97e93e4032747befc9c47e8f857f0',
+  'data/backtests/cricket.json': 'd9d69881f02b29f6f89744a2b0816d665076e99f',
+  'data/backtests/chess.json': 'a77bc3a50a5223e03a85c58f3dae51900eca9747',
+  'services/forecast/src/BestOnThePlanet.Forecast.Infrastructure/ForecastHost.cs':
+    '4f8cc5a5cada0cfea4cef9e19f9ab42fd4b4726a',
 }
 
 function measured(card: ModelCard, labelPart: string): MeasuredMetric {
@@ -309,9 +328,16 @@ describe('model cards follow the code and the backtest files', () => {
     }
   })
 
-  it('records the commit that last changed each source file', () => {
+  it('pins each source file by its git blob, which a shallow checkout can still hash', () => {
+    const shallow = git('rev-parse --is-shallow-repository') === 'true'
     for (const source of Object.values(SOURCE_COMMITS)) {
-      expect(commitOf(source.file)).toBe(source.commit)
+      expect(SOURCE_BLOBS[source.file], source.file).toBeTruthy()
+      expect(git(`hash-object -- ${source.file}`)).toBe(SOURCE_BLOBS[source.file])
+      // A full clone can still check the recorded commit. CI cannot: depth 1
+      // makes git log report the pull-request commit for every path.
+      if (!shallow) {
+        expect(git(`log -1 --format=%H -- ${source.file}`)).toBe(source.commit)
+      }
     }
   })
 })
