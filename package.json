@@ -26,6 +26,7 @@
     "backtest": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest.ts",
     "bake:forecasts": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/bake-forecasts.ts",
     "backtest:real": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-real.ts",
+    "benchmark:market": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/benchmark-market.ts",
     "backtest:030": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-030.ts",
     "backtest:031": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-031.ts",
     "backtest:chess-dates": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-chess-dates.ts",
