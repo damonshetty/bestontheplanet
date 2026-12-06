@@ -1,3 +1,4 @@
+import { CALIBRATION_PATH } from '../monitoring/paths'
 import type { ForecastSnapshot } from './bake'
 import snapshot from './public-data.json'
 
@@ -13,6 +14,7 @@ export const FORECAST_PAGE_PATHS = [
   '/predictions/model-card',
   '/methodology/forecasting',
   '/methodology/backtests',
+  CALIBRATION_PATH,
   '/try-it-live',
 ] as const
 

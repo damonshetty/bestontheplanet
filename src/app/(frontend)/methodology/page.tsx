@@ -97,6 +97,12 @@ export default async function MethodologyIndexPage() {
               </Link>
             </li>
             <li>
+              <Link href="/methodology/calibration">
+                <strong>Calibration and drift</strong>
+                <div>Brier, log loss, the reliability diagram and population stability. Probabilities only.</div>
+              </Link>
+            </li>
+            <li>
               <Link href="/predictions">
                 <strong>Forecasts and track record</strong>
                 <div>Probabilities locked before each match. For demonstration only, not betting advice.</div>

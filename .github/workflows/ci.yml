@@ -10,6 +10,7 @@ on:
       - 'data/backtests/chess.json'
       - 'services/forecast/snapshot/public.json'
       - 'src/lib/forecasts/public-data.json'
+      - 'src/lib/monitoring/calibration.json'
   pull_request:
 
 permissions:

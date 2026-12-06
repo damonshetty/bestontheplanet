@@ -13,6 +13,7 @@ import {
 } from '../lib/live/github'
 import { runLiveJob, type LiveJobResult } from '../lib/live/job'
 import { chooseCommitFiles, COMMIT_PATHS, SYNC_PATHS, type FileMap } from '../lib/live/persist'
+import { writeCalibrationFile } from '../lib/monitoring/alert'
 import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
 
 import { flag } from './import-shared'
@@ -38,9 +39,9 @@ async function main() {
 
 async function runDry(root: string) {
   const before = await readLocal(root, COMMIT_PATHS)
-  const result = await runAndBake(root, true)
+  const { result, calibrationAlert } = await runAndBake(root, true)
   const files = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
-  return report({ dryRun: true, pushed: false, commit: null, files, result })
+  return report({ dryRun: true, pushed: false, commit: null, files, result, calibrationAlert })
 }
 
 async function runLive(root: string) {
@@ -58,25 +59,27 @@ async function runLive(root: string) {
   let parent = await readBranchFiles(request, REPOSITORY, BRANCH, [...SYNC_PATHS])
   await writeMap(root, parent.files)
   const before = pick(parent.files, COMMIT_PATHS)
-  let result = await runAndBake(root, false)
+  let baked = await runAndBake(root, false)
   let chosen = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   if (chosen.length === 0) {
-    return report({ dryRun: false, pushed: false, commit: null, files: [], result })
+    return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert })
   }
   try {
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert })
   } catch (error) {
     if (!(error instanceof FastForwardError)) throw error
     console.error('branch moved; scoring once more and pushing only if it is still a fast-forward')
     parent = await readBranchFiles(request, REPOSITORY, BRANCH, [...SYNC_PATHS])
     await writeMap(root, parent.files)
     const againBefore = pick(parent.files, COMMIT_PATHS)
-    const retried = await runAndBake(root, false)
+    baked = await runAndBake(root, false)
     chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
-    if (chosen.length === 0) return report({ dryRun: false, pushed: false, commit: null, files: [], result: retried })
+    if (chosen.length === 0) {
+      return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert })
+    }
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: retried })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert })
   }
 }
 
@@ -96,7 +99,7 @@ async function push(request: ReturnType<typeof githubRequest>, parentSha: string
   })
 }
 
-async function runAndBake(root: string, dryRun: boolean): Promise<LiveJobResult> {
+async function runAndBake(root: string, dryRun: boolean): Promise<{ result: LiveJobResult; calibrationAlert: boolean }> {
   const result = await runLiveJob({
     root,
     now: flag('--now'),
@@ -109,10 +112,18 @@ async function runAndBake(root: string, dryRun: boolean): Promise<LiveJobResult>
   await mkdir(path.dirname(path.join(root, 'src/lib/forecasts/public-data.json')), { recursive: true })
   await writeFile(path.join(root, 'src/lib/forecasts/public-data.json'), `${JSON.stringify(baked, null, 2)}\n`)
   writePublishedSnapshot(root)
-  return result
+  const calibration = writeCalibrationFile(root)
+  return { result, calibrationAlert: calibration.alert }
 }
 
-function report(input: { dryRun: boolean; pushed: boolean; commit: string | null; files: string[]; result: LiveJobResult }) {
+function report(input: {
+  dryRun: boolean
+  pushed: boolean
+  commit: string | null
+  files: string[]
+  result: LiveJobResult
+  calibrationAlert: boolean
+}) {
   return {
     dryRun: input.dryRun,
     pushed: input.pushed,
@@ -124,6 +135,7 @@ function report(input: { dryRun: boolean; pushed: boolean; commit: string | null
     fixturesAdded: input.result.fixturesAdded.length,
     warnings: input.result.warnings.length,
     disclaimer: PUBLIC_DISCLAIMER,
+    calibrationAlert: input.calibrationAlert,
     skipped: input.dryRun ? ['import', 'discover', 'retune'] : [],
   }
 }

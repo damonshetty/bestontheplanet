@@ -931,6 +931,7 @@ code { font-family: ui-monospace, monospace; font-size: 0.92em; }
 .chart-label { fill: var(--muted); font-size: 12px; font-family: var(--sans); }
 .chart-dot { fill: var(--brass); }
 .chart figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem; }
+.chart .scroll-x { margin-top: 0.9rem; }
 
 .search-page, .compare-form {
   display: flex;

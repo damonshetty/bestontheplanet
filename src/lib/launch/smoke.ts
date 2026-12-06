@@ -2,6 +2,7 @@ import { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER, FORECAST_PAGE_PATHS } from '../
 import { fictionalSourceMarkersIn } from '../provenance'
 import { CORE_INDEXABLE_PATHS } from '../indexing'
 import { pathIsAllowlisted, pathIsIndexable } from '../indexing-policy'
+import { pathForcesNoindex } from '../monitoring/paths'
 import { continuationPaths } from '../rank-pages'
 import { headersForPath } from './headers'
 import { localUrlKinds } from './origins'
@@ -198,7 +199,7 @@ export function exportFilePath(label: string): string {
 }
 
 function exportedFileIsIndexable(label: string, mode: IndexingMode): boolean {
-  return mode === 'allowlist' && pathIsIndexable(exportFilePath(label), indexingEnv(mode))
+  return mode === 'allowlist' && pageIsIndexable(exportFilePath(label), mode)
 }
 
 function sitemapLocPath(loc: string): string {
@@ -212,6 +213,7 @@ function sitemapLocPath(loc: string): string {
 }
 
 function pageIsIndexable(path: string, mode: IndexingMode): boolean {
+  if (pathForcesNoindex(path)) return false
   return pathIsIndexable(path, indexingEnv(mode))
 }
 

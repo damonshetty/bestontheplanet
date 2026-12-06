@@ -1,3 +1,5 @@
+import { CALIBRATION_FILE } from '../monitoring/paths'
+
 /** Files the nightly job may commit. Anything else stays out of the commit. */
 
 export const CRICKET_PATH = 'data/backtests/cricket.json'
@@ -15,6 +17,7 @@ export const COMMIT_PATHS = [
   RUN_LOG_PATH,
   PUBLIC_DATA_PATH,
   SERVICE_SNAPSHOT_PATH,
+  CALIBRATION_FILE,
 ] as const
 
 export const SYNC_PATHS = [

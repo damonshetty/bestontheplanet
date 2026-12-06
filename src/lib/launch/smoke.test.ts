@@ -389,7 +389,7 @@ describe('headers file', () => {
     for (const path of ['/', '/index.html', '/about', '/about/index.html', '/methodology', '/methodology/forecasting', '/methodology/backtests', '/methodology/chess-form-v0-2-0-draft']) {
       expect(headersForPath(NOINDEX_HEADERS_FILE, path)['x-robots-tag'], path).toBeUndefined()
     }
-    for (const path of ['/chess', '/cricket', '/cricket/demo-batter-a', '/predictions', '/predictions/model-card', '/privacy', '/terms', '/search', '/sports']) {
+    for (const path of ['/chess', '/cricket', '/cricket/demo-batter-a', '/predictions', '/predictions/model-card', '/methodology/calibration', '/privacy', '/terms', '/search', '/sports']) {
       expect(headersForPath(NOINDEX_HEADERS_FILE, path)['x-robots-tag'], path).toMatch(/noindex/)
     }
   })
