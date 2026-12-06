@@ -596,7 +596,7 @@ function checkExportedRobots(issues: LaunchIssue[], label: string, body: string,
 }
 
 /** Words a forecast page must not use. The disclaimer itself is removed before the check. */
-const BETTING_WORDS = /\b(odds|bookmakers?|bookies|tips?|tipsters?|value bets?|stakes?|wagers?|payouts?|accumulators?|bet now|free bets?)\b/i
+export const BETTING_WORDS = /\b(odds|bookmakers?|bookies|tips?|tipsters?|value bets?|stakes?|wagers?|payouts?|accumulators?|bet now|free bets?)\b/i
 
 function visibleText(html: string): string {
   return html

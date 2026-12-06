@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getMethod } from "@/lib/data";
+import { modelCardForMethodSlug, modelCardPath } from "@/lib/governance/model-cards";
 import { formatUkDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { reviewerCreditEnabled } from "@/lib/settings";
@@ -24,6 +25,7 @@ export default async function MethodPage({ params }: Args) {
   const method = await getMethod(slug);
   if (!method || !method.config) notFound();
   const config = method.config;
+  const card = modelCardForMethodSlug(method.slug);
   const total = config.inputs.reduce((sum, input) => sum + input.weight, 0);
   return (
     <article className="prose">
@@ -35,6 +37,13 @@ export default async function MethodPage({ params }: Args) {
         <p>
           <Link href={`/${method.categorySlug}`}>
             Back to the {method.categoryName} ranking
+          </Link>
+        </p>
+      ) : null}
+      {card ? (
+        <p>
+          <Link href={modelCardPath(card.slug)}>
+            Model card for {card.name} {card.version}
           </Link>
         </p>
       ) : null}

@@ -24,6 +24,11 @@ export default function ModelCardPage() {
       <h1 className="page-title">Forecast model card</h1>
       <ForecastDisclaimer />
       <ForecastLinks current="/predictions/model-card" />
+      <p className="prose">
+        The structured cards, including the score methods and the .NET champion, are on the{' '}
+        <Link href="/methodology/model-cards">model cards</Link> page. The{' '}
+        <Link href="/methodology/responsible-ai">responsible AI</Link> page has the risk register.
+      </p>
 
       <section className="forecast-section prose">
         <h2>What the model does</h2>
