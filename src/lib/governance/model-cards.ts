@@ -206,7 +206,8 @@ function scoreCard(sport: keyof typeof methods): ModelCard {
     sport,
     role: config.status,
     publicOnSite,
-    methodologyHref: `/methodology/${slug}`,
+    // The snapshot saves /methodology/[slug] only for a launch sport. Snooker, darts and Formula 1 have a card and no method page.
+    methodologyHref: publicOnSite ? `/methodology/${slug}` : null,
     related,
     intendedUse: [
       `A draft current-form order for ${categoryCopy[sport].name}. It answers who is playing well inside a rolling window, on verified results.`,
