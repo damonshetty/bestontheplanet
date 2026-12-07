@@ -17,15 +17,27 @@ describe('published forecast snapshot', () => {
   it('holds model probabilities only, every locked row sums to 1, and nothing is scored that was not', () => {
     const text = JSON.stringify(committed)
     expect(text).not.toMatch(/\b(odds|bookmaker|decimalPrice|price)\b/i)
-    expect(committed.locked.length).toBe(72)
+    const track = JSON.parse(readFileSync(path.resolve('data/live/track.json'), 'utf8')) as {
+      predictions: { id: string; locked: boolean }[]
+      evaluations: { predictionId: string; favouriteId: string; actualId: string }[]
+      scoreboard: { sport: string; n: number }[]
+    }
+    const lockedIds = new Set(track.predictions.filter((prediction) => prediction.locked).map((prediction) => prediction.id))
+    expect(committed.locked.length).toBe(lockedIds.size)
+    expect(committed.locked.length).toBeGreaterThan(0)
     for (const row of committed.locked) {
       const sum = row.probabilities.reduce((total: number, outcome: { probability: number }) => total + outcome.probability, 0)
       expect(Math.abs(sum - 1)).toBeLessThan(1e-6)
       expect(Date.parse(row.lockedAt)).toBeLessThan(Date.parse(row.startsAt))
+      expect(lockedIds.has(row.id)).toBe(true)
     }
-    expect(committed.scored).toBe(17)
-    expect(committed.trackRecord.favouritesWon).toBe(10)
-    expect(committed.trackRecord.cricket?.n).toBe(17)
+    for (const evaluation of track.evaluations) expect(lockedIds.has(evaluation.predictionId)).toBe(true)
+    const favouritesWon = track.evaluations.filter((evaluation) => evaluation.favouriteId === evaluation.actualId).length
+    const cricket = track.scoreboard.find((row) => row.sport === 'cricket' && row.n > 0)
+    expect(committed.scored).toBe(track.evaluations.length)
+    expect(committed.trackRecord.favouritesWon).toBe(favouritesWon)
+    expect(committed.trackRecord.cricket?.n).toBe(cricket?.n)
+    expect(committed.trackRecord.scored).toBe(track.evaluations.length)
   })
 
   it('copies the headline backtest figures unchanged', () => {

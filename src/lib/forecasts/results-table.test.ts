@@ -8,6 +8,8 @@ import {
   filterResultRows,
   filtersActive,
   hitRateText,
+  isScored,
+  isUnscoredDraw,
   logLossComparisonText,
   paginateResults,
   parseResultQuery,
@@ -15,6 +17,7 @@ import {
   resultFilterOptions,
   resultWindow,
   serializeResultQuery,
+  SMALL_SAMPLE_BELOW,
   summariseResults,
   summaryNotes,
   toResultRows,
@@ -223,26 +226,59 @@ describe('published forecast rows', () => {
   const ids = unscoredDrawIds(locked, draws)
   const rows = toResultRows(locked, ids)
 
-  it('marks the two drawn Tests and no scored match', () => {
-    expect([...ids].sort()).toEqual([
-      'pred-ban-wi-test-2026-11-05-cricket-0.2.0-draft',
-      'pred-nz-ind-test-2026-11-19-cricket-0.2.0-draft',
-    ])
+  it('marks every drawn Test and no scored match', () => {
+    expect(ids.size).toBeGreaterThan(0)
+    for (const id of ids) {
+      const row = rows.find((item) => item.id === id)
+      expect(row?.format).toBe('test')
+      expect(row?.drawn).toBe(true)
+      expect(row?.correct).toBeNull()
+      expect(row?.logLoss).toBeNull()
+    }
     expect(rows.filter((item) => item.drawn && item.correct != null)).toEqual([])
+    expect(rows.filter(isScored).some((item) => ids.has(item.id))).toBe(false)
   })
 
   it('matches the stored track record and keeps draws out of it', () => {
     const summary = summariseResults(rows)
     const all = summary.find((item) => item.id === 'all')!
-    expect(all).toMatchObject({ scored: 17, hits: 10, drawsUnscored: 2, smallSample: true })
-    expect(all.hitRate).toBeCloseTo(10 / 17, 12)
-    expect(all.logLoss).toBeCloseTo(FORECASTS.trackRecord.cricket?.logLoss ?? 0, 6)
-    expect(all.comparedWithCoinFlip).toBe('better')
-    expect(summary.find((item) => item.id === 'odi')).toMatchObject({ scored: 12, hits: 8, smallSample: true, comparedWithCoinFlip: 'better' })
-    expect(summary.find((item) => item.id === 't20')).toMatchObject({ scored: 3, hits: 1, smallSample: true, comparedWithCoinFlip: 'worse', drawsUnscored: 0 })
-    expect(summary.find((item) => item.id === 'test')).toMatchObject({ scored: 2, hits: 1, smallSample: true, drawsUnscored: 2, comparedWithCoinFlip: 'better' })
-    expect(summaryNotes(summary.find((item) => item.id === 'test')!)).toContain('Draws (unscored): 2')
-    expect(hitRateText(summary.find((item) => item.id === 'test')!)).not.toBe('—')
+    const scored = rows.filter(isScored)
+    const hits = scored.filter((item) => item.correct).length
+    expect(all.scored).toBe(scored.length)
+    expect(all.hits).toBe(hits)
+    expect(all.drawsUnscored).toBe(rows.filter(isUnscoredDraw).length)
+    expect(all.scored).toBe(FORECASTS.scored)
+    expect(all.hitRate).toBeCloseTo(hits / all.scored, 12)
+    const cricketScored = scored.filter((item) => item.sport === 'cricket')
+    expect(cricketScored.length).toBe(FORECASTS.trackRecord.cricket?.n)
+    expect(cricketScored.reduce((sum, item) => sum + (item.logLoss ?? 0), 0) / cricketScored.length).toBeCloseTo(
+      FORECASTS.trackRecord.cricket?.logLoss ?? 0,
+      6,
+    )
+    expect(all.logLoss).toBeCloseTo(scored.reduce((sum, item) => sum + (item.logLoss ?? 0), 0) / scored.length, 12)
+    expect(all.smallSample).toBe(all.scored > 0 && all.scored < SMALL_SAMPLE_BELOW)
+    const coin =
+      all.logLoss == null
+        ? null
+        : all.logLoss < COIN_FLIP_TWO_WAY_LOG_LOSS - 1e-12
+          ? 'better'
+          : all.logLoss > COIN_FLIP_TWO_WAY_LOG_LOSS + 1e-12
+            ? 'worse'
+            : 'same'
+    expect(all.comparedWithCoinFlip).toBe(coin)
+    for (const format of ['odi', 't20', 'test'] as const) {
+      const group = rows.filter((item) => item.format === format)
+      const groupScored = group.filter(isScored)
+      expect(summary.find((item) => item.id === format)).toMatchObject({
+        scored: groupScored.length,
+        hits: groupScored.filter((item) => item.correct).length,
+        drawsUnscored: group.filter(isUnscoredDraw).length,
+      })
+    }
+    const tests = summary.find((item) => item.id === 'test')!
+    expect(summaryNotes(tests)).toContain(`Draws (unscored): ${tests.drawsUnscored}`)
+    expect(hitRateText(tests)).not.toBe('—')
+    expect(tests.drawsUnscored).toBe(ids.size)
   })
 
   it('does not treat a tie or a no-result as a Test draw', () => {

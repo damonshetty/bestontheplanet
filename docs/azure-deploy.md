@@ -195,7 +195,7 @@ When you turn it on, `caj-cricsheet-refresh` starts at 05:20 UTC, an hour before
 2. Refreshes the Cricsheet zips and rebuilds `data/backtests/cricket.json`. Chess broadcasts come from Lichess, the same as `npm run live`.
 3. Scores finished matches against the forecasts already locked. A hit or a miss and the log loss are written once. The locked probabilities are not edited.
 4. Locks a forecast for each new fixture whose start is still ahead. Cricket fixtures still come from `data/live/admin-fixtures.json`. The job does not invent a fixture.
-5. Writes `src/lib/forecasts/public-data.json` and `services/forecast/snapshot/public.json`.
+5. Writes `src/lib/forecasts/public-data.json`, `services/forecast/snapshot/public.json` and `src/lib/monitoring/calibration.json`. It does not retune, and it does not replace the published champion held-out figures on the track. Those stay the figures in the frozen backtest reports.
 6. Commits those files when the scores, the fixtures, or the refreshed files actually changed. A run that only moves a timestamp does not commit. The author is `Grok Bot <damonshetty@users.noreply.github.com>`. The push is a fast-forward. If `main` moved, the job scores once more and tries again. It does not force-push.
 7. Stops. It does not call the Cloudflare API. A commit that changes the public forecast files can start the Pages workflow, and only when you set the repository variable below.
 

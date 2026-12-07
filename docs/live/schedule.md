@@ -18,7 +18,7 @@ When it is run, do it once a day after midnight UTC, so a match dated today has 
 20 6 * * * cd /path/to/bestontheplanet && /usr/bin/npm run live >> /var/log/bestontheplanet-live.log 2>&1
 ```
 
-06:20 UTC is the example. The job is safe to run twice: an existing locked prediction is not replaced, an evaluation is written once, and a model version is promoted once. The public forecast pages read a baked snapshot of `data/live/track.json`; they do not call this job themselves.
+06:20 UTC is the example for `npm run live`. That command is safe to run twice: an existing locked prediction is not replaced, an evaluation is written once, and a model version is promoted once. The Azure nightly refresh does not retune, so it does not promote and it does not replace a champion's published held-out figure. The public forecast pages read a baked snapshot of `data/live/track.json`; they do not call this job themselves.
 
 ## What one run does
 
@@ -27,9 +27,9 @@ When it is run, do it once a day after midnight UTC, so a match dated today has 
 3. Read `data/live/admin-fixtures.json`. That file is how an admin enters a cricket international, or a chess game Lichess has not paired yet.
 4. Lock one prediction per open fixture and champion model, and only when `now` is strictly before `startsAt`. A start that has already passed is marked `lockMissed` and is not backfilled.
 5. When a scoreable result matches a fixture, write Brier, log loss, accuracy and the favourite’s calibration bin. The prediction row is not edited. The scoreboard groups those evaluations by model version.
-6. Retune K, half-life and recent weight on the held-out tail. Promote a new version only when held-out log loss improves by at least 0.01 on at least two rows. Locked predictions stay on the model that issued them. The new champion is locked against fixtures that have not started.
+6. `npm run live` then retunes K, half-life and recent weight on the held-out tail. It promotes a new version only when held-out log loss improves by at least 0.01 on at least two rows, and only that promotion writes a new held-out. A grid that stays under the bar leaves the stored champion figure unchanged. Locked predictions stay on the model that issued them. The nightly refresh skips this step. The published chess 0.3.0 and cricket 0.2.0 held-out scores stay the figures in the frozen reports.
 
-The run log is `data/live/runs.jsonl`, one JSON object per run. Locks are written to the track before the retune grid starts, so a stopped retune does not drop them.
+The run log is `data/live/runs.jsonl`, one JSON object per run. Locks are written to the track before the retune grid starts, so a stopped retune does not drop them. The nightly job also rewrites `src/lib/monitoring/calibration.json` and `services/forecast/snapshot/public.json` in the same commit as the track.
 
 ## Commands
 
@@ -42,7 +42,7 @@ npm run live:approve -- --note "Checked the private track."
 
 `live:fixture` only edits the admin file. The next `npm run live` locks the row if the start is still ahead. `live:approve` sets `ownerApproved` and leaves `publicSite: false` and `noindex: true`.
 
-`--skip-import`, `--skip-discover` and `--skip-retune` replay one step. A normal cron run uses none of them.
+`--skip-import`, `--skip-discover` and `--skip-retune` replay one step of `npm run live`. The nightly refresh always skips retune.
 
 ## Cricket fixtures in this file
 

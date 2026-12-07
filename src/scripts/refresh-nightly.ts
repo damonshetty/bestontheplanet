@@ -24,6 +24,10 @@ const BRANCH = process.env.GITHUB_BRANCH || 'main'
 /**
  * Nightly refresh. A dry run scores the files already on disk, writes nothing
  * back to git, and does not read a token. The Azure job omits --dry-run.
+ *
+ * Retune is always skipped. The published champion held-out figures stay the
+ * ones copied from the frozen backtest reports. `npm run live` can still search
+ * the grid, and it writes a new held-out only when it actually promotes.
  */
 async function main() {
   const dryRun = process.argv.includes('--dry-run') || process.env.REFRESH_DRY_RUN === 'true'
@@ -105,7 +109,7 @@ async function runAndBake(root: string, dryRun: boolean): Promise<{ result: Live
     now: flag('--now'),
     skipImport: dryRun || process.argv.includes('--skip-import'),
     skipDiscover: dryRun || process.argv.includes('--skip-discover'),
-    skipRetune: dryRun || process.argv.includes('--skip-retune'),
+    skipRetune: true,
     quiet: true,
   })
   const baked = bakeForecastSnapshot(root)
@@ -136,7 +140,7 @@ function report(input: {
     warnings: input.result.warnings.length,
     disclaimer: PUBLIC_DISCLAIMER,
     calibrationAlert: input.calibrationAlert,
-    skipped: input.dryRun ? ['import', 'discover', 'retune'] : [],
+    skipped: [...(input.dryRun ? ['import', 'discover'] : []), 'retune'],
   }
 }
 
