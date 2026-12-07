@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import baseline from '../../../e2e/lighthouse-baseline.json'
 import { people } from '../../seed/catalogue'
+import { modelCardPath, modelCards } from '../governance/model-cards'
+import { CORE_INDEXABLE_PATHS, exportPathIsIndexable } from '../indexing'
 import { pathIsIndexable } from '../indexing-policy'
+import { CALIBRATION_PATH } from '../monitoring/paths'
+import { RESPONSIBLE_AI_PATH } from '../governance/responsible-ai'
 import { NOINDEX_HEADERS_FILE, headersForPath, noindexHeadersFile } from './headers'
 import {
   ADMIN_WRITE_PATHS,
@@ -450,6 +454,76 @@ describe('checkExportFile', () => {
       {},
     )
     expect(issues.filter((entry) => entry.message.startsWith('fictional source'))).toEqual([])
+  })
+})
+
+describe('smoke indexability', () => {
+  const env = { SITE_NOINDEX: 'allowlist' }
+
+  it('keeps the editorial allowlist and does not treat every methodology URL as indexable', () => {
+    expect([...CORE_INDEXABLE_PATHS]).toEqual([
+      '/',
+      '/methodology',
+      '/methodology/forecasting',
+      '/methodology/backtests',
+      '/about',
+      '/privacy',
+      '/terms',
+    ])
+    for (const path of ['/', '/methodology', '/methodology/forecasting', '/methodology/backtests', '/about']) {
+      expect(exportPathIsIndexable(path, env), path).toBe(true)
+    }
+    expect(exportPathIsIndexable('/methodology/cricket-form-v0-2-0-draft', env)).toBe(true)
+    expect(exportPathIsIndexable('/methodology/chess-form-v0-2-0-draft', env)).toBe(true)
+    for (const path of ['/privacy', '/terms', '/chess', '/cricket', CALIBRATION_PATH, RESPONSIBLE_AI_PATH, '/methodology/model-cards']) {
+      expect(exportPathIsIndexable(path, env), path).toBe(false)
+    }
+    for (const card of modelCards()) {
+      expect(exportPathIsIndexable(modelCardPath(card.slug), env), card.slug).toBe(false)
+    }
+    expect(exportPathIsIndexable('/methodology/snooker-form-v0-2-0-draft', env)).toBe(false)
+    expect(exportPathIsIndexable('/methodology/darts-form-v0-2-0-draft', env)).toBe(false)
+    expect(exportPathIsIndexable('/methodology/formula-1-form-v0-2-0-draft', env)).toBe(false)
+    expect(exportPathIsIndexable('/', { SITE_NOINDEX: 'all' })).toBe(false)
+    expect(exportPathIsIndexable('/methodology/forecasting', { SITE_NOINDEX: 'allowlist', INDEXABLE_PATHS: '/,/about' })).toBe(false)
+  })
+
+  it('fails indexable exports that are noindex, and noindex exports that dropped the meta', async () => {
+    const { checkExportFile } = await import('./smoke')
+    const messages = (label: string, body: string) =>
+      checkExportFile({ label, body, html: true }, { indexing: 'allowlist' }).map((entry) => entry.message)
+
+    expect(messages('index.html', '<html><meta name="robots" content="noindex"></html>')).toContain(
+      'homepage robots meta is noindex',
+    )
+    expect(messages('methodology/forecasting/index.html', '<html><meta name="robots" content="noindex"></html>')).toContain(
+      'indexable page robots meta is noindex',
+    )
+    expect(messages('methodology/forecasting/index.html', '<html><title>How forecasts are made</title></html>')).toEqual([])
+    expect(messages('methodology/chess-form-v0-2-0-draft/index.html', '<html></html>')).toEqual([])
+
+    expect(messages('privacy/index.html', '<html><meta name="robots" content="noindex, nofollow"></html>')).toEqual([])
+    expect(messages('privacy/index.html', '<html></html>')).toContain('missing robots meta noindex')
+    expect(messages('terms/index.html', '<html></html>')).toContain('missing robots meta noindex')
+
+    expect(messages('methodology/model-cards/index.html', '<html><meta name="robots" content="noindex, nofollow"></html>')).toEqual([])
+    expect(messages('methodology/model-cards/index.html', '<html></html>')).toContain('missing robots meta noindex')
+    for (const card of modelCards()) {
+      const label = `methodology/model-cards/${card.slug}/index.html`
+      expect(messages(label, '<html><meta name="robots" content="noindex, nofollow"></html>'), label).toEqual([])
+      expect(messages(label, '<html></html>'), label).toContain('missing robots meta noindex')
+    }
+    expect(messages('methodology/responsible-ai/index.html', '<html><meta name="robots" content="noindex"></html>')).toEqual([])
+    expect(messages('methodology/responsible-ai/index.html', '<html></html>')).toContain('missing robots meta noindex')
+    expect(messages('methodology/calibration/index.html', '<html><meta name="robots" content="noindex, nofollow"></html>')).toEqual([])
+    expect(messages('methodology/calibration/index.html', '<html></html>')).toContain('missing robots meta noindex')
+  })
+
+  it('requires the static headers file to noindex calibration', () => {
+    const input = passing('static')
+    input.headersFile = (input.headersFile ?? '').replace('/methodology/calibration\n  X-Robots-Tag: noindex, nofollow\n', '')
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.message.includes('/methodology/calibration'))).toBe(true)
   })
 })
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  CORE_INDEXABLE_PATHS,
   MIN_INDEXABLE_PERSON_RESULTS,
   MIN_INDEXABLE_RANKED_ENTRIES,
   MIN_INDEXABLE_VERIFIED_RESULTS,
@@ -9,11 +10,36 @@ import {
   buildSitemapPaths,
   collectSitemapPaths,
   countVerifiedNonDemoResults,
+  exportPathIsIndexable,
   findAllDocs,
   hubMeetsIndexGate,
   personMeetsIndexGate,
+  publishedMethodNotePaths,
   rankingMeetsIndexGate,
 } from './indexing'
+
+describe('export path indexability', () => {
+  it('keeps the editorial list exactly, and only indexes a path on that list or a published method note', () => {
+    expect([...CORE_INDEXABLE_PATHS]).toEqual([
+      '/',
+      '/methodology',
+      '/methodology/forecasting',
+      '/methodology/backtests',
+      '/about',
+      '/privacy',
+      '/terms',
+    ])
+    const env = { SITE_NOINDEX: 'allowlist', BOTP_ENABLED_SPORTS: 'chess,cricket' }
+    expect([...publishedMethodNotePaths(env)].sort()).toEqual([
+      '/methodology/chess-form-v0-2-0-draft',
+      '/methodology/cricket-form-v0-2-0-draft',
+    ])
+    expect(exportPathIsIndexable('/methodology/model-cards/darts-form-v0-2-0-draft', env)).toBe(false)
+    expect(exportPathIsIndexable('/methodology/calibration', env)).toBe(false)
+    expect(exportPathIsIndexable('/methodology/cricket-form-v0-2-0-draft', env)).toBe(true)
+    expect(exportPathIsIndexable('/privacy', env)).toBe(false)
+  })
+})
 
 describe('index gate thresholds', () => {
   it('publishes the named constants used by the sitemap and page metadata', () => {
