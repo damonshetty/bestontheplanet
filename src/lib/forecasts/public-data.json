@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-01T00:01:10.037Z",
-    "chessDatesFixedOn": "2026-11-29",
+    "trackUpdatedAt": "2026-12-07T05:20:53.931Z",
+    "chessDatesFixedOn": "2026-12-07",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -574,11 +574,11 @@
       "role": "champion",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 601,
-        "accuracy": 0.5906821963394343,
-        "brier": 0.46534665269687264,
-        "logLoss": 0.6573604444502362,
-        "gain": 0.005661128558697381
+        "counted": 612,
+        "accuracy": 0.6094771241830066,
+        "brier": 0.45940920765869875,
+        "logLoss": 0.6512558195989873,
+        "gain": 0.005205467739763603
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -632,11 +632,11 @@
       "role": "champion",
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 611,
-        "accuracy": 0.613747954173486,
-        "brier": 0.5477545505914123,
-        "logLoss": 0.9252945070439867,
-        "gain": 0.37254098389034385
+        "counted": 275,
+        "accuracy": 0.5927272727272728,
+        "brier": 0.5594513050029501,
+        "logLoss": 0.9367761905240823,
+        "gain": 0.0019971428791355494
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -1636,8 +1636,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "South Africa",
+        "correct": true,
+        "brier": 0.304976,
+        "logLoss": 0.495111,
+        "favouriteId": "South Africa"
+      }
     },
     {
       "id": "pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
@@ -1663,8 +1669,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Australia",
+        "correct": false,
+        "brier": 0.690519,
+        "logLoss": 0.885732,
+        "favouriteId": "England"
+      }
     },
     {
       "id": "pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
@@ -1690,8 +1702,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Namibia",
+        "correct": false,
+        "brier": 0.780783,
+        "logLoss": 0.980331,
+        "favouriteId": "Uganda"
+      }
     },
     {
       "id": "pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
@@ -1717,8 +1735,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Italy",
+        "correct": false,
+        "brier": 0.77346,
+        "logLoss": 0.972533,
+        "favouriteId": "Nepal"
+      }
     },
     {
       "id": "pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
@@ -1744,8 +1768,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "South Africa",
+        "correct": true,
+        "brier": 0.289889,
+        "logLoss": 0.479191,
+        "favouriteId": "South Africa"
+      }
     },
     {
       "id": "pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
@@ -1771,8 +1801,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Kuwait",
+        "correct": true,
+        "brier": 0.16236,
+        "logLoss": 0.335362,
+        "favouriteId": "Kuwait"
+      }
     },
     {
       "id": "pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
@@ -1798,8 +1834,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "United Arab Emirates",
+        "correct": false,
+        "brier": 0.902606,
+        "logLoss": 1.114105,
+        "favouriteId": "Jersey"
+      }
     },
     {
       "id": "pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
@@ -1825,8 +1867,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Namibia",
+        "correct": true,
+        "brier": 0.413086,
+        "logLoss": 0.605997,
+        "favouriteId": "Namibia"
+      }
     },
     {
       "id": "pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
@@ -1852,8 +1900,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Nepal",
+        "correct": false,
+        "brier": 0.591376,
+        "logLoss": 0.784763,
+        "favouriteId": "Uganda"
+      }
     },
     {
       "id": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
@@ -1933,6 +1987,68 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Sindarov, Javokhir vs Gukesh D",
+      "event": "FIDE World Chess Championship 2026",
+      "format": null,
+      "venue": "Geneva, Switzerland",
+      "startsAt": "2026-12-07T14:00:00.000Z",
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "model": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "probabilities": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399238
+        },
+        {
+          "id": "draw",
+          "probability": 0.491399
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109364
+        }
+      ],
+      "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-11/bAU22Apj/JCsNRDzc",
+      "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
+      "fixtureCheckedOn": "2026-12-07",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Gukesh D vs Sindarov, Javokhir",
+      "event": "FIDE World Chess Championship 2026",
+      "format": null,
+      "venue": "Geneva, Switzerland",
+      "startsAt": "2026-12-08T14:00:00.000Z",
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "model": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "probabilities": [
+        {
+          "id": "Gukesh D",
+          "probability": 0.222565
+        },
+        {
+          "id": "draw",
+          "probability": 0.540284
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.237151
+        }
+      ],
+      "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-12/vRbnvNEi/AiVxfFne",
+      "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
+      "fixtureCheckedOn": "2026-12-07",
       "resultRecorded": false,
       "evaluation": null
     },
@@ -2095,6 +2211,68 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Sindarov, Javokhir vs Gukesh D",
+      "event": "FIDE World Chess Championship 2026",
+      "format": null,
+      "venue": "Geneva, Switzerland",
+      "startsAt": "2026-12-10T14:00:00.000Z",
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "model": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "probabilities": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399169
+        },
+        {
+          "id": "draw",
+          "probability": 0.491433
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109398
+        }
+      ],
+      "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
+      "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
+      "fixtureCheckedOn": "2026-12-07",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-lichess-rslBKIa3-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Gukesh D vs Sindarov, Javokhir",
+      "event": "FIDE World Chess Championship 2026",
+      "format": null,
+      "venue": "Geneva, Switzerland",
+      "startsAt": "2026-12-11T14:00:00.000Z",
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "model": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "probabilities": [
+        {
+          "id": "Gukesh D",
+          "probability": 0.222567
+        },
+        {
+          "id": "draw",
+          "probability": 0.540285
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.237148
+        }
+      ],
+      "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-14/MDkKXuQD/rslBKIa3",
+      "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
+      "fixtureCheckedOn": "2026-12-07",
       "resultRecorded": false,
       "evaluation": null
     },
@@ -2855,16 +3033,16 @@
       "evaluation": null
     }
   ],
-  "scored": 17,
+  "scored": 26,
   "trackRecord": {
-    "locked": 72,
-    "scored": 17,
-    "favouritesWon": 10,
+    "locked": 76,
+    "scored": 26,
+    "favouritesWon": 14,
     "cricket": {
-      "n": 17,
-      "accuracy": 0.5882352941176471,
-      "brier": 0.4701952527681177,
-      "logLoss": 0.6630060598961678
+      "n": 26,
+      "accuracy": 0.5384615384615384,
+      "brier": 0.49624515562223076,
+      "logLoss": 0.6893934220580549
     }
   }
 }

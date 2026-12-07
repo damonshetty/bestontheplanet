@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-01T00:01:10.037Z",
+  "updatedAt": "2026-12-07T05:20:53.931Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -794,7 +794,7 @@
       "name": "Australia vs England, 5th T20I",
       "eventName": "England tour of Australia",
       "startsAt": "2026-12-02T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Australia",
@@ -815,7 +815,7 @@
       "venue": "Manuka Oval",
       "city": "Canberra",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1528710",
       "lockMissed": false
     },
     {
@@ -824,7 +824,7 @@
       "name": "South Africa vs Bangladesh, 1st ODI",
       "eventName": "Bangladesh tour of South Africa",
       "startsAt": "2026-12-01T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "South Africa",
@@ -845,7 +845,7 @@
       "venue": "Buffalo Park",
       "city": "East London",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1525664",
       "lockMissed": false
     },
     {
@@ -854,7 +854,7 @@
       "name": "South Africa vs Bangladesh, 2nd ODI",
       "eventName": "Bangladesh tour of South Africa",
       "startsAt": "2026-12-04T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "South Africa",
@@ -875,7 +875,7 @@
       "venue": "St George's Park Cricket Ground",
       "city": "Gqeberha",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1525665",
       "lockMissed": false
     },
     {
@@ -1004,7 +1004,7 @@
       "name": "Nepal vs Italy, 1st ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-04T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Nepal",
@@ -1025,7 +1025,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561100",
       "lockMissed": false
     },
     {
@@ -1034,7 +1034,7 @@
       "name": "Namibia vs Uganda, 2nd ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-04T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Namibia",
@@ -1055,7 +1055,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561101",
       "lockMissed": false
     },
     {
@@ -1064,7 +1064,7 @@
       "name": "Jersey vs United Arab Emirates, 3rd ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-05T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Jersey",
@@ -1085,7 +1085,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561102",
       "lockMissed": false
     },
     {
@@ -1094,7 +1094,7 @@
       "name": "Canada vs Kuwait, 4th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-05T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Canada",
@@ -1115,7 +1115,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561103",
       "lockMissed": false
     },
     {
@@ -1124,7 +1124,7 @@
       "name": "Nepal vs Uganda, 5th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-06T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Nepal",
@@ -1145,7 +1145,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561104",
       "lockMissed": false
     },
     {
@@ -1154,7 +1154,7 @@
       "name": "Italy vs Namibia, 6th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-06T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Italy",
@@ -1175,7 +1175,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561105",
       "lockMissed": false
     },
     {
@@ -2165,6 +2165,126 @@
       "venue": "Centurion Park",
       "city": "Centurion",
       "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "lichess-JCsNRDzc",
+      "sport": "chess",
+      "name": "Sindarov, Javokhir vs Gukesh D",
+      "eventName": "FIDE World Chess Championship 2026",
+      "startsAt": "2026-12-07T14:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Sindarov, Javokhir",
+          "side": "a"
+        },
+        {
+          "personId": "Gukesh D",
+          "side": "b"
+        }
+      ],
+      "timeControl": "classical",
+      "eventTier": 5,
+      "homeId": null,
+      "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-11/bAU22Apj/JCsNRDzc",
+      "checkedOn": "2026-12-07",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "enteredBy": "lichess",
+      "venue": "Geneva, Switzerland",
+      "city": null,
+      "externalId": "JCsNRDzc",
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "lichess-AiVxfFne",
+      "sport": "chess",
+      "name": "Gukesh D vs Sindarov, Javokhir",
+      "eventName": "FIDE World Chess Championship 2026",
+      "startsAt": "2026-12-08T14:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Gukesh D",
+          "side": "a"
+        },
+        {
+          "personId": "Sindarov, Javokhir",
+          "side": "b"
+        }
+      ],
+      "timeControl": "classical",
+      "eventTier": 5,
+      "homeId": null,
+      "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-12/vRbnvNEi/AiVxfFne",
+      "checkedOn": "2026-12-07",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "enteredBy": "lichess",
+      "venue": "Geneva, Switzerland",
+      "city": null,
+      "externalId": "AiVxfFne",
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "lichess-KZhwFyVX",
+      "sport": "chess",
+      "name": "Sindarov, Javokhir vs Gukesh D",
+      "eventName": "FIDE World Chess Championship 2026",
+      "startsAt": "2026-12-10T14:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Sindarov, Javokhir",
+          "side": "a"
+        },
+        {
+          "personId": "Gukesh D",
+          "side": "b"
+        }
+      ],
+      "timeControl": "classical",
+      "eventTier": 5,
+      "homeId": null,
+      "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
+      "checkedOn": "2026-12-07",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "enteredBy": "lichess",
+      "venue": "Geneva, Switzerland",
+      "city": null,
+      "externalId": "KZhwFyVX",
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "lichess-rslBKIa3",
+      "sport": "chess",
+      "name": "Gukesh D vs Sindarov, Javokhir",
+      "eventName": "FIDE World Chess Championship 2026",
+      "startsAt": "2026-12-11T14:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Gukesh D",
+          "side": "a"
+        },
+        {
+          "personId": "Sindarov, Javokhir",
+          "side": "b"
+        }
+      ],
+      "timeControl": "classical",
+      "eventTier": 5,
+      "homeId": null,
+      "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-14/MDkKXuQD/rslBKIa3",
+      "checkedOn": "2026-12-07",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "enteredBy": "lichess",
+      "venue": "Geneva, Switzerland",
+      "city": null,
+      "externalId": "rslBKIa3",
       "resultId": null,
       "lockMissed": false
     }
@@ -5193,6 +5313,202 @@
         }
       ],
       "replay": false
+    },
+    {
+      "id": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "fixtureId": "lichess-JCsNRDzc",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-07T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399238
+        },
+        {
+          "id": "draw",
+          "probability": 0.491399
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109364
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Sindarov, Javokhir",
+        "personB": "Gukesh D",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 95.89,
+          "low": 1380.27,
+          "high": 1756.17
+        },
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.43,
+          "low": 1185.99,
+          "high": 1689.43
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "fixtureId": "lichess-AiVxfFne",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-08T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Gukesh D",
+          "probability": 0.222565
+        },
+        {
+          "id": "draw",
+          "probability": 0.540284
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.237151
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Gukesh D",
+        "personB": "Sindarov, Javokhir",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.49,
+          "low": 1185.88,
+          "high": 1689.55
+        },
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 95.97,
+          "low": 1380.11,
+          "high": 1756.33
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "fixtureId": "lichess-KZhwFyVX",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-10T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399169
+        },
+        {
+          "id": "draw",
+          "probability": 0.491433
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109398
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Sindarov, Javokhir",
+        "personB": "Gukesh D",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 96.14,
+          "low": 1379.79,
+          "high": 1756.65
+        },
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.61,
+          "low": 1185.64,
+          "high": 1689.79
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-rslBKIa3-chess-0.3.0-draft",
+      "fixtureId": "lichess-rslBKIa3",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-11T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Gukesh D",
+          "probability": 0.222567
+        },
+        {
+          "id": "draw",
+          "probability": 0.540285
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.237148
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Gukesh D",
+        "personB": "Sindarov, Javokhir",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.67,
+          "low": 1185.52,
+          "high": 1689.9
+        },
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 96.22,
+          "low": 1379.63,
+          "high": 1756.8
+        }
+      ],
+      "replay": false
     }
   ],
   "evaluations": [
@@ -5501,6 +5817,168 @@
       "favouriteProbability": 0.534554,
       "bucket": "0.5–0.6",
       "resultId": "cricsheet-1539441"
+    },
+    {
+      "id": "eval-pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "predictionId": "pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "fixtureId": "aus-eng-t20-2026-12-02",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Australia",
+      "brier": 0.690519,
+      "logLoss": 0.885732,
+      "correct": false,
+      "probabilityOfActual": 0.412412,
+      "favouriteId": "England",
+      "favouriteProbability": 0.587588,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1528710"
+    },
+    {
+      "id": "eval-pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-01",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "South Africa",
+      "brier": 0.304976,
+      "logLoss": 0.495111,
+      "correct": true,
+      "probabilityOfActual": 0.609503,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.609503,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525664"
+    },
+    {
+      "id": "eval-pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "South Africa",
+      "brier": 0.289889,
+      "logLoss": 0.479191,
+      "correct": true,
+      "probabilityOfActual": 0.619284,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.619284,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525665"
+    },
+    {
+      "id": "eval-pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nep-ita-odi-2026-12-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Italy",
+      "brier": 0.77346,
+      "logLoss": 0.972533,
+      "correct": false,
+      "probabilityOfActual": 0.378124,
+      "favouriteId": "Nepal",
+      "favouriteProbability": 0.621876,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561100"
+    },
+    {
+      "id": "eval-pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nam-uga-odi-2026-12-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Namibia",
+      "brier": 0.780783,
+      "logLoss": 0.980331,
+      "correct": false,
+      "probabilityOfActual": 0.375187,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.624813,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561101"
+    },
+    {
+      "id": "eval-pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "predictionId": "pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "jer-uae-odi-2026-12-05",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.902606,
+      "logLoss": 1.114105,
+      "correct": false,
+      "probabilityOfActual": 0.328209,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.671791,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561102"
+    },
+    {
+      "id": "eval-pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "predictionId": "pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "can-kuw-odi-2026-12-05",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Kuwait",
+      "brier": 0.16236,
+      "logLoss": 0.335362,
+      "correct": true,
+      "probabilityOfActual": 0.715079,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.715079,
+      "bucket": "0.7–0.8",
+      "resultId": "cricsheet-1561103"
+    },
+    {
+      "id": "eval-pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "nep-uga-odi-2026-12-06",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Nepal",
+      "brier": 0.591376,
+      "logLoss": 0.784763,
+      "correct": false,
+      "probabilityOfActual": 0.456228,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.543772,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561104"
+    },
+    {
+      "id": "eval-pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "ita-nam-odi-2026-12-06",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Namibia",
+      "brier": 0.413086,
+      "logLoss": 0.605997,
+      "correct": true,
+      "probabilityOfActual": 0.54553,
+      "favouriteId": "Namibia",
+      "favouriteProbability": 0.54553,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561105"
     }
   ],
   "models": [
@@ -5620,11 +6098,11 @@
       },
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 601,
-        "accuracy": 0.5906821963394343,
-        "brier": 0.46534665269687264,
-        "logLoss": 0.6573604444502362,
-        "gain": 0.005661128558697381,
+        "counted": 612,
+        "accuracy": 0.6094771241830066,
+        "brier": 0.45940920765869875,
+        "logLoss": 0.6512558195989873,
+        "gain": 0.005205467739763603,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
@@ -5895,20 +6373,20 @@
       },
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 611,
-        "accuracy": 0.613747954173486,
-        "brier": 0.5477545505914123,
-        "logLoss": 0.9252945070439867,
-        "gain": 0.37254098389034385,
+        "counted": 275,
+        "accuracy": 0.5927272727272728,
+        "brier": 0.5594513050029501,
+        "logLoss": 0.9367761905240823,
+        "gain": 0.0019971428791355494,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
           "recentWeightFactor": 1
         },
         "comparedWith": {
-          "kFactor": 24,
-          "decayHalfLifeMonths": 6,
-          "recentWeightFactor": 1
+          "kFactor": 32,
+          "decayHalfLifeMonths": 9,
+          "recentWeightFactor": 0.8
         }
       },
       "notes": "Promoted for chess only. Held-out log loss 0.9253 beat 1.2978 by 0.3725 on 611 games. Narrow-grid structural fit frozen on the training prefix: White +80, ν0 2.4, slope 1.5. Cricket stays 0.2.0-draft. Locked predictions were not edited. The K / half-life / recent-weight grid gain was 0.0012, under 0.01, so the published K 24, half-life 6 and recent-weight 1 stay. Expanding fit on the whole file: White +80, ν0 2.4, slope 1.5."
@@ -5920,10 +6398,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 17,
-      "accuracy": 0.5882352941176471,
-      "brier": 0.4701952527681177,
-      "logLoss": 0.6630060598961678,
+      "n": 26,
+      "accuracy": 0.5384615384615384,
+      "brier": 0.49624515562223076,
+      "logLoss": 0.6893934220580549,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -5969,25 +6447,25 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 15,
-          "meanPredicted": 0.5346014666666666,
-          "observed": 0.5333333333333333
+          "count": 18,
+          "meanPredicted": 0.5386617777777778,
+          "observed": 0.5
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 2,
-          "meanPredicted": 0.6026795,
-          "observed": 1
+          "count": 7,
+          "meanPredicted": 0.6218037142857142,
+          "observed": 0.5714285714285714
         },
         {
           "label": "0.7–0.8",
           "lower": 0.7,
           "upper": 0.8,
-          "count": 0,
-          "meanPredicted": null,
-          "observed": null
+          "count": 1,
+          "meanPredicted": 0.715079,
+          "observed": 1
         },
         {
           "label": "0.8–0.9",
