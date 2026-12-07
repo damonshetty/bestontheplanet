@@ -574,11 +574,11 @@
       "role": "champion",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 612,
-        "accuracy": 0.6094771241830066,
-        "brier": 0.45940920765869875,
-        "logLoss": 0.6512558195989873,
-        "gain": 0.005205467739763603
+        "counted": 601,
+        "accuracy": 0.5906821963394343,
+        "brier": 0.46534665269687264,
+        "logLoss": 0.6573604444502362,
+        "gain": 0.005661128558697381
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -632,11 +632,11 @@
       "role": "champion",
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 275,
-        "accuracy": 0.5927272727272728,
-        "brier": 0.5594513050029501,
-        "logLoss": 0.9367761905240823,
-        "gain": 0.0019971428791355494
+        "counted": 611,
+        "accuracy": 0.613747954173486,
+        "brier": 0.5477545505914123,
+        "logLoss": 0.9252945070439867,
+        "gain": 0.37254098389034385
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,

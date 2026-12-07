@@ -37,14 +37,14 @@
     {
       "path": "data/backtests/cricket.json",
       "role": "Cricket match-file inputs for PSI",
-      "checkedOn": "2026-12-01",
+      "checkedOn": "2026-12-07",
       "from": "2023-10-01",
-      "to": "2026-12-01"
+      "to": "2026-12-07"
     },
     {
       "path": "data/backtests/chess.json",
       "role": "Chess published ratings for PSI",
-      "checkedOn": "2026-11-29",
+      "checkedOn": "2026-12-07",
       "from": "2023-10-01",
       "to": "2026-10-25"
     },
@@ -58,35 +58,35 @@
   ],
   "resolved": {
     "source": "data/live/track.json",
-    "counted": 17,
+    "counted": 26,
     "chessResolved": 0,
     "models": [
       {
         "sport": "cricket",
         "modelId": "cricket-0.2.0-draft",
         "modelVersion": "0.2.0-draft",
-        "counted": 17,
+        "counted": 26,
         "from": "2026-10-27",
-        "to": "2026-11-15",
+        "to": "2026-12-06",
         "evaluatedFrom": "2026-12-01",
-        "evaluatedTo": "2026-12-01",
-        "brier": 0.4701952527681177,
-        "logLoss": 0.6630060598961678,
-        "accuracy": 0.5882352941176471,
+        "evaluatedTo": "2026-12-07",
+        "brier": 0.49624515562223076,
+        "logLoss": 0.6893934220580549,
+        "accuracy": 0.5384615384615384,
         "rolling": [
           {
             "window": 30,
-            "counted": 17,
+            "counted": 26,
             "complete": false,
-            "brier": 0.4701952527681177,
-            "logLoss": 0.6630060598961678
+            "brier": 0.49624515562223076,
+            "logLoss": 0.6893934220580549
           },
           {
             "window": 90,
-            "counted": 17,
+            "counted": 26,
             "complete": false,
-            "brier": 0.4701952527681177,
-            "logLoss": 0.6630060598961678
+            "brier": 0.49624515562223076,
+            "logLoss": 0.6893934220580549
           }
         ],
         "baseline": {
@@ -100,7 +100,7 @@
           "logLoss": 0.6545176191043033
         },
         "brierAlert": false,
-        "brierAlertReason": "17 resolved forecasts are short of 30, so the rolling Brier alert stays off. The walk-forward baseline is 0.463 on 2,177 matches.",
+        "brierAlertReason": "26 resolved forecasts are short of 30, so the rolling Brier alert stays off. The walk-forward baseline is 0.463 on 2,177 matches.",
         "calibration": [
           {
             "label": "0.0–0.1",
@@ -146,25 +146,25 @@
             "label": "0.5–0.6",
             "lower": 0.5,
             "upper": 0.6,
-            "count": 15,
-            "meanPredicted": 0.5346014666666666,
-            "observed": 0.5333333333333333
+            "count": 18,
+            "meanPredicted": 0.5386617777777778,
+            "observed": 0.5
           },
           {
             "label": "0.6–0.7",
             "lower": 0.6,
             "upper": 0.7,
-            "count": 2,
-            "meanPredicted": 0.6026795,
-            "observed": 1
+            "count": 7,
+            "meanPredicted": 0.6218037142857142,
+            "observed": 0.5714285714285714
           },
           {
             "label": "0.7–0.8",
             "lower": 0.7,
             "upper": 0.8,
-            "count": 0,
-            "meanPredicted": null,
-            "observed": null
+            "count": 1,
+            "meanPredicted": 0.715079,
+            "observed": 1
           },
           {
             "label": "0.8–0.9",
@@ -184,9 +184,9 @@
           }
         ],
         "sentences": [
-          "None of the resolved forecasts put the favourite between 70% and 80%.",
-          "We said 53.5% on average where the favourite was given 50% to 60% (15 resolved forecasts). It happened 53.3% of the time.",
-          "We said 60.3% on average where the favourite was given 60% to 70% (2 resolved forecasts). It happened 100.0% of the time."
+          "We said 53.9% on average where the favourite was given 50% to 60% (18 resolved forecasts). It happened 50.0% of the time.",
+          "We said 62.2% on average where the favourite was given 60% to 70% (7 resolved forecasts). It happened 57.1% of the time.",
+          "We said 71.5% on average where the favourite was given 70% to 80% (1 resolved forecasts). It happened 100.0% of the time."
         ]
       }
     ]
@@ -309,19 +309,19 @@
         },
         "recent": {
           "role": "last 90 days",
-          "from": "2026-09-03",
-          "to": "2026-12-01",
-          "count": 185
+          "from": "2026-09-09",
+          "to": "2026-12-07",
+          "count": 192
         },
-        "psi": 0.12560006115104283,
+        "psi": 0.16754310216248566,
         "band": "moderate",
         "alert": false,
-        "reason": "Cricket match format PSI is 0.126, from 0.10 up to 0.25. Moderate shift. No issue. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 185 (2026-09-03 to 2026-12-01).",
+        "reason": "Cricket match format PSI is 0.168, from 0.10 up to 0.25. Moderate shift. No issue. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 192 (2026-09-09 to 2026-12-07).",
         "bins": [
           {
             "label": "ODI",
             "reference": 246,
-            "recent": 56
+            "recent": 63
           },
           {
             "label": "T20",
@@ -350,24 +350,24 @@
         },
         "recent": {
           "role": "last 90 days",
-          "from": "2026-09-03",
-          "to": "2026-12-01",
-          "count": 185
+          "from": "2026-09-09",
+          "to": "2026-12-07",
+          "count": 192
         },
-        "psi": 0.00205590351413462,
+        "psi": 0.004655431566179566,
         "band": "stable",
         "alert": false,
-        "reason": "Cricket home side recorded PSI is 0.002, below 0.10. No significant shift. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 185 (2026-09-03 to 2026-12-01).",
+        "reason": "Cricket home side recorded PSI is 0.005, below 0.10. No significant shift. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 192 (2026-09-09 to 2026-12-07).",
         "bins": [
           {
             "label": "Home side recorded",
             "reference": 604,
-            "recent": 75
+            "recent": 80
           },
           {
             "label": "No home side",
             "reference": 972,
-            "recent": 110
+            "recent": 112
           }
         ]
       },
@@ -605,6 +605,6 @@
   "reasons": [],
   "issue": {
     "title": "Calibration drift monitor",
-    "body": "For demonstration only, not betting advice. 18+ if you gamble.\nhttps://www.begambleaware.org/\n\nProbabilities only. This is the calibration and drift monitor. It is not a recommendation.\n\nPage: /methodology/calibration\nProduced by `npm run monitor:calibration`.\n\n## Resolved forecasts\n\nSource: data/live/track.json. Resolved forecasts: 17. Chess resolved: 0.\n\n### cricket 0.2.0-draft\n\n- Forecasts: 17\n- Dates: 2026-10-27 to 2026-11-15\n- Scored on: 2026-12-01 to 2026-12-01\n- Brier: 0.470195\n- Log loss: 0.663006\n- Favourite happened: 0.588235\n- Walk-forward baseline Brier 0.462578 and log loss 0.654518 on 2177 matches, 2023-10-01 to 2026-10-14, checked 2026-10-25 (data/backtests/report.json).\n- 17 resolved forecasts are short of 30, so the rolling Brier alert stays off. The walk-forward baseline is 0.463 on 2,177 matches.\n- Last 30: 17 forecasts, complete no, Brier 0.470195, log loss 0.663006.\n- Last 90: 17 forecasts, complete no, Brier 0.470195, log loss 0.663006.\n\nCalibration bins (favourite probability):\n\n| Bin | Count | Mean predicted | Observed |\n| --- | ---: | ---: | ---: |\n| 0.0–0.1 | 0 | n/a | n/a |\n| 0.1–0.2 | 0 | n/a | n/a |\n| 0.2–0.3 | 0 | n/a | n/a |\n| 0.3–0.4 | 0 | n/a | n/a |\n| 0.4–0.5 | 0 | n/a | n/a |\n| 0.5–0.6 | 15 | 0.534601 | 0.533333 |\n| 0.6–0.7 | 2 | 0.602680 | 1.000000 |\n| 0.7–0.8 | 0 | n/a | n/a |\n| 0.8–0.9 | 0 | n/a | n/a |\n| 0.9–1.0 | 0 | n/a | n/a |\n\nNone of the resolved forecasts put the favourite between 70% and 80%.\nWe said 53.5% on average where the favourite was given 50% to 60% (15 resolved forecasts). It happened 53.3% of the time.\nWe said 60.3% on average where the favourite was given 60% to 70% (2 resolved forecasts). It happened 100.0% of the time.\n\n## Backtest calibration\n\nBacktest, not the locked forecasts. Source: data/backtests/report.json. cricket 0.2.0-draft, checked 2026-10-25, 2023-10-01 to 2026-10-14, 2177 matches.\n\n- Brier: 0.462578\n- Log loss: 0.654518\n- Favourite happened: 0.597611\n\n| Bin | Count | Mean predicted | Observed |\n| --- | ---: | ---: | ---: |\n| 0.0–0.1 | 0 | n/a | n/a |\n| 0.1–0.2 | 0 | n/a | n/a |\n| 0.2–0.3 | 0 | n/a | n/a |\n| 0.3–0.4 | 0 | n/a | n/a |\n| 0.4–0.5 | 0 | n/a | n/a |\n| 0.5–0.6 | 1395 | 0.545579 | 0.543369 |\n| 0.6–0.7 | 656 | 0.639527 | 0.698171 |\n| 0.7–0.8 | 126 | 0.724477 | 0.817460 |\n| 0.8–0.9 | 0 | n/a | n/a |\n| 0.9–1.0 | 0 | n/a | n/a |\n\nWe said 54.6% on average where the favourite was given 50% to 60% (1,395 backtest matches). It happened 54.3% of the time.\nWe said 64.0% on average where the favourite was given 60% to 70% (656 backtest matches). It happened 69.8% of the time.\nWe said 72.4% on average where the favourite was given 70% to 80% (126 backtest matches). It happened 81.7% of the time.\n\n## Input drift\n\nPSI below 0.10 is no significant shift. From 0.10 up to 0.25 is a moderate shift and does not open an issue. 0.25 or above opens an issue only when the recent window is large enough: 30 rows for cricket and 200 rows for chess. The reference window still needs 30 rows. Fewer recent rows is insufficient data and does not open an issue. Numeric bins are deciles of the training window, applied unchanged to the recent window. An empty bin is kept. A bin share below 0.0001 is raised to 0.0001 so the logarithm is defined, and the shares are not scaled back to 1. Rolling Brier alerts when a complete window of 30 or 90 resolved forecasts is more than 0.05 above that model’s published walk-forward Brier. A shorter window is shown and does not alert.\n\n| Feature | PSI | Band | Reference | Recent | Alert |\n| --- | ---: | --- | ---: | ---: | --- |\n| Cricket match format | 0.125600 | moderate | 1576 | 185 | no |\n| Cricket home side recorded | 0.002056 | stable | 1576 | 185 | no |\n| Chess White rating | insufficient data | insufficient data | 1643 | 50 | no |\n| Chess Black rating | insufficient data | insufficient data | 1643 | 50 | no |\n| Chess rating gap | insufficient data | insufficient data | 1643 | 50 | no |\n\n### Cricket match format\n\nTest, ODI or T20 on the stored match. This is an input the cricket forecast uses.\n\n- Source: data/backtests/cricket.json\n- PSI: 0.125600\n- Band: moderate\n- Alert: no\n- Cricket match format PSI is 0.126, from 0.10 up to 0.25. Moderate shift. No issue. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 185 (2026-09-03 to 2026-12-01).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| ODI | 246 | 56 |\n| T20 | 1239 | 121 |\n| Test | 91 | 8 |\n\n### Cricket home side recorded\n\nWhether the match file names a home side. A blank home side stays neutral in the forecast.\n\n- Source: data/backtests/cricket.json\n- PSI: 0.002056\n- Band: stable\n- Alert: no\n- Cricket home side recorded PSI is 0.002, below 0.10. No significant shift. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 185 (2026-09-03 to 2026-12-01).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| Home side recorded | 604 | 75 |\n| No home side | 972 | 110 |\n\n### Chess White rating\n\nPublished White rating on the stored game. Decile cuts come from the training window and are applied unchanged to the recent games.\n\n- Source: data/backtests/chess.json\n- Reading: insufficient data (50 recent rows; 200 required)\n- Band: insufficient data\n- Alert: no\n- Chess White rating has insufficient data. The recent window has 50 rows. This sport needs at least 200 recent rows before PSI can open an issue. Reference 1,643 (2023-10-12 to 2025-10-01). Recent 50 (2026-07-28 to 2026-10-25).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| under 2550 | 152 | 0 |\n| 2550 to 2591 | 174 | 4 |\n| 2591 to 2616 | 159 | 0 |\n| 2616 to 2633 | 171 | 0 |\n| 2633 to 2651 | 153 | 0 |\n| 2651 to 2674 | 169 | 0 |\n| 2674 to 2714 | 167 | 10 |\n| 2714 to 2742 | 169 | 8 |\n| 2742 to 2764 | 160 | 4 |\n| 2764 and over | 169 | 24 |\n\n### Chess Black rating\n\nPublished Black rating on the stored game. Decile cuts come from the training window and are applied unchanged to the recent games.\n\n- Source: data/backtests/chess.json\n- Reading: insufficient data (50 recent rows; 200 required)\n- Band: insufficient data\n- Alert: no\n- Chess Black rating has insufficient data. The recent window has 50 rows. This sport needs at least 200 recent rows before PSI can open an issue. Reference 1,643 (2023-10-12 to 2025-10-01). Recent 50 (2026-07-28 to 2026-10-25).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| under 2551 | 158 | 3 |\n| 2551 to 2591 | 163 | 2 |\n| 2591 to 2616 | 163 | 0 |\n| 2616 to 2633 | 170 | 0 |\n| 2633 to 2651 | 152 | 0 |\n| 2651 to 2674 | 176 | 0 |\n| 2674 to 2714 | 161 | 9 |\n| 2714 to 2742 | 169 | 10 |\n| 2742 to 2766 | 165 | 14 |\n| 2766 and over | 166 | 12 |\n\n### Chess rating gap\n\nAbsolute gap between the published White and Black ratings. Decile cuts come from the training window.\n\n- Source: data/backtests/chess.json\n- Reading: insufficient data (50 recent rows; 200 required)\n- Band: insufficient data\n- Alert: no\n- Chess rating gap has insufficient data. The recent window has 50 rows. This sport needs at least 200 recent rows before PSI can open an issue. Reference 1,643 (2023-10-12 to 2025-10-01). Recent 50 (2026-07-28 to 2026-10-25).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| under 13 | 155 | 9 |\n| 13 to 28 | 156 | 12 |\n| 28 to 40 | 177 | 7 |\n| 40 to 53 | 167 | 8 |\n| 53 to 61 | 148 | 3 |\n| 61 to 75 | 171 | 7 |\n| 75 to 92 | 174 | 3 |\n| 92 to 109 | 158 | 0 |\n| 109 to 141 | 172 | 0 |\n| 141 and over | 165 | 1 |\n\n## Decision\n\nNo threshold is crossed. No issue is opened.\n"
+    "body": "For demonstration only, not betting advice. 18+ if you gamble.\nhttps://www.begambleaware.org/\n\nProbabilities only. This is the calibration and drift monitor. It is not a recommendation.\n\nPage: /methodology/calibration\nProduced by `npm run monitor:calibration`.\n\n## Resolved forecasts\n\nSource: data/live/track.json. Resolved forecasts: 26. Chess resolved: 0.\n\n### cricket 0.2.0-draft\n\n- Forecasts: 26\n- Dates: 2026-10-27 to 2026-12-06\n- Scored on: 2026-12-01 to 2026-12-07\n- Brier: 0.496245\n- Log loss: 0.689393\n- Favourite happened: 0.538462\n- Walk-forward baseline Brier 0.462578 and log loss 0.654518 on 2177 matches, 2023-10-01 to 2026-10-14, checked 2026-10-25 (data/backtests/report.json).\n- 26 resolved forecasts are short of 30, so the rolling Brier alert stays off. The walk-forward baseline is 0.463 on 2,177 matches.\n- Last 30: 26 forecasts, complete no, Brier 0.496245, log loss 0.689393.\n- Last 90: 26 forecasts, complete no, Brier 0.496245, log loss 0.689393.\n\nCalibration bins (favourite probability):\n\n| Bin | Count | Mean predicted | Observed |\n| --- | ---: | ---: | ---: |\n| 0.0–0.1 | 0 | n/a | n/a |\n| 0.1–0.2 | 0 | n/a | n/a |\n| 0.2–0.3 | 0 | n/a | n/a |\n| 0.3–0.4 | 0 | n/a | n/a |\n| 0.4–0.5 | 0 | n/a | n/a |\n| 0.5–0.6 | 18 | 0.538662 | 0.500000 |\n| 0.6–0.7 | 7 | 0.621804 | 0.571429 |\n| 0.7–0.8 | 1 | 0.715079 | 1.000000 |\n| 0.8–0.9 | 0 | n/a | n/a |\n| 0.9–1.0 | 0 | n/a | n/a |\n\nWe said 53.9% on average where the favourite was given 50% to 60% (18 resolved forecasts). It happened 50.0% of the time.\nWe said 62.2% on average where the favourite was given 60% to 70% (7 resolved forecasts). It happened 57.1% of the time.\nWe said 71.5% on average where the favourite was given 70% to 80% (1 resolved forecasts). It happened 100.0% of the time.\n\n## Backtest calibration\n\nBacktest, not the locked forecasts. Source: data/backtests/report.json. cricket 0.2.0-draft, checked 2026-10-25, 2023-10-01 to 2026-10-14, 2177 matches.\n\n- Brier: 0.462578\n- Log loss: 0.654518\n- Favourite happened: 0.597611\n\n| Bin | Count | Mean predicted | Observed |\n| --- | ---: | ---: | ---: |\n| 0.0–0.1 | 0 | n/a | n/a |\n| 0.1–0.2 | 0 | n/a | n/a |\n| 0.2–0.3 | 0 | n/a | n/a |\n| 0.3–0.4 | 0 | n/a | n/a |\n| 0.4–0.5 | 0 | n/a | n/a |\n| 0.5–0.6 | 1395 | 0.545579 | 0.543369 |\n| 0.6–0.7 | 656 | 0.639527 | 0.698171 |\n| 0.7–0.8 | 126 | 0.724477 | 0.817460 |\n| 0.8–0.9 | 0 | n/a | n/a |\n| 0.9–1.0 | 0 | n/a | n/a |\n\nWe said 54.6% on average where the favourite was given 50% to 60% (1,395 backtest matches). It happened 54.3% of the time.\nWe said 64.0% on average where the favourite was given 60% to 70% (656 backtest matches). It happened 69.8% of the time.\nWe said 72.4% on average where the favourite was given 70% to 80% (126 backtest matches). It happened 81.7% of the time.\n\n## Input drift\n\nPSI below 0.10 is no significant shift. From 0.10 up to 0.25 is a moderate shift and does not open an issue. 0.25 or above opens an issue only when the recent window is large enough: 30 rows for cricket and 200 rows for chess. The reference window still needs 30 rows. Fewer recent rows is insufficient data and does not open an issue. Numeric bins are deciles of the training window, applied unchanged to the recent window. An empty bin is kept. A bin share below 0.0001 is raised to 0.0001 so the logarithm is defined, and the shares are not scaled back to 1. Rolling Brier alerts when a complete window of 30 or 90 resolved forecasts is more than 0.05 above that model’s published walk-forward Brier. A shorter window is shown and does not alert.\n\n| Feature | PSI | Band | Reference | Recent | Alert |\n| --- | ---: | --- | ---: | ---: | --- |\n| Cricket match format | 0.167543 | moderate | 1576 | 192 | no |\n| Cricket home side recorded | 0.004655 | stable | 1576 | 192 | no |\n| Chess White rating | insufficient data | insufficient data | 1643 | 50 | no |\n| Chess Black rating | insufficient data | insufficient data | 1643 | 50 | no |\n| Chess rating gap | insufficient data | insufficient data | 1643 | 50 | no |\n\n### Cricket match format\n\nTest, ODI or T20 on the stored match. This is an input the cricket forecast uses.\n\n- Source: data/backtests/cricket.json\n- PSI: 0.167543\n- Band: moderate\n- Alert: no\n- Cricket match format PSI is 0.168, from 0.10 up to 0.25. Moderate shift. No issue. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 192 (2026-09-09 to 2026-12-07).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| ODI | 246 | 63 |\n| T20 | 1239 | 121 |\n| Test | 91 | 8 |\n\n### Cricket home side recorded\n\nWhether the match file names a home side. A blank home side stays neutral in the forecast.\n\n- Source: data/backtests/cricket.json\n- PSI: 0.004655\n- Band: stable\n- Alert: no\n- Cricket home side recorded PSI is 0.005, below 0.10. No significant shift. Reference 1,576 (2023-10-01 to 2026-01-25). Recent 192 (2026-09-09 to 2026-12-07).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| Home side recorded | 604 | 80 |\n| No home side | 972 | 112 |\n\n### Chess White rating\n\nPublished White rating on the stored game. Decile cuts come from the training window and are applied unchanged to the recent games.\n\n- Source: data/backtests/chess.json\n- Reading: insufficient data (50 recent rows; 200 required)\n- Band: insufficient data\n- Alert: no\n- Chess White rating has insufficient data. The recent window has 50 rows. This sport needs at least 200 recent rows before PSI can open an issue. Reference 1,643 (2023-10-12 to 2025-10-01). Recent 50 (2026-07-28 to 2026-10-25).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| under 2550 | 152 | 0 |\n| 2550 to 2591 | 174 | 4 |\n| 2591 to 2616 | 159 | 0 |\n| 2616 to 2633 | 171 | 0 |\n| 2633 to 2651 | 153 | 0 |\n| 2651 to 2674 | 169 | 0 |\n| 2674 to 2714 | 167 | 10 |\n| 2714 to 2742 | 169 | 8 |\n| 2742 to 2764 | 160 | 4 |\n| 2764 and over | 169 | 24 |\n\n### Chess Black rating\n\nPublished Black rating on the stored game. Decile cuts come from the training window and are applied unchanged to the recent games.\n\n- Source: data/backtests/chess.json\n- Reading: insufficient data (50 recent rows; 200 required)\n- Band: insufficient data\n- Alert: no\n- Chess Black rating has insufficient data. The recent window has 50 rows. This sport needs at least 200 recent rows before PSI can open an issue. Reference 1,643 (2023-10-12 to 2025-10-01). Recent 50 (2026-07-28 to 2026-10-25).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| under 2551 | 158 | 3 |\n| 2551 to 2591 | 163 | 2 |\n| 2591 to 2616 | 163 | 0 |\n| 2616 to 2633 | 170 | 0 |\n| 2633 to 2651 | 152 | 0 |\n| 2651 to 2674 | 176 | 0 |\n| 2674 to 2714 | 161 | 9 |\n| 2714 to 2742 | 169 | 10 |\n| 2742 to 2766 | 165 | 14 |\n| 2766 and over | 166 | 12 |\n\n### Chess rating gap\n\nAbsolute gap between the published White and Black ratings. Decile cuts come from the training window.\n\n- Source: data/backtests/chess.json\n- Reading: insufficient data (50 recent rows; 200 required)\n- Band: insufficient data\n- Alert: no\n- Chess rating gap has insufficient data. The recent window has 50 rows. This sport needs at least 200 recent rows before PSI can open an issue. Reference 1,643 (2023-10-12 to 2025-10-01). Recent 50 (2026-07-28 to 2026-10-25).\n\n| Bin | Reference | Recent |\n| --- | ---: | ---: |\n| under 13 | 155 | 9 |\n| 13 to 28 | 156 | 12 |\n| 28 to 40 | 177 | 7 |\n| 40 to 53 | 167 | 8 |\n| 53 to 61 | 148 | 3 |\n| 61 to 75 | 171 | 7 |\n| 75 to 92 | 174 | 3 |\n| 92 to 109 | 158 | 0 |\n| 109 to 141 | 172 | 0 |\n| 141 and over | 165 | 1 |\n\n## Decision\n\nNo threshold is crossed. No issue is opened.\n"
   }
 }

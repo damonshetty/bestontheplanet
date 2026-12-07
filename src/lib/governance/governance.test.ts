@@ -89,15 +89,18 @@ function git(args: string): string {
  * produced the report. The blob hash is of the file itself and does not need
  * that history.
  */
-const SOURCE_BLOBS: Record<string, string> = {
+/**
+ * Frozen published studies. The nightly refresh may append results to the
+ * cricket and chess match files and may grow the live track. It must not
+ * rewrite these blobs. Champion held-out figures are checked against the
+ * reports above, not against a hash of the growing track.
+ */
+const FROZEN_BLOBS: Record<string, string> = {
   'data/backtests/report.json': '63b234b6b01f3c73fdc099c998dc0d9dda9bd867',
   'data/backtests/report-0.3.json': 'eb6f910ad25c8844707532c19afc61567448a9f5',
   'data/backtests/report-0.3.1.json': '3eb5bd3107d625769d5f1ccef1d10017092dc04c',
   'data/backtests/report-0.3.1-chess-dates-2026-12-01.json': '0c9a153cd834078f2a40daed568a75793cb15f30',
   'services/forecast/reports/backtest.json': '97fb6057d34de1394920133f7368ada33bfa43ba',
-  'data/live/track.json': '03c0a5c0d2d97e93e4032747befc9c47e8f857f0',
-  'data/backtests/cricket.json': 'd9d69881f02b29f6f89744a2b0816d665076e99f',
-  'data/backtests/chess.json': 'a77bc3a50a5223e03a85c58f3dae51900eca9747',
   'services/forecast/src/BestOnThePlanet.Forecast.Infrastructure/ForecastHost.cs':
     '4f8cc5a5cada0cfea4cef9e19f9ab42fd4b4726a',
 }
@@ -457,17 +460,19 @@ describe('model cards follow the code and the backtest files', () => {
     }
   })
 
-  it('pins each source file by its git blob, which a shallow checkout can still hash', () => {
+  it('pins each frozen source file by its git blob, which a shallow checkout can still hash', () => {
     const shallow = git('rev-parse --is-shallow-repository') === 'true'
+    const frozen = new Set(Object.keys(FROZEN_BLOBS))
     for (const source of Object.values(SOURCE_COMMITS)) {
-      expect(SOURCE_BLOBS[source.file], source.file).toBeTruthy()
-      expect(git(`hash-object -- ${source.file}`)).toBe(SOURCE_BLOBS[source.file])
+      if (!frozen.has(source.file)) continue
+      expect(git(`hash-object -- ${source.file}`)).toBe(FROZEN_BLOBS[source.file])
       // A full clone can still check the recorded commit. CI cannot: depth 1
       // makes git log report the pull-request commit for every path.
       if (!shallow) {
         expect(git(`log -1 --format=%H -- ${source.file}`)).toBe(source.commit)
       }
     }
+    expect(frozen.size).toBeGreaterThan(0)
   })
 })
 
