@@ -1,8 +1,7 @@
 import { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER, FORECAST_PAGE_PATHS } from '../forecasts/public'
 import { fictionalSourceMarkersIn } from '../provenance'
-import { CORE_INDEXABLE_PATHS } from '../indexing'
-import { pathIsAllowlisted, pathIsIndexable } from '../indexing-policy'
-import { pathForcesNoindex } from '../monitoring/paths'
+import { CORE_INDEXABLE_PATHS, exportPathIsIndexable } from '../indexing'
+import { pathIsAllowlisted } from '../indexing-policy'
 import { continuationPaths } from '../rank-pages'
 import { headersForPath } from './headers'
 import { localUrlKinds } from './origins'
@@ -186,6 +185,7 @@ function indexingEnv(mode: IndexingMode): Record<string, string | undefined> {
   return {
     SITE_NOINDEX: mode === 'force-all' ? 'all' : 'allowlist',
     INDEXABLE_PATHS: process.env.INDEXABLE_PATHS,
+    BOTP_ENABLED_SPORTS: process.env.BOTP_ENABLED_SPORTS,
   }
 }
 
@@ -213,8 +213,7 @@ function sitemapLocPath(loc: string): string {
 }
 
 function pageIsIndexable(path: string, mode: IndexingMode): boolean {
-  if (pathForcesNoindex(path)) return false
-  return pathIsIndexable(path, indexingEnv(mode))
+  return exportPathIsIndexable(path, indexingEnv(mode))
 }
 
 /**
@@ -451,7 +450,7 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
           issue(issues, '_headers', `${path} still gets X-Robots-Tag: noindex`)
         }
       }
-      for (const path of ['/chess', '/predictions', '/cricket/demo-batter-a', '/privacy', '/terms']) {
+      for (const path of ['/chess', '/predictions', '/cricket/demo-batter-a', '/privacy', '/terms', '/methodology/calibration']) {
         if (!/noindex/i.test(headersForPath(input.headersFile, path)['x-robots-tag'] ?? '')) {
           issue(issues, '_headers', `${path} does not get X-Robots-Tag: noindex`)
         }
