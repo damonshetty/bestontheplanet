@@ -18,6 +18,8 @@ import {
   serviceChampionMetrics,
   SOURCE_COMMITS,
   trackChampions,
+  calibrationLimitation,
+  calibrationMetrics,
   walkForward020,
   walkForward030,
   type TrackChampion,
@@ -264,6 +266,8 @@ function siteForecastCard(model: TrackChampion): ModelCard {
       `The 0.3.0-draft study was not adopted. Its held-out log-loss gain over 0.2.0-draft was ${gain}. A negative gain means the newer study scored worse. The rule requires a gain of at least 0.01.`,
       'The model is team against team. It is not a model of players. A drawn Test, a tie or a no-result is not scored by this version.',
     )
+    metrics.push(...calibrationMetrics('cricket'))
+    limitations.push(calibrationLimitation('cricket'))
   } else {
     metrics.push(heldOut030('chess', 'v030'), walkForward030('chess'), coinFlip030('chess'))
     const rerun = chessDatesRerun()
@@ -272,6 +276,8 @@ function siteForecastCard(model: TrackChampion): ModelCard {
       'The champion’s stored held-out score is the October 2026 comparison, before each game was given its own date. The December 2026 re-run on corrected dates is in the table and was not promoted.',
       'The sample is elite broadcast games. It is not a random sample of chess. Rapid, blitz and Chess960 are left out.',
     )
+    metrics.push(...calibrationMetrics('chess'))
+    limitations.push(calibrationLimitation('chess'))
   }
   const locked = lockedTrackScore(model.id)
   metrics.push(

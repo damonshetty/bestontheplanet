@@ -39,6 +39,11 @@ export type MeasuredMetric = {
   brier: number
   logLoss: number
   source: MetricSource
+  /** Calibration rows print the JSON numbers. Other rows keep the short display. */
+  unrounded?: boolean
+  ece?: number
+  logLossGain?: number | null
+  meetsMargin?: boolean | null
 }
 
 export type UnmeasuredMetric = {

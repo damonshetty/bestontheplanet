@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { formatUkDate } from '@/lib/format'
+import { calibrationTable } from '@/lib/governance/metrics'
 import { FORECASTS, count, fixed } from '@/lib/forecasts/public'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
@@ -17,6 +18,7 @@ export const metadata = pageMetadata({
 export default function ModelCardPage() {
   if (!forecastsPublic()) notFound()
   const { models, study030 } = FORECASTS
+  const calibration = calibrationTable()
   const chessFit = study030.chess.frozenFit as { whiteElo?: number; nu0?: number; nuSlope?: number; matchesUsed?: number } | null
   return (
     <article>
@@ -147,6 +149,66 @@ export default function ModelCardPage() {
           A new version needs a held-out log-loss gain of at least 0.01 on at least two events. A promotion never rewrites a
           locked forecast.
         </p>
+      </section>
+
+      <section className="forecast-section">
+        <h2>Calibration challengers</h2>
+        <p className="prose">
+          Platt scaling, isotonic regression and temperature scaling are fit only on matches dated before the match being
+          predicted, then scored on the same later matches as the uncalibrated champion. The numbers below are the
+          unrounded values from <code>{calibration.command}</code> at commit <code>{calibration.commit}</code> on{' '}
+          {calibration.generatedAt}. None of them replaces the champion. A promotion needs a log-loss gain of at least
+          0.01 and a sign-off from Damon.
+        </p>
+        {calibration.sports.map((sport) => (
+          <div key={sport.championId}>
+            <h3>
+              {sport.championId}, {sport.from} to {sport.to}
+            </h3>
+            <div className="scroll-x">
+              <table className="stat-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col" className="num">
+                      n
+                    </th>
+                    <th scope="col" className="num">
+                      Log loss
+                    </th>
+                    <th scope="col" className="num">
+                      Brier
+                    </th>
+                    <th scope="col" className="num">
+                      Accuracy
+                    </th>
+                    <th scope="col" className="num">
+                      ECE
+                    </th>
+                    <th scope="col" className="num">
+                      Log-loss gain
+                    </th>
+                    <th scope="col">Meets 0.01</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sport.methods.map((method) => (
+                    <tr key={method.label}>
+                      <th scope="row">{method.label}</th>
+                      <td className="num">{count(method.n)}</td>
+                      <td className="num">{JSON.stringify(method.logLoss)}</td>
+                      <td className="num">{JSON.stringify(method.brier)}</td>
+                      <td className="num">{JSON.stringify(method.accuracy)}</td>
+                      <td className="num">{JSON.stringify(method.ece)}</td>
+                      <td className="num">{method.logLossGain == null ? '—' : JSON.stringify(method.logLossGain)}</td>
+                      <td>{method.meetsMargin == null ? '—' : method.meetsMargin ? 'yes' : 'no'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="forecast-section prose">
