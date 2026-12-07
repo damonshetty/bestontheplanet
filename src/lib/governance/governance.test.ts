@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -10,10 +10,11 @@ import { FORECAST_DISCLAIMER } from '@/lib/forecasts/public'
 import { CORE_INDEXABLE_PATHS } from '@/lib/indexing'
 import { DEFAULT_INDEXABLE_PATHS, pathIsAllowlisted } from '@/lib/indexing-policy'
 import { siteRobots } from '@/lib/seo'
+import { LAUNCH_SPORTS } from '@/lib/sports'
 import { methodVersionSlug, methods } from '@/seed/methods'
 
 import { isWomensChessRow } from './coverage'
-import { modelCard, modelCards, type ModelCard } from './model-cards'
+import { modelCard, modelCardPath, modelCards, type ModelCard } from './model-cards'
 import { NOT_YET_MEASURED, type MeasuredMetric } from './repo'
 import { enforcedChecks, RISK_REGISTER, testFileUrl } from './risk-register'
 import { GOVERNANCE_INDEXABLE, MODEL_CARDS_PATH, RESPONSIBLE_AI_PATH, RESPONSIBLE_AI_SECTIONS } from './responsible-ai'
@@ -22,6 +23,57 @@ import { promotionAllowed } from '@/lib/predictions/tune'
 import { SOURCE_COMMITS } from './metrics'
 
 const root = process.cwd()
+
+/**
+ * Routes the Cloudflare Pages snapshot can save. Mirrors `allowedPage` in
+ * src/scripts/export-public.ts with forecasts on, plus the two dynamic
+ * methodology sets that actually return 200: launch-sport method notes, and
+ * model cards from generateStaticParams. A dynamic /methodology/[slug] for
+ * any other sport is a 404 and is not in this set.
+ */
+const SNAPSHOT_SKIP_PREFIXES = [
+  '/admin',
+  '/api',
+  '/_next',
+  '/embed',
+  '/widgets',
+  '/log-a-result',
+  '/propose-a-category',
+  '/contributors',
+]
+
+function snapshotSkips(urlPath: string): boolean {
+  return SNAPSHOT_SKIP_PREFIXES.some((prefix) => urlPath === prefix || urlPath.startsWith(`${prefix}/`))
+}
+
+function exportedSnapshotRoutes(): Set<string> {
+  const routes = new Set<string>()
+  const walk = (dir: string, urlPath: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) {
+        if (entry.name.startsWith('(') && entry.name.endsWith(')')) {
+          walk(full, urlPath)
+          continue
+        }
+        if (entry.name.startsWith('[') || entry.name.startsWith('@')) continue
+        const next = `${urlPath}/${entry.name}`
+        if (snapshotSkips(next)) continue
+        walk(full, next)
+        continue
+      }
+      if (entry.name !== 'page.tsx' && entry.name !== 'page.ts') continue
+      const route = urlPath || '/'
+      if (!snapshotSkips(route)) routes.add(route)
+    }
+  }
+  walk(path.join(root, 'src/app'), '')
+  for (const sport of LAUNCH_SPORTS) {
+    routes.add(`/methodology/${methodVersionSlug(sport, methods[sport].version)}`)
+  }
+  for (const card of modelCards()) routes.add(modelCardPath(card.slug))
+  return routes
+}
 
 function readJson(relativePath: string): unknown {
   return JSON.parse(readFileSync(path.join(root, relativePath), 'utf8'))
@@ -389,6 +441,19 @@ describe('model cards follow the code and the backtest files', () => {
       const card = modelCard(methodVersionSlug(sport))!
       expect(card.publicOnSite).toBe(false)
       expect(card.metrics.every((metric) => metric.status === 'not_yet_measured')).toBe(true)
+    }
+  })
+
+  it('links a method note only when the static export saves that route', () => {
+    const routes = exportedSnapshotRoutes()
+    for (const card of cards) {
+      if (card.methodologyHref == null) continue
+      expect(routes.has(card.methodologyHref), `${card.slug} -> ${card.methodologyHref}`).toBe(true)
+    }
+    for (const [sport, config] of Object.entries(methods)) {
+      const card = modelCard(methodVersionSlug(sport, config.version))!
+      const ownPage = `/methodology/${methodVersionSlug(sport, config.version)}`
+      expect(card.methodologyHref).toBe(routes.has(ownPage) ? ownPage : null)
     }
   })
 
