@@ -1,0 +1,308 @@
+import { aggregateMetrics } from '../predictions/metrics'
+import { fitBinaryLogistic, fitMultinomialLogistic, predictBinary, predictMultinomial, type LogisticFit, type MultinomialFit } from './logistic'
+import { CHALLENGER_LOG_LOSS_BAR, challengerPromotionAllowed } from './promotion'
+import type { ChallengerStudyPublic, FormatSlice, MetricTriple, ModelScorePublic } from './types'
+
+export type FeatureRow = {
+  id: string
+  date: string
+  sport: 'cricket' | 'chess'
+  format: 'test' | 'odi' | 't20' | 'classical'
+  sideA: string
+  sideB: string
+  gap: number
+  /** +1 when side A is at home, -1 when side B is at home, 0 when neutral or unknown. */
+  home: number
+  /** Index into `outcomeIds` and the probability arrays. */
+  actual: number
+  champion: number[]
+  outcomeIds: string[]
+}
+
+export type ScoredRow = {
+  id: string
+  date: string
+  format: FeatureRow['format']
+  outcomeIds: string[]
+  actual: number
+  champion: number[]
+  logistic: number[]
+  baseline: number[]
+}
+
+const HOME_MIN_ROWS = 30
+const HOME_MIN_GAIN = 0.0001
+const FORMAT_LABEL: Record<FeatureRow['format'], string> = {
+  test: 'Test',
+  odi: 'ODI',
+  t20: 'T20I',
+  classical: 'Classical',
+}
+
+export type BinaryChallenger = {
+  kind: 'binary'
+  homeUsed: boolean
+  fit: LogisticFit
+  homeNote: string
+}
+
+export type MultinomialChallenger = {
+  kind: 'multinomial'
+  homeUsed: false
+  fit: MultinomialFit
+  homeNote: string
+}
+
+function tripleOf(rows: { probabilities: number[]; actualIndex: number }[]): MetricTriple {
+  const metrics = aggregateMetrics(rows)
+  return { n: metrics.counted, logLoss: metrics.logLoss, brier: metrics.brier, accuracy: metrics.accuracy }
+}
+
+function meanLoss(rows: { probabilities: number[]; actualIndex: number }[]): number | null {
+  return tripleOf(rows).logLoss
+}
+
+function binaryFeatures(row: FeatureRow, homeUsed: boolean): number[] {
+  return homeUsed ? [row.gap, row.home] : [row.gap]
+}
+
+function binaryProbabilities(fit: LogisticFit, row: FeatureRow, homeUsed: boolean): number[] {
+  const probability = predictBinary(fit.coefficients, binaryFeatures(row, homeUsed))
+  return [probability, 1 - probability]
+}
+
+export function trainBinary(rows: FeatureRow[]): BinaryChallenger {
+  if (rows.length === 0) throw new Error('Binary challenger training has no rows.')
+  const gapFit = fitBinaryLogistic(rows.map((row) => ({ x: [row.gap], y: row.actual === 0 ? 1 : 0 })))
+  if (!gapFit.converged) throw new Error('Binary challenger did not converge on the rating gap.')
+  const homeRows = rows.filter((row) => row.home !== 0).length
+  if (homeRows < HOME_MIN_ROWS) {
+    return {
+      kind: 'binary',
+      homeUsed: false,
+      fit: gapFit,
+      homeNote: `Home was left out. Only ${homeRows} training matches have a home side, and the bar is ${HOME_MIN_ROWS}.`,
+    }
+  }
+  const homeFit = fitBinaryLogistic(rows.map((row) => ({ x: [row.gap, row.home], y: row.actual === 0 ? 1 : 0 })))
+  if (!homeFit.converged) throw new Error('Binary challenger did not converge with the home flag.')
+  const gapLoss = meanLoss(rows.map((row) => ({ probabilities: binaryProbabilities(gapFit, row, false), actualIndex: row.actual })))
+  const homeLoss = meanLoss(rows.map((row) => ({ probabilities: binaryProbabilities(homeFit, row, true), actualIndex: row.actual })))
+  const gain = gapLoss != null && homeLoss != null ? gapLoss - homeLoss : 0
+  if (gain <= HOME_MIN_GAIN) {
+    return {
+      kind: 'binary',
+      homeUsed: false,
+      fit: gapFit,
+      homeNote: `Home was left out. On the training matches it changed log loss by ${gain.toFixed(4)}, under ${HOME_MIN_GAIN}.`,
+    }
+  }
+  return {
+    kind: 'binary',
+    homeUsed: true,
+    fit: homeFit,
+    homeNote: `Home is included. On the training matches it lowered log loss by ${gain.toFixed(4)}, from matches before the cut-off only.`,
+  }
+}
+
+export function trainMultinomial(rows: FeatureRow[]): MultinomialChallenger {
+  if (rows.length === 0) throw new Error('Multinomial challenger training has no rows.')
+  const fit = fitMultinomialLogistic(
+    rows.map((row) => ({ x: [1, row.gap], y: row.actual })),
+    3,
+  )
+  if (!fit.converged) throw new Error('Multinomial challenger did not converge.')
+  return {
+    kind: 'multinomial',
+    homeUsed: false,
+    fit,
+    homeNote:
+      'Chess rows have no home side, so there is no home flag. The two intercepts are a White win and a draw against a Black win. They stand in for White’s first move.',
+  }
+}
+
+function predictLogistic(model: BinaryChallenger | MultinomialChallenger, row: FeatureRow): number[] {
+  if (model.kind === 'binary') return binaryProbabilities(model.fit, row, model.homeUsed)
+  return predictMultinomial(model.fit, [1, row.gap])
+}
+
+function coin(classes: number): number[] {
+  return Array.from({ length: classes }, () => 1 / classes)
+}
+
+/**
+ * Draw rate from earlier dates only. Games on the same date do not update the
+ * rate used for that date. `rows` must be one sport, in any order.
+ */
+export function drawRateProbabilities(rows: FeatureRow[], score: Set<string>): Map<string, number[]> {
+  const ordered = [...rows].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
+  const counts = [0, 0, 0]
+  let open = ''
+  const pending: FeatureRow[] = []
+  const out = new Map<string, number[]>()
+  const flush = () => {
+    for (const row of pending) counts[row.actual] += 1
+    pending.length = 0
+  }
+  for (const row of ordered) {
+    if (row.date !== open) {
+      flush()
+      open = row.date
+    }
+    if (score.has(row.id)) {
+      const total = counts[0] + counts[1] + counts[2]
+      out.set(row.id, total === 0 ? coin(3) : counts.map((count) => count / total))
+    }
+    pending.push(row)
+  }
+  return out
+}
+
+function slices(rows: ScoredRow[], probabilities: (row: ScoredRow) => number[], formats: FeatureRow['format'][]): FormatSlice[] {
+  return formats.map((format) => {
+    const matching = rows.filter((row) => row.format === format)
+    return {
+      format,
+      label: FORMAT_LABEL[format],
+      metrics: tripleOf(matching.map((row) => ({ probabilities: probabilities(row), actualIndex: row.actual }))),
+    }
+  })
+}
+
+function modelScore(input: {
+  id: string
+  label: string
+  role: ModelScorePublic['role']
+  rows: ScoredRow[]
+  probabilities: (row: ScoredRow) => number[]
+  formats: FeatureRow['format'][]
+  championLoss: number | null
+}): ModelScorePublic {
+  const overall = tripleOf(input.rows.map((row) => ({ probabilities: input.probabilities(row), actualIndex: row.actual })))
+  const gain =
+    input.championLoss != null && overall.logLoss != null ? input.championLoss - overall.logLoss : null
+  return {
+    id: input.id,
+    label: input.label,
+    role: input.role,
+    overall,
+    byFormat: slices(input.rows, input.probabilities, input.formats),
+    logLossGainVsChampion: input.role === 'champion' ? 0 : gain,
+    beatsChampionBy001: input.role !== 'champion' && gain != null && gain >= CHALLENGER_LOG_LOSS_BAR,
+  }
+}
+
+function span(rows: FeatureRow[]): { from: string; to: string } {
+  const dates = rows.map((row) => row.date).sort()
+  return { from: dates[0] ?? '', to: dates[dates.length - 1] ?? '' }
+}
+
+export function scoreStudy(input: {
+  sport: 'cricket' | 'chess'
+  championId: string
+  championVersion: string
+  rows: FeatureRow[]
+  /** Training rows are `date <= trainThrough`. */
+  trainThrough: string
+  /** Held-out rows are `date >= testFrom`. */
+  testFrom: string
+  features: string
+}): { study: ChallengerStudyPublic; scored: ScoredRow[]; model: BinaryChallenger | MultinomialChallenger } {
+  const train = input.rows.filter((row) => row.date <= input.trainThrough)
+  const test = input.rows.filter((row) => row.date >= input.testFrom)
+  if (train.length === 0 || test.length === 0) throw new Error(`The ${input.sport} split has an empty side.`)
+  const model = input.sport === 'cricket' ? trainBinary(train) : trainMultinomial(train)
+  const classes = input.sport === 'cricket' ? 2 : 3
+  const drawRates = input.sport === 'chess' ? drawRateProbabilities(input.rows, new Set(test.map((row) => row.id))) : null
+  const scored: ScoredRow[] = test.map((row) => ({
+    id: row.id,
+    date: row.date,
+    format: row.format,
+    outcomeIds: row.outcomeIds,
+    actual: row.actual,
+    champion: row.champion,
+    logistic: predictLogistic(model, row),
+    baseline: drawRates?.get(row.id) ?? coin(classes),
+  }))
+  const formats = [...new Set(test.map((row) => row.format))]
+  const champion = modelScore({
+    id: input.championId,
+    label: `Champion ${input.championVersion}`,
+    role: 'champion',
+    rows: scored,
+    probabilities: (row) => row.champion,
+    formats,
+    championLoss: null,
+  })
+  const logistic = modelScore({
+    id: input.sport === 'cricket' ? 'logistic-rating-gap' : 'logistic-multinomial',
+    label: input.sport === 'cricket' ? 'Logistic regression' : 'Multinomial logistic regression',
+    role: 'challenger',
+    rows: scored,
+    probabilities: (row) => row.logistic,
+    formats,
+    championLoss: champion.overall.logLoss,
+  })
+  const coinModel = modelScore({
+    id: 'coin-flip',
+    label: input.sport === 'cricket' ? 'Coin flip' : 'Three-way coin',
+    role: 'baseline',
+    rows: scored,
+    probabilities: () => coin(classes),
+    formats,
+    championLoss: champion.overall.logLoss,
+  })
+  const models = [champion, logistic, coinModel]
+  if (input.sport === 'chess') {
+    models.push(
+      modelScore({
+        id: 'draw-rate',
+        label: 'Draw-rate baseline',
+        role: 'baseline',
+        rows: scored,
+        probabilities: (row) => row.baseline,
+        formats,
+        championLoss: champion.overall.logLoss,
+      }),
+    )
+  }
+  if (challengerPromotionAllowed()) throw new Error('Challenger promotion must stay off.')
+  const trainSpan = span(train)
+  const testSpan = span(test)
+  return {
+    model,
+    scored,
+    study: {
+      sport: input.sport,
+      championId: input.championId,
+      championVersion: input.championVersion,
+      cutoff: input.trainThrough,
+      trainFrom: trainSpan.from,
+      trainTo: trainSpan.to,
+      trainN: train.length,
+      testFrom: testSpan.from,
+      testTo: testSpan.to,
+      testN: test.length,
+      features: input.features,
+      homeUsed: model.homeUsed,
+      homeNote: model.homeNote,
+      outcomes: input.sport === 'cricket' ? 'Two outcomes, a win for either side. Draws are not scored.' : 'Three outcomes: White win, draw, Black win.',
+      models,
+    },
+  }
+}
+
+/** Fit used for one later match. Rows on that date, or after it, stay out. */
+export function challengerForDate(
+  sport: 'cricket' | 'chess',
+  rows: FeatureRow[],
+  startsOn: string,
+): BinaryChallenger | MultinomialChallenger {
+  const train = rows.filter((row) => row.date < startsOn)
+  if (train.length === 0) throw new Error(`No matches before ${startsOn} to fit the challenger.`)
+  return sport === 'cricket' ? trainBinary(train) : trainMultinomial(train)
+}
+
+export function logisticForRow(model: BinaryChallenger | MultinomialChallenger, row: FeatureRow): number[] {
+  return predictLogistic(model, row)
+}

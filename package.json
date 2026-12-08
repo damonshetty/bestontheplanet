@@ -30,6 +30,7 @@
     "backtest:030": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-030.ts",
     "backtest:031": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-031.ts",
     "backtest:chess-dates": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-chess-dates.ts",
+    "challengers": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/challengers.ts",
     "backtest:chess-long": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-chess-long.ts",
     "backtest:calibration": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-calibration.ts",
     "import:backtest:cricsheet": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-backtest-cricsheet.ts",

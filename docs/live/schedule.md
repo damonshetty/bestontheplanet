@@ -31,6 +31,8 @@ When it is run, do it once a day after midnight UTC, so a match dated today has 
 
 The run log is `data/live/runs.jsonl`, one JSON object per run. Locks are written to the track before the retune grid starts, so a stopped retune does not drop them. The nightly job also rewrites `src/lib/monitoring/calibration.json` and `services/forecast/snapshot/public.json` in the same commit as the track.
 
+The logistic challenger is not part of this run. `npm run challengers` can write a local shadow at `data/live/challengers.json` (gitignored) and refreshes the committed page snapshot. It does not edit the track. Promotion of that challenger is manual only. See [challengers.md](challengers.md).
+
 ## Commands
 
 ```bash
