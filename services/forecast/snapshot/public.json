@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-07T05:20:53.931Z",
-  "asOf": "2026-12-07T05:20:53.931Z",
+  "generatedAt": "2026-12-08T05:20:46.015Z",
+  "asOf": "2026-12-08T05:20:46.015Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -999,7 +999,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-07T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Canada vs United Arab Emirates, 8th ODI",
@@ -1016,7 +1016,11 @@
           "id": "United Arab Emirates",
           "probability": 0.630834
         }
-      ]
+      ],
+      "actual": "Canada",
+      "brier": 0.795903,
+      "logLoss": 0.996509,
+      "correct": false
     },
     {
       "id": "3afb2ee7-8c94-ad53-97d3-9be694e5d4d1",
@@ -1024,7 +1028,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-07T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Jersey vs Kuwait, 7th ODI",
@@ -1041,7 +1045,11 @@
           "id": "Kuwait",
           "probability": 0.427065
         }
-      ]
+      ],
+      "actual": "Jersey",
+      "brier": 0.364769,
+      "logLoss": 0.556983,
+      "correct": true
     },
     {
       "id": "96fe70e4-ae03-a751-b793-4ed27f61ed08",
@@ -1049,7 +1057,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-07T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "South Africa vs Bangladesh, 3rd ODI",
@@ -1066,7 +1074,11 @@
           "id": "Bangladesh",
           "probability": 0.383989
         }
-      ]
+      ],
+      "actual": "South Africa",
+      "brier": 0.294895,
+      "logLoss": 0.48449,
+      "correct": true
     },
     {
       "id": "6219f44a-c0b6-6f51-9cca-f7a169e08f07",
@@ -2785,32 +2797,119 @@
       "brier": 0.591376,
       "logLoss": 0.784763,
       "correct": false
+    },
+    {
+      "id": "dc72aa7c-0637-6655-a531-39d71948ea37",
+      "matchId": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Canada vs United Arab Emirates, 8th ODI",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "sideA": "Canada",
+      "sideB": "United Arab Emirates",
+      "outcomes": [
+        {
+          "id": "Canada",
+          "probability": 0.369166
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.630834
+        }
+      ],
+      "actual": "Canada",
+      "brier": 0.795903,
+      "logLoss": 0.996509,
+      "correct": false
+    },
+    {
+      "id": "3afb2ee7-8c94-ad53-97d3-9be694e5d4d1",
+      "matchId": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Jersey vs Kuwait, 7th ODI",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "sideA": "Jersey",
+      "sideB": "Kuwait",
+      "outcomes": [
+        {
+          "id": "Jersey",
+          "probability": 0.572935
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.427065
+        }
+      ],
+      "actual": "Jersey",
+      "brier": 0.364769,
+      "logLoss": 0.556983,
+      "correct": true
+    },
+    {
+      "id": "96fe70e4-ae03-a751-b793-4ed27f61ed08",
+      "matchId": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "South Africa vs Bangladesh, 3rd ODI",
+      "format": "odi",
+      "venue": "Newlands Cricket Ground, Cape Town",
+      "sideA": "South Africa",
+      "sideB": "Bangladesh",
+      "outcomes": [
+        {
+          "id": "South Africa",
+          "probability": 0.616011
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.383989
+        }
+      ],
+      "actual": "South Africa",
+      "brier": 0.294895,
+      "logLoss": 0.48449,
+      "correct": true
     }
   ],
   "calibration": [
     {
       "sport": "cricket",
       "modelName": "cricket-0.2.0-draft",
-      "counted": 26,
-      "accuracy": 0.5384615384615384,
-      "brier": 0.49624515562223076,
-      "logLoss": 0.6893934220580549,
+      "counted": 29,
+      "accuracy": 0.5517241379310345,
+      "brier": 0.49510142241317245,
+      "logLoss": 0.688352114149091,
       "buckets": [
         {
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 18,
-          "meanPredicted": 0.5386617777777778,
-          "observed": 0.5
+          "count": 19,
+          "meanPredicted": 0.5404656315789473,
+          "observed": 0.5263157894736842
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 7,
-          "meanPredicted": 0.6218037142857142,
-          "observed": 0.5714285714285714
+          "count": 9,
+          "meanPredicted": 0.6221634444444445,
+          "observed": 0.5555555555555556
         },
         {
           "label": "0.7–0.8",

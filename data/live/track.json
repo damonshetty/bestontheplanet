@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-07T05:20:53.931Z",
+  "updatedAt": "2026-12-08T05:20:46.015Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -884,7 +884,7 @@
       "name": "South Africa vs Bangladesh, 3rd ODI",
       "eventName": "Bangladesh tour of South Africa",
       "startsAt": "2026-12-07T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "South Africa",
@@ -905,7 +905,7 @@
       "venue": "Newlands Cricket Ground",
       "city": "Cape Town",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1525666",
       "lockMissed": false
     },
     {
@@ -1184,7 +1184,7 @@
       "name": "Jersey vs Kuwait, 7th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-07T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Jersey",
@@ -1205,7 +1205,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561106",
       "lockMissed": false
     },
     {
@@ -1214,7 +1214,7 @@
       "name": "Canada vs United Arab Emirates, 8th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-07T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Canada",
@@ -1235,7 +1235,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561107",
       "lockMissed": false
     },
     {
@@ -2219,7 +2219,7 @@
       "eventTier": 5,
       "homeId": null,
       "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-12/vRbnvNEi/AiVxfFne",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "credit": "Lichess data, CC0. https://lichess.org/",
       "enteredBy": "lichess",
       "venue": "Geneva, Switzerland",
@@ -2249,7 +2249,7 @@
       "eventTier": 5,
       "homeId": null,
       "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "credit": "Lichess data, CC0. https://lichess.org/",
       "enteredBy": "lichess",
       "venue": "Geneva, Switzerland",
@@ -2279,7 +2279,7 @@
       "eventTier": 5,
       "homeId": null,
       "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-14/MDkKXuQD/rslBKIa3",
-      "checkedOn": "2026-12-07",
+      "checkedOn": "2026-12-08",
       "credit": "Lichess data, CC0. https://lichess.org/",
       "enteredBy": "lichess",
       "venue": "Geneva, Switzerland",
@@ -5979,6 +5979,60 @@
       "favouriteProbability": 0.54553,
       "bucket": "0.5–0.6",
       "resultId": "cricsheet-1561105"
+    },
+    {
+      "id": "eval-pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-08T05:20:46.015Z",
+      "actualId": "South Africa",
+      "brier": 0.294895,
+      "logLoss": 0.48449,
+      "correct": true,
+      "probabilityOfActual": 0.616011,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.616011,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525666"
+    },
+    {
+      "id": "eval-pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "predictionId": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "jer-kuw-odi-2026-12-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-08T05:20:46.015Z",
+      "actualId": "Jersey",
+      "brier": 0.364769,
+      "logLoss": 0.556983,
+      "correct": true,
+      "probabilityOfActual": 0.572935,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.572935,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561106"
+    },
+    {
+      "id": "eval-pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "predictionId": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "can-uae-odi-2026-12-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-08T05:20:46.015Z",
+      "actualId": "Canada",
+      "brier": 0.795903,
+      "logLoss": 0.996509,
+      "correct": false,
+      "probabilityOfActual": 0.369166,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.630834,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561107"
     }
   ],
   "models": [
@@ -6098,11 +6152,11 @@
       },
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 601,
-        "accuracy": 0.5906821963394343,
-        "brier": 0.46534665269687264,
-        "logLoss": 0.6573604444502362,
-        "gain": 0.005661128558697381,
+        "counted": 617,
+        "accuracy": 0.6094003241491086,
+        "brier": 0.4590920232027041,
+        "logLoss": 0.6508998453738378,
+        "gain": 0.005191592326602046,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
@@ -6373,20 +6427,20 @@
       },
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 611,
-        "accuracy": 0.613747954173486,
-        "brier": 0.5477545505914123,
-        "logLoss": 0.9252945070439867,
-        "gain": 0.37254098389034385,
+        "counted": 279,
+        "accuracy": 0.6021505376344086,
+        "brier": 0.5548182174197481,
+        "logLoss": 0.9307003376882892,
+        "gain": 0.0019361146252628858,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
           "recentWeightFactor": 1
         },
         "comparedWith": {
-          "kFactor": 24,
-          "decayHalfLifeMonths": 6,
-          "recentWeightFactor": 1
+          "kFactor": 32,
+          "decayHalfLifeMonths": 9,
+          "recentWeightFactor": 0.8
         }
       },
       "notes": "Promoted for chess only. Held-out log loss 0.9253 beat 1.2978 by 0.3725 on 611 games. Narrow-grid structural fit frozen on the training prefix: White +80, ν0 2.4, slope 1.5. Cricket stays 0.2.0-draft. Locked predictions were not edited. The K / half-life / recent-weight grid gain was 0.0012, under 0.01, so the published K 24, half-life 6 and recent-weight 1 stay. Expanding fit on the whole file: White +80, ν0 2.4, slope 1.5."
@@ -6398,10 +6452,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 26,
-      "accuracy": 0.5384615384615384,
-      "brier": 0.49624515562223076,
-      "logLoss": 0.6893934220580549,
+      "n": 29,
+      "accuracy": 0.5517241379310345,
+      "brier": 0.49510142241317245,
+      "logLoss": 0.688352114149091,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -6447,17 +6501,17 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 18,
-          "meanPredicted": 0.5386617777777778,
-          "observed": 0.5
+          "count": 19,
+          "meanPredicted": 0.5404656315789473,
+          "observed": 0.5263157894736842
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 7,
-          "meanPredicted": 0.6218037142857142,
-          "observed": 0.5714285714285714
+          "count": 9,
+          "meanPredicted": 0.6221634444444445,
+          "observed": 0.5555555555555556
         },
         {
           "label": "0.7–0.8",

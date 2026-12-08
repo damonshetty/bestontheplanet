@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-07T05:20:53.931Z",
-    "chessDatesFixedOn": "2026-12-07",
+    "trackUpdatedAt": "2026-12-08T05:20:46.015Z",
+    "chessDatesFixedOn": "2026-12-08",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -574,11 +574,11 @@
       "role": "champion",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 601,
-        "accuracy": 0.5906821963394343,
-        "brier": 0.46534665269687264,
-        "logLoss": 0.6573604444502362,
-        "gain": 0.005661128558697381
+        "counted": 617,
+        "accuracy": 0.6094003241491086,
+        "brier": 0.4590920232027041,
+        "logLoss": 0.6508998453738378,
+        "gain": 0.005191592326602046
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -632,11 +632,11 @@
       "role": "champion",
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 611,
-        "accuracy": 0.613747954173486,
-        "brier": 0.5477545505914123,
-        "logLoss": 0.9252945070439867,
-        "gain": 0.37254098389034385
+        "counted": 279,
+        "accuracy": 0.6021505376344086,
+        "brier": 0.5548182174197481,
+        "logLoss": 0.9307003376882892,
+        "gain": 0.0019361146252628858
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -1933,8 +1933,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Canada",
+        "correct": false,
+        "brier": 0.795903,
+        "logLoss": 0.996509,
+        "favouriteId": "United Arab Emirates"
+      }
     },
     {
       "id": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
@@ -1960,8 +1966,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Jersey",
+        "correct": true,
+        "brier": 0.364769,
+        "logLoss": 0.556983,
+        "favouriteId": "Jersey"
+      }
     },
     {
       "id": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
@@ -1987,8 +1999,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "South Africa",
+        "correct": true,
+        "brier": 0.294895,
+        "logLoss": 0.48449,
+        "favouriteId": "South Africa"
+      }
     },
     {
       "id": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
@@ -2048,7 +2066,7 @@
       ],
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-12/vRbnvNEi/AiVxfFne",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
-      "fixtureCheckedOn": "2026-12-07",
+      "fixtureCheckedOn": "2026-12-08",
       "resultRecorded": false,
       "evaluation": null
     },
@@ -2241,7 +2259,7 @@
       ],
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
-      "fixtureCheckedOn": "2026-12-07",
+      "fixtureCheckedOn": "2026-12-08",
       "resultRecorded": false,
       "evaluation": null
     },
@@ -2272,7 +2290,7 @@
       ],
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-14/MDkKXuQD/rslBKIa3",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
-      "fixtureCheckedOn": "2026-12-07",
+      "fixtureCheckedOn": "2026-12-08",
       "resultRecorded": false,
       "evaluation": null
     },
@@ -3033,16 +3051,16 @@
       "evaluation": null
     }
   ],
-  "scored": 26,
+  "scored": 29,
   "trackRecord": {
     "locked": 76,
-    "scored": 26,
-    "favouritesWon": 14,
+    "scored": 29,
+    "favouritesWon": 16,
     "cricket": {
-      "n": 26,
-      "accuracy": 0.5384615384615384,
-      "brier": 0.49624515562223076,
-      "logLoss": 0.6893934220580549
+      "n": 29,
+      "accuracy": 0.5517241379310345,
+      "brier": 0.49510142241317245,
+      "logLoss": 0.688352114149091
     }
   }
 }
