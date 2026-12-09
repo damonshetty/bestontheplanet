@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-08T05:20:46.015Z",
-    "chessDatesFixedOn": "2026-12-08",
+    "trackUpdatedAt": "2026-12-09T05:20:49.902Z",
+    "chessDatesFixedOn": "2026-12-09",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -574,11 +574,11 @@
       "role": "champion",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 617,
-        "accuracy": 0.6094003241491086,
-        "brier": 0.4590920232027041,
-        "logLoss": 0.6508998453738378,
-        "gain": 0.005191592326602046
+        "counted": 615,
+        "accuracy": 0.6097560975609756,
+        "brier": 0.45940088757889475,
+        "logLoss": 0.6512360950770323,
+        "gain": 0.005113296632367592
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -632,11 +632,11 @@
       "role": "champion",
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 279,
-        "accuracy": 0.6021505376344086,
-        "brier": 0.5548182174197481,
-        "logLoss": 0.9307003376882892,
-        "gain": 0.0019361146252628858
+        "counted": 287,
+        "accuracy": 0.5993031358885017,
+        "brier": 0.5568975551168085,
+        "logLoss": 0.933480403183822,
+        "gain": 0.0019184771511328025
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -2259,7 +2259,7 @@
       ],
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
-      "fixtureCheckedOn": "2026-12-08",
+      "fixtureCheckedOn": "2026-12-09",
       "resultRecorded": false,
       "evaluation": null
     },
@@ -2290,7 +2290,7 @@
       ],
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-14/MDkKXuQD/rslBKIa3",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
-      "fixtureCheckedOn": "2026-12-08",
+      "fixtureCheckedOn": "2026-12-09",
       "resultRecorded": false,
       "evaluation": null
     },
