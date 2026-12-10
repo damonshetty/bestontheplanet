@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-09T05:20:49.902Z",
+  "updatedAt": "2026-12-10T05:20:45.831Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2249,7 +2249,7 @@
       "eventTier": 5,
       "homeId": null,
       "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "credit": "Lichess data, CC0. https://lichess.org/",
       "enteredBy": "lichess",
       "venue": "Geneva, Switzerland",
@@ -2279,7 +2279,7 @@
       "eventTier": 5,
       "homeId": null,
       "sourceUrl": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-14/MDkKXuQD/rslBKIa3",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "credit": "Lichess data, CC0. https://lichess.org/",
       "enteredBy": "lichess",
       "venue": "Geneva, Switzerland",
@@ -6427,11 +6427,11 @@
       },
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 287,
-        "accuracy": 0.5993031358885017,
-        "brier": 0.5568975551168085,
-        "logLoss": 0.933480403183822,
-        "gain": 0.0019184771511328025,
+        "counted": 284,
+        "accuracy": 0.602112676056338,
+        "brier": 0.5540260716968661,
+        "logLoss": 0.9283025808439351,
+        "gain": 0.0017635772689815754,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
