@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-08T05:20:46.015Z",
-  "asOf": "2026-12-08T05:20:46.015Z",
+  "generatedAt": "2026-12-11T05:21:00.315Z",
+  "asOf": "2026-12-11T05:21:00.315Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -1167,7 +1167,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-09T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Canada vs Italy, 9th ODI",
@@ -1184,7 +1184,11 @@
           "id": "Italy",
           "probability": 0.572665
         }
-      ]
+      ],
+      "actual": "Italy",
+      "brier": 0.36523,
+      "logLoss": 0.557454,
+      "correct": true
     },
     {
       "id": "04078788-3f67-a157-898f-b88c8bce4b9e",
@@ -1192,7 +1196,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-09T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Jersey vs Uganda, 10th ODI",
@@ -1209,7 +1213,11 @@
           "id": "Uganda",
           "probability": 0.438328
         }
-      ]
+      ],
+      "actual": "Uganda",
+      "brier": 0.630951,
+      "logLoss": 0.824788,
+      "correct": false
     },
     {
       "id": "99698d3f-7dd2-9252-b840-7a10b0edf546",
@@ -1217,7 +1225,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-10T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Kuwait vs Namibia, 12th ODI",
@@ -1234,7 +1242,11 @@
           "id": "Namibia",
           "probability": 0.390509
         }
-      ]
+      ],
+      "actual": "Namibia",
+      "brier": 0.742959,
+      "logLoss": 0.940304,
+      "correct": false
     },
     {
       "id": "093cecd0-2e72-f152-8522-c3fc3b25d59a",
@@ -1242,7 +1254,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-10T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Nepal vs United Arab Emirates, 11th ODI",
@@ -1259,7 +1271,11 @@
           "id": "United Arab Emirates",
           "probability": 0.417222
         }
-      ]
+      ],
+      "actual": "Nepal",
+      "brier": 0.348148,
+      "logLoss": 0.539949,
+      "correct": true
     },
     {
       "id": "29544f1a-bc28-e456-84bd-2fcfaba15bd7",
@@ -1267,7 +1283,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-10T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "South Africa vs Bangladesh, 1st T20I",
@@ -1284,7 +1300,11 @@
           "id": "Bangladesh",
           "probability": 0.378436
         }
-      ]
+      ],
+      "actual": "South Africa",
+      "brier": 0.286428,
+      "logLoss": 0.475516,
+      "correct": true
     },
     {
       "id": "a730aac9-7f5a-9c55-a307-f60efc448fcc",
@@ -2884,32 +2904,177 @@
       "brier": 0.294895,
       "logLoss": 0.48449,
       "correct": true
+    },
+    {
+      "id": "f87e5f7b-6a5b-9758-9fb5-27550fee8bff",
+      "matchId": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Canada vs Italy, 9th ODI",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "sideA": "Canada",
+      "sideB": "Italy",
+      "outcomes": [
+        {
+          "id": "Canada",
+          "probability": 0.427335
+        },
+        {
+          "id": "Italy",
+          "probability": 0.572665
+        }
+      ],
+      "actual": "Italy",
+      "brier": 0.36523,
+      "logLoss": 0.557454,
+      "correct": true
+    },
+    {
+      "id": "04078788-3f67-a157-898f-b88c8bce4b9e",
+      "matchId": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Jersey vs Uganda, 10th ODI",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "sideA": "Jersey",
+      "sideB": "Uganda",
+      "outcomes": [
+        {
+          "id": "Jersey",
+          "probability": 0.561672
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.438328
+        }
+      ],
+      "actual": "Uganda",
+      "brier": 0.630951,
+      "logLoss": 0.824788,
+      "correct": false
+    },
+    {
+      "id": "99698d3f-7dd2-9252-b840-7a10b0edf546",
+      "matchId": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Kuwait vs Namibia, 12th ODI",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "sideA": "Kuwait",
+      "sideB": "Namibia",
+      "outcomes": [
+        {
+          "id": "Kuwait",
+          "probability": 0.609491
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.390509
+        }
+      ],
+      "actual": "Namibia",
+      "brier": 0.742959,
+      "logLoss": 0.940304,
+      "correct": false
+    },
+    {
+      "id": "093cecd0-2e72-f152-8522-c3fc3b25d59a",
+      "matchId": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Nepal vs United Arab Emirates, 11th ODI",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "sideA": "Nepal",
+      "sideB": "United Arab Emirates",
+      "outcomes": [
+        {
+          "id": "Nepal",
+          "probability": 0.582778
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.417222
+        }
+      ],
+      "actual": "Nepal",
+      "brier": 0.348148,
+      "logLoss": 0.539949,
+      "correct": true
+    },
+    {
+      "id": "29544f1a-bc28-e456-84bd-2fcfaba15bd7",
+      "matchId": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "South Africa vs Bangladesh, 1st T20I",
+      "format": "t20",
+      "venue": "De Beers Diamond Oval, Kimberley",
+      "sideA": "South Africa",
+      "sideB": "Bangladesh",
+      "outcomes": [
+        {
+          "id": "South Africa",
+          "probability": 0.621564
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.378436
+        }
+      ],
+      "actual": "South Africa",
+      "brier": 0.286428,
+      "logLoss": 0.475516,
+      "correct": true
     }
   ],
   "calibration": [
     {
       "sport": "cricket",
       "modelName": "cricket-0.2.0-draft",
-      "counted": 29,
-      "accuracy": 0.5517241379310345,
-      "brier": 0.49510142241317245,
-      "logLoss": 0.688352114149091,
+      "counted": 34,
+      "accuracy": 0.5588235294117647,
+      "brier": 0.49210756148594115,
+      "logLoss": 0.6853006791069607,
       "buckets": [
         {
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 19,
-          "meanPredicted": 0.5404656315789473,
-          "observed": 0.5263157894736842
+          "count": 22,
+          "meanPredicted": 0.5448164545454545,
+          "observed": 0.5454545454545454
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 9,
-          "meanPredicted": 0.6221634444444445,
-          "observed": 0.5555555555555556
+          "count": 11,
+          "meanPredicted": 0.6209569090909092,
+          "observed": 0.5454545454545454
         },
         {
           "label": "0.7–0.8",

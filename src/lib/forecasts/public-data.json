@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-10T05:20:45.831Z",
-    "chessDatesFixedOn": "2026-12-10",
+    "trackUpdatedAt": "2026-12-11T05:21:00.315Z",
+    "chessDatesFixedOn": "2026-12-11",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -574,11 +574,11 @@
       "role": "champion",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 615,
-        "accuracy": 0.6097560975609756,
-        "brier": 0.45940088757889475,
-        "logLoss": 0.6512360950770323,
-        "gain": 0.005113296632367592
+        "counted": 617,
+        "accuracy": 0.6094003241491086,
+        "brier": 0.459091530093609,
+        "logLoss": 0.6508933482679884,
+        "gain": 0.00539972320148252
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -632,11 +632,11 @@
       "role": "champion",
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 284,
-        "accuracy": 0.602112676056338,
-        "brier": 0.5540260716968661,
-        "logLoss": 0.9283025808439351,
-        "gain": 0.0017635772689815754
+        "counted": 286,
+        "accuracy": 0.5979020979020979,
+        "brier": 0.556353527999369,
+        "logLoss": 0.931300565154028,
+        "gain": 0.00168243809650781
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -2121,8 +2121,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Italy",
+        "correct": true,
+        "brier": 0.36523,
+        "logLoss": 0.557454,
+        "favouriteId": "Italy"
+      }
     },
     {
       "id": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
@@ -2148,8 +2154,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Uganda",
+        "correct": false,
+        "brier": 0.630951,
+        "logLoss": 0.824788,
+        "favouriteId": "Jersey"
+      }
     },
     {
       "id": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
@@ -2175,8 +2187,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Namibia",
+        "correct": false,
+        "brier": 0.742959,
+        "logLoss": 0.940304,
+        "favouriteId": "Kuwait"
+      }
     },
     {
       "id": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
@@ -2202,8 +2220,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Nepal",
+        "correct": true,
+        "brier": 0.348148,
+        "logLoss": 0.539949,
+        "favouriteId": "Nepal"
+      }
     },
     {
       "id": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
@@ -2229,8 +2253,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "South Africa",
+        "correct": true,
+        "brier": 0.286428,
+        "logLoss": 0.475516,
+        "favouriteId": "South Africa"
+      }
     },
     {
       "id": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
@@ -3051,16 +3081,16 @@
       "evaluation": null
     }
   ],
-  "scored": 29,
+  "scored": 34,
   "trackRecord": {
     "locked": 76,
-    "scored": 29,
-    "favouritesWon": 16,
+    "scored": 34,
+    "favouritesWon": 19,
     "cricket": {
-      "n": 29,
-      "accuracy": 0.5517241379310345,
-      "brier": 0.49510142241317245,
-      "logLoss": 0.688352114149091
+      "n": 34,
+      "accuracy": 0.5588235294117647,
+      "brier": 0.49210756148594115,
+      "logLoss": 0.6853006791069607
     }
   }
 }

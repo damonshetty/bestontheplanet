@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-10T05:20:45.831Z",
+  "updatedAt": "2026-12-11T05:21:00.315Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -914,7 +914,7 @@
       "name": "South Africa vs Bangladesh, 1st T20I",
       "eventName": "Bangladesh tour of South Africa",
       "startsAt": "2026-12-10T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "South Africa",
@@ -935,7 +935,7 @@
       "venue": "De Beers Diamond Oval",
       "city": "Kimberley",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1525667",
       "lockMissed": false
     },
     {
@@ -1244,7 +1244,7 @@
       "name": "Canada vs Italy, 9th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-09T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Canada",
@@ -1265,7 +1265,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561108",
       "lockMissed": false
     },
     {
@@ -1274,7 +1274,7 @@
       "name": "Jersey vs Uganda, 10th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-09T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Jersey",
@@ -1295,7 +1295,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561109",
       "lockMissed": false
     },
     {
@@ -1304,7 +1304,7 @@
       "name": "Nepal vs United Arab Emirates, 11th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-10T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Nepal",
@@ -1325,7 +1325,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561110",
       "lockMissed": false
     },
     {
@@ -1334,7 +1334,7 @@
       "name": "Kuwait vs Namibia, 12th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-10T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Kuwait",
@@ -1355,7 +1355,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561111",
       "lockMissed": false
     },
     {
@@ -6033,6 +6033,96 @@
       "favouriteProbability": 0.630834,
       "bucket": "0.6–0.7",
       "resultId": "cricsheet-1561107"
+    },
+    {
+      "id": "eval-pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-10",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "South Africa",
+      "brier": 0.286428,
+      "logLoss": 0.475516,
+      "correct": true,
+      "probabilityOfActual": 0.621564,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.621564,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525667"
+    },
+    {
+      "id": "eval-pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "predictionId": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "can-ita-odi-2026-12-09",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Italy",
+      "brier": 0.36523,
+      "logLoss": 0.557454,
+      "correct": true,
+      "probabilityOfActual": 0.572665,
+      "favouriteId": "Italy",
+      "favouriteProbability": 0.572665,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561108"
+    },
+    {
+      "id": "eval-pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "predictionId": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "jer-uga-odi-2026-12-09",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Uganda",
+      "brier": 0.630951,
+      "logLoss": 0.824788,
+      "correct": false,
+      "probabilityOfActual": 0.438328,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.561672,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561109"
+    },
+    {
+      "id": "eval-pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "nep-uae-odi-2026-12-10",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Nepal",
+      "brier": 0.348148,
+      "logLoss": 0.539949,
+      "correct": true,
+      "probabilityOfActual": 0.582778,
+      "favouriteId": "Nepal",
+      "favouriteProbability": 0.582778,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561110"
+    },
+    {
+      "id": "eval-pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "predictionId": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "kuw-nam-odi-2026-12-10",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Namibia",
+      "brier": 0.742959,
+      "logLoss": 0.940304,
+      "correct": false,
+      "probabilityOfActual": 0.390509,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.609491,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561111"
     }
   ],
   "models": [
@@ -6152,11 +6242,11 @@
       },
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 615,
-        "accuracy": 0.6097560975609756,
-        "brier": 0.45940088757889475,
-        "logLoss": 0.6512360950770323,
-        "gain": 0.005113296632367592,
+        "counted": 617,
+        "accuracy": 0.6094003241491086,
+        "brier": 0.459091530093609,
+        "logLoss": 0.6508933482679884,
+        "gain": 0.00539972320148252,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
@@ -6427,11 +6517,11 @@
       },
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 284,
-        "accuracy": 0.602112676056338,
-        "brier": 0.5540260716968661,
-        "logLoss": 0.9283025808439351,
-        "gain": 0.0017635772689815754,
+        "counted": 286,
+        "accuracy": 0.5979020979020979,
+        "brier": 0.556353527999369,
+        "logLoss": 0.931300565154028,
+        "gain": 0.00168243809650781,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
@@ -6452,10 +6542,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 29,
-      "accuracy": 0.5517241379310345,
-      "brier": 0.49510142241317245,
-      "logLoss": 0.688352114149091,
+      "n": 34,
+      "accuracy": 0.5588235294117647,
+      "brier": 0.49210756148594115,
+      "logLoss": 0.6853006791069607,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -6501,17 +6591,17 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 19,
-          "meanPredicted": 0.5404656315789473,
-          "observed": 0.5263157894736842
+          "count": 22,
+          "meanPredicted": 0.5448164545454545,
+          "observed": 0.5454545454545454
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 9,
-          "meanPredicted": 0.6221634444444445,
-          "observed": 0.5555555555555556
+          "count": 11,
+          "meanPredicted": 0.6209569090909092,
+          "observed": 0.5454545454545454
         },
         {
           "label": "0.7–0.8",
