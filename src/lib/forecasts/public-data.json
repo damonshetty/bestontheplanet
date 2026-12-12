@@ -16,7 +16,7 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-11T05:21:00.315Z",
+    "trackUpdatedAt": "2026-12-12T05:20:48.663Z",
     "chessDatesFixedOn": "2026-12-11",
     "chessDatesRerunOn": "2026-12-01"
   },
@@ -574,11 +574,11 @@
       "role": "champion",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 617,
-        "accuracy": 0.6094003241491086,
-        "brier": 0.459091530093609,
-        "logLoss": 0.6508933482679884,
-        "gain": 0.00539972320148252
+        "counted": 620,
+        "accuracy": 0.6096774193548387,
+        "brier": 0.45880814178609985,
+        "logLoss": 0.650610128431816,
+        "gain": 0.005331558554764415
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
