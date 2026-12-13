@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-11T05:21:00.315Z",
-  "asOf": "2026-12-11T05:21:00.315Z",
+  "generatedAt": "2026-12-13T05:22:12.122Z",
+  "asOf": "2026-12-13T05:22:12.122Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -1368,7 +1368,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-12T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Canada vs Namibia, 14th ODI",
@@ -1385,7 +1385,11 @@
           "id": "Namibia",
           "probability": 0.628332
         }
-      ]
+      ],
+      "actual": "Canada",
+      "brier": 0.789602,
+      "logLoss": 0.989754,
+      "correct": false
     },
     {
       "id": "9c59a32f-24d4-eb5b-806c-87ddc9d8512e",
@@ -1393,7 +1397,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-12T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Nepal vs Jersey, 13th ODI",
@@ -1410,7 +1414,11 @@
           "id": "Jersey",
           "probability": 0.603838
         }
-      ]
+      ],
+      "actual": "Nepal",
+      "brier": 0.729241,
+      "logLoss": 0.925932,
+      "correct": false
     },
     {
       "id": "41964b3e-a1cf-535c-9c37-bbd54a566e04",
@@ -3049,16 +3057,74 @@
       "brier": 0.286428,
       "logLoss": 0.475516,
       "correct": true
+    },
+    {
+      "id": "d4dc5c3d-a3a7-2657-8778-06d149fb0e02",
+      "matchId": "pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Canada vs Namibia, 14th ODI",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "sideA": "Canada",
+      "sideB": "Namibia",
+      "outcomes": [
+        {
+          "id": "Canada",
+          "probability": 0.371668
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.628332
+        }
+      ],
+      "actual": "Canada",
+      "brier": 0.789602,
+      "logLoss": 0.989754,
+      "correct": false
+    },
+    {
+      "id": "9c59a32f-24d4-eb5b-806c-87ddc9d8512e",
+      "matchId": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Nepal vs Jersey, 13th ODI",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "sideA": "Nepal",
+      "sideB": "Jersey",
+      "outcomes": [
+        {
+          "id": "Nepal",
+          "probability": 0.396162
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.603838
+        }
+      ],
+      "actual": "Nepal",
+      "brier": 0.729241,
+      "logLoss": 0.925932,
+      "correct": false
     }
   ],
   "calibration": [
     {
       "sport": "cricket",
       "modelName": "cricket-0.2.0-draft",
-      "counted": 34,
-      "accuracy": 0.5588235294117647,
-      "brier": 0.49210756148594115,
-      "logLoss": 0.6853006791069607,
+      "counted": 36,
+      "accuracy": 0.5277777777777778,
+      "brier": 0.5069583320960555,
+      "logLoss": 0.7004419290674616,
       "buckets": [
         {
           "label": "0.5–0.6",
@@ -3072,9 +3138,9 @@
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 11,
-          "meanPredicted": 0.6209569090909092,
-          "observed": 0.5454545454545454
+          "count": 13,
+          "meanPredicted": 0.6202073846153847,
+          "observed": 0.46153846153846156
         },
         {
           "label": "0.7–0.8",

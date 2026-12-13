@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-12T05:20:48.663Z",
-    "chessDatesFixedOn": "2026-12-11",
+    "trackUpdatedAt": "2026-12-13T05:22:12.122Z",
+    "chessDatesFixedOn": "2026-12-13",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -574,11 +574,11 @@
       "role": "champion",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 620,
-        "accuracy": 0.6096774193548387,
-        "brier": 0.45880814178609985,
-        "logLoss": 0.650610128431816,
-        "gain": 0.005331558554764415
+        "counted": 622,
+        "accuracy": 0.6093247588424437,
+        "brier": 0.45937422395096855,
+        "logLoss": 0.6511874003355809,
+        "gain": 0.005398719236917926
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -632,11 +632,11 @@
       "role": "champion",
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 286,
-        "accuracy": 0.5979020979020979,
-        "brier": 0.556353527999369,
-        "logLoss": 0.931300565154028,
-        "gain": 0.00168243809650781
+        "counted": 293,
+        "accuracy": 0.5972696245733788,
+        "brier": 0.556136538016749,
+        "logLoss": 0.9304846029861569,
+        "gain": 0.0016747229587371626
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,
@@ -2348,8 +2348,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Canada",
+        "correct": false,
+        "brier": 0.789602,
+        "logLoss": 0.989754,
+        "favouriteId": "Namibia"
+      }
     },
     {
       "id": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
@@ -2375,8 +2381,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Nepal",
+        "correct": false,
+        "brier": 0.729241,
+        "logLoss": 0.925932,
+        "favouriteId": "Jersey"
+      }
     },
     {
       "id": "pred-sa-ban-t20-2026-12-12-cricket-0.2.0-draft",
@@ -3081,16 +3093,16 @@
       "evaluation": null
     }
   ],
-  "scored": 34,
+  "scored": 36,
   "trackRecord": {
     "locked": 76,
-    "scored": 34,
+    "scored": 36,
     "favouritesWon": 19,
     "cricket": {
-      "n": 34,
-      "accuracy": 0.5588235294117647,
-      "brier": 0.49210756148594115,
-      "logLoss": 0.6853006791069607
+      "n": 36,
+      "accuracy": 0.5277777777777778,
+      "brier": 0.5069583320960555,
+      "logLoss": 0.7004419290674616
     }
   }
 }

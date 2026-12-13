@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-12T05:20:48.663Z",
+  "updatedAt": "2026-12-13T05:22:12.122Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -1364,7 +1364,7 @@
       "name": "Nepal vs Jersey, 13th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-12T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Nepal",
@@ -1385,7 +1385,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561112",
       "lockMissed": false
     },
     {
@@ -1394,7 +1394,7 @@
       "name": "Canada vs Namibia, 14th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-12T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Canada",
@@ -1415,7 +1415,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561113",
       "lockMissed": false
     },
     {
@@ -6123,6 +6123,42 @@
       "favouriteProbability": 0.609491,
       "bucket": "0.6–0.7",
       "resultId": "cricsheet-1561111"
+    },
+    {
+      "id": "eval-pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "nep-jer-odi-2026-12-12",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-13T05:22:12.122Z",
+      "actualId": "Nepal",
+      "brier": 0.729241,
+      "logLoss": 0.925932,
+      "correct": false,
+      "probabilityOfActual": 0.396162,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.603838,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561112"
+    },
+    {
+      "id": "eval-pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "predictionId": "pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "can-nam-odi-2026-12-12",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-13T05:22:12.122Z",
+      "actualId": "Canada",
+      "brier": 0.789602,
+      "logLoss": 0.989754,
+      "correct": false,
+      "probabilityOfActual": 0.371668,
+      "favouriteId": "Namibia",
+      "favouriteProbability": 0.628332,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561113"
     }
   ],
   "models": [
@@ -6242,11 +6278,11 @@
       },
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
-        "counted": 620,
-        "accuracy": 0.6096774193548387,
-        "brier": 0.45880814178609985,
-        "logLoss": 0.650610128431816,
-        "gain": 0.005331558554764415,
+        "counted": 622,
+        "accuracy": 0.6093247588424437,
+        "brier": 0.45937422395096855,
+        "logLoss": 0.6511874003355809,
+        "gain": 0.005398719236917926,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
@@ -6517,11 +6553,11 @@
       },
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
-        "counted": 286,
-        "accuracy": 0.5979020979020979,
-        "brier": 0.556353527999369,
-        "logLoss": 0.931300565154028,
-        "gain": 0.00168243809650781,
+        "counted": 293,
+        "accuracy": 0.5972696245733788,
+        "brier": 0.556136538016749,
+        "logLoss": 0.9304846029861569,
+        "gain": 0.0016747229587371626,
         "candidate": {
           "kFactor": 24,
           "decayHalfLifeMonths": 6,
@@ -6542,10 +6578,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 34,
-      "accuracy": 0.5588235294117647,
-      "brier": 0.49210756148594115,
-      "logLoss": 0.6853006791069607,
+      "n": 36,
+      "accuracy": 0.5277777777777778,
+      "brier": 0.5069583320960555,
+      "logLoss": 0.7004419290674616,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -6599,9 +6635,9 @@
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 11,
-          "meanPredicted": 0.6209569090909092,
-          "observed": 0.5454545454545454
+          "count": 13,
+          "meanPredicted": 0.6202073846153847,
+          "observed": 0.46153846153846156
         },
         {
           "label": "0.7–0.8",
