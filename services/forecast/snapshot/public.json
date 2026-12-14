@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-13T05:22:12.122Z",
-  "asOf": "2026-12-13T05:22:12.122Z",
+  "generatedAt": "2026-12-14T05:20:50.498Z",
+  "asOf": "2026-12-14T05:20:50.498Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
