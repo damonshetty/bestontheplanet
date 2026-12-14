@@ -67,6 +67,10 @@ jobs:
             }
             console.log('dry-run ok', 'evaluated', report.evaluated, 'files', report.files.length)
           "
+      - name: Check the shadow leaderboard and promotion gate
+        run: |
+          npm run --silent shadow:check
+          git diff --exit-code -- data/live/shadow-leaderboard.json data/live/challenger-features.json data/live/track.json
 
   # Phone-width journey, axe, and Lighthouse. Uses the fictional seed, which is
   # what this job can build without downloading Cricsheet. The HTML byte cap in
