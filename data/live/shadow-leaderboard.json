@@ -1,0 +1,1337 @@
+{
+  "schema": "shadow-leaderboard/1",
+  "publication": "shadow",
+  "publicSite": false,
+  "noindex": true,
+  "officialForecast": "champion",
+  "promotion": "manual-only",
+  "autoPromote": false,
+  "updatedAt": "2026-12-14T20:29:13.482Z",
+  "rules": {
+    "lock": "A shadow forecast is written once per fixture, beside the champion lock, and only while the start is still ahead. It is never backfilled and never shown as the official forecast.",
+    "score": "Champion and challenger are scored on the same fixtures, the ones with both a champion evaluation and a shadow forecast, using the same result.",
+    "gate": "The challenger is eligible only when at least 30 paired shadow forecasts have resolved and its log loss is at least 0.01 below the champion over all paired forecasts. Eligible means a person may review it. Promotion needs a recorded human sign-off and a manual change. Nothing is promoted automatically."
+  },
+  "forecasts": [
+    {
+      "id": "shadow-ita-uga-odi-2026-12-15-logistic-rating-gap",
+      "fixtureId": "ita-uga-odi-2026-12-15",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-15",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.409146
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.590854
+        }
+      ]
+    },
+    {
+      "id": "shadow-kuw-uae-odi-2026-12-15-logistic-rating-gap",
+      "fixtureId": "kuw-uae-odi-2026-12-15",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-15",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.571519
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.428481
+        }
+      ]
+    },
+    {
+      "id": "shadow-ita-kuw-odi-2026-12-17-logistic-rating-gap",
+      "fixtureId": "ita-kuw-odi-2026-12-17",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-17",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.450749
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.549251
+        }
+      ]
+    },
+    {
+      "id": "shadow-can-jer-odi-2026-12-17-logistic-rating-gap",
+      "fixtureId": "can-jer-odi-2026-12-17",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-17",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.409267
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.590733
+        }
+      ]
+    },
+    {
+      "id": "shadow-nep-nam-odi-2026-12-18-logistic-rating-gap",
+      "fixtureId": "nep-nam-odi-2026-12-18",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-18",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.576704
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.423296
+        }
+      ]
+    },
+    {
+      "id": "shadow-uga-uae-odi-2026-12-18-logistic-rating-gap",
+      "fixtureId": "uga-uae-odi-2026-12-18",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-18",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Uganda",
+          "probability": 0.612493
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.387507
+        }
+      ]
+    },
+    {
+      "id": "shadow-nam-uae-odi-2026-12-20-logistic-rating-gap",
+      "fixtureId": "nam-uae-odi-2026-12-20",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-20",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.536538
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.463462
+        }
+      ]
+    },
+    {
+      "id": "shadow-ita-jer-odi-2026-12-20-logistic-rating-gap",
+      "fixtureId": "ita-jer-odi-2026-12-20",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-20",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.478925
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.521075
+        }
+      ]
+    },
+    {
+      "id": "shadow-nep-kuw-odi-2026-12-21-logistic-rating-gap",
+      "fixtureId": "nep-kuw-odi-2026-12-21",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-21",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.542077
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.457923
+        }
+      ]
+    },
+    {
+      "id": "shadow-can-uga-odi-2026-12-21-logistic-rating-gap",
+      "fixtureId": "can-uga-odi-2026-12-21",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-21",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.343201
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.656799
+        }
+      ]
+    },
+    {
+      "id": "shadow-aus-nz-test-2026-12-17-logistic-rating-gap",
+      "fixtureId": "aus-nz-test-2026-12-17",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-17",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.58552
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.41448
+        }
+      ]
+    },
+    {
+      "id": "shadow-aus-nz-test-2026-12-26-logistic-rating-gap",
+      "fixtureId": "aus-nz-test-2026-12-26",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-aus-nz-test-2026-12-26-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-26",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.585411
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.414589
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-sl-odi-2026-12-16-logistic-rating-gap",
+      "fixtureId": "ind-sl-odi-2026-12-16",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-16",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.763998
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.236002
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-sl-odi-2026-12-19-logistic-rating-gap",
+      "fixtureId": "ind-sl-odi-2026-12-19",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-19",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.76382
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.23618
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-sl-t20-2026-12-22-logistic-rating-gap",
+      "fixtureId": "ind-sl-t20-2026-12-22",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-22",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.761472
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.238528
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-sl-t20-2026-12-24-logistic-rating-gap",
+      "fixtureId": "ind-sl-t20-2026-12-24",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-24",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.761472
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.238528
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-sl-t20-2026-12-27-logistic-rating-gap",
+      "fixtureId": "ind-sl-t20-2026-12-27",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-27",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.761471
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.238529
+        }
+      ]
+    },
+    {
+      "id": "shadow-sa-eng-test-2026-12-17-logistic-rating-gap",
+      "fixtureId": "sa-eng-test-2026-12-17",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-17",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.664212
+        },
+        {
+          "id": "England",
+          "probability": 0.335788
+        }
+      ]
+    },
+    {
+      "id": "shadow-sa-eng-test-2026-12-26-logistic-rating-gap",
+      "fixtureId": "sa-eng-test-2026-12-26",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-14T20:29:13.482Z",
+      "championLockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-26",
+      "trainN": 4127,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.665275
+        },
+        {
+          "id": "England",
+          "probability": 0.334725
+        }
+      ]
+    }
+  ],
+  "scores": [],
+  "skipped": [
+    {
+      "fixtureId": "sa-aus-test-2026-10-27",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-t20-2026-10-27",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nam-ire-odi-2026-10-27",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "ned-oma-odi-2026-10-27",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "afg-zim-t20-2026-10-27",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "ban-wi-test-2026-10-28",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "uae-oma-odi-2026-10-29",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "afg-zim-t20-2026-10-29",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-t20-2026-10-30",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nam-ire-odi-2026-10-30",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "uae-ned-odi-2026-10-31",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-t20-2026-11-01",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nam-ire-odi-2026-11-01",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "afg-zim-t20-2026-11-01",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "ned-oma-odi-2026-11-02",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-odi-2026-11-04",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "uae-oma-odi-2026-11-04",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "afg-zim-test-2026-11-05",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "ban-wi-test-2026-11-05",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-odi-2026-11-07",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-odi-2026-11-10",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-odi-2026-11-13",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "afg-zim-test-2026-11-13",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-odi-2026-11-15",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-test-2026-11-19",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nz-ind-test-2026-11-27",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "aus-eng-t20-2026-12-02",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "sa-ban-odi-2026-12-01",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "sa-ban-odi-2026-12-04",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "sa-ban-odi-2026-12-07",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "sa-ban-t20-2026-12-10",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "sa-ban-t20-2026-12-12",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "sa-ban-t20-2026-12-13",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nep-ita-odi-2026-12-04",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nam-uga-odi-2026-12-04",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "jer-uae-odi-2026-12-05",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "can-kuw-odi-2026-12-05",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nep-uga-odi-2026-12-06",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "ita-nam-odi-2026-12-06",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "jer-kuw-odi-2026-12-07",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "can-uae-odi-2026-12-07",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "can-ita-odi-2026-12-09",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "jer-uga-odi-2026-12-09",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nep-uae-odi-2026-12-10",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "kuw-nam-odi-2026-12-10",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nep-jer-odi-2026-12-12",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "can-nam-odi-2026-12-12",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "kuw-uga-odi-2026-12-13",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "ita-uae-odi-2026-12-13",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "nep-can-odi-2026-12-14",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "jer-nam-odi-2026-12-14",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "aus-nz-test-2026-12-09",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "ind-sl-odi-2026-12-13",
+      "sport": "cricket",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "lichess-JCsNRDzc",
+      "sport": "chess",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "lichess-AiVxfFne",
+      "sport": "chess",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "lichess-KZhwFyVX",
+      "sport": "chess",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    },
+    {
+      "fixtureId": "lichess-rslBKIa3",
+      "sport": "chess",
+      "reason": "started-before-shadow",
+      "notedAt": "2026-12-14T20:29:13.482Z"
+    }
+  ],
+  "leaderboard": [
+    {
+      "sport": "cricket",
+      "championId": "cricket-0.2.0-draft",
+      "challengerId": "logistic-rating-gap",
+      "shadowLocked": 19,
+      "awaitingResult": 19,
+      "skipped": 53,
+      "windows": [
+        {
+          "window": "all",
+          "n": 0,
+          "complete": false,
+          "champion": {
+            "logLoss": null,
+            "brier": null
+          },
+          "challenger": {
+            "logLoss": null,
+            "brier": null
+          },
+          "logLossGain": null,
+          "brierGain": null
+        },
+        {
+          "window": "last-30",
+          "n": 0,
+          "complete": false,
+          "champion": {
+            "logLoss": null,
+            "brier": null
+          },
+          "challenger": {
+            "logLoss": null,
+            "brier": null
+          },
+          "logLossGain": null,
+          "brierGain": null
+        },
+        {
+          "window": "last-90",
+          "n": 0,
+          "complete": false,
+          "champion": {
+            "logLoss": null,
+            "brier": null
+          },
+          "challenger": {
+            "logLoss": null,
+            "brier": null
+          },
+          "logLossGain": null,
+          "brierGain": null
+        }
+      ],
+      "calibration": {
+        "bins": "Favourite probability in tenths, with the share of favourites that won.",
+        "champion": [
+          {
+            "label": "0.0–0.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1–0.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2–0.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3–0.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4–0.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5–0.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.6–0.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.7–0.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.8–0.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9–1.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ],
+        "challenger": [
+          {
+            "label": "0.0–0.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1–0.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2–0.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3–0.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4–0.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5–0.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.6–0.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.7–0.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.8–0.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9–1.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "gate": {
+        "sport": "cricket",
+        "status": "insufficient-sample",
+        "eligible": false,
+        "n": 0,
+        "minSample": 30,
+        "bar": 0.01,
+        "championLogLoss": null,
+        "challengerLogLoss": null,
+        "logLossGain": null,
+        "reason": "0 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
+        "autoPromoted": false,
+        "promotion": "manual-only",
+        "signOff": null
+      }
+    },
+    {
+      "sport": "chess",
+      "championId": "chess-0.3.0-draft",
+      "challengerId": "logistic-multinomial",
+      "shadowLocked": 0,
+      "awaitingResult": 0,
+      "skipped": 4,
+      "windows": [
+        {
+          "window": "all",
+          "n": 0,
+          "complete": false,
+          "champion": {
+            "logLoss": null,
+            "brier": null
+          },
+          "challenger": {
+            "logLoss": null,
+            "brier": null
+          },
+          "logLossGain": null,
+          "brierGain": null
+        },
+        {
+          "window": "last-30",
+          "n": 0,
+          "complete": false,
+          "champion": {
+            "logLoss": null,
+            "brier": null
+          },
+          "challenger": {
+            "logLoss": null,
+            "brier": null
+          },
+          "logLossGain": null,
+          "brierGain": null
+        },
+        {
+          "window": "last-90",
+          "n": 0,
+          "complete": false,
+          "champion": {
+            "logLoss": null,
+            "brier": null
+          },
+          "challenger": {
+            "logLoss": null,
+            "brier": null
+          },
+          "logLossGain": null,
+          "brierGain": null
+        }
+      ],
+      "calibration": {
+        "bins": "Favourite probability in tenths, with the share of favourites that won.",
+        "champion": [
+          {
+            "label": "0.0–0.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1–0.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2–0.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3–0.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4–0.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5–0.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.6–0.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.7–0.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.8–0.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9–1.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ],
+        "challenger": [
+          {
+            "label": "0.0–0.1",
+            "lower": 0,
+            "upper": 0.1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.1–0.2",
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.2–0.3",
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.3–0.4",
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.4–0.5",
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.5–0.6",
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.6–0.7",
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.7–0.8",
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.8–0.9",
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          },
+          {
+            "label": "0.9–1.0",
+            "lower": 0.9,
+            "upper": 1,
+            "count": 0,
+            "meanPredicted": null,
+            "observed": null
+          }
+        ]
+      },
+      "gate": {
+        "sport": "chess",
+        "status": "insufficient-sample",
+        "eligible": false,
+        "n": 0,
+        "minSample": 30,
+        "bar": 0.01,
+        "championLogLoss": null,
+        "challengerLogLoss": null,
+        "logLossGain": null,
+        "reason": "0 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
+        "autoPromoted": false,
+        "promotion": "manual-only",
+        "signOff": null
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "at": "2026-12-14T19:00:00.000Z",
+      "sport": "cricket",
+      "kind": "gate-status",
+      "from": null,
+      "to": "insufficient-sample",
+      "n": 0,
+      "logLossGain": null,
+      "note": "0 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
+      "promoted": false
+    },
+    {
+      "at": "2026-12-14T19:00:00.000Z",
+      "sport": "chess",
+      "kind": "gate-status",
+      "from": null,
+      "to": "insufficient-sample",
+      "n": 0,
+      "logLossGain": null,
+      "note": "0 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
+      "promoted": false
+    }
+  ]
+}

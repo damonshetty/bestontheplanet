@@ -9,7 +9,9 @@ export const CALIBRATION_FILE = 'src/lib/monitoring/calibration.json'
  * `src/lib/indexing.ts` is unchanged. The allowlist still opens `/methodology`.
  * These paths opt out in the page metadata, the response header and `_headers`.
  */
-export const FORCED_NOINDEX_PATHS = [CALIBRATION_PATH] as const
+export const SHADOW_LEADERBOARD_PATH = '/calibration'
+
+export const FORCED_NOINDEX_PATHS = [CALIBRATION_PATH, SHADOW_LEADERBOARD_PATH] as const
 
 export function pathForcesNoindex(pathname: string): boolean {
   if (!pathname) return false

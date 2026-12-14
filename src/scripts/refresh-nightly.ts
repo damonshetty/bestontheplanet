@@ -15,6 +15,7 @@ import { runLiveJob, type LiveJobResult } from '../lib/live/job'
 import { chooseCommitFiles, COMMIT_PATHS, SYNC_PATHS, type FileMap } from '../lib/live/persist'
 import { writeCalibrationFile } from '../lib/monitoring/alert'
 import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
+import { runShadowPass, type ShadowRunSummary } from '../lib/shadow/run'
 
 import { flag } from './import-shared'
 
@@ -43,9 +44,9 @@ async function main() {
 
 async function runDry(root: string) {
   const before = await readLocal(root, COMMIT_PATHS)
-  const { result, calibrationAlert } = await runAndBake(root, true)
+  const { result, calibrationAlert, shadow } = await runAndBake(root, true)
   const files = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
-  return report({ dryRun: true, pushed: false, commit: null, files, result, calibrationAlert })
+  return report({ dryRun: true, pushed: false, commit: null, files, result, calibrationAlert, shadow })
 }
 
 async function runLive(root: string) {
@@ -66,11 +67,11 @@ async function runLive(root: string) {
   let baked = await runAndBake(root, false)
   let chosen = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   if (chosen.length === 0) {
-    return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert })
+    return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
   }
   try {
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
   } catch (error) {
     if (!(error instanceof FastForwardError)) throw error
     console.error('branch moved; scoring once more and pushing only if it is still a fast-forward')
@@ -80,10 +81,10 @@ async function runLive(root: string) {
     baked = await runAndBake(root, false)
     chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
     if (chosen.length === 0) {
-      return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert })
+      return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
     }
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
   }
 }
 
@@ -103,7 +104,7 @@ async function push(request: ReturnType<typeof githubRequest>, parentSha: string
   })
 }
 
-async function runAndBake(root: string, dryRun: boolean): Promise<{ result: LiveJobResult; calibrationAlert: boolean }> {
+async function runAndBake(root: string, dryRun: boolean): Promise<{ result: LiveJobResult; calibrationAlert: boolean; shadow: ShadowRunSummary | { error: string } }> {
   const result = await runLiveJob({
     root,
     now: flag('--now'),
@@ -117,7 +118,17 @@ async function runAndBake(root: string, dryRun: boolean): Promise<{ result: Live
   await writeFile(path.join(root, 'src/lib/forecasts/public-data.json'), `${JSON.stringify(baked, null, 2)}\n`)
   writePublishedSnapshot(root)
   const calibration = writeCalibrationFile(root)
-  return { result, calibrationAlert: calibration.alert }
+  // Shadow challenger pass. It runs after the champion has locked and scored,
+  // writes only the shadow ledger and feature cache, and never promotes.
+  // A shadow failure is reported and does not stop the champion refresh.
+  let shadow: ShadowRunSummary | { error: string }
+  try {
+    shadow = await runShadowPass(root, result.at)
+  } catch (error) {
+    shadow = { error: error instanceof Error ? error.message : String(error) }
+    console.error('shadow: ' + shadow.error)
+  }
+  return { result, calibrationAlert: calibration.alert, shadow }
 }
 
 function report(input: {
@@ -127,6 +138,7 @@ function report(input: {
   files: string[]
   result: LiveJobResult
   calibrationAlert: boolean
+  shadow: ShadowRunSummary | { error: string }
 }) {
   return {
     dryRun: input.dryRun,
@@ -140,6 +152,7 @@ function report(input: {
     warnings: input.result.warnings.length,
     disclaimer: PUBLIC_DISCLAIMER,
     calibrationAlert: input.calibrationAlert,
+    shadow: input.shadow,
     skipped: [...(input.dryRun ? ['import', 'discover'] : []), 'retune'],
   }
 }
