@@ -1,3 +1,4 @@
+import { HistoricalBacktests } from '@/components/forecast-backtests'
 import {
   hitRateText,
   logLossComparisonText,
@@ -56,6 +57,7 @@ export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
           </tbody>
         </table>
       </div>
+      <HistoricalBacktests />
     </section>
   )
 }
