@@ -1,5 +1,40 @@
 [
   {
+    "date": "2026-12-07",
+    "title": "Calibration challengers scored, champions unchanged",
+    "note": "Three ways of recalibrating the forecast probabilities (Platt scaling, isotonic regression and temperature scaling) were scored against the live champions. None beat them by the required margin, so both champions stay in place. The nightly refresh no longer rewrites the published champion scores."
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Model cards, Responsible AI, and forecast calibration and drift",
+    "note": "Model cards describe each ranking method and live forecast model, and say \"not yet measured\" where no run exists. A Responsible AI page sets out the guardrails, human oversight, how to report a problem, and a risk register. A calibration and drift page shows how well the locked forecasts match results, and whether recent matches differ from the training data. The daily check can open one GitHub issue when a set threshold is crossed."
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Homepage links, and a fictional source removed",
+    "note": "The homepage now links to how the score works and about this ranking. A made-up demonstration source was removed from the source list on the ranking pages."
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Forecast track record scored, with filters and a format summary",
+    "note": "The cricket forecasts locked on 25 October were scored against results, and 46 December men's internationals were locked before they started. The chess backtest was re-run on corrected game dates. The track record can be filtered and paged, and shows a summary by format. The forecast track record now refreshes daily."
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Public forecast pages, analytics with consent, and every linked page saved",
+    "note": "Forecasts and the track record, a forecast model card, a technical backtest write-up and a Try it live page were published, showing model probabilities only. Google Analytics was added and stays off until you accept the cookie banner. The published copy now saves every linked page, and the build fails if any link is dead. Compare and the daily games work on the published copy."
+  },
+  {
+    "date": "2026-11-29",
+    "title": "Shorter ranking pages, architecture page, eval scorecard, and corrected chess dates",
+    "note": "Long ranking pages now show 40 places at a time, with the rest on following pages. An architecture page explains how the site is put together, and an eval scorecard publishes the automated test results, including failed runs. Chess game dates were corrected and the November 2026 FIDE list was loaded. Player cards show this site's form rank and the official FIDE rank as separate lines."
+  },
+  {
+    "date": "2026-11-16",
+    "title": "Public site limited to chess and cricket, with privacy and terms pages",
+    "note": "Public rankings, navigation, search and the sitemap now cover chess and cricket only. Privacy and terms pages were added, and the about page and footer were updated."
+  },
+  {
     "date": "2026-11-15",
     "title": "Read-only portfolio mode, ranking provenance, and this changelog",
     "note": "BOTP_READONLY is on unless set to exactly off. Public submission forms are hidden and their server actions return 403; the Payload admin is unchanged. Each ranking page shows the method and version, licensed sources, and a last-updated date taken from the stored snapshot. This public changelog is built from dated git history."
