@@ -1403,9 +1403,11 @@ html[data-analytics-consent='denied'] .cookie-banner { display: none; }
 .forecast-links ul { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; list-style: none; padding: 0; margin: 0.6rem 0 1.2rem; font-weight: 700; }
 .forecast-links a { color: var(--brass); text-underline-offset: 0.15em; }
 .forecast-links [aria-current] { color: var(--muted); }
-.forecast-section { margin-top: 2rem; }
+.forecast-section { margin-top: 2rem; scroll-margin-top: 5.5rem; }
 .forecast-section > .scroll-x { margin-top: 0.6rem; }
 .forecast-summary-table { min-width: 0; }
+.forecast-summary-table .plain { min-width: 16rem; max-width: 28rem; text-align: left; }
+.forecast-section h3 { font-size: 1.25rem; margin: 1.4rem 0 0.35rem; }
 .forecast-filters label { flex: 1 1 12rem; min-width: min(100%, 12rem); }
 .forecast-filters input,
 .forecast-filters select { width: 100%; }
