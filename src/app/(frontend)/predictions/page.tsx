@@ -5,10 +5,11 @@ import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclai
 import { ForecastResults } from '@/components/forecast-results'
 import { ForecastSummary } from '@/components/forecast-summary'
 import { DraftFlag } from '@/components/shell'
-import { formatUkDate, formatUkDateTime } from '@/lib/format'
+import { formatUkDate } from '@/lib/format'
 import { toResultRows, unscoredDrawIds, type LockedForecast } from '@/lib/forecasts/results-table'
 import { loadTestDrawRecords } from '@/lib/forecasts/unscored-draws'
 import { FORECASTS, count, fixed, pct } from '@/lib/forecasts/public'
+import { trackCopy } from '@/lib/forecasts/track-copy'
 import { pageMetadata } from '@/lib/seo'
 import { forecastsPublic } from '@/lib/settings'
 
@@ -21,7 +22,7 @@ export const metadata = pageMetadata({
 
 export default function PredictionsPage() {
   if (!forecastsPublic()) notFound()
-  const { locked, scored, models, walkForward020, checked, trackRecord } = FORECASTS
+  const { locked, models, walkForward020, checked } = FORECASTS
   const forecasts = locked.map(
     (row): LockedForecast => ({
       id: row.id,
@@ -33,17 +34,21 @@ export default function PredictionsPage() {
       startsAt: row.startsAt,
       modelVersion: row.modelVersion,
       probabilities: row.probabilities,
-      evaluation: row.evaluation ? { correct: row.evaluation.correct, logLoss: row.evaluation.logLoss } : null,
+      evaluation: row.evaluation
+        ? { correct: row.evaluation.correct, logLoss: row.evaluation.logLoss, brier: row.evaluation.brier }
+        : null,
     }),
   )
-  const rows = toResultRows(forecasts, unscoredDrawIds(forecasts, loadTestDrawRecords()))
+  const drawnIds = unscoredDrawIds(forecasts, loadTestDrawRecords())
+  const rows = toResultRows(forecasts, drawnIds)
   const cricket = walkForward020.cricket
   const coin = cricket.baselines.find((row) => row.name === 'Coin flip')
-  const lockedOn = [...new Set(locked.map((row) => row.lockedAt))]
-  const models020 = [...new Set(locked.map((row) => row.model))]
   const chessChampion = models.find((model) => model.sport === 'chess' && model.role === 'champion')
-  const first = locked[0]
-  const last = locked[locked.length - 1]
+  const copy = trackCopy(
+    locked,
+    drawnIds,
+    chessChampion ? { id: chessChampion.id, promotedAt: chessChampion.promotedAt } : null,
+  )
   return (
     <article>
       <p className="kicker">Forecasts · model probabilities</p>
@@ -51,20 +56,14 @@ export default function PredictionsPage() {
       <DraftFlag status="draft" />
       <ForecastDisclaimer />
       <ForecastLinks current="/predictions" />
-      <ForecastSummary rows={rows} />
       <div className="prose">
         <p>
           Each row below is a probability the model wrote down before the match started. It is stored with the time it was
           locked and it is not edited afterwards. A later model can add its own row beside an old one. It cannot change
           the old one.
         </p>
-        <p>
-          There are {count(locked.length)} locked forecasts, all men’s international cricket, from{' '}
-          {first ? formatUkDate(first.startsAt) : '—'} to {last ? formatUkDate(last.startsAt) : '—'}. They were locked{' '}
-          {lockedOn.length === 1 ? `at ${formatUkDateTime(lockedOn[0])}` : `at ${lockedOn.length} different times`} by{' '}
-          {models020.join(', ')}. The fixtures come from the English Wikipedia article on international cricket in 2026–27
-          (CC BY-SA 4.0), checked on 25 Oct and 30 Nov 2026.
-        </p>
+        <p>{copy.inventory}</p>
+        {copy.sources ? <p>{copy.sources}</p> : null}
       </div>
 
       <section className="forecast-section" id="track-record">
@@ -72,20 +71,15 @@ export default function PredictionsPage() {
         <div className="prose">
           <p>
             <strong>
-              {count(locked.length)} locked, {count(scored)} scored.
+              {count(copy.locked)} locked, {count(copy.scored)} scored.
             </strong>{' '}
-            A forecast is scored with Brier and log loss when a local run of the scoring job reads its result from
+            A cricket forecast is scored with Brier and log loss when a local run of the scoring job reads its result from
             Cricsheet. The forecast file was last written on {formatUkDate(checked.trackUpdatedAt)}.
-            {trackRecord.cricket && trackRecord.cricket.n > 0 ? (
+            {copy.scored > 0 ? (
               <>
                 {' '}
-                On the {count(trackRecord.cricket.n)} scored rows, the favourite won{' '}
-                {count(trackRecord.favouritesWon)} times (accuracy {pct(trackRecord.cricket.accuracy)}). Brier is{' '}
-                {fixed(trackRecord.cricket.brier)} and log loss is {fixed(trackRecord.cricket.logLoss)}. Nine of the
-                original 26 October locks are still unscored: five Afghanistan matches are withheld by Cricsheet, two
-                Tests were drawn (this model does not score a draw), and two New Zealand v India matches were not in the
-                1 Dec 2026 Cricsheet file. No result was invented for them. The December fixtures have not been scored
-                yet.
+                The two sections below keep who was picked apart from how sure the model was. {copy.months} {copy.draws}{' '}
+                A match with no result on the track is left unscored.
               </>
             ) : (
               <>
@@ -102,16 +96,11 @@ export default function PredictionsPage() {
             against {fixed(coin?.logLoss ?? null)} for a coin flip, and accuracy {pct(cricket.engine.accuracy)}. The{' '}
             <Link href="/methodology/backtests#calibration">calibration charts</Link> are there too.
           </p>
-          {chessChampion ? (
-            <p>
-              Chess forecasts use {chessChampion.id} from {formatUkDate(chessChampion.promotedAt ?? '')}. No chess game has
-              been locked yet. On 1 Dec 2026 the next elite classical round-robins on Lichess and Wikipedia were checked;
-              none that starts within about four weeks had a confirmed full player list before round 1, so no pairing was
-              pre-registered.
-            </p>
-          ) : null}
+          {copy.chess ? <p>{copy.chess}</p> : null}
         </div>
       </section>
+
+      <ForecastSummary rows={rows} />
 
       <section className="forecast-section" id="locked">
         <h2>Locked forecasts</h2>
@@ -122,8 +111,8 @@ export default function PredictionsPage() {
         <h2>How to read a row</h2>
         <p>
           A probability of 55% means the model expects that side to win about 55 times in 100 matches like this one. It
-          does not mean the side will win. Over many rows, a fair model’s 55% calls should come off about 55% of the time;
-          that is what calibration checks.
+          does not mean the side will win. Over many rows, a fair model’s 55% calls should come off about 55% of the time.
+          The calibration bins in How good the confidence was are that check.
         </p>
         <p>
           The method is on <Link href="/methodology/forecasting">how forecasts are made</Link>. Versions and parameters are

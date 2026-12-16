@@ -1404,6 +1404,7 @@ html[data-analytics-consent='denied'] .cookie-banner { display: none; }
 .forecast-links a { color: var(--brass); text-underline-offset: 0.15em; }
 .forecast-links [aria-current] { color: var(--muted); }
 .forecast-section { margin-top: 2rem; }
+.forecast-section h3 { font-size: 1.25rem; margin: 1.6rem 0 0.4rem; }
 .forecast-section > .scroll-x { margin-top: 0.6rem; }
 .forecast-summary-table { min-width: 0; }
 .forecast-filters label { flex: 1 1 12rem; min-width: min(100%, 12rem); }

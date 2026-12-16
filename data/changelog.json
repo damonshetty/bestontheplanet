@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Forecast page separates winners from confidence",
+    "note": "The public forecast track record now has two sections. Picking winners shows matches scored, hits, hit rate and a comparison with a 50% coin pick. How good the confidence was shows the average probability on the favourite, how often that favourite won, the gap, log loss against ln 2, Brier against 0.5, and calibration bins. Counts on the page come from the locked rows. Sentences that no longer matched the track, including that the December fixtures were unscored and that no chess game had been locked, are gone."
+  },
+  {
     "date": "2026-11-15",
     "title": "Read-only portfolio mode, ranking provenance, and this changelog",
     "note": "BOTP_READONLY is on unless set to exactly off. Public submission forms are hidden and their server actions return 403; the Payload admin is unchanged. Each ranking page shows the method and version, licensed sources, and a last-updated date taken from the stored snapshot. This public changelog is built from dated git history."

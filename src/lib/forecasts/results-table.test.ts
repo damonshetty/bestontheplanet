@@ -1,16 +1,25 @@
 import { describe, expect, it } from 'vitest'
 
 import { FORECASTS } from './public'
+import { multiclassBrier, logLoss as outcomeLogLoss } from '@/lib/predictions/metrics'
+
 import {
+  brierComparisonText,
   clearedResultQuery,
+  COIN_FLIP_TWO_WAY_BRIER,
   COIN_FLIP_TWO_WAY_LOG_LOSS,
+  COIN_PICK_RATE,
+  confidenceGapText,
   DEFAULT_RESULT_QUERY,
+  favouriteWinRateText,
   filterResultRows,
   filtersActive,
+  hitRateComparisonText,
   hitRateText,
   isScored,
   isUnscoredDraw,
   logLossComparisonText,
+  meanFavouriteText,
   paginateResults,
   parseResultQuery,
   resolveResultQuery,
@@ -21,6 +30,7 @@ import {
   summariseResults,
   summaryNotes,
   toResultRows,
+  uniqueFavouriteProbability,
   unscoredDrawIds,
   withResultQuery,
   type DrawRecord,
@@ -46,6 +56,7 @@ function row(partial: Partial<ResultRow> & Pick<ResultRow, 'id'>): ResultRow {
     ],
     correct: null,
     logLoss: null,
+    brier: null,
     drawn: false,
     ...partial,
   }
@@ -196,7 +207,11 @@ describe('forecast result summary', () => {
     expect(summaryNotes(odi!)).toContain('n=12, small sample')
     expect(test).toMatchObject({ scored: 0, hits: 0, hitRate: null, logLoss: null, smallSample: false, comparedWithCoinFlip: null })
     expect(hitRateText(test!)).toBe('—')
+    expect(hitRateComparisonText(test!)).toBe('—')
     expect(logLossComparisonText(test!)).toBe('—')
+    expect(brierComparisonText(test!)).toBe('—')
+    expect(meanFavouriteText(test!)).toBe('—')
+    expect(confidenceGapText(test!)).toBe('—')
     expect(hitRateText(test!)).not.toContain('0%')
   })
 
@@ -217,6 +232,87 @@ describe('forecast result summary', () => {
     expect(all).toMatchObject({ scored: 3, hits: 2, drawsUnscored: 1 })
     expect(filtered.find((item) => item.id === 'all')?.scored).toBe(1)
     expect(all?.label).toBe('All results')
+  })
+
+  it('compares the hit rate with a 50% coin pick, separately from log loss', () => {
+    const even = summariseResults([
+      row({ id: 'hit', format: 'test', correct: true, logLoss: 0.4, brier: 0.2 }),
+      row({ id: 'miss', format: 'test', correct: false, logLoss: 0.9, brier: 0.8 }),
+    ]).find((item) => item.id === 'test')!
+    expect(even.hitRate).toBe(COIN_PICK_RATE)
+    expect(even.hitComparedWithCoinPick).toBe('same')
+    expect(hitRateComparisonText(even)).toBe('The same as a coin pick (50%)')
+    const better = summariseResults([
+      row({ id: 'a', correct: true, logLoss: 1.2 }),
+      row({ id: 'b', correct: true, logLoss: 1.2 }),
+      row({ id: 'c', correct: false, logLoss: 1.2 }),
+    ]).find((item) => item.id === 'odi')!
+    expect(better.hitComparedWithCoinPick).toBe('better')
+    expect(better.comparedWithCoinFlip).toBe('worse')
+    expect(hitRateComparisonText(better)).toBe('Better than a coin pick (50%) by 16.7 percentage points')
+    expect(logLossComparisonText(better)).toContain('worse than a coin flip')
+  })
+
+  it('can pick more winners than a coin and still lose on log loss when it is overconfident', () => {
+    const favourite = [
+      { id: 'A', probability: 0.8 },
+      { id: 'B', probability: 0.2 },
+    ]
+    const hit = {
+      probabilities: favourite,
+      correct: true,
+      logLoss: outcomeLogLoss([0.8, 0.2], 0),
+      brier: multiclassBrier([0.8, 0.2], 0),
+    }
+    const miss = {
+      probabilities: favourite,
+      correct: false,
+      logLoss: outcomeLogLoss([0.8, 0.2], 1),
+      brier: multiclassBrier([0.8, 0.2], 1),
+    }
+    const built = [
+      ...Array.from({ length: 6 }, (_, index) => row({ id: `hit-${index}`, ...hit })),
+      ...Array.from({ length: 4 }, (_, index) => row({ id: `miss-${index}`, ...miss })),
+    ]
+    const summary = summariseResults(built).find((item) => item.id === 'odi')!
+    expect(summary.hits / summary.scored).toBeGreaterThan(COIN_PICK_RATE)
+    expect(summary.hitComparedWithCoinPick).toBe('better')
+    expect(summary.meanFavouriteProbability).toBeCloseTo(0.8, 12)
+    expect(summary.favouriteWinRate).toBeCloseTo(0.6, 12)
+    expect(summary.confidenceGap).toBeCloseTo(0.2, 12)
+    expect(confidenceGapText(summary)).toBe('+20.0 percentage points')
+    expect(summary.comparedWithCoinFlip).toBe('worse')
+    expect(summary.logLoss).toBeGreaterThan(COIN_FLIP_TWO_WAY_LOG_LOSS)
+    expect(summary.brier).toBeGreaterThan(COIN_FLIP_TWO_WAY_BRIER)
+    expect(summary.brierComparedWithCoinFlip).toBe('worse')
+    expect(summary.calibration.reduce((sum, bin) => sum + bin.count, 0)).toBe(summary.scored)
+    const bin = summary.calibration.find((item) => item.lower === 0.8)!
+    expect(bin.count).toBe(10)
+    expect(bin.meanPredicted).toBeCloseTo(0.8, 12)
+    expect(bin.observed).toBeCloseTo(0.6, 12)
+  })
+
+  it('leaves a tied favourite out of the confidence average and the bins', () => {
+    const tied = row({
+      id: 'tie',
+      correct: false,
+      logLoss: 0.7,
+      brier: 0.5,
+      probabilities: [
+        { id: 'A', probability: 0.5 },
+        { id: 'B', probability: 0.5 },
+      ],
+    })
+    expect(uniqueFavouriteProbability(tied.probabilities)).toBeNull()
+    const summary = summariseResults([tied]).find((item) => item.id === 'odi')!
+    expect(summary.scored).toBe(1)
+    expect(summary.favouriteScored).toBe(0)
+    expect(summary.meanFavouriteProbability).toBeNull()
+    expect(summary.confidenceGap).toBeNull()
+    expect(summary.calibration).toEqual([])
+    expect(summaryNotes(summary)).toContain('Unique favourite on 0 of 1')
+    expect(summary.brier).toBeCloseTo(0.5, 12)
+    expect(brierComparisonText(summary)).toContain('the same as a coin flip')
   })
 })
 
@@ -279,6 +375,49 @@ describe('published forecast rows', () => {
     expect(summaryNotes(tests)).toContain(`Draws (unscored): ${tests.drawsUnscored}`)
     expect(hitRateText(tests)).not.toBe('—')
     expect(tests.drawsUnscored).toBe(ids.size)
+  })
+
+  it('computes confidence and calibration from the locked probabilities', () => {
+    const summary = summariseResults(rows)
+    for (const format of ['odi', 't20', 'test', 'all'] as const) {
+      const group = summary.find((item) => item.id === format)!
+      const scored = rows.filter((item) => (format === 'all' || item.format === format) && isScored(item))
+      const favourites = scored.flatMap((item) => {
+        const predicted = uniqueFavouriteProbability(item.probabilities)
+        return predicted == null ? [] : [{ predicted, hit: item.correct ? 1 : 0, brier: item.brier }]
+      })
+      expect(group.favouriteScored).toBe(favourites.length)
+      if (favourites.length === 0) {
+        expect(group.meanFavouriteProbability).toBeNull()
+        expect(group.calibration).toEqual([])
+        continue
+      }
+      const mean = favourites.reduce((sum, item) => sum + item.predicted, 0) / favourites.length
+      const won = favourites.reduce((sum, item) => sum + item.hit, 0) / favourites.length
+      expect(group.meanFavouriteProbability).toBeCloseTo(mean, 12)
+      expect(group.favouriteWinRate).toBeCloseTo(won, 12)
+      expect(group.confidenceGap).toBeCloseTo(mean - won, 12)
+      expect(meanFavouriteText(group)).toBe(`${(mean * 100).toFixed(1)}%`)
+      expect(favouriteWinRateText(group)).toBe(`${(won * 100).toFixed(1)}%`)
+      expect(hitRateText(group)).toBe(`${((group.hits / group.scored) * 100).toFixed(1)}%`)
+      const brier = favourites.reduce((sum, item) => sum + (item.brier ?? 0), 0) / favourites.length
+      expect(group.brier).toBeCloseTo(brier, 12)
+      expect(group.brierBaseline).toBe(COIN_FLIP_TWO_WAY_BRIER)
+      expect(group.calibration.reduce((sum, bin) => sum + bin.count, 0)).toBe(favourites.length)
+      for (const bin of group.calibration) {
+        const counted = favourites.filter((item) => {
+          const index = Math.min(9, Math.max(0, Math.floor(item.predicted * 10)))
+          return Math.abs(index / 10 - bin.lower) < 1e-9
+        })
+        expect(bin.count).toBe(counted.length)
+        expect(bin.meanPredicted).toBeCloseTo(counted.reduce((sum, item) => sum + item.predicted, 0) / counted.length, 12)
+        expect(bin.observed).toBeCloseTo(counted.reduce((sum, item) => sum + item.hit, 0) / counted.length, 12)
+      }
+    }
+    const all = summary.find((item) => item.id === 'all')!
+    expect(all.brier).toBeCloseTo(FORECASTS.trackRecord.cricket?.brier ?? NaN, 5)
+    expect(all.hitComparedWithCoinPick).not.toBeNull()
+    expect(all.comparedWithCoinFlip).not.toBeNull()
   })
 
   it('does not treat a tie or a no-result as a Test draw', () => {
