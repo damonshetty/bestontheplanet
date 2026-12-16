@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Forecast track record splits winners from confidence",
+    "note": "The public forecast page now shows two sections from the same scored rows. Picking winners is the hit rate, compared with a 50/50 guess. How well-judged the confidence was compares the average stated probability with how often the favourite won, and shows the gap, log loss, Brier and calibration bins. A high log loss is described as confidence that was too high, not as picking fewer winners."
+  },
+  {
     "date": "2026-12-07",
     "title": "Calibration challengers scored, champions unchanged",
     "note": "Three ways of recalibrating the forecast probabilities (Platt scaling, isotonic regression and temperature scaling) were scored against the live champions. None beat them by the required margin, so both champions stay in place. The nightly refresh no longer rewrites the published champion scores."
