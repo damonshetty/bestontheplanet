@@ -235,8 +235,8 @@
   },
   "builtAt": "2026-12-14T20:27:00.000Z",
   "coveredThrough": {
-    "cricket": "2026-12-14",
-    "chess": "2026-12-15"
+    "cricket": "2026-12-16",
+    "chess": "2026-12-16"
   },
   "columns": [
     "id",
@@ -49863,6 +49863,96 @@
       -0.30796,
       0,
       1
+    ],
+    [
+      "cricsheet-1561118",
+      "2026-12-15",
+      "odi",
+      "Italy",
+      "Uganda",
+      -0.233845,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1561119",
+      "2026-12-15",
+      "odi",
+      "Kuwait",
+      "United Arab Emirates",
+      0.054316,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1563764",
+      "2026-12-15",
+      "t20",
+      "Gambia",
+      "Mali",
+      -0.000558,
+      0,
+      1
+    ],
+    [
+      "cricsheet-1565661",
+      "2026-12-15",
+      "t20",
+      "Bhutan",
+      "Maldives",
+      0.148407,
+      0,
+      1
+    ],
+    [
+      "cricsheet-1565662",
+      "2026-12-15",
+      "t20",
+      "Bahrain",
+      "Bhutan",
+      0.187735,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1529236",
+      "2026-12-16",
+      "odi",
+      "India",
+      "Sri Lanka",
+      0.289172,
+      1,
+      0
+    ],
+    [
+      "cricsheet-1563765",
+      "2026-12-16",
+      "t20",
+      "Gambia",
+      "Mali",
+      -0.112495,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1565663",
+      "2026-12-16",
+      "t20",
+      "Bahrain",
+      "Maldives",
+      0.288462,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1565664",
+      "2026-12-16",
+      "t20",
+      "Bahrain",
+      "Bhutan",
+      0.25585,
+      0,
+      0
     ]
   ],
   "chess": [
@@ -80404,6 +80494,26 @@
       "Shirov, Alexei",
       "Cheparinov, Ivan",
       -0.000097,
+      0,
+      1
+    ],
+    [
+      "lichess-9ET8bgfr",
+      "2026-12-16",
+      "classical",
+      "Granda Zuniga, Julio E",
+      "Perez Ponsa, Federico",
+      0.053976,
+      0,
+      0
+    ],
+    [
+      "lichess-NzSP6jOR",
+      "2026-12-16",
+      "classical",
+      "Flores, Diego",
+      "Oro, Faustino",
+      -0.285826,
       0,
       1
     ]

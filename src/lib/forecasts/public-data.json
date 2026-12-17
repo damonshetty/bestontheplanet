@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-16T05:20:49.520Z",
-    "chessDatesFixedOn": "2026-12-16",
+    "trackUpdatedAt": "2026-12-17T05:20:52.011Z",
+    "chessDatesFixedOn": "2026-12-17",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -2633,8 +2633,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Italy",
+        "correct": false,
+        "brier": 0.852518,
+        "logLoss": 1.058099,
+        "favouriteId": "Uganda"
+      }
     },
     {
       "id": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
@@ -2660,8 +2666,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Kuwait",
+        "correct": true,
+        "brier": 0.311611,
+        "logLoss": 0.502067,
+        "favouriteId": "Kuwait"
+      }
     },
     {
       "id": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
@@ -2687,8 +2699,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "India",
+        "correct": true,
+        "brier": 0.209346,
+        "logLoss": 0.39087,
+        "favouriteId": "India"
+      }
     },
     {
       "id": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
@@ -3123,16 +3141,16 @@
       "evaluation": null
     }
   ],
-  "scored": 41,
+  "scored": 44,
   "trackRecord": {
     "locked": 76,
-    "scored": 41,
-    "favouritesWon": 22,
+    "scored": 44,
+    "favouritesWon": 24,
     "cricket": {
-      "n": 41,
-      "accuracy": 0.5365853658536586,
-      "brier": 0.5156742865546828,
-      "logLoss": 0.7096818284600264
+      "n": 44,
+      "accuracy": 0.5454545454545454,
+      "brier": 0.5117300049956363,
+      "logLoss": 0.70563617422358
     }
   }
 }

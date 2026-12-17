@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-15T05:20:53.490Z",
+  "updatedAt": "2026-12-17T05:20:52.011Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -1544,7 +1544,7 @@
       "name": "Italy vs Uganda, 19th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-15T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Italy",
@@ -1565,7 +1565,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561118",
       "lockMissed": false
     },
     {
@@ -1574,7 +1574,7 @@
       "name": "Kuwait vs United Arab Emirates, 20th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-15T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Kuwait",
@@ -1595,7 +1595,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561119",
       "lockMissed": false
     },
     {
@@ -1964,7 +1964,7 @@
       "name": "India vs Sri Lanka, 2nd ODI",
       "eventName": "Sri Lanka tour of India",
       "startsAt": "2026-12-16T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "India",
@@ -1985,7 +1985,7 @@
       "venue": "M. Chinnaswamy Stadium",
       "city": "Bengaluru",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1529236",
       "lockMissed": false
     },
     {
@@ -6249,6 +6249,60 @@
       "favouriteProbability": 0.678968,
       "bucket": "0.6–0.7",
       "resultId": "cricsheet-1529235"
+    },
+    {
+      "id": "eval-pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "ita-uga-odi-2026-12-15",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-17T05:20:52.011Z",
+      "actualId": "Italy",
+      "brier": 0.852518,
+      "logLoss": 1.058099,
+      "correct": false,
+      "probabilityOfActual": 0.347115,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.652885,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561118"
+    },
+    {
+      "id": "eval-pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "predictionId": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "kuw-uae-odi-2026-12-15",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-17T05:20:52.011Z",
+      "actualId": "Kuwait",
+      "brier": 0.311611,
+      "logLoss": 0.502067,
+      "correct": true,
+      "probabilityOfActual": 0.605278,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.605278,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561119"
+    },
+    {
+      "id": "eval-pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-16",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-17T05:20:52.011Z",
+      "actualId": "India",
+      "brier": 0.209346,
+      "logLoss": 0.39087,
+      "correct": true,
+      "probabilityOfActual": 0.676468,
+      "favouriteId": "India",
+      "favouriteProbability": 0.676468,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529236"
     }
   ],
   "models": [
@@ -6668,10 +6722,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 41,
-      "accuracy": 0.5365853658536586,
-      "brier": 0.5156742865546828,
-      "logLoss": 0.7096818284600264,
+      "n": 44,
+      "accuracy": 0.5454545454545454,
+      "brier": 0.5117300049956363,
+      "logLoss": 0.70563617422358,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -6725,9 +6779,9 @@
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 15,
-          "meanPredicted": 0.6278004666666667,
-          "observed": 0.4
+          "count": 18,
+          "meanPredicted": 0.6306465555555555,
+          "observed": 0.4444444444444444
         },
         {
           "label": "0.7–0.8",
