@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-17T05:20:52.011Z",
+  "updatedAt": "2026-12-18T05:20:51.089Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -1604,7 +1604,7 @@
       "name": "Italy vs Kuwait, 21st ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-17T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Italy",
@@ -1625,7 +1625,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561120",
       "lockMissed": false
     },
     {
@@ -1634,7 +1634,7 @@
       "name": "Canada vs Jersey, 22nd ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-17T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Canada",
@@ -1655,7 +1655,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561121",
       "lockMissed": false
     },
     {
@@ -6303,6 +6303,42 @@
       "favouriteProbability": 0.676468,
       "bucket": "0.6–0.7",
       "resultId": "cricsheet-1529236"
+    },
+    {
+      "id": "eval-pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "ita-kuw-odi-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-18T05:20:51.089Z",
+      "actualId": "Kuwait",
+      "brier": 0.260399,
+      "logLoss": 0.447588,
+      "correct": true,
+      "probabilityOfActual": 0.639168,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.639168,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561120"
+    },
+    {
+      "id": "eval-pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "can-jer-odi-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-18T05:20:51.089Z",
+      "actualId": "Jersey",
+      "brier": 0.111516,
+      "logLoss": 0.269359,
+      "correct": true,
+      "probabilityOfActual": 0.763869,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.763869,
+      "bucket": "0.7–0.8",
+      "resultId": "cricsheet-1561121"
     }
   ],
   "models": [
@@ -6722,10 +6758,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 44,
-      "accuracy": 0.5454545454545454,
-      "brier": 0.5117300049956363,
-      "logLoss": 0.70563617422358,
+      "n": 46,
+      "accuracy": 0.5652173913043478,
+      "brier": 0.49756598657778245,
+      "logLoss": 0.6905421431453296,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -6779,16 +6815,16 @@
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 18,
-          "meanPredicted": 0.6306465555555555,
-          "observed": 0.4444444444444444
+          "count": 19,
+          "meanPredicted": 0.631095052631579,
+          "observed": 0.47368421052631576
         },
         {
           "label": "0.7–0.8",
           "lower": 0.7,
           "upper": 0.8,
-          "count": 2,
-          "meanPredicted": 0.7092905,
+          "count": 3,
+          "meanPredicted": 0.7274833333333334,
           "observed": 1
         },
         {

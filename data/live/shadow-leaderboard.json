@@ -6,7 +6,7 @@
   "officialForecast": "champion",
   "promotion": "manual-only",
   "autoPromote": false,
-  "updatedAt": "2026-12-17T05:20:52.011Z",
+  "updatedAt": "2026-12-18T05:20:51.089Z",
   "rules": {
     "lock": "A shadow forecast is written once per fixture, beside the champion lock, and only while the start is still ahead. It is never backfilled and never shown as the official forecast.",
     "score": "Champion and challenger are scored on the same fixtures, the ones with both a champion evaluation and a shadow forecast, using the same result.",
@@ -552,6 +552,48 @@
         "logLoss": 0.26919,
         "brier": 0.111394
       }
+    },
+    {
+      "fixtureId": "ita-kuw-odi-2026-12-17",
+      "sport": "cricket",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "scoredAt": "2026-12-18T05:20:51.089Z",
+      "actualId": "Kuwait",
+      "resultId": "cricsheet-1561120",
+      "champion": {
+        "predictionId": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+        "modelId": "cricket-0.2.0-draft",
+        "probabilityOfActual": 0.639168,
+        "logLoss": 0.447588,
+        "brier": 0.260399
+      },
+      "challenger": {
+        "shadowId": "shadow-ita-kuw-odi-2026-12-17-logistic-rating-gap",
+        "probabilityOfActual": 0.549251,
+        "logLoss": 0.5992,
+        "brier": 0.406349
+      }
+    },
+    {
+      "fixtureId": "can-jer-odi-2026-12-17",
+      "sport": "cricket",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "scoredAt": "2026-12-18T05:20:51.089Z",
+      "actualId": "Jersey",
+      "resultId": "cricsheet-1561121",
+      "champion": {
+        "predictionId": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+        "modelId": "cricket-0.2.0-draft",
+        "probabilityOfActual": 0.763869,
+        "logLoss": 0.269359,
+        "brier": 0.111516
+      },
+      "challenger": {
+        "shadowId": "shadow-can-jer-odi-2026-12-17-logistic-rating-gap",
+        "probabilityOfActual": 0.590733,
+        "logLoss": 0.526391,
+        "brier": 0.334999
+      }
     }
   ],
   "skipped": [
@@ -904,53 +946,53 @@
       "championId": "cricket-0.2.0-draft",
       "challengerId": "logistic-rating-gap",
       "shadowLocked": 19,
-      "awaitingResult": 16,
+      "awaitingResult": 14,
       "skipped": 53,
       "windows": [
         {
           "window": "all",
-          "n": 3,
+          "n": 5,
           "complete": true,
           "champion": {
-            "logLoss": 0.6503453333333333,
-            "brier": 0.457825
+            "logLoss": 0.5335966,
+            "brier": 0.349078
           },
           "challenger": {
-            "logLoss": 0.5741103333333334,
-            "brier": 0.3922676666666667
+            "logLoss": 0.5695844,
+            "brier": 0.3836302
           },
-          "logLossGain": 0.07623499999999994,
-          "brierGain": 0.0655573333333333
+          "logLossGain": -0.035987800000000014,
+          "brierGain": -0.03455219999999998
         },
         {
           "window": "last-30",
-          "n": 3,
+          "n": 5,
           "complete": false,
           "champion": {
-            "logLoss": 0.6503453333333333,
-            "brier": 0.457825
+            "logLoss": 0.5335966,
+            "brier": 0.349078
           },
           "challenger": {
-            "logLoss": 0.5741103333333334,
-            "brier": 0.3922676666666667
+            "logLoss": 0.5695844,
+            "brier": 0.3836302
           },
-          "logLossGain": 0.07623499999999994,
-          "brierGain": 0.0655573333333333
+          "logLossGain": -0.035987800000000014,
+          "brierGain": -0.03455219999999998
         },
         {
           "window": "last-90",
-          "n": 3,
+          "n": 5,
           "complete": false,
           "champion": {
-            "logLoss": 0.6503453333333333,
-            "brier": 0.457825
+            "logLoss": 0.5335966,
+            "brier": 0.349078
           },
           "challenger": {
-            "logLoss": 0.5741103333333334,
-            "brier": 0.3922676666666667
+            "logLoss": 0.5695844,
+            "brier": 0.3836302
           },
-          "logLossGain": 0.07623499999999994,
-          "brierGain": 0.0655573333333333
+          "logLossGain": -0.035987800000000014,
+          "brierGain": -0.03455219999999998
         }
       ],
       "calibration": {
@@ -1008,17 +1050,17 @@
             "label": "0.6–0.7",
             "lower": 0.6,
             "upper": 0.7,
-            "count": 3,
-            "meanPredicted": 0.644877,
-            "observed": 0.6666666666666666
+            "count": 4,
+            "meanPredicted": 0.64344975,
+            "observed": 0.75
           },
           {
             "label": "0.7–0.8",
             "lower": 0.7,
             "upper": 0.8,
-            "count": 0,
-            "meanPredicted": null,
-            "observed": null
+            "count": 1,
+            "meanPredicted": 0.763869,
+            "observed": 1
           },
           {
             "label": "0.8–0.9",
@@ -1082,9 +1124,9 @@
             "label": "0.5–0.6",
             "lower": 0.5,
             "upper": 0.6,
-            "count": 2,
-            "meanPredicted": 0.5811865,
-            "observed": 0.5
+            "count": 4,
+            "meanPredicted": 0.5755892499999999,
+            "observed": 0.75
           },
           {
             "label": "0.6–0.7",
@@ -1124,13 +1166,13 @@
         "sport": "cricket",
         "status": "insufficient-sample",
         "eligible": false,
-        "n": 3,
+        "n": 5,
         "minSample": 30,
         "bar": 0.01,
-        "championLogLoss": 0.6503453333333333,
-        "challengerLogLoss": 0.5741103333333334,
-        "logLossGain": 0.07623499999999994,
-        "reason": "3 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
+        "championLogLoss": 0.5335966,
+        "challengerLogLoss": 0.5695844,
+        "logLossGain": -0.035987800000000014,
+        "reason": "5 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
         "autoPromoted": false,
         "promotion": "manual-only",
         "signOff": null

@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-17T05:20:52.011Z",
-  "asOf": "2026-12-17T05:20:52.011Z",
+  "generatedAt": "2026-12-18T05:20:51.089Z",
+  "asOf": "2026-12-18T05:20:51.089Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -1733,7 +1733,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-17T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Canada vs Jersey, 22nd ODI",
@@ -1750,7 +1750,11 @@
           "id": "Jersey",
           "probability": 0.763869
         }
-      ]
+      ],
+      "actual": "Jersey",
+      "brier": 0.111516,
+      "logLoss": 0.269359,
+      "correct": true
     },
     {
       "id": "bdeb568f-7108-2351-a62f-986129c91142",
@@ -1758,7 +1762,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-17T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Italy vs Kuwait, 21st ODI",
@@ -1775,7 +1779,11 @@
           "id": "Kuwait",
           "probability": 0.639168
         }
-      ]
+      ],
+      "actual": "Kuwait",
+      "brier": 0.260399,
+      "logLoss": 0.447588,
+      "correct": true
     },
     {
       "id": "300d9c5b-5357-5555-ac44-05612263f9ce",
@@ -3379,16 +3387,74 @@
       "brier": 0.209346,
       "logLoss": 0.39087,
       "correct": true
+    },
+    {
+      "id": "eef74428-932b-dd5f-a3a6-181e8b4df239",
+      "matchId": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Canada vs Jersey, 22nd ODI",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "sideA": "Canada",
+      "sideB": "Jersey",
+      "outcomes": [
+        {
+          "id": "Canada",
+          "probability": 0.236131
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.763869
+        }
+      ],
+      "actual": "Jersey",
+      "brier": 0.111516,
+      "logLoss": 0.269359,
+      "correct": true
+    },
+    {
+      "id": "bdeb568f-7108-2351-a62f-986129c91142",
+      "matchId": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Italy vs Kuwait, 21st ODI",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "sideA": "Italy",
+      "sideB": "Kuwait",
+      "outcomes": [
+        {
+          "id": "Italy",
+          "probability": 0.360832
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.639168
+        }
+      ],
+      "actual": "Kuwait",
+      "brier": 0.260399,
+      "logLoss": 0.447588,
+      "correct": true
     }
   ],
   "calibration": [
     {
       "sport": "cricket",
       "modelName": "cricket-0.2.0-draft",
-      "counted": 44,
-      "accuracy": 0.5454545454545454,
-      "brier": 0.5117300049956363,
-      "logLoss": 0.70563617422358,
+      "counted": 46,
+      "accuracy": 0.5652173913043478,
+      "brier": 0.49756598657778245,
+      "logLoss": 0.6905421431453296,
       "buckets": [
         {
           "label": "0.5–0.6",
@@ -3402,16 +3468,16 @@
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 18,
-          "meanPredicted": 0.6306465555555555,
-          "observed": 0.4444444444444444
+          "count": 19,
+          "meanPredicted": 0.631095052631579,
+          "observed": 0.47368421052631576
         },
         {
           "label": "0.7–0.8",
           "lower": 0.7,
           "upper": 0.8,
-          "count": 2,
-          "meanPredicted": 0.7092905,
+          "count": 3,
+          "meanPredicted": 0.7274833333333334,
           "observed": 1
         }
       ]

@@ -235,8 +235,8 @@
   },
   "builtAt": "2026-12-14T20:27:00.000Z",
   "coveredThrough": {
-    "cricket": "2026-12-16",
-    "chess": "2026-12-16"
+    "cricket": "2026-12-17",
+    "chess": "2026-12-17"
   },
   "columns": [
     "id",
@@ -49953,6 +49953,26 @@
       0.25585,
       0,
       0
+    ],
+    [
+      "cricsheet-1561120",
+      "2026-12-17",
+      "odi",
+      "Italy",
+      "Kuwait",
+      -0.07162,
+      0,
+      1
+    ],
+    [
+      "cricsheet-1561121",
+      "2026-12-17",
+      "odi",
+      "Canada",
+      "Jersey",
+      -0.126654,
+      0,
+      1
     ]
   ],
   "chess": [
@@ -80514,6 +80534,26 @@
       "Flores, Diego",
       "Oro, Faustino",
       -0.285826,
+      0,
+      1
+    ],
+    [
+      "lichess-b6N5fSj7",
+      "2026-12-17",
+      "classical",
+      "Oro, Faustino",
+      "Tari, Aryan",
+      -0.102074,
+      0,
+      1
+    ],
+    [
+      "lichess-Ogxp7PnV",
+      "2026-12-17",
+      "classical",
+      "Shirov, Alexei",
+      "Granda Zuniga, Julio E",
+      -0.089613,
       0,
       1
     ]
