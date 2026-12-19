@@ -1,0 +1,1864 @@
+{
+  "schema": "challenger-public/1",
+  "promotion": "manual-only",
+  "promotionNote": "Promotion is manual only. The nightly job does not read challenger files, does not fit this model, and does not replace the champion. A locked forecast stays on the model that wrote it. A person would have to change the champion by hand, and that change must not edit a locked probability.",
+  "studies": [
+    {
+      "sport": "cricket",
+      "championId": "cricket-0.2.0-draft",
+      "championVersion": "0.2.0-draft",
+      "cutoff": "2025-12-31",
+      "trainFrom": "2002-06-27",
+      "trainTo": "2025-12-29",
+      "trainN": 6127,
+      "testFrom": "2026-01-04",
+      "testTo": "2026-11-24",
+      "testN": 679,
+      "features": "Pre-match blended Elo gap from the cricket champion, divided by the Elo scale of 400. Side A is the alphabetically first side, so the gap does not depend on who won. Home is +1 when side A is at home, −1 when side B is at home, and 0 at a neutral venue. There is no intercept, so swapping the sides swaps the probability. Home is kept only when it lowers log loss on the training matches.",
+      "homeUsed": true,
+      "homeNote": "Home is included. On the training matches it lowered log loss by 0.0064, from matches before the cut-off only.",
+      "outcomes": "Two outcomes, a win for either side. Draws are not scored.",
+      "models": [
+        {
+          "id": "cricket-0.2.0-draft",
+          "label": "Champion 0.2.0-draft",
+          "role": "champion",
+          "overall": {
+            "n": 679,
+            "logLoss": 0.657975559958161,
+            "brier": 0.4658948132653245,
+            "accuracy": 0.5920471281296024
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.6422308792454797,
+                "brier": 0.4505232609046544,
+                "accuracy": 0.625
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 539,
+                "logLoss": 0.6521041372969507,
+                "brier": 0.4603240457759021,
+                "accuracy": 0.601113172541744
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 116,
+                "logLoss": 0.6885149491951993,
+                "brier": 0.49495999372613947,
+                "accuracy": 0.5431034482758621
+              }
+            }
+          ],
+          "logLossGainVsChampion": 0,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "logistic-rating-gap",
+          "label": "Logistic regression",
+          "role": "challenger",
+          "overall": {
+            "n": 679,
+            "logLoss": 0.650727280064716,
+            "brier": 0.45961768051860885,
+            "accuracy": 0.6008836524300442
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.6020773202184855,
+                "brier": 0.4137564746729833,
+                "accuracy": 0.6666666666666666
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 539,
+                "logLoss": 0.6444087137303093,
+                "brier": 0.4538934802061264,
+                "accuracy": 0.608534322820037
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 116,
+                "logLoss": 0.6901523342936356,
+                "brier": 0.4957039986972528,
+                "accuracy": 0.5517241379310345
+              }
+            }
+          ],
+          "logLossGainVsChampion": 0.007248279893445009,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "coin-flip",
+          "label": "Coin flip",
+          "role": "baseline",
+          "overall": {
+            "n": 679,
+            "logLoss": 0.693147180559947,
+            "brier": 0.5,
+            "accuracy": 0
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.6931471805599453,
+                "brier": 0.5,
+                "accuracy": 0
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 539,
+                "logLoss": 0.6931471805599468,
+                "brier": 0.5,
+                "accuracy": 0
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 116,
+                "logLoss": 0.6931471805599461,
+                "brier": 0.5,
+                "accuracy": 0
+              }
+            }
+          ],
+          "logLossGainVsChampion": -0.03517162060178591,
+          "beatsChampionBy001": false
+        }
+      ]
+    },
+    {
+      "sport": "chess",
+      "championId": "chess-0.3.0-draft",
+      "championVersion": "0.3.0-draft",
+      "cutoff": "2025-10-27",
+      "trainFrom": "2023-10-12",
+      "trainTo": "2025-10-01",
+      "trainN": 1643,
+      "testFrom": "2025-11-01",
+      "testTo": "2026-10-25",
+      "testN": 627,
+      "features": "Pre-match blended Elo gap from the chess champion, White minus Black, divided by 400, plus an intercept for a White win and an intercept for a draw. The gap is taken before the champion’s White-offset bonus. The champion probability still includes that bonus and the draw curve, both fit on earlier games only. Chess rows have no home side.",
+      "homeUsed": false,
+      "homeNote": "Chess rows have no home side, so there is no home flag. The two intercepts are a White win and a draw against a Black win. They stand in for White’s first move.",
+      "outcomes": "Three outcomes: White win, draw, Black win.",
+      "models": [
+        {
+          "id": "chess-0.3.0-draft",
+          "label": "Champion 0.3.0-draft",
+          "role": "champion",
+          "overall": {
+            "n": 627,
+            "logLoss": 0.9252520548712859,
+            "brier": 0.548908629054916,
+            "accuracy": 0.6156299840510366
+          },
+          "byFormat": [
+            {
+              "format": "classical",
+              "label": "Classical",
+              "metrics": {
+                "n": 627,
+                "logLoss": 0.9252520548712859,
+                "brier": 0.548908629054916,
+                "accuracy": 0.6156299840510366
+              }
+            }
+          ],
+          "logLossGainVsChampion": 0,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "logistic-multinomial",
+          "label": "Multinomial logistic regression",
+          "role": "challenger",
+          "overall": {
+            "n": 627,
+            "logLoss": 0.9267980802105544,
+            "brier": 0.5495506281711668,
+            "accuracy": 0.6140350877192983
+          },
+          "byFormat": [
+            {
+              "format": "classical",
+              "label": "Classical",
+              "metrics": {
+                "n": 627,
+                "logLoss": 0.9267980802105544,
+                "brier": 0.5495506281711668,
+                "accuracy": 0.6140350877192983
+              }
+            }
+          ],
+          "logLossGainVsChampion": -0.0015460253392685086,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "coin-flip",
+          "label": "Three-way coin",
+          "role": "baseline",
+          "overall": {
+            "n": 627,
+            "logLoss": 1.0986122886681222,
+            "brier": 0.6666666666666716,
+            "accuracy": 0
+          },
+          "byFormat": [
+            {
+              "format": "classical",
+              "label": "Classical",
+              "metrics": {
+                "n": 627,
+                "logLoss": 1.0986122886681222,
+                "brier": 0.6666666666666716,
+                "accuracy": 0
+              }
+            }
+          ],
+          "logLossGainVsChampion": -0.1733602337968363,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "draw-rate",
+          "label": "Draw-rate baseline",
+          "role": "baseline",
+          "overall": {
+            "n": 627,
+            "logLoss": 0.9310113746733178,
+            "brier": 0.5491081560178942,
+            "accuracy": 0.6156299840510366
+          },
+          "byFormat": [
+            {
+              "format": "classical",
+              "label": "Classical",
+              "metrics": {
+                "n": 627,
+                "logLoss": 0.9310113746733178,
+                "brier": 0.5491081560178942,
+                "accuracy": 0.6156299840510366
+              }
+            }
+          ],
+          "logLossGainVsChampion": -0.005759319802031926,
+          "beatsChampionBy001": false
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "id": "pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Ireland, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-27",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Namibia",
+          "champion": 0.46205,
+          "logistic": 0.54086
+        },
+        {
+          "id": "Ireland",
+          "champion": 0.53795,
+          "logistic": 0.45914
+        }
+      ]
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Netherlands vs Oman, ODI",
+      "format": "odi",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-27",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Netherlands",
+          "champion": 0.60295,
+          "logistic": 0.669214
+        },
+        {
+          "id": "Oman",
+          "champion": 0.39705,
+          "logistic": 0.330786
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 3rd T20I",
+      "format": "t20",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-27",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.47863,
+          "logistic": 0.518926
+        },
+        {
+          "id": "India",
+          "champion": 0.52137,
+          "logistic": 0.481074
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Australia, 3rd Test",
+      "format": "test",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-27",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.535199,
+          "logistic": 0.647285
+        },
+        {
+          "id": "Australia",
+          "champion": 0.464801,
+          "logistic": 0.352715
+        }
+      ]
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Zimbabwe vs Afghanistan, 1st T20I",
+      "format": "t20",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-27",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Zimbabwe",
+          "champion": 0.442875,
+          "logistic": 0.430354
+        },
+        {
+          "id": "Afghanistan",
+          "champion": 0.557125,
+          "logistic": 0.569646
+        }
+      ]
+    },
+    {
+      "id": "pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Bangladesh vs West Indies, 1st Test",
+      "format": "test",
+      "startsAt": "2026-10-28T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-28",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Bangladesh",
+          "champion": 0.51092,
+          "logistic": 0.558188
+        },
+        {
+          "id": "West Indies",
+          "champion": 0.48908,
+          "logistic": 0.441812
+        }
+      ]
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "United Arab Emirates vs Oman, ODI",
+      "format": "odi",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-29",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.558297,
+          "logistic": 0.583571
+        },
+        {
+          "id": "Oman",
+          "champion": 0.441703,
+          "logistic": 0.416429
+        }
+      ]
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Zimbabwe vs Afghanistan, 2nd T20I",
+      "format": "t20",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-29",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Zimbabwe",
+          "champion": 0.44304,
+          "logistic": 0.430662
+        },
+        {
+          "id": "Afghanistan",
+          "champion": 0.55696,
+          "logistic": 0.569338
+        }
+      ]
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Ireland, 4th ODI",
+      "format": "odi",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-30",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Namibia",
+          "champion": 0.461395,
+          "logistic": 0.581873
+        },
+        {
+          "id": "Ireland",
+          "champion": 0.538605,
+          "logistic": 0.418127
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 4th T20I",
+      "format": "t20",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-30",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.475768,
+          "logistic": 0.493199
+        },
+        {
+          "id": "India",
+          "champion": 0.524232,
+          "logistic": 0.506801
+        }
+      ]
+    },
+    {
+      "id": "pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "United Arab Emirates vs Netherlands, ODI",
+      "format": "odi",
+      "startsAt": "2026-10-31T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-10-31",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.456007,
+          "logistic": 0.399864
+        },
+        {
+          "id": "Netherlands",
+          "champion": 0.543993,
+          "logistic": 0.600136
+        }
+      ]
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Ireland, 5th ODI",
+      "format": "odi",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-01",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Namibia",
+          "champion": 0.461124,
+          "logistic": 0.543927
+        },
+        {
+          "id": "Ireland",
+          "champion": 0.538876,
+          "logistic": 0.456073
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 5th T20I",
+      "format": "t20",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-01",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.472653,
+          "logistic": 0.517809
+        },
+        {
+          "id": "India",
+          "champion": 0.527347,
+          "logistic": 0.482191
+        }
+      ]
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-11-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Zimbabwe vs Afghanistan, 3rd T20I",
+      "format": "t20",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-01",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Zimbabwe",
+          "champion": 0.443205,
+          "logistic": 0.430947
+        },
+        {
+          "id": "Afghanistan",
+          "champion": 0.556795,
+          "logistic": 0.569053
+        }
+      ]
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Netherlands vs Oman, ODI",
+      "format": "odi",
+      "startsAt": "2026-11-02T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-02",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Netherlands",
+          "champion": 0.602409,
+          "logistic": 0.673327
+        },
+        {
+          "id": "Oman",
+          "champion": 0.397591,
+          "logistic": 0.326673
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 1st ODI",
+      "format": "odi",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-04",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.468755,
+          "logistic": 0.540574
+        },
+        {
+          "id": "India",
+          "champion": 0.531245,
+          "logistic": 0.459426
+        }
+      ]
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "United Arab Emirates vs Oman, ODI",
+      "format": "odi",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-04",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.557104,
+          "logistic": 0.629306
+        },
+        {
+          "id": "Oman",
+          "champion": 0.442896,
+          "logistic": 0.370694
+        }
+      ]
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Afghanistan vs Zimbabwe, 1st Test",
+      "format": "test",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-05",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Afghanistan",
+          "champion": 0.556572,
+          "logistic": 0.568734
+        },
+        {
+          "id": "Zimbabwe",
+          "champion": 0.443428,
+          "logistic": 0.431266
+        }
+      ]
+    },
+    {
+      "id": "pred-ban-wi-test-2026-11-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Bangladesh vs West Indies, 2nd Test",
+      "format": "test",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-05",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Bangladesh",
+          "champion": 0.534144,
+          "logistic": 0.546755
+        },
+        {
+          "id": "West Indies",
+          "champion": 0.465856,
+          "logistic": 0.453245
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2026-11-07T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-07",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.472267,
+          "logistic": 0.517527
+        },
+        {
+          "id": "India",
+          "champion": 0.527733,
+          "logistic": 0.482473
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2026-11-10T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-10",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.471615,
+          "logistic": 0.492244
+        },
+        {
+          "id": "India",
+          "champion": 0.528385,
+          "logistic": 0.507756
+        }
+      ]
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Afghanistan vs Zimbabwe, 2nd Test",
+      "format": "test",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-13",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Afghanistan",
+          "champion": 0.556917,
+          "logistic": 0.569442
+        },
+        {
+          "id": "Zimbabwe",
+          "champion": 0.443083,
+          "logistic": 0.430558
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 4th ODI",
+      "format": "odi",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-13",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.468403,
+          "logistic": 0.48934
+        },
+        {
+          "id": "India",
+          "champion": 0.531597,
+          "logistic": 0.51066
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 5th ODI",
+      "format": "odi",
+      "startsAt": "2026-11-15T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-15",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.465446,
+          "logistic": 0.518153
+        },
+        {
+          "id": "India",
+          "champion": 0.534554,
+          "logistic": 0.481847
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 1st Test",
+      "format": "test",
+      "startsAt": "2026-11-19T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-19",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.458517,
+          "logistic": 0.488292
+        },
+        {
+          "id": "India",
+          "champion": 0.541483,
+          "logistic": 0.511708
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs India, 2nd Test",
+      "format": "test",
+      "startsAt": "2026-11-27T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-11-27",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.446819,
+          "logistic": 0.479134
+        },
+        {
+          "id": "India",
+          "champion": 0.553181,
+          "logistic": 0.520866
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 1st ODI",
+      "format": "odi",
+      "startsAt": "2026-12-01T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-01",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.609503,
+          "logistic": 0.779827
+        },
+        {
+          "id": "Bangladesh",
+          "champion": 0.390497,
+          "logistic": 0.220173
+        }
+      ]
+    },
+    {
+      "id": "pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs England, 5th T20I",
+      "format": "t20",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-02",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Australia",
+          "champion": 0.412412,
+          "logistic": 0.480566
+        },
+        {
+          "id": "England",
+          "champion": 0.587588,
+          "logistic": 0.519434
+        }
+      ]
+    },
+    {
+      "id": "pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs Uganda, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-04",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Namibia",
+          "champion": 0.375187,
+          "logistic": 0.359455
+        },
+        {
+          "id": "Uganda",
+          "champion": 0.624813,
+          "logistic": 0.640545
+        }
+      ]
+    },
+    {
+      "id": "pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Italy, 1st ODI",
+      "format": "odi",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-04",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Nepal",
+          "champion": 0.621876,
+          "logistic": 0.662595
+        },
+        {
+          "id": "Italy",
+          "champion": 0.378124,
+          "logistic": 0.337405
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-04",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.619284,
+          "logistic": 0.786844
+        },
+        {
+          "id": "Bangladesh",
+          "champion": 0.380716,
+          "logistic": 0.213156
+        }
+      ]
+    },
+    {
+      "id": "pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Kuwait, 4th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-05",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Canada",
+          "champion": 0.284921,
+          "logistic": 0.299885
+        },
+        {
+          "id": "Kuwait",
+          "champion": 0.715079,
+          "logistic": 0.700115
+        }
+      ]
+    },
+    {
+      "id": "pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs United Arab Emirates, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-05",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Jersey",
+          "champion": 0.671791,
+          "logistic": 0.708254
+        },
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.328209,
+          "logistic": 0.291746
+        }
+      ]
+    },
+    {
+      "id": "pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Namibia, 6th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-06",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Italy",
+          "champion": 0.45447,
+          "logistic": 0.421421
+        },
+        {
+          "id": "Namibia",
+          "champion": 0.54553,
+          "logistic": 0.578579
+        }
+      ]
+    },
+    {
+      "id": "pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Uganda, 5th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-06",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Nepal",
+          "champion": 0.456228,
+          "logistic": 0.444999
+        },
+        {
+          "id": "Uganda",
+          "champion": 0.543772,
+          "logistic": 0.555001
+        }
+      ]
+    },
+    {
+      "id": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs United Arab Emirates, 8th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-07",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Canada",
+          "champion": 0.369166,
+          "logistic": 0.408468
+        },
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.630834,
+          "logistic": 0.591532
+        }
+      ]
+    },
+    {
+      "id": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs Kuwait, 7th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-07",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Jersey",
+          "champion": 0.572935,
+          "logistic": 0.600963
+        },
+        {
+          "id": "Kuwait",
+          "champion": 0.427065,
+          "logistic": 0.399037
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-07",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.616011,
+          "logistic": 0.784843
+        },
+        {
+          "id": "Bangladesh",
+          "champion": 0.383989,
+          "logistic": 0.215157
+        }
+      ]
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 1st Test",
+      "format": "test",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-09",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Australia",
+          "champion": 0.516225,
+          "logistic": 0.582597
+        },
+        {
+          "id": "New Zealand",
+          "champion": 0.483775,
+          "logistic": 0.417403
+        }
+      ]
+    },
+    {
+      "id": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Italy, 9th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-09",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Canada",
+          "champion": 0.427335,
+          "logistic": 0.485482
+        },
+        {
+          "id": "Italy",
+          "champion": 0.572665,
+          "logistic": 0.514518
+        }
+      ]
+    },
+    {
+      "id": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs Uganda, 10th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-09",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Jersey",
+          "champion": 0.561672,
+          "logistic": 0.575326
+        },
+        {
+          "id": "Uganda",
+          "champion": 0.438328,
+          "logistic": 0.424674
+        }
+      ]
+    },
+    {
+      "id": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Kuwait vs Namibia, 12th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-10",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Kuwait",
+          "champion": 0.609491,
+          "logistic": 0.615945
+        },
+        {
+          "id": "Namibia",
+          "champion": 0.390509,
+          "logistic": 0.384055
+        }
+      ]
+    },
+    {
+      "id": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs United Arab Emirates, 11th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-10",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Nepal",
+          "champion": 0.582778,
+          "logistic": 0.589642
+        },
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.417222,
+          "logistic": 0.410358
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 1st T20I",
+      "format": "t20",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-10",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.621564,
+          "logistic": 0.788765
+        },
+        {
+          "id": "Bangladesh",
+          "champion": 0.378436,
+          "logistic": 0.211235
+        }
+      ]
+    },
+    {
+      "id": "pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Namibia, 14th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-12",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Canada",
+          "champion": 0.371668,
+          "logistic": 0.407157
+        },
+        {
+          "id": "Namibia",
+          "champion": 0.628332,
+          "logistic": 0.592843
+        }
+      ]
+    },
+    {
+      "id": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Jersey, 13th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-12",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Nepal",
+          "champion": 0.396162,
+          "logistic": 0.371826
+        },
+        {
+          "id": "Jersey",
+          "champion": 0.603838,
+          "logistic": 0.628174
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-12-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 2nd T20I",
+      "format": "t20",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-12",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.626841,
+          "logistic": 0.792403
+        },
+        {
+          "id": "Bangladesh",
+          "champion": 0.373159,
+          "logistic": 0.207597
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 1st ODI",
+      "format": "odi",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-13",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.678968,
+          "logistic": 0.764255
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.321032,
+          "logistic": 0.235745
+        }
+      ]
+    },
+    {
+      "id": "pred-ita-uae-odi-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs United Arab Emirates, 16th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-13",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Italy",
+          "champion": 0.451702,
+          "logistic": 0.423021
+        },
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.548298,
+          "logistic": 0.576979
+        }
+      ]
+    },
+    {
+      "id": "pred-kuw-uga-odi-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Kuwait vs Uganda, 15th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-13",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Kuwait",
+          "champion": 0.486869,
+          "logistic": 0.473453
+        },
+        {
+          "id": "Uganda",
+          "champion": 0.513131,
+          "logistic": 0.526547
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs Bangladesh, 3rd T20I",
+      "format": "t20",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-13",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.623536,
+          "logistic": 0.79052
+        },
+        {
+          "id": "Bangladesh",
+          "champion": 0.376464,
+          "logistic": 0.20948
+        }
+      ]
+    },
+    {
+      "id": "pred-jer-nam-odi-2026-12-14-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Jersey vs Namibia, 18th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-14",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Jersey",
+          "champion": 0.675343,
+          "logistic": 0.707407
+        },
+        {
+          "id": "Namibia",
+          "champion": 0.324657,
+          "logistic": 0.292593
+        }
+      ]
+    },
+    {
+      "id": "pred-nep-can-odi-2026-12-14-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Canada, 17th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-14",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Nepal",
+          "champion": 0.703502,
+          "logistic": 0.675553
+        },
+        {
+          "id": "Canada",
+          "champion": 0.296498,
+          "logistic": 0.324447
+        }
+      ]
+    },
+    {
+      "id": "pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Uganda, 19th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-15",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Italy",
+          "champion": 0.347115,
+          "logistic": 0.290064
+        },
+        {
+          "id": "Uganda",
+          "champion": 0.652885,
+          "logistic": 0.709936
+        }
+      ]
+    },
+    {
+      "id": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Kuwait vs United Arab Emirates, 20th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-15",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Kuwait",
+          "champion": 0.605278,
+          "logistic": 0.617557
+        },
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.394722,
+          "logistic": 0.382443
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-16",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.676468,
+          "logistic": 0.762587
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.323532,
+          "logistic": 0.237413
+        }
+      ]
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 2nd Test",
+      "format": "test",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-17",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Australia",
+          "champion": 0.521019,
+          "logistic": 0.587032
+        },
+        {
+          "id": "New Zealand",
+          "champion": 0.478981,
+          "logistic": 0.412968
+        }
+      ]
+    },
+    {
+      "id": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Jersey, 22nd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-17",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Canada",
+          "champion": 0.236131,
+          "logistic": 0.221374
+        },
+        {
+          "id": "Jersey",
+          "champion": 0.763869,
+          "logistic": 0.778626
+        }
+      ]
+    },
+    {
+      "id": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Kuwait, 21st ODI",
+      "format": "odi",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-17",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Italy",
+          "champion": 0.360832,
+          "logistic": 0.31239
+        },
+        {
+          "id": "Kuwait",
+          "champion": 0.639168,
+          "logistic": 0.68761
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 1st Test",
+      "format": "test",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-17",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.460382,
+          "logistic": 0.635444
+        },
+        {
+          "id": "England",
+          "champion": 0.539618,
+          "logistic": 0.364556
+        }
+      ]
+    },
+    {
+      "id": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Namibia, 23rd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-18",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Nepal",
+          "champion": 0.587319,
+          "logistic": 0.588534
+        },
+        {
+          "id": "Namibia",
+          "champion": 0.412681,
+          "logistic": 0.411466
+        }
+      ]
+    },
+    {
+      "id": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Uganda vs United Arab Emirates, 24th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-18",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Uganda",
+          "champion": 0.620423,
+          "logistic": 0.642261
+        },
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.379577,
+          "logistic": 0.357739
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-19",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.676135,
+          "logistic": 0.762403
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.323865,
+          "logistic": 0.237597
+        }
+      ]
+    },
+    {
+      "id": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Italy vs Jersey, 26th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-20",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Italy",
+          "champion": 0.30399,
+          "logistic": 0.232022
+        },
+        {
+          "id": "Jersey",
+          "champion": 0.69601,
+          "logistic": 0.767978
+        }
+      ]
+    },
+    {
+      "id": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Namibia vs United Arab Emirates, 25th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-20",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Namibia",
+          "champion": 0.496354,
+          "logistic": 0.501473
+        },
+        {
+          "id": "United Arab Emirates",
+          "champion": 0.503646,
+          "logistic": 0.498527
+        }
+      ]
+    },
+    {
+      "id": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Canada vs Uganda, 28th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-21",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Canada",
+          "champion": 0.271261,
+          "logistic": 0.277948
+        },
+        {
+          "id": "Uganda",
+          "champion": 0.728739,
+          "logistic": 0.722052
+        }
+      ]
+    },
+    {
+      "id": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Nepal vs Kuwait, 27th ODI",
+      "format": "odi",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-21",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Nepal",
+          "champion": 0.470958,
+          "logistic": 0.471481
+        },
+        {
+          "id": "Kuwait",
+          "champion": 0.529042,
+          "logistic": 0.528519
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 1st T20I",
+      "format": "t20",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-22",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.672997,
+          "logistic": 0.759984
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.327003,
+          "logistic": 0.240016
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 2nd T20I",
+      "format": "t20",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-24",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.672956,
+          "logistic": 0.759984
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.327044,
+          "logistic": 0.240016
+        }
+      ]
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 3rd Test",
+      "format": "test",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-26",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Australia",
+          "champion": 0.520073,
+          "logistic": 0.58647
+        },
+        {
+          "id": "New Zealand",
+          "champion": 0.479927,
+          "logistic": 0.41353
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 2nd Test",
+      "format": "test",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-26",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.460679,
+          "logistic": 0.636848
+        },
+        {
+          "id": "England",
+          "champion": 0.539321,
+          "logistic": 0.363152
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Sri Lanka, 3rd T20I",
+      "format": "t20",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2026-12-27",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.672891,
+          "logistic": 0.759983
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.327109,
+          "logistic": 0.240017
+        }
+      ]
+    }
+  ]
+}

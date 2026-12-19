@@ -53,3 +53,6 @@ data/drafts/
 # Local-only generated drafts and reports
 data/drafts/
 data/reports/
+# Full challenger shadow. `npm run challengers` rebuilds it. The page reads
+# src/lib/forecasts/challenger-public.json instead.
+data/live/challengers.json
