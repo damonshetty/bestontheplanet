@@ -236,7 +236,7 @@
   "builtAt": "2026-12-14T20:27:00.000Z",
   "coveredThrough": {
     "cricket": "2026-12-17",
-    "chess": "2026-12-17"
+    "chess": "2026-12-18"
   },
   "columns": [
     "id",
@@ -80554,6 +80554,66 @@
       "Shirov, Alexei",
       "Granda Zuniga, Julio E",
       -0.089613,
+      0,
+      1
+    ],
+    [
+      "lichess-7UvzG80r",
+      "2026-12-18",
+      "classical",
+      "Travadon, Loic",
+      "Maurizzi, MarcAndria",
+      0,
+      0,
+      2
+    ],
+    [
+      "lichess-dH2cy5yE",
+      "2026-12-18",
+      "classical",
+      "Seemann, Jakub",
+      "Aditya Mittal",
+      -0.155585,
+      0,
+      1
+    ],
+    [
+      "lichess-QVUYFTKE",
+      "2026-12-18",
+      "classical",
+      "Oro, Faustino",
+      "Mareco, Sandro",
+      0.038715,
+      0,
+      1
+    ],
+    [
+      "lichess-r0ApiKtO",
+      "2026-12-18",
+      "classical",
+      "Raja Rithvik R",
+      "Seemann, Jakub",
+      0.155585,
+      0,
+      1
+    ],
+    [
+      "lichess-sD8Svs4G",
+      "2026-12-18",
+      "classical",
+      "Maurizzi, MarcAndria",
+      "Raja Rithvik R",
+      0,
+      0,
+      1
+    ],
+    [
+      "lichess-VukKxEQa",
+      "2026-12-18",
+      "classical",
+      "Flores, Diego",
+      "Cheparinov, Ivan",
+      -0.167021,
       0,
       1
     ]
