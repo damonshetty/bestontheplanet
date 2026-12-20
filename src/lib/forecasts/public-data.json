@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-19T05:20:54.460Z",
-    "chessDatesFixedOn": "2026-12-19",
+    "trackUpdatedAt": "2026-12-20T05:20:49.563Z",
+    "chessDatesFixedOn": "2026-12-20",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -2852,8 +2852,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Nepal",
+        "correct": true,
+        "brier": 0.340611,
+        "logLoss": 0.532187,
+        "favouriteId": "Nepal"
+      }
     },
     {
       "id": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
@@ -2879,8 +2885,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "United Arab Emirates",
+        "correct": false,
+        "brier": 0.769849,
+        "logLoss": 0.968698,
+        "favouriteId": "Uganda"
+      }
     },
     {
       "id": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
@@ -2906,8 +2918,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "India",
+        "correct": true,
+        "brier": 0.209777,
+        "logLoss": 0.391363,
+        "favouriteId": "India"
+      }
     },
     {
       "id": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
@@ -3153,16 +3171,16 @@
       "evaluation": null
     }
   ],
-  "scored": 46,
+  "scored": 49,
   "trackRecord": {
     "locked": 76,
-    "scored": 46,
-    "favouritesWon": 26,
+    "scored": 49,
+    "favouritesWon": 28,
     "cricket": {
-      "n": 46,
-      "accuracy": 0.5652173913043478,
-      "brier": 0.49756598657778245,
-      "logLoss": 0.6905421431453296
+      "n": 49,
+      "accuracy": 0.5714285714285714,
+      "brier": 0.49404638923281613,
+      "logLoss": 0.686881348431338
     }
   }
 }

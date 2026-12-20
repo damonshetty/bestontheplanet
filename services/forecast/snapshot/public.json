@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-18T05:20:51.089Z",
-  "asOf": "2026-12-18T05:20:51.089Z",
+  "generatedAt": "2026-12-20T05:20:49.563Z",
+  "asOf": "2026-12-20T05:20:49.563Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -1816,7 +1816,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-18T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Nepal vs Namibia, 23rd ODI",
@@ -1833,7 +1833,11 @@
           "id": "Namibia",
           "probability": 0.412681
         }
-      ]
+      ],
+      "actual": "Nepal",
+      "brier": 0.340611,
+      "logLoss": 0.532187,
+      "correct": true
     },
     {
       "id": "25f3a79a-f9ae-765a-9eec-4d76f03046a4",
@@ -1841,7 +1845,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-18T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "Uganda vs United Arab Emirates, 24th ODI",
@@ -1858,7 +1862,11 @@
           "id": "United Arab Emirates",
           "probability": 0.379577
         }
-      ]
+      ],
+      "actual": "United Arab Emirates",
+      "brier": 0.769849,
+      "logLoss": 0.968698,
+      "correct": false
     },
     {
       "id": "ae1c6634-1ec1-2f54-8137-34c0b6c7717d",
@@ -1866,7 +1874,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-19T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "India vs Sri Lanka, 3rd ODI",
@@ -1883,7 +1891,11 @@
           "id": "Sri Lanka",
           "probability": 0.323865
         }
-      ]
+      ],
+      "actual": "India",
+      "brier": 0.209777,
+      "logLoss": 0.391363,
+      "correct": true
     },
     {
       "id": "64149aec-4c41-6150-958a-f87dc7cfd158",
@@ -3445,32 +3457,119 @@
       "brier": 0.260399,
       "logLoss": 0.447588,
       "correct": true
+    },
+    {
+      "id": "6595733a-afd8-d250-a840-276b1e50fb7f",
+      "matchId": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Nepal vs Namibia, 23rd ODI",
+      "format": "odi",
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "sideA": "Nepal",
+      "sideB": "Namibia",
+      "outcomes": [
+        {
+          "id": "Nepal",
+          "probability": 0.587319
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.412681
+        }
+      ],
+      "actual": "Nepal",
+      "brier": 0.340611,
+      "logLoss": 0.532187,
+      "correct": true
+    },
+    {
+      "id": "25f3a79a-f9ae-765a-9eec-4d76f03046a4",
+      "matchId": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Uganda vs United Arab Emirates, 24th ODI",
+      "format": "odi",
+      "venue": "Mulpani International Cricket Ground, Mulpani",
+      "sideA": "Uganda",
+      "sideB": "United Arab Emirates",
+      "outcomes": [
+        {
+          "id": "Uganda",
+          "probability": 0.620423
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.379577
+        }
+      ],
+      "actual": "United Arab Emirates",
+      "brier": 0.769849,
+      "logLoss": 0.968698,
+      "correct": false
+    },
+    {
+      "id": "ae1c6634-1ec1-2f54-8137-34c0b6c7717d",
+      "matchId": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Sri Lanka, 3rd ODI",
+      "format": "odi",
+      "venue": "Narendra Modi Stadium, Ahmedabad",
+      "sideA": "India",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.676135
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.323865
+        }
+      ],
+      "actual": "India",
+      "brier": 0.209777,
+      "logLoss": 0.391363,
+      "correct": true
     }
   ],
   "calibration": [
     {
       "sport": "cricket",
       "modelName": "cricket-0.2.0-draft",
-      "counted": 46,
-      "accuracy": 0.5652173913043478,
-      "brier": 0.49756598657778245,
-      "logLoss": 0.6905421431453296,
+      "counted": 49,
+      "accuracy": 0.5714285714285714,
+      "brier": 0.49404638923281613,
+      "logLoss": 0.686881348431338,
       "buckets": [
         {
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 24,
-          "meanPredicted": 0.5436412916666665,
-          "observed": 0.5833333333333334
+          "count": 25,
+          "meanPredicted": 0.5453883999999999,
+          "observed": 0.6
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 19,
-          "meanPredicted": 0.631095052631579,
-          "observed": 0.47368421052631576
+          "count": 21,
+          "meanPredicted": 0.6327316190476191,
+          "observed": 0.47619047619047616
         },
         {
           "label": "0.7–0.8",

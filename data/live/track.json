@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-18T05:20:51.089Z",
+  "updatedAt": "2026-12-20T05:20:49.563Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -1664,7 +1664,7 @@
       "name": "Nepal vs Namibia, 23rd ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-18T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Nepal",
@@ -1685,7 +1685,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561122",
       "lockMissed": false
     },
     {
@@ -1694,7 +1694,7 @@
       "name": "Uganda vs United Arab Emirates, 24th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-18T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Uganda",
@@ -1715,7 +1715,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561123",
       "lockMissed": false
     },
     {
@@ -1994,7 +1994,7 @@
       "name": "India vs Sri Lanka, 3rd ODI",
       "eventName": "Sri Lanka tour of India",
       "startsAt": "2026-12-19T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "India",
@@ -2015,7 +2015,7 @@
       "venue": "Narendra Modi Stadium",
       "city": "Ahmedabad",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1529237",
       "lockMissed": false
     },
     {
@@ -6339,6 +6339,60 @@
       "favouriteProbability": 0.763869,
       "bucket": "0.7–0.8",
       "resultId": "cricsheet-1561121"
+    },
+    {
+      "id": "eval-pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "nep-nam-odi-2026-12-18",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-20T05:20:49.563Z",
+      "actualId": "Nepal",
+      "brier": 0.340611,
+      "logLoss": 0.532187,
+      "correct": true,
+      "probabilityOfActual": 0.587319,
+      "favouriteId": "Nepal",
+      "favouriteProbability": 0.587319,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561122"
+    },
+    {
+      "id": "eval-pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "predictionId": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "uga-uae-odi-2026-12-18",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-20T05:20:49.563Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.769849,
+      "logLoss": 0.968698,
+      "correct": false,
+      "probabilityOfActual": 0.379577,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.620423,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561123"
+    },
+    {
+      "id": "eval-pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-19",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-20T05:20:49.563Z",
+      "actualId": "India",
+      "brier": 0.209777,
+      "logLoss": 0.391363,
+      "correct": true,
+      "probabilityOfActual": 0.676135,
+      "favouriteId": "India",
+      "favouriteProbability": 0.676135,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529237"
     }
   ],
   "models": [
@@ -6758,10 +6812,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 46,
-      "accuracy": 0.5652173913043478,
-      "brier": 0.49756598657778245,
-      "logLoss": 0.6905421431453296,
+      "n": 49,
+      "accuracy": 0.5714285714285714,
+      "brier": 0.49404638923281613,
+      "logLoss": 0.686881348431338,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -6807,17 +6861,17 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 24,
-          "meanPredicted": 0.5436412916666665,
-          "observed": 0.5833333333333334
+          "count": 25,
+          "meanPredicted": 0.5453883999999999,
+          "observed": 0.6
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 19,
-          "meanPredicted": 0.631095052631579,
-          "observed": 0.47368421052631576
+          "count": 21,
+          "meanPredicted": 0.6327316190476191,
+          "observed": 0.47619047619047616
         },
         {
           "label": "0.7–0.8",

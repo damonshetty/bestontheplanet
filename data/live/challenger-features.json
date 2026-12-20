@@ -235,8 +235,8 @@
   },
   "builtAt": "2026-12-14T20:27:00.000Z",
   "coveredThrough": {
-    "cricket": "2026-12-17",
-    "chess": "2026-12-18"
+    "cricket": "2026-12-19",
+    "chess": "2026-12-19"
   },
   "columns": [
     "id",
@@ -49973,6 +49973,116 @@
       -0.126654,
       0,
       1
+    ],
+    [
+      "cricsheet-1561122",
+      "2026-12-18",
+      "odi",
+      "Namibia",
+      "Nepal",
+      -0.128045,
+      -1,
+      1
+    ],
+    [
+      "cricsheet-1561123",
+      "2026-12-18",
+      "odi",
+      "Uganda",
+      "United Arab Emirates",
+      0.175319,
+      0,
+      1
+    ],
+    [
+      "cricsheet-1565665",
+      "2026-12-18",
+      "t20",
+      "Bhutan",
+      "Maldives",
+      0.039493,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1565666",
+      "2026-12-18",
+      "t20",
+      "Bahrain",
+      "Maldives",
+      0.343646,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1566844",
+      "2026-12-18",
+      "t20",
+      "Singapore",
+      "Thailand",
+      0.125385,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1566845",
+      "2026-12-18",
+      "t20",
+      "Philippines",
+      "Thailand",
+      0.006547,
+      0,
+      1
+    ],
+    [
+      "cricsheet-1529237",
+      "2026-12-19",
+      "odi",
+      "India",
+      "Sri Lanka",
+      0.320607,
+      1,
+      0
+    ],
+    [
+      "cricsheet-1565667",
+      "2026-12-19",
+      "t20",
+      "Bhutan",
+      "Maldives",
+      0.11346,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1565668",
+      "2026-12-19",
+      "t20",
+      "Bahrain",
+      "Bhutan",
+      0.284966,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1566846",
+      "2026-12-19",
+      "t20",
+      "Philippines",
+      "Singapore",
+      -0.238086,
+      0,
+      1
+    ],
+    [
+      "cricsheet-1566847",
+      "2026-12-19",
+      "t20",
+      "Singapore",
+      "Thailand",
+      0.15134,
+      0,
+      1
     ]
   ],
   "chess": [
@@ -80616,6 +80726,56 @@
       -0.167021,
       0,
       1
+    ],
+    [
+      "lichess-KYNrMbBJ",
+      "2026-12-19",
+      "classical",
+      "Raja Rithvik R",
+      "Gumularz, Szymon",
+      -0.157641,
+      0,
+      1
+    ],
+    [
+      "lichess-nQbZWDd0",
+      "2026-12-19",
+      "classical",
+      "Perez Ponsa, Federico",
+      "Flores, Diego",
+      0.048992,
+      0,
+      1
+    ],
+    [
+      "lichess-oYP5xnF4",
+      "2026-12-19",
+      "classical",
+      "Saric, Ivan",
+      "Klimkowski, Jan",
+      0.156112,
+      0,
+      1
+    ],
+    [
+      "lichess-rrm67iAD",
+      "2026-12-19",
+      "classical",
+      "Cheparinov, Ivan",
+      "Oro, Faustino",
+      -0.095194,
+      0,
+      1
+    ],
+    [
+      "lichess-yXHcLZsc",
+      "2026-12-19",
+      "classical",
+      "Malek, Jan",
+      "Seemann, Jakub",
+      0.084024,
+      0,
+      2
     ]
   ]
 }
