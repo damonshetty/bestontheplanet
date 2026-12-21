@@ -105,9 +105,51 @@ a { color: inherit; }
   font-size: 1.35rem;
   line-height: 1;
 }
-.nav-bar { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.nav-bar { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center; }
 .nav-bar a, .nav-fold a { text-decoration: none; font-weight: 650; }
 .nav-bar a:hover, .nav-fold a:hover { color: var(--brass); }
+.nav-forecasts { position: relative; }
+.nav-forecasts-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.nav-forecasts-trigger:hover,
+.nav-forecasts.is-current .nav-forecasts-trigger { color: var(--brass); }
+.nav-forecasts-trigger::after { content: " ▾"; color: var(--brass); font-weight: 700; }
+.nav-forecasts-trigger[aria-expanded="true"]::after { content: " ▴"; }
+.nav-forecasts-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-forecasts-menu[hidden] { display: none; }
+.nav-bar .nav-forecasts-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  z-index: 6;
+  min-width: 11.5rem;
+  padding: 0.3rem 0;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 0.6rem 1.4rem rgba(0, 0, 0, 0.35);
+}
+.nav-bar .nav-forecasts-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.2rem 0.85rem;
+}
+.nav-bar .nav-forecasts-menu a[aria-current="page"] { color: var(--brass); }
 .nav-fold { display: none; }
 .nav-fold summary {
   display: inline-flex;
@@ -128,6 +170,20 @@ a { color: inherit; }
   min-height: 2.75rem;
   border-top: 1px solid var(--line);
 }
+.nav-fold .nav-forecasts { display: grid; }
+.nav-fold .nav-forecasts-trigger {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.nav-fold .nav-forecasts-menu a {
+  padding-left: 1rem;
+  color: var(--muted);
+}
+.nav-fold .nav-forecasts-menu a[aria-current="page"] { color: var(--brass); }
 .search-launch {
   margin-left: auto;
   display: inline-flex;
