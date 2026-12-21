@@ -14,8 +14,8 @@ Both fits are Newton’s method in `src/lib/challengers/logistic.ts`, with a rid
 
 A match is scored with a fit that has not seen it.
 
-- Cricket training is every decisive match on or before 31 December 2025. Held-out matches start on 4 January 2026. The long Cricsheet file supplies the history back to 27 June 2002. Matches after 25 October 2026 come from `data/backtests/cricket.json`.
-- Chess training is every game on or before 27 October 2025. Held-out games are on or after 31 October 2025. The file is the date-corrected `data/backtests/chess.json`. `data/backtests/chess-long.json` is not used, because those dates were not corrected and a stamped event date would leak later rounds into earlier ones.
+- Cricket training is every decisive match on or before 31 December 2025. Held-out matches start on 4 January 2026 and run through the latest scoreable match in the merged Cricsheet files. The long file supplies the history back to 27 June 2002. Matches after 25 October 2026 come from `data/backtests/cricket.json`.
+- Chess training is every game on or before 27 October 2025. Held-out games are on or after 31 October 2025, through the latest game in the date-corrected `data/backtests/chess.json`. `data/backtests/chess-long.json` is not used, because those dates were not corrected and a stamped event date would leak later rounds into earlier ones. Locked chess games are scored beside the champion the same way as cricket, with White, draw and Black.
 
 The rating gap for a match uses the champion engine on results from earlier dates only, inside the published 12-month window. Same-day results stay out, which is the same cut the engine uses.
 

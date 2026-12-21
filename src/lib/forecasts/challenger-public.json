@@ -12,8 +12,8 @@
       "trainTo": "2025-12-29",
       "trainN": 6127,
       "testFrom": "2026-01-04",
-      "testTo": "2026-11-24",
-      "testN": 679,
+      "testTo": "2026-12-19",
+      "testN": 744,
       "features": "Pre-match blended Elo gap from the cricket champion, divided by the Elo scale of 400. Side A is the alphabetically first side, so the gap does not depend on who won. Home is +1 when side A is at home, −1 when side B is at home, and 0 at a neutral venue. There is no intercept, so swapping the sides swaps the probability. Home is kept only when it lowers log loss on the training matches.",
       "homeUsed": true,
       "homeNote": "Home is included. On the training matches it lowered log loss by 0.0064, from matches before the cut-off only.",
@@ -24,10 +24,10 @@
           "label": "Champion 0.2.0-draft",
           "role": "champion",
           "overall": {
-            "n": 679,
-            "logLoss": 0.657975559958161,
-            "brier": 0.4658948132653245,
-            "accuracy": 0.5920471281296024
+            "n": 744,
+            "logLoss": 0.6563402207364357,
+            "brier": 0.4643347716001853,
+            "accuracy": 0.5967741935483871
           },
           "byFormat": [
             {
@@ -44,20 +44,20 @@
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 539,
-                "logLoss": 0.6521041372969507,
-                "brier": 0.4603240457759021,
-                "accuracy": 0.601113172541744
+                "n": 574,
+                "logLoss": 0.6486798341389192,
+                "brier": 0.45697967339500956,
+                "accuracy": 0.6097560975609756
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 116,
-                "logLoss": 0.6885149491951993,
-                "brier": 0.49495999372613947,
-                "accuracy": 0.5431034482758621
+                "n": 146,
+                "logLoss": 0.6887764269197038,
+                "brier": 0.4955217758910313,
+                "accuracy": 0.541095890410959
               }
             }
           ],
@@ -69,10 +69,10 @@
           "label": "Logistic regression",
           "role": "challenger",
           "overall": {
-            "n": 679,
-            "logLoss": 0.650727280064716,
-            "brier": 0.45961768051860885,
-            "accuracy": 0.6008836524300442
+            "n": 744,
+            "logLoss": 0.6485059753047642,
+            "brier": 0.457552822916461,
+            "accuracy": 0.6061827956989247
           },
           "byFormat": [
             {
@@ -89,24 +89,24 @@
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 539,
-                "logLoss": 0.6444087137303093,
-                "brier": 0.4538934802061264,
-                "accuracy": 0.608534322820037
+                "n": 574,
+                "logLoss": 0.6404131748642728,
+                "brier": 0.4500733680241965,
+                "accuracy": 0.6167247386759582
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 116,
-                "logLoss": 0.6901523342936356,
-                "brier": 0.4957039986972528,
-                "accuracy": 0.5517241379310345
+                "n": 146,
+                "logLoss": 0.6879549833521111,
+                "brier": 0.49415775076579616,
+                "accuracy": 0.5547945205479452
               }
             }
           ],
-          "logLossGainVsChampion": 0.007248279893445009,
+          "logLossGainVsChampion": 0.00783424543167155,
           "beatsChampionBy001": false
         },
         {
@@ -114,8 +114,8 @@
           "label": "Coin flip",
           "role": "baseline",
           "overall": {
-            "n": 679,
-            "logLoss": 0.693147180559947,
+            "n": 744,
+            "logLoss": 0.6931471805599465,
             "brier": 0.5,
             "accuracy": 0
           },
@@ -134,7 +134,7 @@
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 539,
+                "n": 574,
                 "logLoss": 0.6931471805599468,
                 "brier": 0.5,
                 "accuracy": 0
@@ -144,14 +144,14 @@
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 116,
-                "logLoss": 0.6931471805599461,
+                "n": 146,
+                "logLoss": 0.6931471805599463,
                 "brier": 0.5,
                 "accuracy": 0
               }
             }
           ],
-          "logLossGainVsChampion": -0.03517162060178591,
+          "logLossGainVsChampion": -0.03680695982351079,
           "beatsChampionBy001": false
         }
       ]
@@ -165,8 +165,8 @@
       "trainTo": "2025-10-01",
       "trainN": 1643,
       "testFrom": "2025-11-01",
-      "testTo": "2026-10-25",
-      "testN": 627,
+      "testTo": "2026-12-20",
+      "testN": 734,
       "features": "Pre-match blended Elo gap from the chess champion, White minus Black, divided by 400, plus an intercept for a White win and an intercept for a draw. The gap is taken before the champion’s White-offset bonus. The champion probability still includes that bonus and the draw curve, both fit on earlier games only. Chess rows have no home side.",
       "homeUsed": false,
       "homeNote": "Chess rows have no home side, so there is no home flag. The two intercepts are a White win and a draw against a Black win. They stand in for White’s first move.",
@@ -177,20 +177,20 @@
           "label": "Champion 0.3.0-draft",
           "role": "champion",
           "overall": {
-            "n": 627,
-            "logLoss": 0.9252520548712859,
-            "brier": 0.548908629054916,
-            "accuracy": 0.6156299840510366
+            "n": 734,
+            "logLoss": 0.9281876290463316,
+            "brier": 0.551082182706838,
+            "accuracy": 0.611716621253406
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 627,
-                "logLoss": 0.9252520548712859,
-                "brier": 0.548908629054916,
-                "accuracy": 0.6156299840510366
+                "n": 734,
+                "logLoss": 0.9281876290463316,
+                "brier": 0.551082182706838,
+                "accuracy": 0.611716621253406
               }
             }
           ],
@@ -202,24 +202,24 @@
           "label": "Multinomial logistic regression",
           "role": "challenger",
           "overall": {
-            "n": 627,
-            "logLoss": 0.9267980802105544,
-            "brier": 0.5495506281711668,
-            "accuracy": 0.6140350877192983
+            "n": 734,
+            "logLoss": 0.9279354558519969,
+            "brier": 0.5503523031649092,
+            "accuracy": 0.6103542234332425
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 627,
-                "logLoss": 0.9267980802105544,
-                "brier": 0.5495506281711668,
-                "accuracy": 0.6140350877192983
+                "n": 734,
+                "logLoss": 0.9279354558519969,
+                "brier": 0.5503523031649092,
+                "accuracy": 0.6103542234332425
               }
             }
           ],
-          "logLossGainVsChampion": -0.0015460253392685086,
+          "logLossGainVsChampion": 0.00025217319433468166,
           "beatsChampionBy001": false
         },
         {
@@ -227,9 +227,9 @@
           "label": "Three-way coin",
           "role": "baseline",
           "overall": {
-            "n": 627,
-            "logLoss": 1.0986122886681222,
-            "brier": 0.6666666666666716,
+            "n": 734,
+            "logLoss": 1.0986122886681282,
+            "brier": 0.6666666666666737,
             "accuracy": 0
           },
           "byFormat": [
@@ -237,14 +237,14 @@
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 627,
-                "logLoss": 1.0986122886681222,
-                "brier": 0.6666666666666716,
+                "n": 734,
+                "logLoss": 1.0986122886681282,
+                "brier": 0.6666666666666737,
                 "accuracy": 0
               }
             }
           ],
-          "logLossGainVsChampion": -0.1733602337968363,
+          "logLossGainVsChampion": -0.17042465962179665,
           "beatsChampionBy001": false
         },
         {
@@ -252,24 +252,24 @@
           "label": "Draw-rate baseline",
           "role": "baseline",
           "overall": {
-            "n": 627,
-            "logLoss": 0.9310113746733178,
-            "brier": 0.5491081560178942,
-            "accuracy": 0.6156299840510366
+            "n": 734,
+            "logLoss": 0.931231802738979,
+            "brier": 0.5502299280745009,
+            "accuracy": 0.611716621253406
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 627,
-                "logLoss": 0.9310113746733178,
-                "brier": 0.5491081560178942,
-                "accuracy": 0.6156299840510366
+                "n": 734,
+                "logLoss": 0.931231802738979,
+                "brier": 0.5502299280745009,
+                "accuracy": 0.611716621253406
               }
             }
           ],
-          "logLossGainVsChampion": -0.005759319802031926,
+          "logLossGainVsChampion": -0.0030441736926474228,
           "beatsChampionBy001": false
         }
       ]
@@ -861,12 +861,12 @@
         {
           "id": "South Africa",
           "champion": 0.609503,
-          "logistic": 0.779827
+          "logistic": 0.77977
         },
         {
           "id": "Bangladesh",
           "champion": 0.390497,
-          "logistic": 0.220173
+          "logistic": 0.22023
         }
       ]
     },
@@ -883,12 +883,12 @@
         {
           "id": "Australia",
           "champion": 0.412412,
-          "logistic": 0.480566
+          "logistic": 0.439665
         },
         {
           "id": "England",
           "champion": 0.587588,
-          "logistic": 0.519434
+          "logistic": 0.560335
         }
       ]
     },
@@ -905,12 +905,12 @@
         {
           "id": "Namibia",
           "champion": 0.375187,
-          "logistic": 0.359455
+          "logistic": 0.359372
         },
         {
           "id": "Uganda",
           "champion": 0.624813,
-          "logistic": 0.640545
+          "logistic": 0.640628
         }
       ]
     },
@@ -927,12 +927,12 @@
         {
           "id": "Nepal",
           "champion": 0.621876,
-          "logistic": 0.662595
+          "logistic": 0.662689
         },
         {
           "id": "Italy",
           "champion": 0.378124,
-          "logistic": 0.337405
+          "logistic": 0.337311
         }
       ]
     },
@@ -949,12 +949,12 @@
         {
           "id": "South Africa",
           "champion": 0.619284,
-          "logistic": 0.786844
+          "logistic": 0.799307
         },
         {
           "id": "Bangladesh",
           "champion": 0.380716,
-          "logistic": 0.213156
+          "logistic": 0.200693
         }
       ]
     },
@@ -971,12 +971,12 @@
         {
           "id": "Canada",
           "champion": 0.284921,
-          "logistic": 0.299885
+          "logistic": 0.299982
         },
         {
           "id": "Kuwait",
           "champion": 0.715079,
-          "logistic": 0.700115
+          "logistic": 0.700018
         }
       ]
     },
@@ -993,12 +993,12 @@
         {
           "id": "Jersey",
           "champion": 0.671791,
-          "logistic": 0.708254
+          "logistic": 0.708154
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.328209,
-          "logistic": 0.291746
+          "logistic": 0.291846
         }
       ]
     },
@@ -1015,12 +1015,12 @@
         {
           "id": "Italy",
           "champion": 0.45447,
-          "logistic": 0.421421
+          "logistic": 0.496403
         },
         {
           "id": "Namibia",
           "champion": 0.54553,
-          "logistic": 0.578579
+          "logistic": 0.503597
         }
       ]
     },
@@ -1037,12 +1037,12 @@
         {
           "id": "Nepal",
           "champion": 0.456228,
-          "logistic": 0.444999
+          "logistic": 0.455531
         },
         {
           "id": "Uganda",
           "champion": 0.543772,
-          "logistic": 0.555001
+          "logistic": 0.544469
         }
       ]
     },
@@ -1059,12 +1059,12 @@
         {
           "id": "Canada",
           "champion": 0.369166,
-          "logistic": 0.408468
+          "logistic": 0.379613
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.630834,
-          "logistic": 0.591532
+          "logistic": 0.620387
         }
       ]
     },
@@ -1081,12 +1081,12 @@
         {
           "id": "Jersey",
           "champion": 0.572935,
-          "logistic": 0.600963
+          "logistic": 0.466996
         },
         {
           "id": "Kuwait",
           "champion": 0.427065,
-          "logistic": 0.399037
+          "logistic": 0.533004
         }
       ]
     },
@@ -1103,12 +1103,66 @@
         {
           "id": "South Africa",
           "champion": 0.616011,
-          "logistic": 0.784843
+          "logistic": 0.808395
         },
         {
           "id": "Bangladesh",
           "champion": 0.383989,
-          "logistic": 0.215157
+          "logistic": 0.191605
+        }
+      ]
+    },
+    {
+      "id": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Sindarov, Javokhir vs Gukesh D",
+      "format": "classical",
+      "startsAt": "2026-12-07T14:00:00.000Z",
+      "championModel": "chess-0.3.0-draft",
+      "trainedBefore": "2026-12-07",
+      "homeUsed": false,
+      "sides": [
+        {
+          "id": "Sindarov, Javokhir",
+          "champion": 0.399238,
+          "logistic": 0.373043
+        },
+        {
+          "id": "draw",
+          "champion": 0.491399,
+          "logistic": 0.529063
+        },
+        {
+          "id": "Gukesh D",
+          "champion": 0.109364,
+          "logistic": 0.097894
+        }
+      ]
+    },
+    {
+      "id": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Gukesh D vs Sindarov, Javokhir",
+      "format": "classical",
+      "startsAt": "2026-12-08T14:00:00.000Z",
+      "championModel": "chess-0.3.0-draft",
+      "trainedBefore": "2026-12-08",
+      "homeUsed": false,
+      "sides": [
+        {
+          "id": "Gukesh D",
+          "champion": 0.222565,
+          "logistic": 0.187976
+        },
+        {
+          "id": "draw",
+          "champion": 0.540284,
+          "logistic": 0.582457
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "champion": 0.237151,
+          "logistic": 0.229567
         }
       ]
     },
@@ -1125,12 +1179,12 @@
         {
           "id": "Australia",
           "champion": 0.516225,
-          "logistic": 0.582597
+          "logistic": 0.573939
         },
         {
           "id": "New Zealand",
           "champion": 0.483775,
-          "logistic": 0.417403
+          "logistic": 0.426061
         }
       ]
     },
@@ -1147,12 +1201,12 @@
         {
           "id": "Canada",
           "champion": 0.427335,
-          "logistic": 0.485482
+          "logistic": 0.464502
         },
         {
           "id": "Italy",
           "champion": 0.572665,
-          "logistic": 0.514518
+          "logistic": 0.535498
         }
       ]
     },
@@ -1169,12 +1223,12 @@
         {
           "id": "Jersey",
           "champion": 0.561672,
-          "logistic": 0.575326
+          "logistic": 0.541218
         },
         {
           "id": "Uganda",
           "champion": 0.438328,
-          "logistic": 0.424674
+          "logistic": 0.458782
         }
       ]
     },
@@ -1191,12 +1245,12 @@
         {
           "id": "Kuwait",
           "champion": 0.609491,
-          "logistic": 0.615945
+          "logistic": 0.567826
         },
         {
           "id": "Namibia",
           "champion": 0.390509,
-          "logistic": 0.384055
+          "logistic": 0.432174
         }
       ]
     },
@@ -1213,12 +1267,12 @@
         {
           "id": "Nepal",
           "champion": 0.582778,
-          "logistic": 0.589642
+          "logistic": 0.582575
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.417222,
-          "logistic": 0.410358
+          "logistic": 0.417425
         }
       ]
     },
@@ -1235,12 +1289,66 @@
         {
           "id": "South Africa",
           "champion": 0.621564,
-          "logistic": 0.788765
+          "logistic": 0.821673
         },
         {
           "id": "Bangladesh",
           "champion": 0.378436,
-          "logistic": 0.211235
+          "logistic": 0.178327
+        }
+      ]
+    },
+    {
+      "id": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Sindarov, Javokhir vs Gukesh D",
+      "format": "classical",
+      "startsAt": "2026-12-10T14:00:00.000Z",
+      "championModel": "chess-0.3.0-draft",
+      "trainedBefore": "2026-12-10",
+      "homeUsed": false,
+      "sides": [
+        {
+          "id": "Sindarov, Javokhir",
+          "champion": 0.399169,
+          "logistic": 0.371239
+        },
+        {
+          "id": "draw",
+          "champion": 0.491433,
+          "logistic": 0.530842
+        },
+        {
+          "id": "Gukesh D",
+          "champion": 0.109398,
+          "logistic": 0.097919
+        }
+      ]
+    },
+    {
+      "id": "pred-lichess-rslBKIa3-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Gukesh D vs Sindarov, Javokhir",
+      "format": "classical",
+      "startsAt": "2026-12-11T14:00:00.000Z",
+      "championModel": "chess-0.3.0-draft",
+      "trainedBefore": "2026-12-11",
+      "homeUsed": false,
+      "sides": [
+        {
+          "id": "Gukesh D",
+          "champion": 0.222567,
+          "logistic": 0.190282
+        },
+        {
+          "id": "draw",
+          "champion": 0.540285,
+          "logistic": 0.580429
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "champion": 0.237148,
+          "logistic": 0.229289
         }
       ]
     },
@@ -1257,12 +1365,12 @@
         {
           "id": "Canada",
           "champion": 0.371668,
-          "logistic": 0.407157
+          "logistic": 0.37559
         },
         {
           "id": "Namibia",
           "champion": 0.628332,
-          "logistic": 0.592843
+          "logistic": 0.62441
         }
       ]
     },
@@ -1279,12 +1387,12 @@
         {
           "id": "Nepal",
           "champion": 0.396162,
-          "logistic": 0.371826
+          "logistic": 0.520251
         },
         {
           "id": "Jersey",
           "champion": 0.603838,
-          "logistic": 0.628174
+          "logistic": 0.479749
         }
       ]
     },
@@ -1301,12 +1409,12 @@
         {
           "id": "South Africa",
           "champion": 0.626841,
-          "logistic": 0.792403
+          "logistic": 0.832389
         },
         {
           "id": "Bangladesh",
           "champion": 0.373159,
-          "logistic": 0.207597
+          "logistic": 0.167611
         }
       ]
     },
@@ -1323,12 +1431,12 @@
         {
           "id": "India",
           "champion": 0.678968,
-          "logistic": 0.764255
+          "logistic": 0.764649
         },
         {
           "id": "Sri Lanka",
           "champion": 0.321032,
-          "logistic": 0.235745
+          "logistic": 0.235351
         }
       ]
     },
@@ -1345,12 +1453,12 @@
         {
           "id": "Italy",
           "champion": 0.451702,
-          "logistic": 0.423021
+          "logistic": 0.523055
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.548298,
-          "logistic": 0.576979
+          "logistic": 0.476945
         }
       ]
     },
@@ -1367,12 +1475,12 @@
         {
           "id": "Kuwait",
           "champion": 0.486869,
-          "logistic": 0.473453
+          "logistic": 0.456454
         },
         {
           "id": "Uganda",
           "champion": 0.513131,
-          "logistic": 0.526547
+          "logistic": 0.543546
         }
       ]
     },
@@ -1389,12 +1497,12 @@
         {
           "id": "South Africa",
           "champion": 0.623536,
-          "logistic": 0.79052
+          "logistic": 0.831156
         },
         {
           "id": "Bangladesh",
           "champion": 0.376464,
-          "logistic": 0.20948
+          "logistic": 0.168844
         }
       ]
     },
@@ -1411,12 +1519,12 @@
         {
           "id": "Jersey",
           "champion": 0.675343,
-          "logistic": 0.707407
+          "logistic": 0.507639
         },
         {
           "id": "Namibia",
           "champion": 0.324657,
-          "logistic": 0.292593
+          "logistic": 0.492361
         }
       ]
     },
@@ -1433,12 +1541,12 @@
         {
           "id": "Nepal",
           "champion": 0.703502,
-          "logistic": 0.675553
+          "logistic": 0.660014
         },
         {
           "id": "Canada",
           "champion": 0.296498,
-          "logistic": 0.324447
+          "logistic": 0.339986
         }
       ]
     },
@@ -1455,12 +1563,12 @@
         {
           "id": "Italy",
           "champion": 0.347115,
-          "logistic": 0.290064
+          "logistic": 0.362721
         },
         {
           "id": "Uganda",
           "champion": 0.652885,
-          "logistic": 0.709936
+          "logistic": 0.637279
         }
       ]
     },
@@ -1477,12 +1585,12 @@
         {
           "id": "Kuwait",
           "champion": 0.605278,
-          "logistic": 0.617557
+          "logistic": 0.532679
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.394722,
-          "logistic": 0.382443
+          "logistic": 0.467321
         }
       ]
     },
@@ -1499,12 +1607,12 @@
         {
           "id": "India",
           "champion": 0.676468,
-          "logistic": 0.762587
+          "logistic": 0.733064
         },
         {
           "id": "Sri Lanka",
           "champion": 0.323532,
-          "logistic": 0.237413
+          "logistic": 0.266936
         }
       ]
     },
@@ -1521,12 +1629,12 @@
         {
           "id": "Australia",
           "champion": 0.521019,
-          "logistic": 0.587032
+          "logistic": 0.578619
         },
         {
           "id": "New Zealand",
           "champion": 0.478981,
-          "logistic": 0.412968
+          "logistic": 0.421381
         }
       ]
     },
@@ -1543,12 +1651,12 @@
         {
           "id": "Canada",
           "champion": 0.236131,
-          "logistic": 0.221374
+          "logistic": 0.424255
         },
         {
           "id": "Jersey",
           "champion": 0.763869,
-          "logistic": 0.778626
+          "logistic": 0.575745
         }
       ]
     },
@@ -1565,12 +1673,12 @@
         {
           "id": "Italy",
           "champion": 0.360832,
-          "logistic": 0.31239
+          "logistic": 0.456943
         },
         {
           "id": "Kuwait",
           "champion": 0.639168,
-          "logistic": 0.68761
+          "logistic": 0.543057
         }
       ]
     },
@@ -1587,12 +1695,12 @@
         {
           "id": "South Africa",
           "champion": 0.460382,
-          "logistic": 0.635444
+          "logistic": 0.65985
         },
         {
           "id": "England",
           "champion": 0.539618,
-          "logistic": 0.364556
+          "logistic": 0.34015
         }
       ]
     },
@@ -1609,12 +1717,12 @@
         {
           "id": "Nepal",
           "champion": 0.587319,
-          "logistic": 0.588534
+          "logistic": 0.576594
         },
         {
           "id": "Namibia",
           "champion": 0.412681,
-          "logistic": 0.411466
+          "logistic": 0.423406
         }
       ]
     },
@@ -1631,12 +1739,12 @@
         {
           "id": "Uganda",
           "champion": 0.620423,
-          "logistic": 0.642261
+          "logistic": 0.604158
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.379577,
-          "logistic": 0.357739
+          "logistic": 0.395842
         }
       ]
     },
@@ -1653,12 +1761,12 @@
         {
           "id": "India",
           "champion": 0.676135,
-          "logistic": 0.762403
+          "logistic": 0.748029
         },
         {
           "id": "Sri Lanka",
           "champion": 0.323865,
-          "logistic": 0.237597
+          "logistic": 0.251971
         }
       ]
     },
@@ -1675,12 +1783,12 @@
         {
           "id": "Italy",
           "champion": 0.30399,
-          "logistic": 0.232022
+          "logistic": 0.453842
         },
         {
           "id": "Jersey",
           "champion": 0.69601,
-          "logistic": 0.767978
+          "logistic": 0.546158
         }
       ]
     },
@@ -1697,12 +1805,12 @@
         {
           "id": "Namibia",
           "champion": 0.496354,
-          "logistic": 0.501473
+          "logistic": 0.522031
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.503646,
-          "logistic": 0.498527
+          "logistic": 0.477969
         }
       ]
     },
@@ -1719,12 +1827,12 @@
         {
           "id": "Canada",
           "champion": 0.271261,
-          "logistic": 0.277948
+          "logistic": 0.342471
         },
         {
           "id": "Uganda",
           "champion": 0.728739,
-          "logistic": 0.722052
+          "logistic": 0.657529
         }
       ]
     },
@@ -1741,12 +1849,12 @@
         {
           "id": "Nepal",
           "champion": 0.470958,
-          "logistic": 0.471481
+          "logistic": 0.551012
         },
         {
           "id": "Kuwait",
           "champion": 0.529042,
-          "logistic": 0.528519
+          "logistic": 0.448988
         }
       ]
     },
@@ -1763,12 +1871,12 @@
         {
           "id": "India",
           "champion": 0.672997,
-          "logistic": 0.759984
+          "logistic": 0.759494
         },
         {
           "id": "Sri Lanka",
           "champion": 0.327003,
-          "logistic": 0.240016
+          "logistic": 0.240506
         }
       ]
     },
@@ -1785,12 +1893,12 @@
         {
           "id": "India",
           "champion": 0.672956,
-          "logistic": 0.759984
+          "logistic": 0.759494
         },
         {
           "id": "Sri Lanka",
           "champion": 0.327044,
-          "logistic": 0.240016
+          "logistic": 0.240506
         }
       ]
     },
@@ -1807,12 +1915,12 @@
         {
           "id": "Australia",
           "champion": 0.520073,
-          "logistic": 0.58647
+          "logistic": 0.57868
         },
         {
           "id": "New Zealand",
           "champion": 0.479927,
-          "logistic": 0.41353
+          "logistic": 0.42132
         }
       ]
     },
@@ -1829,12 +1937,12 @@
         {
           "id": "South Africa",
           "champion": 0.460679,
-          "logistic": 0.636848
+          "logistic": 0.661264
         },
         {
           "id": "England",
           "champion": 0.539321,
-          "logistic": 0.363152
+          "logistic": 0.338736
         }
       ]
     },
@@ -1851,12 +1959,12 @@
         {
           "id": "India",
           "champion": 0.672891,
-          "logistic": 0.759983
+          "logistic": 0.759493
         },
         {
           "id": "Sri Lanka",
           "champion": 0.327109,
-          "logistic": 0.240017
+          "logistic": 0.240507
         }
       ]
     }

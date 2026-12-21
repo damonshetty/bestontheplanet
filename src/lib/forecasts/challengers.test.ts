@@ -25,8 +25,8 @@ describe('committed challenger snapshot', () => {
       trainN: 6127,
       cutoff: '2025-12-31',
       testFrom: '2026-01-04',
-      testTo: '2026-11-24',
-      testN: 679,
+      testTo: '2026-12-19',
+      testN: 744,
       homeUsed: true,
       championVersion: '0.2.0-draft',
     })
@@ -34,8 +34,8 @@ describe('committed challenger snapshot', () => {
       trainN: 1643,
       cutoff: '2025-10-27',
       testFrom: '2025-11-01',
-      testTo: '2026-10-25',
-      testN: 627,
+      testTo: '2026-12-20',
+      testN: 734,
       homeUsed: false,
       championVersion: '0.3.0-draft',
     })
@@ -43,8 +43,8 @@ describe('committed challenger snapshot', () => {
     expect(logistic?.logLossGainVsChampion ?? 0).toBeLessThan(0.01)
     expect(logistic?.logLossGainVsChampion ?? 0).toBeGreaterThan(0)
     expect(chessLogistic?.beatsChampionBy001).toBe(false)
-    expect(cricket?.models.map((model) => model.overall.n)).toEqual([679, 679, 679])
-    expect(chess?.models.map((model) => model.overall.n)).toEqual([627, 627, 627, 627])
+    expect(cricket?.models.map((model) => model.overall.n)).toEqual([744, 744, 744])
+    expect(chess?.models.map((model) => model.overall.n)).toEqual([734, 734, 734, 734])
     const formats = ['test', 'odi', 't20']
     for (const format of formats) {
       const counts = cricket?.models.map((model) => model.byFormat.find((slice) => slice.format === format)?.metrics.n)
@@ -69,12 +69,12 @@ describe('committed challenger snapshot', () => {
   it('renders probabilities only, and the forecasts page stays noindex', () => {
     const html = renderToStaticMarkup(createElement(ForecastChallengers, { report: CHALLENGERS }))
     const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-    expect(text).toContain('0.6580')
-    expect(text).toContain('0.6507')
-    expect(text).toContain('0.9253')
-    expect(text).toContain('0.9268')
+    expect(text).toContain('0.6563')
+    expect(text).toContain('0.6485')
+    expect(text).toContain('0.9282')
+    expect(text).toContain('0.9279')
     expect(text).toContain('1.0986')
-    expect(text).toContain('0.9310')
+    expect(text).toContain('0.9312')
     expect(text).toContain('Test')
     expect(text).toContain('ODI')
     expect(text).toContain('T20I')

@@ -140,13 +140,13 @@ async function main(): Promise<void> {
     testFrom: CHESS_TEST_FROM,
     features: CHESS_FEATURES,
   })
-  if (cricket.study.trainN !== 6127 || cricket.study.testN !== 679) {
-    throw new Error(`Cricket split is ${cricket.study.trainN}/${cricket.study.testN}, expected 6127/679.`)
+  if (cricket.study.trainN !== 6127) {
+    throw new Error(`Cricket training split is ${cricket.study.trainN}, expected 6127.`)
   }
-  if (chessStudy.study.trainN !== 1643 || chessStudy.study.testN !== 627) {
-    throw new Error(`Chess split is ${chessStudy.study.trainN}/${chessStudy.study.testN}, expected 1643/627.`)
+  if (chessStudy.study.trainN !== 1643) {
+    throw new Error(`Chess training split is ${chessStudy.study.trainN}, expected 1643.`)
   }
-  const matches = challengerMatches({
+  const cricketMatches = challengerMatches({
     sport: 'cricket',
     config: cricketConfig.parameters,
     records: cricketRecords,
@@ -154,6 +154,17 @@ async function main(): Promise<void> {
     fixtures: track.fixtures,
     predictions: track.predictions,
   })
+  const chessMatches = challengerMatches({
+    sport: 'chess',
+    config: chessConfig.parameters,
+    records: chess.records,
+    rows: chessRows,
+    fixtures: track.fixtures,
+    predictions: track.predictions,
+  })
+  const matches = [...cricketMatches, ...chessMatches].sort(
+    (left, right) => left.startsAt.localeCompare(right.startsAt) || left.fixture.localeCompare(right.fixture),
+  )
   const report = publicReport([cricket.study, chessStudy.study], matches)
   const coefficients = (rows: FeatureRow[], study: ReturnType<typeof scoreStudy>) => ({
     homeUsed: study.model.homeUsed,
