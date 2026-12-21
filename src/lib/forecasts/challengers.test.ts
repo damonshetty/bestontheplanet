@@ -14,10 +14,10 @@ const BETTING = /\b(odds|bookmakers?|bookies|tips?|tipsters?|wagers?|stakes?|pay
 describe('committed challenger snapshot', () => {
   const cricket = CHALLENGERS.studies.find((study) => study.sport === 'cricket')
   const chess = CHALLENGERS.studies.find((study) => study.sport === 'chess')
-  const logistic = cricket?.models.find((model) => model.role === 'challenger')
-  const chessLogistic = chess?.models.find((model) => model.role === 'challenger')
+  const logistic = cricket?.models.find((model) => model.id === 'logistic-rating-gap')
+  const chessLogistic = chess?.models.find((model) => model.id === 'logistic-multinomial')
 
-  it('scores the published held-out windows and does not clear the 0.01 bar', () => {
+  it('scores the published held-out windows and reports the 0.01 bar without promoting', () => {
     expect(CHALLENGERS.promotion).toBe('manual-only')
     expect(cricket).toMatchObject({
       trainFrom: '2002-06-27',
@@ -43,7 +43,22 @@ describe('committed challenger snapshot', () => {
     expect(logistic?.logLossGainVsChampion ?? 0).toBeLessThan(0.01)
     expect(logistic?.logLossGainVsChampion ?? 0).toBeGreaterThan(0)
     expect(chessLogistic?.beatsChampionBy001).toBe(false)
-    expect(cricket?.models.map((model) => model.overall.n)).toEqual([744, 744, 744])
+    const cricketGlicko = cricket?.models.find((model) => model.id === 'glicko-2')
+    expect(cricketGlicko?.beatsChampionBy001).toBe(true)
+    expect(cricketGlicko?.overall.logLoss).toBeCloseTo(0.5659, 4)
+    expect(CHALLENGERS.promotion).toBe('manual-only')
+    expect(cricket?.models.map((model) => model.id)).toEqual([
+      'cricket-0.2.0-draft',
+      'logistic-rating-gap',
+      'gbdt-softmax',
+      'glicko-2',
+      'ordered-logit',
+      'mlp-hidden',
+      'random-forest',
+      'coin-flip',
+    ])
+    expect(cricket?.models.map((model) => model.overall.n)).toEqual([744, 744, 744, 744, 744, 744, 744, 744])
+    expect(cricket?.outcomes).toContain('Draws are not scored')
     expect(chess?.models.map((model) => model.id)).toEqual([
       'chess-0.3.0-draft',
       'logistic-multinomial',
@@ -82,6 +97,8 @@ describe('committed challenger snapshot', () => {
     const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
     expect(text).toContain('0.6563')
     expect(text).toContain('0.6485')
+    expect(text).toContain('0.5659')
+    expect(text).toContain('Draws are not scored')
     expect(text).toContain('0.9305')
     expect(text).toContain('0.9303')
     expect(text).toContain('0.9159')

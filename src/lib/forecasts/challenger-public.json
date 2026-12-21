@@ -23,7 +23,7 @@
           "id": "cricket-0.2.0-draft",
           "label": "Champion 0.2.0-draft",
           "role": "champion",
-          "description": "Elo-style champion with White offset and draw curve, fit on earlier games only.",
+          "description": "Elo-style champion, walk-forward on earlier matches only. Draws are not scored.",
           "overall": {
             "n": 744,
             "logLoss": 0.6563402207364357,
@@ -111,6 +111,241 @@
           ],
           "logLossGainVsChampion": 0.00783424543167155,
           "skillVsBaseline": 0.06440364544095778,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "gbdt-softmax",
+          "label": "Gradient-boosted trees",
+          "role": "challenger",
+          "description": "Shallow softmax trees on the rating gap and home flag, depth 3, learning rate 0.08, L2 leaves.",
+          "overall": {
+            "n": 744,
+            "logLoss": 0.6549315285117043,
+            "brier": 0.4631047896411307,
+            "accuracy": 0.6075268817204301
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.6310032619708207,
+                "brier": 0.44038114349463703,
+                "accuracy": 0.6666666666666666
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 574,
+                "logLoss": 0.6485822118065229,
+                "brier": 0.45701629367269964,
+                "accuracy": 0.6184668989547039
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 146,
+                "logLoss": 0.6838273243045503,
+                "brier": 0.490777147130137,
+                "accuracy": 0.5547945205479452
+              }
+            }
+          ],
+          "logLossGainVsChampion": 0.0014086922247313893,
+          "skillVsBaseline": 0.0551335316943371,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "glicko-2",
+          "label": "Glicko-2",
+          "role": "challenger",
+          "description": "True Glicko-2 rating, RD and volatility, then a home edge fit on training matches. Cricket has no draw.",
+          "overall": {
+            "n": 744,
+            "logLoss": 0.5658975817207529,
+            "brier": 0.3888609930484128,
+            "accuracy": 0.6868279569892473
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.5623546929826134,
+                "brier": 0.380900444401381,
+                "accuracy": 0.6666666666666666
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 574,
+                "logLoss": 0.5350368263856873,
+                "brier": 0.36292656889987823,
+                "accuracy": 0.7212543554006968
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 146,
+                "logLoss": 0.6878092453648826,
+                "brier": 0.4921309425606575,
+                "accuracy": 0.5547945205479452
+              }
+            }
+          ],
+          "logLossGainVsChampion": 0.09044263901568284,
+          "skillVsBaseline": 0.18358236520041427,
+          "beatsChampionBy001": true
+        },
+        {
+          "id": "ordered-logit",
+          "label": "Ordered logit",
+          "role": "challenger",
+          "description": "Two-outcome cumulative link: one cut between a win for side B and a win for side A. Draws are not scored.",
+          "overall": {
+            "n": 744,
+            "logLoss": 0.6493122819062178,
+            "brier": 0.4582416536008513,
+            "accuracy": 0.6169354838709677
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.6043509041818376,
+                "brier": 0.4159661018333061,
+                "accuracy": 0.6666666666666666
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 574,
+                "logLoss": 0.6411330570717303,
+                "brier": 0.45070889355779487,
+                "accuracy": 0.6376306620209059
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 146,
+                "logLoss": 0.6888598717718445,
+                "brier": 0.49480615707438474,
+                "accuracy": 0.5273972602739726
+              }
+            }
+          ],
+          "logLossGainVsChampion": 0.007027938830217906,
+          "skillVsBaseline": 0.06324039090560463,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "mlp-hidden",
+          "label": "Small neural net",
+          "role": "challenger",
+          "description": "One hidden layer, fixed seed, L2, two-way softmax on the rating gap and home flag.",
+          "overall": {
+            "n": 744,
+            "logLoss": 0.6607528574066857,
+            "brier": 0.4683302750076036,
+            "accuracy": 0.614247311827957
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.6276980616526905,
+                "brier": 0.43632268576660066,
+                "accuracy": 0.625
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 574,
+                "logLoss": 0.656082948430722,
+                "brier": 0.4637947922161378,
+                "accuracy": 0.6376306620209059
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 146,
+                "logLoss": 0.6845463015868136,
+                "brier": 0.4914230781862736,
+                "accuracy": 0.5205479452054794
+              }
+            }
+          ],
+          "logLossGainVsChampion": -0.0044126366702499364,
+          "skillVsBaseline": 0.04673512936616386,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "random-forest",
+          "label": "Random forest",
+          "role": "challenger",
+          "description": "Fixed-seed bagged trees with training-set temperature scaling.",
+          "overall": {
+            "n": 744,
+            "logLoss": 0.6558632113251703,
+            "brier": 0.46401565190134425,
+            "accuracy": 0.6075268817204301
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 24,
+                "logLoss": 0.616568377596676,
+                "brier": 0.42818164725365143,
+                "accuracy": 0.6666666666666666
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 574,
+                "logLoss": 0.6482832253252314,
+                "brier": 0.45690956390744125,
+                "accuracy": 0.6184668989547039
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 146,
+                "logLoss": 0.692123402924134,
+                "brier": 0.49784380683316415,
+                "accuracy": 0.5547945205479452
+              }
+            }
+          ],
+          "logLossGainVsChampion": 0.0004770094112653833,
+          "skillVsBaseline": 0.05378939751966816,
           "beatsChampionBy001": false
         },
         {

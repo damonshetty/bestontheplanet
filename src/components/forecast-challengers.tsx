@@ -54,19 +54,30 @@ function orderedFormats(study: ChallengerStudyPublic) {
 }
 
 function comparisonModels(study: ChallengerStudyPublic): ModelScorePublic[] {
-  if (study.sport !== 'chess') return study.models
   return study.models.filter((model) => model.role !== 'baseline')
 }
 
-function ChessComparisonTable({ study }: { study: ChallengerStudyPublic }) {
+function ComparisonTable({ study }: { study: ChallengerStudyPublic }) {
   const models = comparisonModels(study)
+  const cricket = study.sport === 'cricket'
   return (
     <div className="scroll-x">
       <table className="stat-table chess-challenger-table">
         <caption>
-          Chess held-out scores, {formatUkDate(study.testFrom)} to {formatUkDate(study.testTo)}, n={count(study.testN)}.
-          Each column is one model on the same games. Champion {study.championVersion}. Lower log loss and lower Brier
-          are better. Skill vs baseline is 1 − model log loss / draw-rate log loss. A three-way coin has Brier 0.6667.
+          {cricket ? (
+            <>
+              Cricket held-out scores, {formatUkDate(study.testFrom)} to {formatUkDate(study.testTo)}, n=
+              {count(study.testN)}. Each column is one model on the same matches. Champion {study.championVersion}. Lower
+              log loss and lower Brier are better. Skill vs baseline is 1 − model log loss / coin-flip log loss. A coin
+              flip has Brier 0.5000. Cricket is two-way: a win for either side. Draws are not scored.
+            </>
+          ) : (
+            <>
+              Chess held-out scores, {formatUkDate(study.testFrom)} to {formatUkDate(study.testTo)}, n={count(study.testN)}.
+              Each column is one model on the same games. Champion {study.championVersion}. Lower log loss and lower Brier
+              are better. Skill vs baseline is 1 − model log loss / draw-rate log loss. A three-way coin has Brier 0.6667.
+            </>
+          )}
         </caption>
         <thead>
           <tr>
@@ -161,7 +172,14 @@ function StudyBlock({ study }: { study: ChallengerStudyPublic }) {
             neural net and the random forest are fit on games on or before the cut-off. Glicko-2 ratings walk forward and
             use only earlier dates. Same-day results stay out.
           </p>
-        ) : null}
+        ) : (
+          <p>
+            The extra cricket challengers use the same held-out matches. Cricket evaluation is two-way: a win for either
+            side. Draws are not scored, so the ordered logit has one cut between a win for side B and a win for side A.
+            Gradient-boosted trees, the ordered logit, the small neural net and the random forest are fit on matches on or
+            before the cut-off. Glicko-2 ratings walk forward and use only earlier dates. Same-day results stay out.
+          </p>
+        )}
         <p>
           {logistic?.beatsChampionBy001
             ? `Logistic regression lowers held-out log loss by at least 0.01 (gain ${fixed4(logistic.logLossGainVsChampion)}). That is the champion’s promotion bar. It is reported here and not applied.`
@@ -174,54 +192,15 @@ function StudyBlock({ study }: { study: ChallengerStudyPublic }) {
                   .filter((model) => model.beatsChampionBy001)
                   .map((model) => model.label)
                   .join(', ')} lowers held-out log loss by at least 0.01. That bar is reported here and not applied.`
-              : 'No extra chess challenger lowers held-out log loss by 0.01.'}{' '}
+              : study.sport === 'cricket'
+                ? 'No extra cricket challenger lowers held-out log loss by 0.01.'
+                : 'No extra chess challenger lowers held-out log loss by 0.01.'}{' '}
             None of these models is promoted from this table. A locked champion probability stays on the model that wrote
             it.
           </p>
         ) : null}
       </div>
-      {study.sport === 'chess' ? (
-        <ChessComparisonTable study={study} />
-      ) : (
-        <div className="scroll-x">
-          <table className="stat-table">
-            <caption>
-              Cricket held-out scores, {formatUkDate(study.testFrom)} to {formatUkDate(study.testTo)}, n=
-              {count(study.testN)}. Champion {study.championVersion}. Lower log loss and lower Brier are better. Brier is
-              the multiclass score: a coin flip is 0.5000.
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Model</th>
-                <th scope="col" className="num">
-                  n
-                </th>
-                <th scope="col" className="num">
-                  <ScoreMetricHeading metric="logLoss" label="Log loss" />
-                </th>
-                <th scope="col" className="num">
-                  <ScoreMetricHeading metric="brier" label="Brier" />
-                </th>
-                <th scope="col" className="num">
-                  Accuracy
-                </th>
-                <th scope="col" className="num">
-                  Log-loss gain vs champion
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {study.models.map((model) => (
-                <tr key={model.id}>
-                  <th scope="row">{model.role === 'challenger' ? <strong>{model.label}</strong> : model.label}</th>
-                  <MetricCells metrics={model.overall} />
-                  <td className="num">{gainText(model)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <ComparisonTable study={study} />
       <div className="scroll-x">
         <table className="stat-table">
           <caption>
