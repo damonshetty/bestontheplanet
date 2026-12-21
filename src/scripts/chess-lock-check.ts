@@ -11,6 +11,7 @@ import {
   resolveWriteToken,
 } from '../lib/live/github'
 import { runLiveJob, type LiveJobResult } from '../lib/live/job'
+import { runPrestartRetry } from '../lib/live/lock-check'
 import { chooseCommitFiles, COMMIT_PATHS, SYNC_PATHS, type FileMap } from '../lib/live/persist'
 import { writeCalibrationFile } from '../lib/monitoring/alert'
 import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
@@ -104,15 +105,41 @@ async function push(request: ReturnType<typeof githubRequest>, parentSha: string
 }
 
 async function runAndBake(root: string): Promise<{ result: LiveJobResult; calibrationAlert: boolean }> {
-  const result = await runLiveJob({
+  const frozenNow = flag('--now')
+  let result = await runLiveJob({
     root,
-    now: flag('--now'),
+    now: frozenNow,
     skipImport: true,
     skipDiscover: process.argv.includes('--skip-discover'),
     skipRetune: true,
     mode: 'chess-lock',
     quiet: true,
   })
+  if (!result.skipped && !frozenNow && !process.argv.includes('--skip-discover')) {
+    const retry = await runPrestartRetry({
+      awaiting: result.awaitingRounds,
+      clock: {
+        now: () => Date.now(),
+        sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+      },
+      recheck: async (roundIds, nowIso) => {
+        const again = await runLiveJob({
+          root,
+          now: nowIso,
+          skipImport: true,
+          skipRetune: true,
+          mode: 'chess-lock',
+          onlyRoundIds: roundIds,
+          quiet: true,
+        })
+        result = mergeJobResults(result, again)
+        return { awaiting: again.awaitingRounds, locked: again.locked }
+      },
+    })
+    if (retry.rechecks > 0) {
+      console.error(`chess: pre-start retry waited ${retry.waitedMs}ms, rechecked ${retry.rechecks}, locked ${retry.locked.length}`)
+    }
+  }
   if (result.skipped) return { result, calibrationAlert: false }
   const baked = bakeForecastSnapshot(root)
   await mkdir(path.dirname(path.join(root, 'src/lib/forecasts/public-data.json')), { recursive: true })
@@ -120,6 +147,22 @@ async function runAndBake(root: string): Promise<{ result: LiveJobResult; calibr
   writePublishedSnapshot(root)
   const calibration = writeCalibrationFile(root)
   return { result, calibrationAlert: calibration.alert }
+}
+
+function mergeJobResults(first: LiveJobResult, next: LiveJobResult): LiveJobResult {
+  return {
+    ...next,
+    warnings: [...first.warnings, ...next.warnings],
+    chessAdded: first.chessAdded + next.chessAdded,
+    chessUpdated: first.chessUpdated + next.chessUpdated,
+    fixturesAdded: [...first.fixturesAdded, ...next.fixturesAdded],
+    fixtureConflicts: [...first.fixtureConflicts, ...next.fixtureConflicts],
+    locked: [...first.locked, ...next.locked],
+    missed: [...new Set([...first.missed, ...next.missed])],
+    evaluated: [...new Set([...first.evaluated, ...next.evaluated])],
+    voided: [...new Set([...first.voided, ...next.voided])],
+    skipped: false,
+  }
 }
 
 function report(input: {

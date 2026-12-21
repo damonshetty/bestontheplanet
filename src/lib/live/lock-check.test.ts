@@ -6,7 +6,15 @@ import { methods } from '../../seed/methods'
 import { runLiveCycle } from './cycle'
 import { discoverLichessBroadcasts } from './discover'
 import { lichessRoundIdFromUrl, sameChessPlayer } from './lichess'
-import { approachingRounds, lockCheckNeeded, pendingChessScores, shouldVoidMissingRound } from './lock-check'
+import {
+  approachingRounds,
+  imminentUnpairedRounds,
+  lockCheckNeeded,
+  nextRetryWaitMs,
+  pendingChessScores,
+  runPrestartRetry,
+  shouldVoidMissingRound,
+} from './lock-check'
 import { emptyTrack } from './store'
 import type { LiveFixture, LiveTrack } from './types'
 
@@ -238,6 +246,7 @@ describe('lichess lock-check discovery', () => {
     })
     expect(discovered.skipped).toBe(false)
     expect(discovered.awaitingPairings).toBe(1)
+    expect(discovered.awaitingRounds).toEqual([{ id: 'round-soon', startsAt: Date.parse('2026-12-21T12:20:00.000Z') }])
     expect(discovered.fixtures).toHaveLength(0)
   })
 
@@ -291,5 +300,99 @@ describe('lichess lock-check discovery', () => {
       },
     })
     expect(discovered.results.map((record) => record.matchId)).toEqual(['JCsNRDzc'])
+  })
+})
+
+describe('pre-start pairing retry', () => {
+  it('does not wait when no unpaired round is imminent', async () => {
+    const sleeps: number[] = []
+    const now = Date.parse('2026-12-21T12:00:00.000Z')
+    expect(imminentUnpairedRounds([{ id: 'far', startsAt: now + 50 * 60 * 1000 }], now)).toEqual([])
+    expect(nextRetryWaitMs([{ id: 'far', startsAt: now + 50 * 60 * 1000 }], now)).toBeNull()
+    expect(nextRetryWaitMs([{ id: 'too-close', startsAt: now + 4 * 60 * 1000 }], now)).toBeNull()
+    const retry = await runPrestartRetry({
+      awaiting: [
+        { id: 'far', startsAt: now + 50 * 60 * 1000 },
+        { id: 'too-close', startsAt: now + 4 * 60 * 1000 },
+      ],
+      clock: {
+        now: () => now,
+        sleep: async (ms) => {
+          sleeps.push(ms)
+        },
+      },
+      recheck: async () => {
+        throw new Error('should not recheck')
+      },
+    })
+    expect(sleeps).toEqual([])
+    expect(retry).toEqual({ waitedMs: 0, rechecks: 0, locked: [] })
+  })
+
+  it('waits until about five minutes before startsAt, then locks if pairings appear', async () => {
+    let now = Date.parse('2026-12-21T12:00:00.000Z')
+    const start = now + 20 * 60 * 1000
+    const sleeps: number[] = []
+    const rechecked: string[][] = []
+    const retry = await runPrestartRetry({
+      awaiting: [{ id: 'round-soon', startsAt: start }],
+      clock: {
+        now: () => now,
+        sleep: async (ms) => {
+          sleeps.push(ms)
+          now += ms
+        },
+      },
+      recheck: async (roundIds, nowIso) => {
+        rechecked.push(roundIds)
+        expect(Date.parse(nowIso)).toBe(start - 5 * 60 * 1000)
+        expect(Date.parse(nowIso)).toBeLessThan(start)
+        return { awaiting: [], locked: ['pred-lichess-game-chess-0.3.0-draft'] }
+      },
+    })
+    expect(sleeps).toEqual([15 * 60 * 1000])
+    expect(rechecked).toEqual([['round-soon']])
+    expect(retry.locked).toEqual(['pred-lichess-game-chess-0.3.0-draft'])
+    expect(retry.waitedMs).toBe(15 * 60 * 1000)
+  })
+
+  it('stops without locking once startsAt has passed', async () => {
+    let now = Date.parse('2026-12-21T12:00:00.000Z')
+    const start = now + 8 * 60 * 1000
+    const retry = await runPrestartRetry({
+      awaiting: [{ id: 'round-soon', startsAt: start }],
+      clock: {
+        now: () => now,
+        sleep: async () => {
+          now = start + 1000
+        },
+      },
+      recheck: async () => {
+        throw new Error('must not lock after startsAt')
+      },
+    })
+    expect(retry.rechecks).toBe(0)
+    expect(retry.locked).toEqual([])
+  })
+
+  it('caps the wait at 25 minutes so the run cannot overlap the next tick', async () => {
+    let now = Date.parse('2026-12-21T12:00:00.000Z')
+    const start = now + 35 * 60 * 1000
+    const sleeps: number[] = []
+    const retry = await runPrestartRetry({
+      awaiting: [{ id: 'round-soon', startsAt: start }],
+      clock: {
+        now: () => now,
+        sleep: async (ms) => {
+          sleeps.push(ms)
+          now += ms
+        },
+      },
+      recheck: async () => ({ awaiting: [{ id: 'round-soon', startsAt: start }], locked: [] }),
+    })
+    expect(sleeps).toEqual([25 * 60 * 1000])
+    expect(retry.waitedMs).toBe(25 * 60 * 1000)
+    expect(retry.rechecks).toBe(1)
+    expect(now).toBeLessThan(start)
   })
 })

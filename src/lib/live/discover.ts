@@ -17,6 +17,7 @@ export type DiscoverResult = {
   results: BacktestRecord[]
   tours: number
   awaitingPairings: number
+  awaitingRounds: { id: string; startsAt: number }[]
   missingRounds: string[]
   skipped: boolean
   errors: string[]
@@ -47,6 +48,8 @@ export async function discoverLichessBroadcasts(input: {
   pauseMs?: number
   mode?: 'full' | 'lock-check'
   pendingFixtures?: LiveFixture[]
+  /** Recheck only these round ids. Used by the pre-start retry. */
+  onlyRoundIds?: string[]
 }): Promise<DiscoverResult> {
   const nowMs = Date.parse(input.now)
   const recentMs = nowMs - 14 * 86_400_000
@@ -63,6 +66,7 @@ export async function discoverLichessBroadcasts(input: {
   const errors: string[] = []
   const missingRounds: string[] = []
   let awaitingPairings = 0
+  const awaitingRounds: { id: string; startsAt: number }[] = []
   const scheduled: ScheduledRound[] = []
   const details = new Map<string, { tour: LichessTourInfo; rounds: LichessRoundInfo[] }>()
 
@@ -88,10 +92,11 @@ export async function discoverLichessBroadcasts(input: {
   const approaching = approachingRounds(scheduled, input.now)
   const pending = input.pendingFixtures ?? []
   if (mode === 'lock-check' && approaching.length === 0 && pending.length === 0) {
-    return { fixtures, results, tours: tours.length, awaitingPairings, missingRounds, skipped: true, errors }
+    return { fixtures, results, tours: tours.length, awaitingPairings, awaitingRounds, missingRounds, skipped: true, errors }
   }
 
-  const pgnRounds =
+  const onlyRoundIds = input.onlyRoundIds ? new Set(input.onlyRoundIds) : null
+  const pgnRounds = (
     mode === 'lock-check'
       ? approaching
       : scheduled.filter((round) => {
@@ -99,6 +104,7 @@ export async function discoverLichessBroadcasts(input: {
           const recentFinish = round.finished === true && (round.startsAt ?? 0) >= recentMs && (round.startsAt ?? 0) <= nowMs
           return future || recentFinish
         })
+  ).filter((round) => !onlyRoundIds || (round.id != null && onlyRoundIds.has(round.id)))
 
   for (const round of pgnRounds) {
     const detail = details.get(round.tourId)
@@ -120,7 +126,10 @@ export async function discoverLichessBroadcasts(input: {
           minElo: input.minElo,
         })
         fixtures.push(...parsed.fixtures)
-        if (parsed.awaitingPairings) awaitingPairings += 1
+        if (parsed.awaitingPairings) {
+          awaitingPairings += 1
+          awaitingRounds.push({ id: round.id, startsAt: round.startsAt })
+        }
       }
       if (recentFinish || (mode === 'lock-check' && round.finished)) {
         results.push(...finishedGames(pgn, pgnUrl, input.checkedOn, from, input.checkedOn, input.minElo ?? 2500, detail.tour))
@@ -130,20 +139,22 @@ export async function discoverLichessBroadcasts(input: {
     }
   }
 
-  const locked = await collectLockedChessResults({
-    fixtures: pending,
-    now: input.now,
-    checkedOn: input.checkedOn,
-    minElo: input.minElo ?? 2500,
-    pauseMs: input.pauseMs ?? 0,
-    getText: input.getText,
-    getStatus: input.getStatus,
-  })
+  const locked = onlyRoundIds
+    ? { results: [] as BacktestRecord[], missingRounds: [] as string[], errors: [] as string[] }
+    : await collectLockedChessResults({
+        fixtures: pending,
+        now: input.now,
+        checkedOn: input.checkedOn,
+        minElo: input.minElo ?? 2500,
+        pauseMs: input.pauseMs ?? 0,
+        getText: input.getText,
+        getStatus: input.getStatus,
+      })
   results.push(...locked.results)
   missingRounds.push(...locked.missingRounds)
   errors.push(...locked.errors)
 
-  return { fixtures, results, tours: tours.length, awaitingPairings, missingRounds, skipped: false, errors }
+  return { fixtures, results, tours: tours.length, awaitingPairings, awaitingRounds, missingRounds, skipped: false, errors }
 }
 
 export async function collectLockedChessResults(input: {

@@ -23,6 +23,8 @@ export type LiveJobOptions = {
   skipRetune?: boolean
   /** Chess lock-check skips Cricsheet and only fetches rounds whose start is near. */
   mode?: 'full' | 'chess-lock'
+  /** Recheck only these Lichess round ids. The pre-start retry uses this. */
+  onlyRoundIds?: string[]
   /** The `npm run live` command prints a one-line summary. The nightly job prints its own. */
   quiet?: boolean
 }
@@ -35,6 +37,7 @@ export type LiveJobResult = {
   chessAdded: number
   chessUpdated: number
   awaitingPairings: number
+  awaitingRounds: { id: string; startsAt: number }[]
   fixtures: number
   fixturesAdded: string[]
   fixtureConflicts: string[]
@@ -85,6 +88,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
   const admin = chessLock ? [] : adminFixturesToLive(JSON.parse(await readFile(adminPath, 'utf8')) as AdminFixtureFile)
   const incoming = [...admin]
   let awaitingPairings = 0
+  let awaitingRounds: { id: string; startsAt: number }[] = []
   let chessAdded = 0
   let chessUpdated = 0
   const voided: string[] = []
@@ -97,7 +101,8 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
       getText: (url) => cachedText(root, url),
       getStatus: (url) => cachedStatus(root, url),
       mode: chessLock ? 'lock-check' : 'full',
-      pendingFixtures: pendingChessScores(trackBefore, now),
+      pendingFixtures: options.onlyRoundIds ? [] : pendingChessScores(trackBefore, now),
+      onlyRoundIds: options.onlyRoundIds,
     })
     if (chessLock && discovered.skipped) {
       const idle: LiveJobResult = {
@@ -108,6 +113,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
         chessAdded: 0,
         chessUpdated: 0,
         awaitingPairings: 0,
+        awaitingRounds: [],
         fixtures: trackBefore.fixtures.length,
         fixturesAdded: [],
         fixtureConflicts: [],
@@ -129,6 +135,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
     }
     incoming.push(...discovered.fixtures)
     awaitingPairings = discovered.awaitingPairings
+    awaitingRounds = discovered.awaitingRounds
     warnings.push(...discovered.errors)
     for (const fixtureId of discovered.missingRounds) {
       const fixture = trackBefore.fixtures.find((row) => row.id === fixtureId)
@@ -197,6 +204,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
     chessAdded,
     chessUpdated,
     awaitingPairings,
+    awaitingRounds,
     fixtures: finalTrack.fixtures.length,
     fixturesAdded: lockedPass.report.fixturesAdded,
     fixtureConflicts: lockedPass.report.fixtureConflicts,

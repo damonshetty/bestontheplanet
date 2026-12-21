@@ -1,7 +1,10 @@
 name: Chess lock check
 
 # Public-repo Actions minutes are free. The job is a cheap Lichess scan every
-# 30 minutes. It commits to main only when a pre-start forecast is locked, a
+# 30 minutes. If an unpaired round starts within 35 minutes, the run stays
+# awake up to 25 minutes and rechecks only those rounds about 5 minutes before
+# startsAt. Concurrency keeps one run at a time, so a wait cannot overlap the
+# next tick. It commits to main only when a pre-start forecast is locked, a
 # finished lock is scored, or a cancelled round is voided. It does not deploy.
 on:
   schedule:
@@ -24,7 +27,7 @@ jobs:
   lock:
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
