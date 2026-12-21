@@ -1,6 +1,9 @@
 name: Deploy static site to Cloudflare Pages
 
-# A push deploys only when it changes the public forecast files and the
+# Manual runs stay on workflow_dispatch. Code merges to main do not deploy.
+# A chess lock, score, or void on main calls this workflow after it pushes.
+# Commits made with GITHUB_TOKEN do not start on: push workflows, so that
+# call is the automatic path. A data push still deploys only when the
 # repository variable BOTP_PAGES_ON_REFRESH is exactly true. Leave that unset.
 # Nothing here creates a Cloudflare account or project. Damon adds the two
 # secrets himself before a deploy. The Monday schedule is off until the
@@ -29,10 +32,37 @@ on:
         required: true
         default: false
         type: boolean
+  workflow_call:
+    inputs:
+      site_url:
+        description: Public origin, no trailing slash
+        required: false
+        default: https://bestontheplanet.org
+        type: string
+      deploy:
+        description: Upload the snapshot to the existing Pages project
+        required: false
+        default: true
+        type: boolean
+      ref:
+        description: Commit SHA to build. Empty uses the caller SHA.
+        required: false
+        default: ''
+        type: string
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
 
 permissions:
   contents: read
   actions: write
+
+# Queue overlapping deploys. Do not cancel a run that is already uploading.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
 
 jobs:
   gate:
@@ -47,6 +77,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 30
+          ref: ${{ github.event_name == 'workflow_call' && inputs.ref != '' && inputs.ref || github.sha }}
       - id: decide
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -55,7 +86,7 @@ jobs:
         run: |
           proceed=false
           deploy=false
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$EVENT_NAME" = "workflow_call" ]; then
             proceed=true
             if [ "$DEPLOY_INPUT" = "true" ]; then
               deploy=true
@@ -110,6 +141,8 @@ jobs:
       PAYLOAD_DB_PUSH: 'false'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_call' && inputs.ref != '' && inputs.ref || github.sha }}
 
       - name: Week key for Cricsheet downloads
         id: cricsheet
