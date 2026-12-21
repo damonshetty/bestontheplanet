@@ -14,7 +14,13 @@ The extra chess models are also pure TypeScript. They use the same pre-match rat
 
 The extra cricket models reuse those same TypeScript primitives. Cricket evaluation is two-way: a win for either side. Draws and ties are stored and not scored, so there is no draw category. The ordered logit is the two-outcome cumulative link: one cut between a win for side B and a win for side A. Side A is the alphabetically first side. Gradient-boosted trees, the ordered logit, the small neural net and the random forest use the pre-match rating gap and the home flag. Glicko-2 keeps its own rating, rating deviation and volatility from the decisive matches in the merged Cricsheet files. Home advantage for Glicko-2 is fit on the training matches only. Cricket has no draw curve. Held-out matches never enter a fit. Glicko-2 ratings on a date use earlier dates only.
 
-The latest cricket Glicko-2 team state is saved in `data/live/glicko-cricket.json`: rating, rating deviation, volatility and last match date for each side, plus `asOfDate`, `matchCount`, the training `homeElo` and the Glicko-2 parameters. `updateGlickoCricketFromState` applies only matches strictly after `asOfDate` and keeps the same-day morning-rating rule. `predictFromGlickoCricketState` scores an upcoming fixture from that saved state. `npm run glicko:cricket` rebuilds the file. `npm run glicko:cricket -- --incremental` continues from the saved state. The held-out comparison still walks the full history, so the published scores do not depend on the saved file.
+The latest cricket Glicko-2 team state is saved in `data/live/glicko-cricket.json`: rating, rating deviation, volatility and last match date for each side, plus `asOfDate`, `matchCount`, the training `homeElo` and the Glicko-2 parameters. `updateGlickoCricketFromState` applies only matches strictly after `asOfDate` and keeps the same-day morning-rating rule. `predictFromGlickoCricketState` scores an upcoming fixture from that saved state. `npm run glicko:cricket` rebuilds the file. `npm run glicko:cricket -- --incremental` continues from the saved state.
+
+The cricket Elo champion is a rolling 12-month rating, not a career Elo. `data/live/elo-cricket.json` stores each team's Elo, rating deviation, form and blended rating, plus `asOfDate`, `matchCount`, the window and half-life, and the in-window results needed to rebuild that rating exactly. `updateEloCricketFromState` applies only scoreable matches strictly after `asOfDate`. A forecast for a later date uses the day before that fixture, so same-day results stay out.
+
+`data/live/cricket-challenger-state.json` stores the five batch-fit challengers: logistic regression, ordered logit, gradient-boosted trees, random forest and the small neural net. Each fit records `trainedThrough`, the training match count, and the feature list. These models are not updated match by match. Their saved weights and trees pair with the incrementally updated Elo rating gap and home flag, so an upcoming match can be scored without refitting on the 6,127 training matches.
+
+`predictAllCricketModelsFromState` loads those three files and scores one upcoming fixture across all seven models. It does not read the historical match archive. `npm run cricket:state` rebuilds the files. `npm run cricket:state -- --incremental` updates the Elo and Glicko-2 state and leaves the batch-fit weights unchanged. The held-out comparison still walks the full history, so the published scores do not depend on the saved files.
 
 ## Cut-offs
 
@@ -40,6 +46,8 @@ The 0.01 held-out log-loss bar is reported. Clearing it does not promote the cha
 - `data/live/challengers.json` — a local shadow: coefficients and one row per held-out match. It is gitignored. The page and the tests do not read it. Run the command again to rebuild it. `promotion` is `manual-only` and `altersLockedForecasts` is false.
 - `src/lib/forecasts/challenger-public.json` — the summary and the locked side-by-side rows. The forecasts page imports this file, and the tests check it.
 - `data/live/glicko-cricket.json` — the cricket Glicko-2 state after the latest decisive match. Future Glicko-2 updates can start from this file.
+- `data/live/elo-cricket.json` — the cricket Elo champion state, including the rolling-window results needed for exact parity.
+- `data/live/cricket-challenger-state.json` — fitted logistic, ordered-logit, GBDT, forest and neural-net artifacts for instant inference.
 
 The command does not write `data/live/track.json`.
 
