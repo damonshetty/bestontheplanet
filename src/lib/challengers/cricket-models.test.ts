@@ -1,9 +1,24 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { describe, expect, it } from 'vitest'
+
+import { readBacktestDataset } from '../backtests/dataset'
 
 import { fitCricketChallengers, predictCricketChallenger, CRICKET_MODEL_IDS } from './cricket-models'
 import { fitForest, predictForest } from './forest'
 import { fitGbdt, predictGbdt } from './gbdt'
-import { fitGlickoCricket, glickoCricketProbabilities, walkGlickoCricket } from './glicko-cricket'
+import {
+  captureGlickoCricketState,
+  fitGlickoCricket,
+  glickoCricketProbabilities,
+  glickoMatchesFromCricketRecords,
+  parseGlickoCricketState,
+  predictFromGlickoCricketState,
+  updateGlickoCricketFromState,
+  walkGlickoCricket,
+  walkGlickoCricketMatches,
+} from './glicko-cricket'
 import { fitMlp, predictMlp } from './mlp'
 import { fitBinaryOrderedLogit, predictBinaryOrderedLogit } from './ordered-logit'
 import { assertProbabilityVector } from './probs'
@@ -135,6 +150,61 @@ describe('Glicko-2 cricket walk', () => {
     const flipped = snapshots.map((row) => (row.date > '2024-01-16' ? { ...row, actual: row.actual === 0 ? 1 : 0 } : row))
     const second = fitGlickoCricket(flipped.filter((row) => row.date <= '2024-01-16'))
     expect(second).toEqual(first)
+  })
+
+  it('matches a full replay when it continues from saved state', () => {
+    const history = cricketHistory()
+    const prefix = history.filter((row) => row.date <= '2024-01-16')
+    const full = walkGlickoCricket(history)
+    const trainFit = fitGlickoCricket(full.filter((row) => row.date <= '2024-01-16'))
+    const saved = parseGlickoCricketState(JSON.parse(JSON.stringify(captureGlickoCricketState(prefix, trainFit.homeElo))))
+    const continued = updateGlickoCricketFromState(saved, history)
+    const replayed = captureGlickoCricketState(history, trainFit.homeElo)
+    expect(continued.state.teams).toEqual(replayed.teams)
+    expect(continued.state.matchCount).toBe(replayed.matchCount)
+    expect(continued.state.asOfDate).toBe(replayed.asOfDate)
+    expect(continued.state.homeElo).toBe(replayed.homeElo)
+    const later = full.filter((row) => row.date > '2024-01-16')
+    expect(continued.snapshots).toEqual(later)
+    let cursor = saved
+    const laterDates = [...new Set(history.filter((row) => row.date > saved.asOfDate).map((row) => row.date))].sort()
+    for (const date of laterDates) {
+      const day = history.filter((row) => row.date === date)
+      for (const row of day) {
+        const snapshot = full.find((candidate) => candidate.id === row.id)
+        expect(snapshot).toBeDefined()
+        expect(
+          predictFromGlickoCricketState(cursor, {
+            sideA: row.sideA,
+            sideB: row.sideB,
+            date: row.date,
+            home: row.home,
+          }),
+        ).toEqual(glickoCricketProbabilities(snapshot!, trainFit))
+      }
+      cursor = updateGlickoCricketFromState(cursor, day).state
+    }
+    const sameDay = history.filter((row) => row.date === '2024-01-17')
+    const morning = updateGlickoCricketFromState(saved, sameDay)
+    expect(morning.snapshots).toEqual(later.filter((row) => row.date === '2024-01-17'))
+    expect(morning.snapshots[0]?.a.rating).toBe(later.find((row) => row.id === 'm17a')?.a.rating)
+    expect(morning.snapshots[1]?.a.rating).toBe(later.find((row) => row.id === 'm17b')?.a.rating)
+  })
+
+  it('rebuilds the committed cricket Glicko-2 state from the merged match files', async () => {
+    const long = await readBacktestDataset(path.join(process.cwd(), 'data/backtests/cricket-long.json'))
+    const short = await readBacktestDataset(path.join(process.cwd(), 'data/backtests/cricket.json'))
+    const byId = new Map([...long.records, ...short.records].map((record) => [record.id, record]))
+    const matches = glickoMatchesFromCricketRecords([...byId.values()])
+    const saved = parseGlickoCricketState(JSON.parse(readFileSync('data/live/glicko-cricket.json', 'utf8')))
+    const trainFit = fitGlickoCricket(walkGlickoCricketMatches(matches.filter((match) => match.date <= '2025-12-31')))
+    const rebuilt = captureGlickoCricketState(matches, trainFit.homeElo)
+    expect(saved).toEqual(rebuilt)
+    const prefix = matches.filter((match) => match.date <= '2025-12-31')
+    const fromPrefix = updateGlickoCricketFromState(captureGlickoCricketState(prefix, trainFit.homeElo), matches)
+    expect(fromPrefix.state.teams).toEqual(rebuilt.teams)
+    expect(fromPrefix.state.matchCount).toBe(6871)
+    expect(fromPrefix.state.asOfDate).toBe('2026-12-19')
   })
 })
 
