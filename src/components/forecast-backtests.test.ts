@@ -17,7 +17,7 @@ import {
   TEACHING_SCORES,
   TEACHING_SPLIT,
 } from '@/lib/forecasts/historical-backtests'
-import { toResultRows, unscoredDrawIds, type LockedForecast } from '@/lib/forecasts/results-table'
+import { hitRateText, summariseResults, toResultRows, unscoredDrawIds, type LockedForecast } from '@/lib/forecasts/results-table'
 import { loadTestDrawRecords } from '@/lib/forecasts/unscored-draws'
 
 const BETTING_WORDS = /\b(odds|bookmakers?|bookies|tips?|tipsters?|value bets?|stakes?|wagers?|payouts?|accumulators?|bet now|free bets?)\b/i
@@ -134,6 +134,8 @@ describe('forecast summary backtests', () => {
   const text = visible(html)
   const rendered = tables(html)
   const live = rendered[0]
+  const confidence = rendered.find((table) => table.caption.startsWith('Confidence by format and overall'))
+  const allResults = summariseResults(rows).find((row) => row.id === 'all')
   const dates = rendered.find((table) => table.caption.includes('Training dates and held-out dates'))
   const teaching = rendered.find((table) => table.caption.startsWith('Teaching comparison'))
   const experiment = rendered.find((table) => table.caption.startsWith('Experiment on cricket'))
@@ -141,20 +143,24 @@ describe('forecast summary backtests', () => {
   const chess = rendered.find((table) => table.caption.startsWith('Chess 0.3.0-draft'))
 
   it('leaves the locked-forecast table first and unchanged in its caption', () => {
-    expect(live?.caption).toBe('Scored forecasts by format. All results, not the filtered rows.')
-    expect(live?.text).toContain('Log loss against a coin flip')
-    expect(live?.text).toContain('58.8%')
+    expect(live?.caption).toBe('Winners picked, by format and overall. All locked forecasts, not the filtered rows.')
+    expect(live?.text).toContain('Compared with a 50/50 guess')
+    expect(live?.text).toContain(hitRateText(allResults!))
     expect(live?.text).not.toContain('0.6217')
     expect(live?.text).not.toContain('0.6578')
-    const captionAt = html.indexOf('Scored forecasts by format. All results, not the filtered rows.')
+    expect(confidence?.caption).toContain('Log loss and Brier are the technical scores')
+    expect(confidence?.text).not.toContain('0.6217')
+    const captionAt = html.indexOf('Winners picked, by format and overall. All locked forecasts, not the filtered rows.')
+    const confidenceAt = html.indexOf('Confidence by format and overall.')
     const backtestAt = html.indexOf('id="historical-backtests"')
     expect(captionAt).toBeGreaterThan(-1)
-    expect(backtestAt).toBeGreaterThan(captionAt)
+    expect(confidenceAt).toBeGreaterThan(captionAt)
+    expect(backtestAt).toBeGreaterThan(confidenceAt)
   })
 
   it('labels the new material as historical backtests and keeps the studies apart', () => {
     expect(text).toContain('Historical backtests')
-    expect(text).toContain('Not the locked forecasts in the table above')
+    expect(text).toContain('Not the locked forecasts in the tables above')
     expect(teaching?.caption).toContain('n=679')
     expect(teaching?.caption).toContain('One-event Brier')
     expect(teaching?.caption).toContain('not the live engine')

@@ -33,7 +33,7 @@ export function HistoricalBacktests() {
     <div className="forecast-backtests" id="historical-backtests">
       <h3 id="historical-backtests-heading">Historical backtests</h3>
       <p className="forecast-backtest-banner">
-        Not the locked forecasts in the table above. These studies were not adopted, and they did not change a locked
+        Not the locked forecasts in the tables above. These studies were not adopted, and they did not change a locked
         probability.
       </p>
       <div className="prose">
