@@ -7,6 +7,8 @@ import { forecastsPublic, publicWidgetEnabled } from '@/lib/settings'
 import { isNoindex, showAdminLink, showMcpFooterLink, SITE_NAME } from '@/lib/site'
 
 import { CookieSettingsLink } from './cookie-banner'
+import { ForecastsNav } from './forecasts-nav'
+import { NavFold } from './nav-fold'
 import { SearchButton } from './search-button'
 
 export function PreviewBanner({ path }: { path?: string }) {
@@ -37,12 +39,16 @@ export function navItems(forecasts: boolean = forecastsPublic()) {
   return NAV.filter(([href]) => forecasts || href !== '/predictions')
 }
 
-function NavLinks() {
-  return navItems().map(([href, label]) => (
-    <Link key={href} href={href}>
-      {label}
-    </Link>
-  ))
+function NavLinks({ layout }: { layout: 'bar' | 'fold' }) {
+  return navItems().map(([href, label]) =>
+    href === '/predictions' ? (
+      <ForecastsNav key={href} layout={layout} />
+    ) : (
+      <Link key={href} href={href}>
+        {label}
+      </Link>
+    ),
+  )
 }
 
 export function SiteHeader() {
@@ -54,15 +60,14 @@ export function SiteHeader() {
           <span className="wordmark-name">{SITE_NAME}</span>
         </Link>
         <nav className="nav-bar" aria-label="Primary">
-          <NavLinks />
+          <NavLinks layout="bar" />
         </nav>
         <SearchButton />
-        <details className="nav-fold">
-          <summary>Menu</summary>
+        <NavFold>
           <nav aria-label="Primary">
-            <NavLinks />
+            <NavLinks layout="fold" />
           </nav>
-        </details>
+        </NavFold>
       </div>
     </header>
   )
