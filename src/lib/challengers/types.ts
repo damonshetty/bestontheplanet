@@ -15,10 +15,14 @@ export type ModelScorePublic = {
   id: string
   label: string
   role: 'champion' | 'challenger' | 'baseline'
+  /** One-line description for the comparison table. */
+  description?: string
   overall: MetricTriple
   byFormat: FormatSlice[]
   /** Champion log loss minus this model's log loss. Positive means a lower loss than the champion. */
   logLossGainVsChampion: number | null
+  /** 1 − model log loss / baseline log loss. Chess uses the draw-rate baseline. */
+  skillVsBaseline: number | null
   /** True when the held-out gain is at least 0.01. This does not promote the model. */
   beatsChampionBy001: boolean
 }

@@ -40,6 +40,7 @@ const report: ChallengerPublic = {
             { format: 't20', label: 'T20I', metrics: { n: 0, logLoss: null, brier: null, accuracy: null } },
           ],
           logLossGainVsChampion: 0,
+          skillVsBaseline: 0.06,
           beatsChampionBy001: false,
         },
         {
@@ -53,6 +54,7 @@ const report: ChallengerPublic = {
             { format: 't20', label: 'T20I', metrics: { n: 0, logLoss: null, brier: null, accuracy: null } },
           ],
           logLossGainVsChampion: 0.01,
+          skillVsBaseline: 0.08,
           beatsChampionBy001: true,
         },
       ],

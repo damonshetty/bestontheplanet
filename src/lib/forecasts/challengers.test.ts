@@ -35,7 +35,7 @@ describe('committed challenger snapshot', () => {
       cutoff: '2025-10-27',
       testFrom: '2025-11-01',
       testTo: '2026-12-20',
-      testN: 734,
+      testN: 737,
       homeUsed: false,
       championVersion: '0.3.0-draft',
     })
@@ -44,7 +44,18 @@ describe('committed challenger snapshot', () => {
     expect(logistic?.logLossGainVsChampion ?? 0).toBeGreaterThan(0)
     expect(chessLogistic?.beatsChampionBy001).toBe(false)
     expect(cricket?.models.map((model) => model.overall.n)).toEqual([744, 744, 744])
-    expect(chess?.models.map((model) => model.overall.n)).toEqual([734, 734, 734, 734])
+    expect(chess?.models.map((model) => model.id)).toEqual([
+      'chess-0.3.0-draft',
+      'logistic-multinomial',
+      'gbdt-softmax',
+      'glicko-2',
+      'ordered-logit',
+      'mlp-hidden',
+      'random-forest',
+      'coin-flip',
+      'draw-rate',
+    ])
+    expect(chess?.models.map((model) => model.overall.n)).toEqual([737, 737, 737, 737, 737, 737, 737, 737, 737])
     const formats = ['test', 'odi', 't20']
     for (const format of formats) {
       const counts = cricket?.models.map((model) => model.byFormat.find((slice) => slice.format === format)?.metrics.n)
@@ -71,10 +82,18 @@ describe('committed challenger snapshot', () => {
     const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
     expect(text).toContain('0.6563')
     expect(text).toContain('0.6485')
-    expect(text).toContain('0.9282')
-    expect(text).toContain('0.9279')
+    expect(text).toContain('0.9305')
+    expect(text).toContain('0.9303')
+    expect(text).toContain('0.9159')
     expect(text).toContain('1.0986')
-    expect(text).toContain('0.9312')
+    expect(text).toContain('0.9332')
+    expect(text).toContain('Gradient-boosted trees')
+    expect(text).toContain('Glicko-2')
+    expect(text).toContain('Ordered logit')
+    expect(text).toContain('Small neural net')
+    expect(text).toContain('Random forest')
+    expect(text).toContain('Current champion')
+    expect(text).toContain('Skill vs baseline')
     expect(text).toContain('Test')
     expect(text).toContain('ODI')
     expect(text).toContain('T20I')

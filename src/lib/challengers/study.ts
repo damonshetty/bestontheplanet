@@ -1,4 +1,13 @@
 import { aggregateMetrics } from '../predictions/metrics'
+import {
+  CHESS_MODEL_DESCRIPTION,
+  CHESS_MODEL_IDS,
+  CHESS_MODEL_LABEL,
+  fitChessChallengers,
+  predictChessChallenger,
+  type ChessChallengerFits,
+  type ChessModelId,
+} from './chess-models'
 import { fitBinaryLogistic, fitMultinomialLogistic, predictBinary, predictMultinomial, type LogisticFit, type MultinomialFit } from './logistic'
 import { CHALLENGER_LOG_LOSS_BAR, challengerPromotionAllowed } from './promotion'
 import type { ChallengerStudyPublic, FormatSlice, MetricTriple, ModelScorePublic } from './types'
@@ -28,6 +37,7 @@ export type ScoredRow = {
   champion: number[]
   logistic: number[]
   baseline: number[]
+  extras: Partial<Record<ChessModelId, number[]>>
 }
 
 const HOME_MIN_ROWS = 30
@@ -169,14 +179,21 @@ function slices(rows: ScoredRow[], probabilities: (row: ScoredRow) => number[], 
   })
 }
 
+function skillVsBaseline(modelLoss: number | null, baselineLoss: number | null): number | null {
+  if (modelLoss == null || baselineLoss == null || baselineLoss === 0) return null
+  return 1 - modelLoss / baselineLoss
+}
+
 function modelScore(input: {
   id: string
   label: string
   role: ModelScorePublic['role']
+  description?: string
   rows: ScoredRow[]
   probabilities: (row: ScoredRow) => number[]
   formats: FeatureRow['format'][]
   championLoss: number | null
+  baselineLoss: number | null
 }): ModelScorePublic {
   const overall = tripleOf(input.rows.map((row) => ({ probabilities: input.probabilities(row), actualIndex: row.actual })))
   const gain =
@@ -185,9 +202,11 @@ function modelScore(input: {
     id: input.id,
     label: input.label,
     role: input.role,
+    description: input.description,
     overall,
     byFormat: slices(input.rows, input.probabilities, input.formats),
     logLossGainVsChampion: input.role === 'champion' ? 0 : gain,
+    skillVsBaseline: skillVsBaseline(overall.logLoss, input.baselineLoss),
     beatsChampionBy001: input.role !== 'champion' && gain != null && gain >= CHALLENGER_LOG_LOSS_BAR,
   }
 }
@@ -214,55 +233,93 @@ export function scoreStudy(input: {
   const model = input.sport === 'cricket' ? trainBinary(train) : trainMultinomial(train)
   const classes = input.sport === 'cricket' ? 2 : 3
   const drawRates = input.sport === 'chess' ? drawRateProbabilities(input.rows, new Set(test.map((row) => row.id))) : null
-  const scored: ScoredRow[] = test.map((row) => ({
-    id: row.id,
-    date: row.date,
-    format: row.format,
-    outcomeIds: row.outcomeIds,
-    actual: row.actual,
-    champion: row.champion,
-    logistic: predictLogistic(model, row),
-    baseline: drawRates?.get(row.id) ?? coin(classes),
-  }))
+  const chessFits: ChessChallengerFits | null = input.sport === 'chess' ? fitChessChallengers(train, input.rows) : null
+  const scored: ScoredRow[] = test.map((row) => {
+    const extras: ScoredRow['extras'] = {}
+    if (chessFits) {
+      for (const id of CHESS_MODEL_IDS) extras[id] = predictChessChallenger(chessFits, id, row)
+    }
+    return {
+      id: row.id,
+      date: row.date,
+      format: row.format,
+      outcomeIds: row.outcomeIds,
+      actual: row.actual,
+      champion: row.champion,
+      logistic: predictLogistic(model, row),
+      baseline: drawRates?.get(row.id) ?? coin(classes),
+      extras,
+    }
+  })
   const formats = [...new Set(test.map((row) => row.format))]
+  const baselineLoss = tripleOf(scored.map((row) => ({ probabilities: row.baseline, actualIndex: row.actual }))).logLoss
   const champion = modelScore({
     id: input.championId,
     label: `Champion ${input.championVersion}`,
     role: 'champion',
+    description: 'Elo-style champion with White offset and draw curve, fit on earlier games only.',
     rows: scored,
     probabilities: (row) => row.champion,
     formats,
     championLoss: null,
+    baselineLoss,
   })
   const logistic = modelScore({
     id: input.sport === 'cricket' ? 'logistic-rating-gap' : 'logistic-multinomial',
     label: input.sport === 'cricket' ? 'Logistic regression' : 'Multinomial logistic regression',
     role: 'challenger',
+    description:
+      input.sport === 'cricket'
+        ? 'Binary logistic regression on the pre-match rating gap.'
+        : 'Multinomial logistic regression on the pre-match rating gap.',
     rows: scored,
     probabilities: (row) => row.logistic,
     formats,
     championLoss: champion.overall.logLoss,
+    baselineLoss,
   })
   const coinModel = modelScore({
     id: 'coin-flip',
     label: input.sport === 'cricket' ? 'Coin flip' : 'Three-way coin',
     role: 'baseline',
+    description: input.sport === 'cricket' ? 'Equal probability on each side.' : 'Equal probability on White, draw and Black.',
     rows: scored,
     probabilities: () => coin(classes),
     formats,
     championLoss: champion.overall.logLoss,
+    baselineLoss,
   })
-  const models = [champion, logistic, coinModel]
+  const models = [champion, logistic]
+  if (input.sport === 'chess') {
+    for (const id of CHESS_MODEL_IDS) {
+      models.push(
+        modelScore({
+          id,
+          label: CHESS_MODEL_LABEL[id],
+          role: 'challenger',
+          description: CHESS_MODEL_DESCRIPTION[id],
+          rows: scored,
+          probabilities: (row) => row.extras[id] ?? coin(3),
+          formats,
+          championLoss: champion.overall.logLoss,
+          baselineLoss,
+        }),
+      )
+    }
+  }
+  models.push(coinModel)
   if (input.sport === 'chess') {
     models.push(
       modelScore({
         id: 'draw-rate',
         label: 'Draw-rate baseline',
         role: 'baseline',
+        description: 'Walk-forward White, draw and Black rates from earlier dates only.',
         rows: scored,
         probabilities: (row) => row.baseline,
         formats,
         championLoss: champion.overall.logLoss,
+        baselineLoss,
       }),
     )
   }
