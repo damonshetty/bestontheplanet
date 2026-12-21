@@ -97,6 +97,34 @@ export function fixturesFromRound(input: {
   return { fixtures, awaitingPairings: fixtures.length === 0 && chapters > 0 }
 }
 
+/** Round id from a Lichess broadcast page or PGN URL. */
+export function lichessRoundIdFromUrl(url: string): string | null {
+  try {
+    const parts = new URL(url).pathname.split('/').filter(Boolean)
+    if (parts[0] === 'api' && parts[1] === 'broadcast' && parts[2] === 'round' && parts[3]) {
+      return parts[3].replace(/\.pgn$/i, '')
+    }
+    if (parts[0] === 'broadcast' && parts.length >= 4) return parts[3] ?? null
+    return null
+  } catch {
+    return null
+  }
+}
+
+export function sameChessPlayer(left: string, right: string): boolean {
+  return chessPlayerKey(left) === chessPlayerKey(right)
+}
+
+export function chessPlayerKey(name: string): string {
+  return name
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/,/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+}
+
 function clean(value: string | undefined): string | null {
   if (!value) return null
   const name = value.replace(/\s+/g, ' ').trim()

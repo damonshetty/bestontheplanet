@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-20T05:20:49.563Z",
-  "asOf": "2026-12-20T05:20:49.563Z",
+  "generatedAt": "2026-12-21T15:47:19.192Z",
+  "asOf": "2026-12-21T15:47:19.192Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -1086,7 +1086,7 @@
       "sport": "chess",
       "startsAt": "2026-12-07T14:00:00.000Z",
       "lockedAt": "2026-12-07T05:20:53.931Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "chess-0.3.0-draft",
       "modelVersion": "0.3.0-draft",
       "fixture": "Sindarov, Javokhir vs Gukesh D",
@@ -1106,7 +1106,11 @@
           "id": "Gukesh D",
           "probability": 0.109364
         }
-      ]
+      ],
+      "actual": "Gukesh D",
+      "brier": 1.194096,
+      "logLoss": 2.213074,
+      "correct": false
     },
     {
       "id": "6b6967ac-9f2f-7b5d-8b74-0406305405b8",
@@ -1114,7 +1118,7 @@
       "sport": "chess",
       "startsAt": "2026-12-08T14:00:00.000Z",
       "lockedAt": "2026-12-07T05:20:53.931Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "chess-0.3.0-draft",
       "modelVersion": "0.3.0-draft",
       "fixture": "Gukesh D vs Sindarov, Javokhir",
@@ -1134,7 +1138,11 @@
           "id": "Sindarov, Javokhir",
           "probability": 0.237151
         }
-      ]
+      ],
+      "actual": "Sindarov, Javokhir",
+      "brier": 0.923381,
+      "logLoss": 1.439058,
+      "correct": false
     },
     {
       "id": "8e3a16cb-e63e-1757-a859-60b5fe265cae",
@@ -1312,7 +1320,7 @@
       "sport": "chess",
       "startsAt": "2026-12-10T14:00:00.000Z",
       "lockedAt": "2026-12-07T05:20:53.931Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "chess-0.3.0-draft",
       "modelVersion": "0.3.0-draft",
       "fixture": "Sindarov, Javokhir vs Gukesh D",
@@ -1332,7 +1340,11 @@
           "id": "Gukesh D",
           "probability": 0.109398
         }
-      ]
+      ],
+      "actual": "draw",
+      "brier": 0.429944,
+      "logLoss": 0.71043,
+      "correct": true
     },
     {
       "id": "6107df7b-bcb8-ff51-b25a-d4e3682386ea",
@@ -2966,6 +2978,70 @@
       "correct": true
     },
     {
+      "id": "6219f44a-c0b6-6f51-9cca-f7a169e08f07",
+      "matchId": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "sport": "chess",
+      "startsAt": "2026-12-07T14:00:00.000Z",
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "status": "scored",
+      "modelName": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "fixture": "Sindarov, Javokhir vs Gukesh D",
+      "venue": "Geneva, Switzerland",
+      "sideA": "Sindarov, Javokhir",
+      "sideB": "Gukesh D",
+      "outcomes": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399238
+        },
+        {
+          "id": "draw",
+          "probability": 0.491399
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109364
+        }
+      ],
+      "actual": "Gukesh D",
+      "brier": 1.194096,
+      "logLoss": 2.213074,
+      "correct": false
+    },
+    {
+      "id": "6b6967ac-9f2f-7b5d-8b74-0406305405b8",
+      "matchId": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "sport": "chess",
+      "startsAt": "2026-12-08T14:00:00.000Z",
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "status": "scored",
+      "modelName": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "fixture": "Gukesh D vs Sindarov, Javokhir",
+      "venue": "Geneva, Switzerland",
+      "sideA": "Gukesh D",
+      "sideB": "Sindarov, Javokhir",
+      "outcomes": [
+        {
+          "id": "Gukesh D",
+          "probability": 0.222565
+        },
+        {
+          "id": "draw",
+          "probability": 0.540284
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.237151
+        }
+      ],
+      "actual": "Sindarov, Javokhir",
+      "brier": 0.923381,
+      "logLoss": 1.439058,
+      "correct": false
+    },
+    {
       "id": "f87e5f7b-6a5b-9758-9fb5-27550fee8bff",
       "matchId": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
       "sport": "cricket",
@@ -3108,6 +3184,38 @@
       "actual": "South Africa",
       "brier": 0.286428,
       "logLoss": 0.475516,
+      "correct": true
+    },
+    {
+      "id": "a730aac9-7f5a-9c55-a307-f60efc448fcc",
+      "matchId": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "sport": "chess",
+      "startsAt": "2026-12-10T14:00:00.000Z",
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "status": "scored",
+      "modelName": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "fixture": "Sindarov, Javokhir vs Gukesh D",
+      "venue": "Geneva, Switzerland",
+      "sideA": "Sindarov, Javokhir",
+      "sideB": "Gukesh D",
+      "outcomes": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399169
+        },
+        {
+          "id": "draw",
+          "probability": 0.491433
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109398
+        }
+      ],
+      "actual": "draw",
+      "brier": 0.429944,
+      "logLoss": 0.71043,
       "correct": true
     },
     {

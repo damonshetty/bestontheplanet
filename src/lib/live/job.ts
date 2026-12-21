@@ -7,6 +7,7 @@ import { readBacktestDataset, writeBacktestDataset } from '../backtests/dataset'
 import { adminFixturesToLive, type AdminFixtureFile } from './admin'
 import { runLiveCycle } from './cycle'
 import { discoverLichessBroadcasts, mergeResultRecords } from './discover'
+import { pendingChessScores } from './lock-check'
 import { appendRunLog, readTrack, writeTrack } from './store'
 import { methods } from '../../seed/methods'
 
@@ -20,6 +21,10 @@ export type LiveJobOptions = {
   skipImport?: boolean
   skipDiscover?: boolean
   skipRetune?: boolean
+  /** Chess lock-check skips Cricsheet and only fetches rounds whose start is near. */
+  mode?: 'full' | 'chess-lock'
+  /** Recheck only these Lichess round ids. The pre-start retry uses this. */
+  onlyRoundIds?: string[]
   /** The `npm run live` command prints a one-line summary. The nightly job prints its own. */
   quiet?: boolean
 }
@@ -32,12 +37,15 @@ export type LiveJobResult = {
   chessAdded: number
   chessUpdated: number
   awaitingPairings: number
+  awaitingRounds: { id: string; startsAt: number }[]
   fixtures: number
   fixturesAdded: string[]
   fixtureConflicts: string[]
   locked: string[]
   missed: string[]
   evaluated: string[]
+  voided: string[]
+  skipped: boolean
   ambiguousResults: string[]
   retune: { sport: string; promoted: boolean; versionLabel: string; gain: number | null }[]
   ownerApproved: boolean
@@ -55,6 +63,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
   const now = options.now ?? new Date().toISOString()
   const checkedOn = now.slice(0, 10)
   const warnings: string[] = []
+  const chessLock = options.mode === 'chess-lock'
   const trackPath = path.join(root, 'data/live/track.json')
   const logPath = path.join(root, 'data/live/runs.jsonl')
   const adminPath = path.join(root, 'data/live/admin-fixtures.json')
@@ -62,8 +71,9 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
   const chessPath = path.join(root, 'data/backtests/chess.json')
   let cricket = await readBacktestDataset(cricketPath)
   let chess = await readBacktestDataset(chessPath)
+  const trackBefore = await readTrack(trackPath, now)
 
-  if (!options.skipImport) {
+  if (!options.skipImport && !chessLock) {
     try {
       console.error('cricket: refresh Cricsheet zips')
       await execFileAsync(path.join(root, 'node_modules/.bin/tsx'), ['src/scripts/import-backtest-cricsheet.ts', '--refresh'], {
@@ -75,22 +85,66 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
     }
   }
 
-  const admin = adminFixturesToLive(JSON.parse(await readFile(adminPath, 'utf8')) as AdminFixtureFile)
+  const admin = chessLock ? [] : adminFixturesToLive(JSON.parse(await readFile(adminPath, 'utf8')) as AdminFixtureFile)
   const incoming = [...admin]
   let awaitingPairings = 0
+  let awaitingRounds: { id: string; startsAt: number }[] = []
   let chessAdded = 0
   let chessUpdated = 0
+  const voided: string[] = []
   if (!options.skipDiscover) {
-    console.error('chess: read Lichess broadcasts')
+    console.error(chessLock ? 'chess: lock-check Lichess rounds whose start is near' : 'chess: read Lichess broadcasts')
     const discovered = await discoverLichessBroadcasts({
       now,
       checkedOn,
       pauseMs: 150,
       getText: (url) => cachedText(root, url),
+      getStatus: (url) => cachedStatus(root, url),
+      mode: chessLock ? 'lock-check' : 'full',
+      pendingFixtures: options.onlyRoundIds ? [] : pendingChessScores(trackBefore, now),
+      onlyRoundIds: options.onlyRoundIds,
     })
+    if (chessLock && discovered.skipped) {
+      const idle: LiveJobResult = {
+        at: now,
+        warnings: discovered.errors,
+        cricketResults: cricket.records.length,
+        chessResults: chess.records.length,
+        chessAdded: 0,
+        chessUpdated: 0,
+        awaitingPairings: 0,
+        awaitingRounds: [],
+        fixtures: trackBefore.fixtures.length,
+        fixturesAdded: [],
+        fixtureConflicts: [],
+        locked: [],
+        missed: [],
+        evaluated: [],
+        voided: [],
+        skipped: true,
+        ambiguousResults: [],
+        retune: [],
+        ownerApproved: trackBefore.ownerApproved,
+        publicSite: false,
+        noindex: true,
+      }
+      if (!options.quiet) {
+        console.log(JSON.stringify({ at: now, skipped: true, reason: 'no chess round starts soon and no locked game is waiting to be scored' }))
+      }
+      return idle
+    }
     incoming.push(...discovered.fixtures)
     awaitingPairings = discovered.awaitingPairings
+    awaitingRounds = discovered.awaitingRounds
     warnings.push(...discovered.errors)
+    for (const fixtureId of discovered.missingRounds) {
+      const fixture = trackBefore.fixtures.find((row) => row.id === fixtureId)
+      if (fixture && fixture.status === 'scheduled') {
+        fixture.status = 'void'
+        voided.push(fixtureId)
+      }
+    }
+    if (voided.length > 0) await writeTrack(trackPath, trackBefore)
     const merged = mergeResultRecords(chess.records, discovered.results)
     chessAdded = merged.added
     chessUpdated = merged.updated
@@ -125,7 +179,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
   let promotedLocks = [] as typeof lockedPass.report.locked
   let missed = lockedPass.report.missed
   let evaluated = lockedPass.report.evaluated
-  if (!options.skipRetune) {
+  if (!options.skipRetune && !chessLock) {
     console.error('retune: held-out grid, promotion only above 0.01 log loss')
     const tunedPass = runLiveCycle({
       ...shared,
@@ -150,12 +204,15 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
     chessAdded,
     chessUpdated,
     awaitingPairings,
+    awaitingRounds,
     fixtures: finalTrack.fixtures.length,
     fixturesAdded: lockedPass.report.fixturesAdded,
     fixtureConflicts: lockedPass.report.fixtureConflicts,
     locked: locked.map((row) => row.id),
     missed,
     evaluated,
+    voided,
+    skipped: false,
     ambiguousResults: lockedPass.report.ambiguousResults,
     retune: retune.map((row) => ({ sport: row.sport, promoted: row.promoted, versionLabel: row.versionLabel, gain: row.gain })),
     ownerApproved: finalTrack.ownerApproved,
@@ -168,6 +225,8 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
       at: now,
       locked: locked.length,
       evaluated: entry.evaluated.length,
+      voided: entry.voided.length,
+      skipped: false,
       missed: entry.missed.length,
       awaitingPairings,
       retune: entry.retune,
@@ -179,12 +238,18 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
 }
 
 async function cachedText(root: string, url: string): Promise<string> {
+  const fetched = await cachedStatus(root, url)
+  if (fetched.status !== 200) throw new Error(`Lichess ${fetched.status} for ${url}`)
+  return fetched.text
+}
+
+async function cachedStatus(root: string, url: string): Promise<{ status: number; text: string }> {
   const file = path.join(root, 'data/backtests/cache/lichess-live', Buffer.from(url).toString('base64url'))
   const pgn = url.endsWith('.pgn')
   if (pgn) {
     try {
       const cached = await readFile(file, 'utf8')
-      if (cached.includes('[White "') && !cached.includes('[Result "*"]')) return cached
+      if (cached.includes('[White "') && !cached.includes('[Result "*"]')) return { status: 200, text: cached }
     } catch {
       // Fetch below.
     }
@@ -197,13 +262,14 @@ async function cachedText(root: string, url: string): Promise<string> {
       last = `Lichess ${response.status} for ${url}`
       continue
     }
-    if (!response.ok) throw new Error(`Lichess ${response.status} for ${url}`)
     const text = await response.text()
+    if (response.status === 404) return { status: 404, text }
+    if (!response.ok) throw new Error(`Lichess ${response.status} for ${url}`)
     if (pgn && text.includes('[White "') && !text.includes('[Result "*"]')) {
       await mkdir(path.dirname(file), { recursive: true })
       await writeFile(file, text)
     }
-    return text
+    return { status: 200, text }
   }
   throw new Error(last)
 }

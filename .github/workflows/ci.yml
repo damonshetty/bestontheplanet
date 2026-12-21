@@ -67,6 +67,27 @@ jobs:
             }
             console.log('dry-run ok', 'evaluated', report.evaluated, 'files', report.files.length)
           "
+      - name: Dry-run the chess lock check
+        env:
+          GITHUB_CONTENTS_TOKEN: ''
+          GITHUB_TOKEN: ''
+          CHESS_LOCK_DRY_RUN: 'true'
+        run: |
+          npm run --silent live:chess-lock -- --dry-run --skip-discover > /tmp/chess-lock-dry-run.json
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            const text = readFileSync('/tmp/chess-lock-dry-run.json', 'utf8').trim()
+            const report = JSON.parse(text.slice(text.lastIndexOf('\n') + 1))
+            if (report.dryRun !== true || report.pushed !== false) {
+              console.error(report)
+              process.exit(1)
+            }
+            if (report.disclaimer !== 'For demonstration only, not betting advice. 18+ if you gamble') {
+              console.error(report)
+              process.exit(1)
+            }
+            console.log('chess lock dry-run ok', 'locked', report.locked, 'evaluated', report.evaluated)
+          "
       - name: Check the shadow leaderboard and promotion gate
         run: |
           npm run --silent shadow:check

@@ -224,11 +224,44 @@ describe('lichess broadcast parser', () => {
     expect(isClassicalClock('15+10')).toBe(false)
     expect(isClassicalClock('5400+30')).toBe(true)
     expect(isClassicalClock('40/7200:1800+30')).toBe(true)
+    expect(isClassicalClock("120'/40m + 30'/end, 30/move from move 41")).toBe(true)
+    expect(isClassicalClock("90' + 30\"")).toBe(true)
+    expect(isClassicalClock('G/90;30')).toBe(true)
+    expect(isClassicalClock('G/90;+30')).toBe(true)
+    expect(isClassicalClock('40/90:30')).toBe(true)
+    expect(isClassicalClock("15' + 10\"")).toBe(false)
+    expect(isClassicalClock('G/25;d5')).toBe(false)
+    expect(isClassicalClock('G/10;+5')).toBe(false)
     expect(
       isClassicalClock(
         '120 minutes for the first 40 moves, followed by 30 minutes for the rest of the game with an increment of 30 seconds per move starting from move 41.',
       ),
     ).toBe(true)
+    const wcc = parseBroadcastGame({
+      pgn: `[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.12.07"]
+[White "Sindarov, Javokhir"]
+[Black "Gukesh D"]
+[Result "0-1"]
+[WhiteElo "2782"]
+[BlackElo "2710"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-11/bAU22Apj/JCsNRDzc"]
+`,
+      sourceUrl: 'https://lichess.org/api/broadcast/round/bAU22Apj.pgn',
+      checkedOn: '2026-12-21',
+      from: '2026-12-07',
+      to: '2026-12-21',
+      minElo: 2500,
+    })
+    expect(wcc.ok).toBe(true)
+    if (wcc.ok) {
+      expect(wcc.record.matchId).toBe('JCsNRDzc')
+      expect(wcc.record.outcome).toBe('loss')
+      expect(wcc.record.personId).toBe('Sindarov, Javokhir')
+    }
     const rapid = pgn.replace('40/7200:1800+30', '600+5')
     const parsed = parseBroadcastGame({
       pgn: rapid,

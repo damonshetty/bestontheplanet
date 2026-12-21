@@ -74,22 +74,35 @@ export function splitPgnGames(pgn: string): string[] {
 /**
  * Classical means a base of at least 60 minutes.
  * Broadcast headers use seconds (`5400+30`, `40/7200:1800+30`), minutes (`90+30`),
+ * FIDE apostrophes (`120'/40m + 30'/end`, `90' + 30"`), `G/90;30`,
  * or a sentence (`120 minutes for the first 40 moves`).
  * A bare number of 180 or less is read as minutes. Larger bare numbers are seconds.
  */
 export function isClassicalClock(timeControl: string): boolean {
-  const text = timeControl.toLowerCase()
+  const text = timeControl.toLowerCase().trim()
+  if (!text || text === '-' || text === '?') return false
   if (/blitz|rapid|armageddon|bullet/.test(text)) return false
-  const minutes = /(\d+)\s*(?:minutes?|mins?)\b/.exec(text)
-  if (minutes) return Number(minutes[1]) >= 60
   if (text.includes('classical')) return true
+
+  const bases: number[] = []
+  for (const match of text.matchAll(/(\d+)\s*(?:minutes?|mins?)\b/g)) bases.push(Number(match[1]) * 60)
+  for (const match of text.matchAll(/(\d+)\s*'/g)) bases.push(Number(match[1]) * 60)
+  for (const match of text.matchAll(/(\d+)\s*m(?:in)?\b/g)) bases.push(Number(match[1]) * 60)
+  const gameIn = /(?:^|[\s,;])g\/\s*(\d+)/.exec(` ${text}`)
+  if (gameIn) bases.push(Number(gameIn[1]) * 60)
+  if (bases.some((seconds) => seconds >= 3600)) return true
+  if (bases.length > 0) return false
+
   const baseToken = (timeControl.split('+')[0] ?? '').trim()
   if (baseToken.includes('/')) {
     const numbers = baseToken
       .split(/[:/]/)
       .map((part) => Number(part))
-      .filter((value) => Number.isFinite(value) && value >= 60)
-    return numbers.length > 0 && Math.max(...numbers) >= 3600
+      .filter((value) => Number.isFinite(value) && value >= 40)
+    if (numbers.length === 0) return false
+    const longest = Math.max(...numbers)
+    const seconds = longest <= 180 ? longest * 60 : longest
+    return seconds >= 3600
   }
   const base = Number(baseToken)
   if (!Number.isFinite(base)) return false

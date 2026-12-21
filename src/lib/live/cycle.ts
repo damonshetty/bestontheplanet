@@ -17,6 +17,7 @@ import type { EnginePerson, EngineResult, ScoringConfig } from '../scoring/types
 import { assertPrivateTrack } from './store'
 import type { CycleReport, LiveEvaluation, LiveFixture, LiveModel, LivePrediction, LiveTrack, LockedRow, ModelScore } from './types'
 import { ukDay } from '../format'
+import { sameChessPlayer } from './lichess'
 
 type Sport = 'cricket' | 'chess'
 
@@ -322,7 +323,7 @@ function findResult(
     if (fixture.sport === 'chess') {
       const white = fixture.entrants.find((entrant) => entrant.side === 'a')?.personId
       const black = fixture.entrants.find((entrant) => entrant.side === 'b')?.personId
-      return record.personId === white && record.opponentId === black
+      return Boolean(white && black && sameChessPlayer(record.personId, white) && sameChessPlayer(record.opponentId, black))
     }
     return teams.has(record.personId) && teams.has(record.opponentId)
   })
@@ -338,8 +339,10 @@ function findResult(
 
 function actualIdFor(fixture: LiveFixture, record: BacktestRecord): string | null {
   if (fixture.sport === 'chess') {
-    if (record.outcome === 'win') return record.personId
-    if (record.outcome === 'loss') return record.opponentId
+    const white = fixture.entrants.find((entrant) => entrant.side === 'a')?.personId
+    const black = fixture.entrants.find((entrant) => entrant.side === 'b')?.personId
+    if (record.outcome === 'win') return white && sameChessPlayer(record.personId, white) ? white : record.personId
+    if (record.outcome === 'loss') return black && sameChessPlayer(record.opponentId ?? '', black) ? black : record.opponentId
     if (record.outcome === 'draw') return 'draw'
     return null
   }
