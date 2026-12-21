@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { ChessEngineNote } from '@/components/chess-engine-note'
 import { ForecastChallengers } from '@/components/forecast-challengers'
 import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { ForecastResults } from '@/components/forecast-results'
@@ -153,6 +154,7 @@ export function ForecastSportPage({ sport }: { sport: ForecastSport }) {
       <section className="forecast-section" id="locked">
         <h2>Locked forecasts</h2>
         <ForecastResults rows={rows} sport={sport} />
+        {sport === 'chess' ? <ChessEngineNote /> : null}
       </section>
 
       <section className="forecast-section prose">

@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
 import { ForecastSummary } from '@/components/forecast-summary'
+import { BRIER_SCORE_DEFINITION, LOG_LOSS_DEFINITION } from '@/components/score-metric-heading'
 import { FORECASTS } from '@/lib/forecasts/public'
 import {
   accuracyPercent,
@@ -149,6 +150,8 @@ describe('forecast summary backtests', () => {
     expect(live?.text).not.toContain('0.6217')
     expect(live?.text).not.toContain('0.6578')
     expect(confidence?.caption).toContain('Log loss and Brier are the technical scores')
+    expect(confidence?.text).toContain(BRIER_SCORE_DEFINITION)
+    expect(confidence?.text).toContain(LOG_LOSS_DEFINITION)
     expect(confidence?.text).not.toContain('0.6217')
     const captionAt = html.indexOf('Winners picked, by format and overall. All locked forecasts, not the filtered rows.')
     const confidenceAt = html.indexOf('Confidence by format and overall.')
@@ -163,12 +166,16 @@ describe('forecast summary backtests', () => {
     expect(text).toContain('Not the locked forecasts in the tables above')
     expect(teaching?.caption).toContain('n=679')
     expect(teaching?.caption).toContain('One-event Brier')
+    expect(teaching?.text).toContain(BRIER_SCORE_DEFINITION)
+    expect(teaching?.text).toContain(LOG_LOSS_DEFINITION)
     expect(teaching?.caption).toContain('not the live engine')
     expect(teaching?.text).toContain('0.6217')
     expect(teaching?.text).toContain('430/679 (63.3%)')
     expect(teaching?.text).not.toContain('0.6578')
     expect(experiment?.caption).toContain('n=602')
     expect(experiment?.caption).toContain('Two-way Brier')
+    expect(experiment?.text).toContain(BRIER_SCORE_DEFINITION)
+    expect(experiment?.text).toContain(LOG_LOSS_DEFINITION)
     expect(experiment?.caption).toContain('0.2.0-draft')
     expect(experiment?.text).toContain('0.6529')
     expect(experiment?.text).toContain('0.0049')
@@ -208,6 +215,7 @@ describe('forecast summary backtests', () => {
     expect(chess?.text).toContain('1.0986')
     expect(chess?.text).toContain('1.2853')
     expect(chess?.text).toContain('Three outcomes')
+    expect(chess?.text).toContain(LOG_LOSS_DEFINITION)
     expect(chess?.caption).toContain('Not a cricket sample')
   })
 

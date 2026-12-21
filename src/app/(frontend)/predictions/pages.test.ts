@@ -18,6 +18,7 @@ import { ForecastChallengers } from '@/components/forecast-challengers'
 import { ForecastDisclaimer, ForecastLinks } from '@/components/forecast-disclaimer'
 import { ForecastSportPage } from '@/components/forecast-sport-page'
 import { ForecastSummary } from '@/components/forecast-summary'
+import { BRIER_SCORE_DEFINITION, LOG_LOSS_DEFINITION } from '@/components/score-metric-heading'
 import { CHALLENGERS } from '@/lib/forecasts/challengers'
 import { forecastResultRows, lockedForecasts } from '@/lib/forecasts/locked-rows'
 import { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER, FORECAST_PAGE_PATHS } from '@/lib/forecasts/public'
@@ -104,6 +105,9 @@ describe('forecast hub and sport pages', () => {
     expect(html).toContain(`href="${BEGAMBLEAWARE_URL}"`)
     expect(text).toContain('Teaching comparison')
     expect(text).not.toContain('Chess, date-corrected held-out')
+    expect(text).toContain(BRIER_SCORE_DEFINITION)
+    expect(text).toContain(LOG_LOSS_DEFINITION)
+    expect(text).not.toContain('How the chess ratings work')
     expect(text).toContain(cricket[0]?.fixture ?? '')
     for (const row of chess) expect(text).not.toContain(row.fixture)
     expect(text).not.toMatch(BETTING)
@@ -121,6 +125,16 @@ describe('forecast hub and sport pages', () => {
     expect(html).toContain(`href="${BEGAMBLEAWARE_URL}"`)
     expect(text).toContain('Chess, date-corrected held-out')
     expect(text).not.toContain('Teaching comparison')
+    expect(text).toContain(BRIER_SCORE_DEFINITION)
+    expect(text).toContain(LOG_LOSS_DEFINITION)
+    expect(text).toContain('How the chess ratings work')
+    expect(text).toContain('classical Lichess game history')
+    expect(text).toContain('FIDE Elo is kept only as a separate benchmark')
+    expect(text).toContain('6-month half-life, K=24')
+    expect(text).toContain('Davidson draw curve')
+    expect(text).toContain('White first-move adjustment')
+    expect(html.indexOf('id="forecast-results"')).toBeGreaterThan(-1)
+    expect(html.indexOf('How the chess ratings work')).toBeGreaterThan(html.indexOf('id="forecast-results"'))
     expect(text).toContain(chess[0]?.fixture ?? '')
     for (const row of cricket) expect(text).not.toContain(row.fixture)
     expect(text).not.toMatch(BETTING)
@@ -153,6 +167,8 @@ describe('sport-specific forecast sections', () => {
     )
     expect(summary).toContain('Winners picked, by format and overall')
     expect(summary).toContain('Teaching comparison')
+    expect(summary).toContain(BRIER_SCORE_DEFINITION)
+    expect(summary).toContain(LOG_LOSS_DEFINITION)
     expect(summary).not.toContain('Chess 0.3.0-draft, time-based held-out')
     expect(challengers).toContain('Locked cricket forecasts')
     expect(challengers).toContain('Test')
@@ -168,6 +184,8 @@ describe('sport-specific forecast sections', () => {
     )
     expect(summary).toContain('Winners picked, all locked chess games')
     expect(summary).toContain('Chess, date-corrected held-out')
+    expect(summary).toContain(BRIER_SCORE_DEFINITION)
+    expect(summary).toContain(LOG_LOSS_DEFINITION)
     expect(summary).not.toContain('Teaching comparison')
     expect(summary).toContain('three-way coin')
     expect(challengers).toContain('Locked chess forecasts')
@@ -181,6 +199,8 @@ describe('sport-specific forecast sections', () => {
     const chess = visible(renderToStaticMarkup(createElement(ForecastSportPage, { sport: 'chess' })))
     expect(cricket).toContain('This page is cricket only')
     expect(chess).toContain('This page is chess only')
+    expect(chess).toContain('How the chess ratings work')
+    expect(cricket).not.toContain('How the chess ratings work')
     expect(cricket).toContain(FORECAST_DISCLAIMER)
     expect(chess).toContain(FORECAST_DISCLAIMER)
   })

@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 
+import { ScoreMetricHeading } from '@/components/score-metric-heading'
 import { formatUkDate } from '@/lib/format'
 import type { ChallengerPublic, ChallengerStudyPublic, MetricTriple, ModelScorePublic } from '@/lib/challengers/types'
 import type { ForecastSport } from '@/lib/forecasts/results-table'
@@ -87,10 +88,10 @@ function StudyBlock({ study }: { study: ChallengerStudyPublic }) {
                 n
               </th>
               <th scope="col" className="num">
-                Log loss
+                <ScoreMetricHeading metric="logLoss" label="Log loss" />
               </th>
               <th scope="col" className="num">
-                Brier
+                <ScoreMetricHeading metric="brier" label="Brier" />
               </th>
               <th scope="col" className="num">
                 Accuracy
@@ -136,10 +137,10 @@ function StudyBlock({ study }: { study: ChallengerStudyPublic }) {
                     n
                   </th>
                   <th scope="col" className="num">
-                    Log loss
+                    <ScoreMetricHeading metric="logLoss" label="Log loss" />
                   </th>
                   <th scope="col" className="num">
-                    Brier
+                    <ScoreMetricHeading metric="brier" label="Brier" />
                   </th>
                   <th scope="col" className="num">
                     Accuracy

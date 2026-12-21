@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 
+import { ScoreMetricHeading } from '@/components/score-metric-heading'
 import {
   accuracyPercent,
   CHESS_HELD_OUT,
@@ -205,10 +206,10 @@ export function HistoricalBacktests({ sport }: { sport?: ForecastSport }) {
                 n
               </th>
               <th scope="col" className="num">
-                Log loss
+                <ScoreMetricHeading metric="logLoss" label="Log loss" />
               </th>
               <th scope="col" className="num">
-                One-event Brier
+                <ScoreMetricHeading metric="brier" label="One-event Brier" />
               </th>
               <th scope="col" className="num">
                 Picked the winner
@@ -268,10 +269,10 @@ export function HistoricalBacktests({ sport }: { sport?: ForecastSport }) {
                 Accuracy
               </th>
               <th scope="col" className="num">
-                Two-way Brier
+                <ScoreMetricHeading metric="brier" label="Two-way Brier" />
               </th>
               <th scope="col" className="num">
-                Log loss
+                <ScoreMetricHeading metric="logLoss" label="Log loss" />
               </th>
               <th scope="col" className="num">
                 Log-loss gain vs 0.2.0-draft
@@ -331,10 +332,10 @@ export function HistoricalBacktests({ sport }: { sport?: ForecastSport }) {
                     Accuracy
                   </th>
                   <th scope="col" className="num">
-                    Two-way Brier
+                    <ScoreMetricHeading metric="brier" label="Two-way Brier" />
                   </th>
                   <th scope="col" className="num">
-                    Log loss
+                    <ScoreMetricHeading metric="logLoss" label="Log loss" />
                   </th>
                 </Fragment>
               ))}
@@ -395,7 +396,7 @@ export function HistoricalBacktests({ sport }: { sport?: ForecastSport }) {
                 Accuracy
               </th>
               <th scope="col" className="num">
-                Log loss
+                <ScoreMetricHeading metric="logLoss" label="Log loss" />
               </th>
             </tr>
           </thead>

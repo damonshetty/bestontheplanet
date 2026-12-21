@@ -1,3 +1,4 @@
+import { ScoreMetricHeading } from '@/components/score-metric-heading'
 import { count, fixed } from '@/lib/forecasts/public'
 
 export type ScoreRow = { label: string; counted: number; accuracy: number | null; brier: number | null; logLoss: number | null; strong?: boolean }
@@ -18,10 +19,10 @@ export function ScoreTable({ caption, rows }: { caption: string; rows: ScoreRow[
               Accuracy
             </th>
             <th scope="col" className="num">
-              Brier
+              <ScoreMetricHeading metric="brier" label="Brier" />
             </th>
             <th scope="col" className="num">
-              Log loss
+              <ScoreMetricHeading metric="logLoss" label="Log loss" />
             </th>
           </tr>
         </thead>
