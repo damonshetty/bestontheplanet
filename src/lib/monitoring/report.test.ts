@@ -85,6 +85,8 @@ describe('committed calibration monitor', () => {
     const format = report.drift.features.find((feature) => feature.name === 'Cricket match format')
     expect(format?.minimumRecent).toBe(30)
     expect(format?.recent.count).toBeGreaterThanOrEqual(30)
+    // Cricket format PSI is at or above 0.25 on the current match file, so the
+    // monitor records a large shift. Chess stays quiet below 200 recent rows.
     expect(format?.band).toBe('shift')
     expect(format?.alert).toBe(true)
     expect(report.alert).toBe(true)
