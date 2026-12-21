@@ -28,7 +28,8 @@ Locks a classical pairing only while its start is still ahead, and scores a fini
  * Lightweight chess lock-check. A dry run writes nothing back to git and does
  * not read a token. The scheduled workflow omits --dry-run and commits only
  * when a pre-start forecast is locked, a finished lock is scored, or a
- * cancelled round is voided.
+ * cancelled round is voided. The JSON report includes `pushed` and `commit`
+ * so the workflow can rebuild Pages only after a real push.
  */
 async function main() {
   const dryRun = process.argv.includes('--dry-run') || process.env.CHESS_LOCK_DRY_RUN === 'true'

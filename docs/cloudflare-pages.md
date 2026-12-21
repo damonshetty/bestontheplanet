@@ -41,7 +41,7 @@ Inputs:
 
 Leave `deploy` off until the two secrets below exist. Download the artifact from the run if you want to drag it in yourself.
 
-The workflow does not run on push or on a schedule.
+A scheduled or non-dry-run chess lock check that pushes a new lock, score, or void to `main` calls this workflow and uploads the snapshot. A quiet chess check does not. Code merges to `main` do not deploy on their own; use **Run workflow** for those. The Monday schedule stays off until `BOTP_SCHEDULED_PAGES` is exactly `true`, and even then it only builds. A push of the public forecast files deploys only when `BOTP_PAGES_ON_REFRESH` is exactly `true`. Leave both variables unset unless you want those extra builds.
 
 The cricket files are downloaded from Cricsheet during the run. The request uses a named user agent, retries, and a timeout, and it refuses the file unless the response is HTTP 200 and a real zip. GitHub caches a good download for the calendar week. If the download is an HTML block page or a truncated file, the run uses the small extract committed in `data/licensed/cricsheet/` (men's international matches from 1 November 2025, ODC-By, about 3.6MB) instead of failing. That extract does not include matches published after 25 November 2026. The full packs are about 48MB together, so they are not committed. Chess is not downloaded in this step: the CC0 Lichess games are already in `data/backtests/chess.json`.
 
@@ -107,6 +107,6 @@ Workers & Pages, the project, Deployments. Open the previous deployment and choo
 
 ## 8. Refresh the rankings
 
-The published files do not read the database. To refresh them, run **Deploy static site to Cloudflare Pages** again. `deploy` true publishes the new snapshot. `deploy` false only refreshes the downloadable artifact.
+The published files do not read the database. A chess lock, score, or void that the 30-minute check commits to `main` refreshes them automatically. For a code change, or for a local score commit, run **Deploy static site to Cloudflare Pages** again. `deploy` true publishes the new snapshot. `deploy` false only refreshes the downloadable artifact.
 
 A drag-and-drop refresh is the same PowerShell export as in step 2, then upload the new folder. Pages keeps the previous deployment, so the rollback in step 7 still works.

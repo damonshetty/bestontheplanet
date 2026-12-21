@@ -3,9 +3,14 @@ name: Chess lock check
 # Public-repo Actions minutes are free. The job is a cheap Lichess scan every
 # 30 minutes. If an unpaired round starts within 35 minutes, the run stays
 # awake up to 25 minutes and rechecks only those rounds about 5 minutes before
-# startsAt. Concurrency keeps one run at a time, so a wait cannot overlap the
-# next tick. It commits to main only when a pre-start forecast is locked, a
-# finished lock is scored, or a cancelled round is voided. It does not deploy.
+# startsAt. Concurrency on the lock job keeps one scan at a time, so a wait
+# cannot overlap the next tick, and a Pages rebuild cannot delay the next
+# scan. It commits to main only when a pre-start forecast is locked, a
+# finished lock is scored, or a cancelled round is voided. A quiet run writes
+# nothing and does not deploy. After a real push on main, it calls the Pages
+# workflow so https://bestontheplanet.org rebuilds from that commit.
+# GITHUB_TOKEN pushes do not start on: push workflows, so the call is required.
+# Code merges still use the manual Pages workflow_dispatch.
 on:
   schedule:
     - cron: '*/30 * * * *'
@@ -18,16 +23,21 @@ on:
 
 permissions:
   contents: write
-
-concurrency:
-  group: chess-lock-check
-  cancel-in-progress: false
+  actions: write
 
 jobs:
   lock:
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    concurrency:
+      group: chess-lock-check
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.lock.outputs.changed }}
+      commit: ${{ steps.lock.outputs.commit }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,14 +47,46 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Lock or score chess
+        id: lock
         env:
           GITHUB_CONTENTS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_BRANCH: main
           CHESS_LOCK_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
         run: |
+          set -euo pipefail
           if [ "$CHESS_LOCK_DRY_RUN" = "true" ]; then
-            npm run --silent live:chess-lock -- --dry-run
+            npm run --silent live:chess-lock -- --dry-run | tee /tmp/chess-lock.json
           else
-            npm run --silent live:chess-lock
+            npm run --silent live:chess-lock | tee /tmp/chess-lock.json
           fi
+          node --input-type=module -e "
+            import { appendFileSync, readFileSync } from 'node:fs'
+            const text = readFileSync('/tmp/chess-lock.json', 'utf8').trim()
+            const report = JSON.parse(text.slice(text.lastIndexOf('\n') + 1))
+            const commit = typeof report.commit === 'string' ? report.commit : ''
+            const changed = report.dryRun !== true && report.pushed === true && /^[0-9a-f]{40}$/.test(commit)
+            appendFileSync(process.env.GITHUB_OUTPUT, 'changed=' + (changed ? 'true' : 'false') + '\n')
+            appendFileSync(process.env.GITHUB_OUTPUT, 'commit=' + (changed ? commit : '') + '\n')
+            console.error(changed ? 'chess lock pushed ' + commit : 'chess lock made no commit')
+          "
+
+  deploy:
+    needs: lock
+    if: >-
+      github.ref == 'refs/heads/main'
+      && needs.lock.outputs.changed == 'true'
+      && needs.lock.outputs.commit != ''
+      && (
+        github.event_name == 'schedule'
+        || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
+      )
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/pages-deploy.yml
+    with:
+      deploy: true
+      site_url: https://bestontheplanet.org
+      ref: ${{ needs.lock.outputs.commit }}
+    secrets: inherit
