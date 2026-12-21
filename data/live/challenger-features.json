@@ -236,7 +236,7 @@
   "builtAt": "2026-12-14T20:27:00.000Z",
   "coveredThrough": {
     "cricket": "2026-12-19",
-    "chess": "2026-12-19"
+    "chess": "2026-12-20"
   },
   "columns": [
     "id",
@@ -80776,6 +80776,46 @@
       0.084024,
       0,
       2
+    ],
+    [
+      "lichess-5aoSTwiM",
+      "2026-12-20",
+      "classical",
+      "Flores, Diego",
+      "Shirov, Alexei",
+      -0.136289,
+      0,
+      1
+    ],
+    [
+      "lichess-eTSYkFgB",
+      "2026-12-20",
+      "classical",
+      "Oro, Faustino",
+      "Perez Ponsa, Federico",
+      0.17641,
+      0,
+      0
+    ],
+    [
+      "lichess-jkjAgDl1",
+      "2026-12-20",
+      "classical",
+      "Gavrilescu, David",
+      "Vetoshko, Volodymyr",
+      0,
+      0,
+      1
+    ],
+    [
+      "lichess-wrsRVOHa",
+      "2026-12-20",
+      "classical",
+      "Mareco, Sandro",
+      "Cheparinov, Ivan",
+      0.001989,
+      0,
+      1
     ]
   ]
 }
