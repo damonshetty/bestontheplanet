@@ -1,3 +1,4 @@
+import { HistoricalBacktests } from '@/components/forecast-backtests'
 import { fixed, pct } from '@/lib/forecasts/public'
 import {
   COIN_FLIP_TWO_WAY_BRIER,
@@ -179,6 +180,7 @@ export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
           )
         })}
       </section>
+      <HistoricalBacktests />
     </>
   )
 }
