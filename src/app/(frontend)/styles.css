@@ -1507,5 +1507,35 @@ html[data-analytics-consent='denied'] .cookie-banner { display: none; }
 .forecast-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
 .stat-table caption { text-align: left; color: var(--muted); font-size: 0.92rem; padding-bottom: 0.4rem; }
 .stat-table td.num, .stat-table th.num { text-align: right; }
+.forecast-engine-note {
+  border-left: 3px solid var(--brass);
+  padding: 0.55rem 0.8rem;
+  margin: 0.7rem 0 0.9rem;
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  max-width: 42rem;
+}
+.forecast-engine-note h2 { font-size: 1.05rem; margin: 0 0 0.35rem; }
+.forecast-engine-note ul { margin: 0; padding-left: 1.15rem; }
+.forecast-engine-note li + li { margin-top: 0.35rem; }
+.score-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+  min-width: 9.5rem;
+  max-width: 14rem;
+  vertical-align: top;
+  text-align: left;
+}
+.stat-table th.num .score-metric { margin-left: auto; }
+.score-metric-label { font-weight: inherit; }
+.score-metric-def {
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: normal;
+  text-align: left;
+}
 .chart-pair { display: grid; gap: 1.6rem; grid-template-columns: 1fr; max-width: 46rem; }
 .chart-pair h3 { margin: 0 0 0.3rem; font-size: 1rem; }
