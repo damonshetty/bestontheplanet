@@ -38,7 +38,6 @@ export function ProvenanceBox(props: ProvenanceInput) {
                     source.name
                   )}
                   {` · ${source.licence}`}
-                  {source.role === 'demonstration' ? ' · demonstration source' : ''}
                 </li>
               ))}
             </ul>

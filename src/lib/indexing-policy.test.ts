@@ -8,14 +8,24 @@ import {
 } from './indexing-policy'
 
 describe('indexable paths', () => {
-  it('defaults to the homepage only', () => {
-    expect(indexablePaths({})).toEqual(['/'])
-    expect(indexablePaths({ INDEXABLE_PATHS: '  ' })).toEqual(['/'])
+  it('defaults to the homepage, methodology and about', () => {
+    expect(indexablePaths({})).toEqual(['/', '/methodology', '/about'])
+    expect(indexablePaths({ INDEXABLE_PATHS: '  ' })).toEqual(['/', '/methodology', '/about'])
     expect(pathIsAllowlisted('/', {})).toBe(true)
+    expect(pathIsAllowlisted('/methodology', {})).toBe(true)
+    expect(pathIsAllowlisted('/methodology/forecasting', {})).toBe(true)
+    expect(pathIsAllowlisted('/methodology/backtests', {})).toBe(true)
+    expect(pathIsAllowlisted('/methodology/chess-form-v0-2-0-draft', {})).toBe(true)
+    expect(pathIsAllowlisted('/about', {})).toBe(true)
     expect(pathIsAllowlisted('/cricket', {})).toBe(false)
     expect(pathIsAllowlisted('/cricket/demo-batter-a', {})).toBe(false)
     expect(pathIsAllowlisted('/chess', {})).toBe(false)
     expect(pathIsAllowlisted('/predictions', {})).toBe(false)
+    expect(pathIsAllowlisted('/predictions/model-card', {})).toBe(false)
+    expect(pathIsAllowlisted('/privacy', {})).toBe(false)
+    expect(pathIsAllowlisted('/terms', {})).toBe(false)
+    expect(pathIsAllowlisted('/sports', {})).toBe(false)
+    expect(pathIsIndexable('/methodology/backtests', {}, false)).toBe(false)
   })
 
   it('treats / as the homepage and a section as that path plus its children', () => {
@@ -52,7 +62,19 @@ describe('SITE_NOINDEX kill switch', () => {
       const env = { SITE_NOINDEX: value }
       expect(forcesAllNoindex(env)).toBe(false)
       expect(pathIsIndexable('/', env)).toBe(true)
+      expect(pathIsIndexable('/methodology', env)).toBe(true)
+      expect(pathIsIndexable('/methodology/forecasting', env)).toBe(true)
+      expect(pathIsIndexable('/about', env)).toBe(true)
+      expect(pathIsIndexable('/cricket', env)).toBe(false)
       expect(pathIsIndexable('/predictions', env)).toBe(false)
     }
+  })
+
+  it('hides methodology and about when the kill switch is on', () => {
+    const env = { SITE_NOINDEX: 'all' }
+    expect(pathIsIndexable('/', env)).toBe(false)
+    expect(pathIsIndexable('/methodology', env)).toBe(false)
+    expect(pathIsIndexable('/methodology/backtests', env)).toBe(false)
+    expect(pathIsIndexable('/about', env)).toBe(false)
   })
 })

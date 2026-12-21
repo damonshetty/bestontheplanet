@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 import { pathIsIndexable, REQUEST_PATH_HEADER } from './lib/indexing-policy'
+import { pathForcesNoindex } from './lib/monitoring/paths'
 import { readonlyBlocks, readonlyRefusal } from './lib/readonly'
 
 export function proxy(request: NextRequest) {
@@ -14,7 +15,7 @@ export function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set(REQUEST_PATH_HEADER, request.nextUrl.pathname)
   const response = NextResponse.next({ request: { headers: requestHeaders } })
-  if (!pathIsIndexable(request.nextUrl.pathname)) {
+  if (!pathIsIndexable(request.nextUrl.pathname) || pathForcesNoindex(request.nextUrl.pathname)) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   }
   return response

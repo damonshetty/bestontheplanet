@@ -10,6 +10,44 @@ const sources = [
 ]
 
 describe('readSources', () => {
+  it('drops the demonstration ledger and does not leave a separator', () => {
+    const kept = readSources([
+      {
+        name: 'Demonstration ledger',
+        url: 'https://example.com/demo',
+        licence: 'Fictional. Not a real source.',
+        role: 'demonstration',
+      },
+      {
+        name: 'Cricsheet',
+        url: 'https://cricsheet.org/',
+        licence: 'Open Data Commons Attribution License (ODC-By)',
+        role: 'lead',
+      },
+      {
+        name: 'Wikidata',
+        url: 'https://www.wikidata.org/',
+        licence: 'CC0',
+        role: 'lead',
+      },
+    ])
+    const text = kept.map((source) => `${source.name} · ${source.licence}`).join('\n')
+    expect(text).toBe('Cricsheet · Open Data Commons Attribution License (ODC-By)\nWikidata · CC0')
+    expect(text).not.toContain('Demonstration ledger')
+    expect(text).not.toContain('example.com/demo')
+    expect(text).not.toContain('demonstration source')
+    expect(kept.map((source) => source.url)).toEqual(['https://cricsheet.org/', 'https://www.wikidata.org/'])
+  })
+
+  it('drops a renamed row that still points at example.com/demo', () => {
+    expect(
+      readSources([
+        { name: 'Match card', url: 'https://example.com/demo/cricket/demo-match', licence: 'Fictional.', role: 'lead' },
+        { name: 'Lichess', url: 'https://lichess.org/api', licence: 'CC0', role: 'lead' },
+      ]),
+    ).toEqual([{ name: 'Lichess', url: 'https://lichess.org/api', licence: 'CC0', role: 'lead' }])
+  })
+
   it('keeps named sources that have a licence, and drops incomplete rows', () => {
     expect(readSources(sources)).toEqual([
       { name: 'Cricsheet', url: 'https://cricsheet.org/', licence: 'Open Data Commons Attribution License (ODC-By)', role: 'primary' },

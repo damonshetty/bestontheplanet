@@ -116,6 +116,9 @@ export default function ForecastingPage() {
         ) : null}
       </p>
       <p>
+        The <Link href="/methodology/model-cards">model cards</Link> list the live forecast champions, the score
+        methods, and the .NET service champion, with the measured scores and their source files.{' '}
+        <Link href="/methodology/responsible-ai">Responsible AI</Link> explains the guardrails and the risk register.{' '}
         <Link href="/methodology">Back to the scoring methods</Link>
       </p>
       </div>

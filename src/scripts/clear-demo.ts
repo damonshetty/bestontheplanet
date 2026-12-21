@@ -1,3 +1,5 @@
+import { isFictionalPublicSource } from '../lib/provenance'
+
 import { scriptPayload } from './payload'
 
 async function removeDemo(
@@ -68,11 +70,48 @@ async function main() {
     await payload.delete({ collection: 'people', id: person.id, overrideAccess: true })
   }
 
+  const removedSources = await removeDemonstrationSources(payload)
+
   console.log(
-    `Removed ${people.docs.length} demo people, ${events.docs.length} demo events, ${results.docs.length} demo results, ${snapshots.docs.length} demo snapshots, ${fixtures} demo fixtures, ${predictions} demo predictions, ${evaluations} demo evaluations, ${models} demo forecast models and ${questions} demo quiz questions.`,
+    `Removed ${people.docs.length} demo people, ${events.docs.length} demo events, ${results.docs.length} demo results, ${snapshots.docs.length} demo snapshots, ${fixtures} demo fixtures, ${predictions} demo predictions, ${evaluations} demo evaluations, ${models} demo forecast models, ${questions} demo quiz questions and ${removedSources} demonstration sources.`,
   )
   console.log('Category records and draft methods were kept. Run npm run seed to put the demonstration back.')
   process.exit(0)
+}
+
+async function removeDemonstrationSources(payload: Awaited<ReturnType<typeof scriptPayload>>): Promise<number> {
+  const found = await payload.find({
+    collection: 'sources',
+    limit: 100,
+    overrideAccess: true,
+    pagination: false,
+  })
+  const fictional = found.docs.filter((doc) => isFictionalPublicSource(doc))
+  if (fictional.length === 0) return 0
+  const fictionalIds = new Set(fictional.map((doc) => doc.id))
+  const categories = await payload.find({
+    collection: 'categories',
+    limit: 100,
+    depth: 0,
+    overrideAccess: true,
+    pagination: false,
+  })
+  for (const category of categories.docs) {
+    const current = Array.isArray(category.approvedSources) ? category.approvedSources : []
+    const ids = current.map((value) => (typeof value === 'number' ? value : value.id))
+    const next = ids.filter((id) => !fictionalIds.has(id))
+    if (next.length === ids.length) continue
+    await payload.update({
+      collection: 'categories',
+      id: category.id,
+      data: { approvedSources: next },
+      overrideAccess: true,
+    })
+  }
+  for (const source of fictional) {
+    await payload.delete({ collection: 'sources', id: source.id, overrideAccess: true })
+  }
+  return fictional.length
 }
 
 main().catch((error) => {

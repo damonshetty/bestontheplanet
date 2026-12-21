@@ -1,0 +1,12 @@
+{
+  "active": "ask.v1",
+  "versions": [
+    {
+      "id": "ask.v1",
+      "prompt": "ask.v1.md",
+      "settings": "ask.v1.settings.json",
+      "promptSha256": "112d9403e4d2ee64541cd764704d33bfdb2219a139eacb1851a765e387444a0c",
+      "settingsSha256": "f24fe24361ec51ca0dfcfceec554b61d2de6df465fca7464d63f7ac5bf5297d1"
+    }
+  ]
+}

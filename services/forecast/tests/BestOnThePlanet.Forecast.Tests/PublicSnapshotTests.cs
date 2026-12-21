@@ -52,12 +52,18 @@ public sealed class PublicSnapshotTests
             .ThenBy(row => row.prediction.GetProperty("id").GetString(), StringComparer.Ordinal)
             .ToList();
 
+        var evaluated = track.RootElement.GetProperty("evaluations").EnumerateArray()
+            .Select(evaluation => evaluation.GetProperty("predictionId").GetString())
+            .ToHashSet();
+        using var report = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "..", "..", "data", "backtests", "report.json")));
+
         Assert.Equal("locked-cricket-track", committed.Publication);
         Assert.False(committed.ContainsBookmakerOdds);
         Assert.Equal(PublicCopy.Disclaimer, committed.Disclaimer);
         Assert.Equal(locked.Count, committed.Upcoming.Count);
-        Assert.Equal(17, committed.TrackRecord.Count);
-        Assert.Equal(2, committed.SiteBacktest.Count);
+        Assert.Equal(evaluated.Count, committed.TrackRecord.Count);
+        Assert.Equal(report.RootElement.GetArrayLength(), committed.SiteBacktest.Count);
+        Assert.All(committed.TrackRecord, row => Assert.Contains(row.MatchId, evaluated));
         Assert.DoesNotContain(PublicCopy.Canary, File.ReadAllText(Path.Combine(root, "snapshot", "public.json")), StringComparison.Ordinal);
 
         for (var index = 0; index < locked.Count; index++)

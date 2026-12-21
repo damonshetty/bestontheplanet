@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { forcesAllNoindex, pathIsAllowlisted } from './indexing-policy'
-import { absoluteUrl } from './site'
+import { canonicalUrl } from './site'
 
 type Env = Record<string, string | undefined>
 
@@ -40,12 +40,12 @@ export function pageMetadata(
   return {
     title,
     description: options.description,
-    alternates: { canonical: absoluteUrl(options.path) },
+    alternates: { canonical: canonicalUrl(options.path, env) },
     robots: siteRobots(options.indexable, env, options.path),
     openGraph: {
       title,
       description: options.description,
-      url: absoluteUrl(options.path),
+      url: canonicalUrl(options.path, env),
       siteName: 'Best on the Planet',
       locale: 'en_GB',
       type: 'website',

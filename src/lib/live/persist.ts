@@ -1,3 +1,5 @@
+import { CALIBRATION_FILE } from '../monitoring/paths'
+
 /** Files the nightly job may commit. Anything else stays out of the commit. */
 
 export const CRICKET_PATH = 'data/backtests/cricket.json'
@@ -7,6 +9,8 @@ export const RUN_LOG_PATH = 'data/live/runs.jsonl'
 export const PUBLIC_DATA_PATH = 'src/lib/forecasts/public-data.json'
 export const SERVICE_SNAPSHOT_PATH = 'services/forecast/snapshot/public.json'
 export const ADMIN_FIXTURES_PATH = 'data/live/admin-fixtures.json'
+export const SHADOW_LEDGER_PATH = 'data/live/shadow-leaderboard.json'
+export const CHALLENGER_FEATURES_PATH = 'data/live/challenger-features.json'
 
 export const COMMIT_PATHS = [
   CRICKET_PATH,
@@ -15,11 +19,15 @@ export const COMMIT_PATHS = [
   RUN_LOG_PATH,
   PUBLIC_DATA_PATH,
   SERVICE_SNAPSHOT_PATH,
+  CALIBRATION_FILE,
+  SHADOW_LEDGER_PATH,
+  CHALLENGER_FEATURES_PATH,
 ] as const
 
 export const SYNC_PATHS = [
   ...COMMIT_PATHS,
   ADMIN_FIXTURES_PATH,
+  'data/backtests/cricket-long.json',
   'data/backtests/report.json',
   'data/backtests/report-0.3.json',
   'data/backtests/report-0.3.1.json',
@@ -38,6 +46,7 @@ export function materiallySame(file: string, before: string, after: string): boo
   if (file === TRACK_PATH) return canonicalTrack(before) === canonicalTrack(after)
   if (file === SERVICE_SNAPSHOT_PATH) return canonicalSnapshot(before) === canonicalSnapshot(after)
   if (file === PUBLIC_DATA_PATH) return canonicalPublicData(before) === canonicalPublicData(after)
+  if (file === SHADOW_LEDGER_PATH) return canonicalShadow(before) === canonicalShadow(after)
   return false
 }
 
@@ -72,5 +81,11 @@ function canonicalSnapshot(text: string): string {
 function canonicalPublicData(text: string): string {
   const value = JSON.parse(text) as { checked?: { trackUpdatedAt?: string } }
   if (value.checked) delete value.checked.trackUpdatedAt
+  return JSON.stringify(value)
+}
+
+function canonicalShadow(text: string): string {
+  const value = JSON.parse(text) as { updatedAt?: string }
+  delete value.updatedAt
   return JSON.stringify(value)
 }

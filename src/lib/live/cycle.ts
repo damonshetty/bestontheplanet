@@ -385,7 +385,8 @@ function promoteSport(
     heldOutCount: tuned.best.heldOut.counted,
     gain: gain ?? 0,
   })
-  champion.heldOut = heldOutSnapshot(tuned.current.heldOut, tuned.current.candidate, gain, tuned.best.candidate)
+  // The stored held-out is the published champion figure. A grid that does not
+  // promote must leave it alone. The fresh loss is only for this decision.
   if (!allowed) {
     const reason =
       gain == null

@@ -10,6 +10,7 @@ on:
       - 'data/backtests/chess.json'
       - 'services/forecast/snapshot/public.json'
       - 'src/lib/forecasts/public-data.json'
+      - 'src/lib/monitoring/calibration.json'
   pull_request:
 
 permissions:
@@ -66,6 +67,10 @@ jobs:
             }
             console.log('dry-run ok', 'evaluated', report.evaluated, 'files', report.files.length)
           "
+      - name: Check the shadow leaderboard and promotion gate
+        run: |
+          npm run --silent shadow:check
+          git diff --exit-code -- data/live/shadow-leaderboard.json data/live/challenger-features.json data/live/track.json
 
   # Phone-width journey, axe, and Lighthouse. Uses the fictional seed, which is
   # what this job can build without downloading Cricsheet. The HTML byte cap in
@@ -91,8 +96,8 @@ jobs:
     env:
       ADMIN_EMAIL: ci@example.com
       ADMIN_PASSWORD: ci-dummy-admin-password
-      # Shipping indexing: homepage only. The workflow default SITE_NOINDEX=true
-      # is the kill switch and would hide the homepage this job has to prove.
+      # Shipping indexing: the code default allowlist. The workflow default SITE_NOINDEX=true
+      # is the kill switch and would hide the pages this job has to prove.
       SITE_NOINDEX: allowlist
       BOTP_READONLY: 'on'
       BOTP_ENABLED_SPORTS: chess,cricket
@@ -158,6 +163,18 @@ jobs:
       - name: Ranking MCP eval gate
         working-directory: services/mcp
         run: dotnet test
+      # The test compares live scores with eval/baseline.json. A prompt, model
+      # setting, or retrieval change fails the job when a release metric drops.
+      # Updating the baseline is a committed file change. The test does not rewrite it.
+      - name: Print the eval diff
+        if: always()
+        working-directory: services/mcp
+        run: |
+          if [ -f eval/reports/diff.txt ]; then
+            cat eval/reports/diff.txt
+          else
+            echo "no diff table"
+          fi
       - name: Publish the eval scorecard JSON
         uses: actions/upload-artifact@v4
         with:

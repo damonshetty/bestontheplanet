@@ -1,0 +1,911 @@
+{
+  "schema": "calibration-challengers/1",
+  "publication": "backtest-only",
+  "promoted": false,
+  "signOff": "required and not given",
+  "generatedAt": "2026-12-06T20:31:29.157Z",
+  "command": "npm run backtest:calibration",
+  "commit": "1d845070e81ee7af01ade34864576b9617271c14",
+  "node": "v22.23.5",
+  "protocol": {
+    "window": "expanding",
+    "informationSet": "Scored matches whose calendar date is strictly earlier than the match being predicted. Matches on the same date do not train each other.",
+    "minMatches": 200,
+    "minPerClass": 20,
+    "refit": "Once per distinct match date, and only when the training prefix meets the warm-up. Every match on that date shares the fit.",
+    "logitClip": 0.000001,
+    "probabilityFloor": 1e-15,
+    "plattBound": 30,
+    "temperatureMin": 0.05,
+    "temperatureMax": 20,
+    "eceBins": 10,
+    "eceScheme": "equal-width",
+    "eceOn": "Highest outcome probability (the favourite). Bins are calibrationBuckets: 10 equal-width bins on [0, 1], the last bin includes 1. ECE is the count-weighted mean absolute gap between mean predicted and observed. Empty bins add nothing.",
+    "bootstrapReplicates": 2000,
+    "bootstrapSeed": 20261206,
+    "bootstrapInterval": "Hyndman-Fan type 7 percentile, 2.5% and 97.5%, paired by match",
+    "margin": 0.01,
+    "minimumCount": 2,
+    "improvementEpsilon": 1e-9
+  },
+  "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble.",
+  "beGambleAware": "https://www.begambleaware.org/",
+  "modelCard": {
+    "pages": [
+      "/methodology/model-cards/cricket-0-2-0-draft",
+      "/methodology/model-cards/chess-0-3-0-draft",
+      "/predictions/model-card"
+    ],
+    "show": [
+      "For each live champion, four rows on the same matches after the warm-up: uncalibrated champion, Platt scaling, isotonic regression, temperature scaling.",
+      "Each row: n, log loss, Brier, accuracy, ECE, and for a challenger the log-loss gain versus the champion and whether it meets the 0.01 margin.",
+      "The protocol: expanding window, strictly earlier dates, warm-up of 200 matches and 20 of each class, refit once per match date, 10 equal-width bins on the favourite probability.",
+      "That nothing was promoted. The margin is necessary and a sign-off from Damon is still required.",
+      "The command, the commit and the generatedAt stored in this file. The card rounds nothing on these four rows: it prints the JSON numbers.",
+      "The existing disclaimer and the BeGambleAware link, which the card pages already carry."
+    ]
+  },
+  "sports": [
+    {
+      "sport": "cricket",
+      "championId": "cricket-0.2.0-draft",
+      "version": "0.2.0-draft",
+      "role": "champion",
+      "classes": 2,
+      "outcomeOrder": "Outcome 0 is side A, the alphabetically earlier team id in the champion vector. It is not the home side. Outcome 1 is the other team. This champion has no draw.",
+      "generalisation": "Binary. Platt scaling is one logistic regression of the 0/1 outcome on the logit of outcome 0, and the other outcome is the complement. Isotonic regression is the pool-adjacent-violators map of that same probability, with linear interpolation between knots. Temperature scaling divides both log-probabilities by one temperature and renormalises. Outcome 0 is the first entry in the champion vector.",
+      "fullWalkForward": {
+        "counted": 2242,
+        "accuracy": 0.5990187332738626,
+        "brier": 0.4623510935242243,
+        "logLoss": 0.6543012804058854,
+        "comparedWith": {
+          "file": "data/backtests/report.json",
+          "path": "cricket.engine",
+          "counted": 2177,
+          "accuracy": 0.5976113918236104,
+          "brier": 0.4625781780119415,
+          "logLoss": 0.6545176191043033,
+          "equal": false,
+          "note": "report.json was checked on 2026-10-25 and scored 2177 matches through 2026-10-14 (2233 records). data/backtests/cricket.json was checked on 2026-12-01 and now holds 2302 records. This run scores the current file. The October match list is not reconstructed."
+        }
+      },
+      "evaluation": {
+        "from": "2024-02-04",
+        "to": "2026-11-24",
+        "skipped": 200,
+        "trainingMatchesAtFirstScore": 200,
+        "refitCount": 767,
+        "classCounts": [
+          1093,
+          949
+        ],
+        "methods": [
+          {
+            "method": "champion",
+            "n": 2042,
+            "logLoss": 0.6535751097170736,
+            "brier": 0.4616192780724001,
+            "accuracy": 0.6033300685602351,
+            "ece": 0.03079555607434096,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1311,
+                "meanPredicted": 0.5462347693443544,
+                "observed": 0.5392829900839055
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 622,
+                "meanPredicted": 0.6398375135516643,
+                "observed": 0.7122186495176849
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 109,
+                "meanPredicted": 0.7270671897019192,
+                "observed": 0.8073394495412844
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ],
+            "logLossGain": null,
+            "meetsMargin": null,
+            "bootstrap": null
+          },
+          {
+            "method": "platt",
+            "n": 2042,
+            "logLoss": 0.6511938310283131,
+            "brier": 0.4596300020418553,
+            "accuracy": 0.6072477962781586,
+            "ece": 0.01623344680619254,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1078,
+                "meanPredicted": 0.5469743084977645,
+                "observed": 0.5315398886827458
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 658,
+                "meanPredicted": 0.6431545161540908,
+                "observed": 0.662613981762918
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 277,
+                "meanPredicted": 0.734780628344883,
+                "observed": 0.7436823104693141
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 29,
+                "meanPredicted": 0.8193000172903682,
+                "observed": 0.8620689655172413
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ],
+            "logLossGain": 0.0023812786887604798,
+            "meetsMargin": false,
+            "bootstrap": {
+              "gain": 0.0023812786887604798,
+              "low": -0.0004620337419665915,
+              "high": 0.005137215769430803,
+              "replicates": 2000,
+              "seed": 20261206
+            }
+          },
+          {
+            "method": "isotonic",
+            "n": 2042,
+            "logLoss": 0.7477807894630325,
+            "brier": 0.4626423985018984,
+            "accuracy": 0.6008814887365328,
+            "ece": 0.008574421974351024,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1280,
+                "meanPredicted": 0.5461085612068963,
+                "observed": 0.54453125
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 230,
+                "meanPredicted": 0.6344147219815337,
+                "observed": 0.6304347826086957
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 447,
+                "meanPredicted": 0.744649218082175,
+                "observed": 0.7494407158836689
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 58,
+                "meanPredicted": 0.8183446668957169,
+                "observed": 0.7068965517241379
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 27,
+                "meanPredicted": 0.9988457434750154,
+                "observed": 0.7777777777777778
+              }
+            ],
+            "logLossGain": -0.09420567974595895,
+            "meetsMargin": false,
+            "bootstrap": {
+              "gain": -0.09420567974595895,
+              "low": -0.17795915542633867,
+              "high": -0.026582781985151575,
+              "replicates": 2000,
+              "seed": 20261206
+            }
+          },
+          {
+            "method": "temperature",
+            "n": 2042,
+            "logLoss": 0.6506106497389444,
+            "brier": 0.4591738065577458,
+            "accuracy": 0.6033300685602351,
+            "ece": 0.0232825130966092,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1093,
+                "meanPredicted": 0.5475268502618643,
+                "observed": 0.526075022872827
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 670,
+                "meanPredicted": 0.6437354066763652,
+                "observed": 0.6701492537313433
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 252,
+                "meanPredicted": 0.7358407699294143,
+                "observed": 0.7579365079365079
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 27,
+                "meanPredicted": 0.8210873739838767,
+                "observed": 0.8518518518518519
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ],
+            "logLossGain": 0.002964459978129108,
+            "meetsMargin": false,
+            "bootstrap": {
+              "gain": 0.002964459978129108,
+              "low": 0.0005026123478515637,
+              "high": 0.0053731635542128425,
+              "replicates": 2000,
+              "seed": 20261206
+            }
+          }
+        ]
+      },
+      "promoted": false,
+      "signOff": "required and not given"
+    },
+    {
+      "sport": "chess",
+      "championId": "chess-0.3.0-draft",
+      "version": "0.3.0-draft",
+      "role": "champion",
+      "classes": 3,
+      "outcomeOrder": "Outcome 0 is side A, the alphabetically earlier player. Outcome 1 is the draw. Outcome 2 is side B. Outcome 0 is not White.",
+      "generalisation": "More than two outcomes. Temperature scaling divides every class log-probability by one temperature and renormalises. Platt scaling and isotonic regression are one-versus-rest: each class is fit from its own probability against whether that class happened, then the class probabilities are clipped and divided so they sum to 1.",
+      "fullWalkForward": {
+        "counted": 2270,
+        "accuracy": 0.5665198237885463,
+        "brier": 0.5772854896656332,
+        "logLoss": 0.9662306505410933,
+        "comparedWith": {
+          "file": "data/backtests/report-0.3.1-chess-dates-2026-12-01.json",
+          "path": "allGames.engine",
+          "counted": 2270,
+          "accuracy": 0.5665198237885463,
+          "brier": 0.5772854896656332,
+          "logLoss": 0.9662306505410933,
+          "equal": true,
+          "note": "The current chess file reproduces the 1 Dec 2026 walk-forward of champion 0.3.0-draft."
+        }
+      },
+      "evaluation": {
+        "from": "2024-01-26",
+        "to": "2026-10-25",
+        "skipped": 203,
+        "trainingMatchesAtFirstScore": 203,
+        "refitCount": 206,
+        "classCounts": [
+          445,
+          1188,
+          434
+        ],
+        "methods": [
+          {
+            "method": "champion",
+            "n": 2067,
+            "logLoss": 0.9575185056182508,
+            "brier": 0.5716044274109398,
+            "accuracy": 0.5766811804547654,
+            "ece": 0.044171104790526286,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 3,
+                "meanPredicted": 0.387747836344956,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 237,
+                "meanPredicted": 0.4686019597786189,
+                "observed": 0.5780590717299579
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1824,
+                "meanPredicted": 0.5409253161831987,
+                "observed": 0.5762061403508771
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 3,
+                "meanPredicted": 0.6095472344200207,
+                "observed": 0.6666666666666666
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ],
+            "logLossGain": null,
+            "meetsMargin": null,
+            "bootstrap": null
+          },
+          {
+            "method": "platt",
+            "n": 2067,
+            "logLoss": 0.9577918417925065,
+            "brier": 0.5711542616963377,
+            "accuracy": 0.5747460087082729,
+            "ece": 0.02843624708645135,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 188,
+                "meanPredicted": 0.4767977565777378,
+                "observed": 0.5319148936170213
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1871,
+                "meanPredicted": 0.5530499233348833,
+                "observed": 0.5788348476750401
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 8,
+                "meanPredicted": 0.6034865595154596,
+                "observed": 0.625
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ],
+            "logLossGain": -0.00027333617425573387,
+            "meetsMargin": false,
+            "bootstrap": {
+              "gain": -0.00027333617425573387,
+              "low": -0.0032702084759306774,
+              "high": 0.002893239163032931,
+              "replicates": 2000,
+              "seed": 20261206
+            }
+          },
+          {
+            "method": "isotonic",
+            "n": 2067,
+            "logLoss": 0.9722649447630125,
+            "brier": 0.5710116630813965,
+            "accuracy": 0.5732946298984035,
+            "ece": 0.025807507776553842,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 1,
+                "meanPredicted": 0.3935073815304965,
+                "observed": 0
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 342,
+                "meanPredicted": 0.468097591712167,
+                "observed": 0.5116959064327485
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1523,
+                "meanPredicted": 0.5567613461766532,
+                "observed": 0.5810899540380827
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 201,
+                "meanPredicted": 0.6169775234566655,
+                "observed": 0.6218905472636815
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ],
+            "logLossGain": -0.014746439144761703,
+            "meetsMargin": false,
+            "bootstrap": {
+              "gain": -0.014746439144761703,
+              "low": -0.04864093883763892,
+              "high": 0.004417853323582091,
+              "replicates": 2000,
+              "seed": 20261206
+            }
+          },
+          {
+            "method": "temperature",
+            "n": 2067,
+            "logLoss": 0.9571811744707737,
+            "brier": 0.5711482116293872,
+            "accuracy": 0.5766811804547654,
+            "ece": 0.04717262953030087,
+            "reliability": [
+              {
+                "label": "0.0–0.1",
+                "lower": 0,
+                "upper": 0.1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.1–0.2",
+                "lower": 0.1,
+                "upper": 0.2,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.2–0.3",
+                "lower": 0.2,
+                "upper": 0.3,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.3–0.4",
+                "lower": 0.3,
+                "upper": 0.4,
+                "count": 10,
+                "meanPredicted": 0.3875811192423357,
+                "observed": 0.2
+              },
+              {
+                "label": "0.4–0.5",
+                "lower": 0.4,
+                "upper": 0.5,
+                "count": 378,
+                "meanPredicted": 0.4632912912021619,
+                "observed": 0.5476190476190477
+              },
+              {
+                "label": "0.5–0.6",
+                "lower": 0.5,
+                "upper": 0.6,
+                "count": 1655,
+                "meanPredicted": 0.5466062505098267,
+                "observed": 0.5836858006042296
+              },
+              {
+                "label": "0.6–0.7",
+                "lower": 0.6,
+                "upper": 0.7,
+                "count": 24,
+                "meanPredicted": 0.608855553546294,
+                "observed": 0.7083333333333334
+              },
+              {
+                "label": "0.7–0.8",
+                "lower": 0.7,
+                "upper": 0.8,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.8–0.9",
+                "lower": 0.8,
+                "upper": 0.9,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              },
+              {
+                "label": "0.9–1.0",
+                "lower": 0.9,
+                "upper": 1,
+                "count": 0,
+                "meanPredicted": null,
+                "observed": null
+              }
+            ],
+            "logLossGain": 0.0003373311474771379,
+            "meetsMargin": false,
+            "bootstrap": {
+              "gain": 0.0003373311474771379,
+              "low": -0.0018423368826761626,
+              "high": 0.002752499695465157,
+              "replicates": 2000,
+              "seed": 20261206
+            }
+          }
+        ]
+      },
+      "promoted": false,
+      "signOff": "required and not given"
+    }
+  ]
+}

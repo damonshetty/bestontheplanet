@@ -1,5 +1,7 @@
 # Eval report
 
+The release scorecard for the versioned ask prompt is [reports/2026-12-06.md](reports/2026-12-06.md). This file is the earlier note.
+
 Current gate, recorded 2026-11-28. Command: `dotnet test` from `services/mcp`. No network call was made to a model.
 
 ## Scores

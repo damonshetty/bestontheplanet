@@ -13,7 +13,9 @@ import {
 } from '../lib/live/github'
 import { runLiveJob, type LiveJobResult } from '../lib/live/job'
 import { chooseCommitFiles, COMMIT_PATHS, SYNC_PATHS, type FileMap } from '../lib/live/persist'
+import { writeCalibrationFile } from '../lib/monitoring/alert'
 import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
+import { runShadowPass, type ShadowRunSummary } from '../lib/shadow/run'
 
 import { flag } from './import-shared'
 
@@ -23,6 +25,10 @@ const BRANCH = process.env.GITHUB_BRANCH || 'main'
 /**
  * Nightly refresh. A dry run scores the files already on disk, writes nothing
  * back to git, and does not read a token. The Azure job omits --dry-run.
+ *
+ * Retune is always skipped. The published champion held-out figures stay the
+ * ones copied from the frozen backtest reports. `npm run live` can still search
+ * the grid, and it writes a new held-out only when it actually promotes.
  */
 async function main() {
   const dryRun = process.argv.includes('--dry-run') || process.env.REFRESH_DRY_RUN === 'true'
@@ -38,9 +44,9 @@ async function main() {
 
 async function runDry(root: string) {
   const before = await readLocal(root, COMMIT_PATHS)
-  const result = await runAndBake(root, true)
+  const { result, calibrationAlert, shadow } = await runAndBake(root, true)
   const files = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
-  return report({ dryRun: true, pushed: false, commit: null, files, result })
+  return report({ dryRun: true, pushed: false, commit: null, files, result, calibrationAlert, shadow })
 }
 
 async function runLive(root: string) {
@@ -58,25 +64,27 @@ async function runLive(root: string) {
   let parent = await readBranchFiles(request, REPOSITORY, BRANCH, [...SYNC_PATHS])
   await writeMap(root, parent.files)
   const before = pick(parent.files, COMMIT_PATHS)
-  let result = await runAndBake(root, false)
+  let baked = await runAndBake(root, false)
   let chosen = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   if (chosen.length === 0) {
-    return report({ dryRun: false, pushed: false, commit: null, files: [], result })
+    return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
   }
   try {
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
   } catch (error) {
     if (!(error instanceof FastForwardError)) throw error
     console.error('branch moved; scoring once more and pushing only if it is still a fast-forward')
     parent = await readBranchFiles(request, REPOSITORY, BRANCH, [...SYNC_PATHS])
     await writeMap(root, parent.files)
     const againBefore = pick(parent.files, COMMIT_PATHS)
-    const retried = await runAndBake(root, false)
+    baked = await runAndBake(root, false)
     chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
-    if (chosen.length === 0) return report({ dryRun: false, pushed: false, commit: null, files: [], result: retried })
+    if (chosen.length === 0) {
+      return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
+    }
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: retried })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow })
   }
 }
 
@@ -96,23 +104,42 @@ async function push(request: ReturnType<typeof githubRequest>, parentSha: string
   })
 }
 
-async function runAndBake(root: string, dryRun: boolean): Promise<LiveJobResult> {
+async function runAndBake(root: string, dryRun: boolean): Promise<{ result: LiveJobResult; calibrationAlert: boolean; shadow: ShadowRunSummary | { error: string } }> {
   const result = await runLiveJob({
     root,
     now: flag('--now'),
     skipImport: dryRun || process.argv.includes('--skip-import'),
     skipDiscover: dryRun || process.argv.includes('--skip-discover'),
-    skipRetune: dryRun || process.argv.includes('--skip-retune'),
+    skipRetune: true,
     quiet: true,
   })
   const baked = bakeForecastSnapshot(root)
   await mkdir(path.dirname(path.join(root, 'src/lib/forecasts/public-data.json')), { recursive: true })
   await writeFile(path.join(root, 'src/lib/forecasts/public-data.json'), `${JSON.stringify(baked, null, 2)}\n`)
   writePublishedSnapshot(root)
-  return result
+  const calibration = writeCalibrationFile(root)
+  // Shadow challenger pass. It runs after the champion has locked and scored,
+  // writes only the shadow ledger and feature cache, and never promotes.
+  // A shadow failure is reported and does not stop the champion refresh.
+  let shadow: ShadowRunSummary | { error: string }
+  try {
+    shadow = await runShadowPass(root, result.at)
+  } catch (error) {
+    shadow = { error: error instanceof Error ? error.message : String(error) }
+    console.error('shadow: ' + shadow.error)
+  }
+  return { result, calibrationAlert: calibration.alert, shadow }
 }
 
-function report(input: { dryRun: boolean; pushed: boolean; commit: string | null; files: string[]; result: LiveJobResult }) {
+function report(input: {
+  dryRun: boolean
+  pushed: boolean
+  commit: string | null
+  files: string[]
+  result: LiveJobResult
+  calibrationAlert: boolean
+  shadow: ShadowRunSummary | { error: string }
+}) {
   return {
     dryRun: input.dryRun,
     pushed: input.pushed,
@@ -124,7 +151,9 @@ function report(input: { dryRun: boolean; pushed: boolean; commit: string | null
     fixturesAdded: input.result.fixturesAdded.length,
     warnings: input.result.warnings.length,
     disclaimer: PUBLIC_DISCLAIMER,
-    skipped: input.dryRun ? ['import', 'discover', 'retune'] : [],
+    calibrationAlert: input.calibrationAlert,
+    shadow: input.shadow,
+    skipped: [...(input.dryRun ? ['import', 'discover'] : []), 'retune'],
   }
 }
 

@@ -1,15 +1,17 @@
 /**
  * Gradual search indexing.
  *
- * The code default allowlist is the homepage only. Every other URL stays
- * `noindex, nofollow` until its path is added here or via `INDEXABLE_PATHS`.
+ * The code default allowlist is `/`, `/methodology` and `/about`. Every other
+ * URL stays `noindex, nofollow` until its path is added here or via
+ * `INDEXABLE_PATHS`.
  *
  * `INDEXABLE_PATHS` is a comma-separated list. `/` matches only the homepage.
  * Any other entry matches that path and everything under it, so
- * `INDEXABLE_PATHS=/,/cricket` opens `/cricket` and `/cricket/...` (a section
- * such as `/chess` works the same way). A page that passes `indexable: false`
- * stays noindex even when its path is listed. Thin ranking and player pages
- * still fail the content gates in `src/lib/indexing.ts`.
+ * `/methodology` also opens `/methodology/backtests`, `/methodology/forecasting`
+ * and each published method page. A section such as `/cricket` works the same
+ * way. A page that passes `indexable: false` stays noindex even when its path
+ * is listed. Thin ranking and player pages still fail the content gates in
+ * `src/lib/indexing.ts`.
  *
  * `SITE_NOINDEX` is the kill switch. `all`, `force`, `force-all`, `true`,
  * `on`, or `1` makes every page noindex again (meta robots, `X-Robots-Tag`,
@@ -21,7 +23,7 @@
 
 type Env = Record<string, string | undefined>
 
-export const DEFAULT_INDEXABLE_PATHS = ['/'] as const
+export const DEFAULT_INDEXABLE_PATHS = ['/', '/methodology', '/about'] as const
 
 /** Request header set by proxy.ts so the layout knows which URL it is rendering. */
 export const REQUEST_PATH_HEADER = 'x-botp-path'
@@ -41,7 +43,7 @@ export function forcesAllNoindex(env: Env = process.env): boolean {
   return FORCE_ALL.has(value)
 }
 
-/** Allowlist. Missing or blank uses the homepage. `/` is never treated as "everything". */
+/** Allowlist. Missing or blank uses the code default. `/` is never treated as "everything". */
 export function indexablePaths(env: Env = process.env): string[] {
   const raw = env.INDEXABLE_PATHS
   if (raw == null || raw.trim() === '') return [...DEFAULT_INDEXABLE_PATHS]

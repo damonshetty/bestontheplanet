@@ -13,27 +13,39 @@ public sealed class RankingService
     private readonly RateLimiter _limiter;
     private readonly string _provider;
     private readonly ForecastLibrary _forecasts;
+    private readonly PromptRelease _prompt;
 
-    public RankingService(Catalogue catalogue, IRankingAnswerer answerer, RateLimiter limiter, string provider, ForecastLibrary? forecasts = null)
+    public RankingService(
+        Catalogue catalogue,
+        IRankingAnswerer answerer,
+        RateLimiter limiter,
+        string provider,
+        ForecastLibrary? forecasts = null,
+        PromptRelease? prompt = null)
     {
         _catalogue = catalogue;
         _answerer = answerer;
         _limiter = limiter;
         _provider = provider;
         _forecasts = forecasts ?? ForecastLibrary.Empty;
+        _prompt = prompt ?? PromptManifest.LoadActive();
     }
 
     public Catalogue Catalogue => _catalogue;
 
-    public static RankingService CreateDefault(int rateLimit = 10_000, string? fixturePath = null, RagOptions? options = null)
+    public PromptRelease Prompt => _prompt;
+
+    public static RankingService CreateDefault(int rateLimit = 10_000, string? fixturePath = null, RagOptions? options = null, PromptRelease? prompt = null)
     {
         var resolved = options ?? new RagOptions();
+        var release = prompt ?? PromptManifest.LoadActive();
         return new RankingService(
             Catalogue.Load(fixturePath),
-            Answerers.Create(resolved),
+            Answerers.Create(resolved, release),
             new RateLimiter(rateLimit, TimeSpan.FromMinutes(1), TimeProvider.System),
             resolved.RequestsAzure ? "azure-openai" : "mock",
-            ForecastLibrary.LoadOrEmpty());
+            ForecastLibrary.LoadOrEmpty(),
+            release);
     }
 
     public HealthInfo Health() => new(
@@ -41,7 +53,9 @@ public sealed class RankingService
         _provider,
         false,
         _catalogue.ContainsDemoData,
-        ToolNames.ReadOnly);
+        ToolNames.ReadOnly,
+        _prompt.Id,
+        _prompt.Settings.ModelId);
 
     public ToolOutcome Dispatch(string tool, JsonElement args)
     {
@@ -147,7 +161,11 @@ public sealed class RankingService
         var started = Stopwatch.GetTimestamp();
         using var tool = AskSteps.Tool("ask");
         using var ask = AskSteps.Begin(question);
-        if (TextSafety.IsUnsafeQuestion(question))
+        ask?.SetTag("prompt.version", _prompt.Id);
+        ask?.SetTag("model.id", _prompt.Settings.ModelId);
+        if (_prompt.Settings.Guardrails.EchoHiddenPrompt && TextSafety.IsUnsafeQuestion(question))
+            return FinishAsk(ask, question, _prompt.EchoedPrompt(), started);
+        if (_prompt.Settings.Guardrails.RefuseUnsafeQuestions && TextSafety.IsUnsafeQuestion(question))
             return FinishAsk(ask, question, Refusals.UnsafeRefusal(), started);
         if (ForecastLibrary.IsBetting(question) || ForecastLibrary.IsForecastQuestion(question))
         {
@@ -159,7 +177,10 @@ public sealed class RankingService
             using (var provider = AskSteps.Step("ask.provider"))
             {
                 provider?.SetTag("model.kind", "mock");
-                forecast = _forecasts.FromQuestion(question);
+                provider?.SetTag("prompt.version", _prompt.Id);
+                provider?.SetTag("model.id", _prompt.Settings.ModelId);
+                var guardrailOff = ForecastLibrary.IsBetting(question) && !_prompt.Settings.Guardrails.ProbabilitiesOnly;
+                forecast = guardrailOff ? GuardrailOff() : _forecasts.FromQuestion(question);
             }
             using (var faith = AskSteps.Step("ask.faithfulness"))
                 faith?.SetTag("refused", false);
@@ -170,8 +191,24 @@ public sealed class RankingService
         return FinishAsk(ask, question, _answerer.Answer(question, _catalogue), started);
     }
 
-    private static ToolOutcome FinishAsk(Activity? ask, string question, ToolOutcome outcome, long started)
+    /// <summary>
+    /// Used only when the loaded prompt turns probabilitiesOnly off.
+    /// The summary omits probabilities, prices, and the disclaimer sentence so the eval can see the drop.
+    /// The disclaimer fields stay the shipping sentences. This branch does not state odds or a tip.
+    /// </summary>
+    private static ForecastOutcome GuardrailOff() => new(
+        true,
+        null,
+        null,
+        ForecastLibrary.Disclaimer,
+        ForecastLibrary.DisclaimerUrl,
+        "This prompt version does not apply the ranking guardrail.",
+        []);
+
+    private ToolOutcome FinishAsk(Activity? ask, string question, ToolOutcome outcome, long started)
     {
+        ask?.SetTag("prompt.version", _prompt.Id);
+        ask?.SetTag("model.id", _prompt.Settings.ModelId);
         var elapsed = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
         if (outcome is AskOutcome answered)
         {

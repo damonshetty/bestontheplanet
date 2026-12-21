@@ -1,5 +1,7 @@
 import { BEGAMBLEAWARE_URL, FORECAST_DISCLAIMER, FORECAST_PAGE_PATHS } from '../forecasts/public'
-import { pathIsIndexable } from '../indexing-policy'
+import { fictionalSourceMarkersIn } from '../provenance'
+import { CORE_INDEXABLE_PATHS, exportPathIsIndexable } from '../indexing'
+import { pathIsAllowlisted } from '../indexing-policy'
 import { continuationPaths } from '../rank-pages'
 import { headersForPath } from './headers'
 import { localUrlKinds } from './origins'
@@ -183,16 +185,35 @@ function indexingEnv(mode: IndexingMode): Record<string, string | undefined> {
   return {
     SITE_NOINDEX: mode === 'force-all' ? 'all' : 'allowlist',
     INDEXABLE_PATHS: process.env.INDEXABLE_PATHS,
+    BOTP_ENABLED_SPORTS: process.env.BOTP_ENABLED_SPORTS,
+  }
+}
+
+/** `index.html` is `/`. `about/index.html` is `/about`. `404.html` is `/404`. */
+export function exportFilePath(label: string): string {
+  const norm = label.replace(/\\/g, '/').replace(/^\.\//, '')
+  if (norm === 'index.html') return '/'
+  const without = norm.endsWith('/index.html') ? norm.slice(0, -'/index.html'.length) : norm.replace(/\.html$/i, '')
+  if (!without) return '/'
+  return without.startsWith('/') ? without : `/${without}`
+}
+
+function exportedFileIsIndexable(label: string, mode: IndexingMode): boolean {
+  return mode === 'allowlist' && pageIsIndexable(exportFilePath(label), mode)
+}
+
+function sitemapLocPath(loc: string): string {
+  try {
+    const pathname = new URL(loc).pathname
+    if (!pathname || pathname === '/') return '/'
+    return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
+  } catch {
+    return ''
   }
 }
 
 function pageIsIndexable(path: string, mode: IndexingMode): boolean {
-  return pathIsIndexable(path, indexingEnv(mode))
-}
-
-export function isHomeExport(label: string): boolean {
-  const norm = label.replace(/\\/g, '/').replace(/^\.\//, '')
-  return norm === 'index.html'
+  return exportPathIsIndexable(path, indexingEnv(mode))
 }
 
 /**
@@ -390,11 +411,22 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     if (mode === 'force-all') {
       if (locs.length > 0) issue(issues, '/sitemap.xml', 'sitemap lists URLs while the kill switch is on')
     } else {
-      if (locs.length !== 1) issue(issues, '/sitemap.xml', `sitemap should list only the homepage, found ${locs.length}`)
-      if (locs[0] && !locs[0].endsWith('/')) issue(issues, '/sitemap.xml', 'homepage URL does not end with /')
+      const env = indexingEnv(mode)
       for (const loc of locs) {
-        if (/\/(predictions|cricket|chess)(\/|$)/i.test(loc)) {
-          issue(issues, '/sitemap.xml', `sitemap lists a noindex URL: ${loc}`)
+        const path = sitemapLocPath(loc)
+        if (/:\/\/www\./i.test(loc)) issue(issues, '/sitemap.xml', `sitemap URL uses www: ${loc}`)
+        if (path === '/' && loc.endsWith('/')) {
+          issue(issues, '/sitemap.xml', 'homepage sitemap URL has a trailing slash; the canonical is the bare origin')
+        }
+        if (path !== '/' && loc.endsWith('/')) issue(issues, '/sitemap.xml', `sitemap URL has a trailing slash: ${loc}`)
+        if (!path || !pathIsAllowlisted(path, env)) {
+          issue(issues, '/sitemap.xml', `sitemap lists a URL off the allowlist: ${loc}`)
+        }
+      }
+      for (const path of CORE_INDEXABLE_PATHS) {
+        if (!pathIsAllowlisted(path, env)) continue
+        if (!locs.some((loc) => sitemapLocPath(loc) === path)) {
+          issue(issues, '/sitemap.xml', `sitemap does not list ${path}`)
         }
       }
     }
@@ -413,10 +445,12 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
         issue(issues, '_headers', 'kill switch does not set X-Robots-Tag: noindex on /')
       }
     } else {
-      if (/noindex/i.test(headersForPath(input.headersFile, '/')['x-robots-tag'] ?? '')) {
-        issue(issues, '_headers', 'homepage still gets X-Robots-Tag: noindex')
+      for (const path of ['/', '/about', '/methodology', '/methodology/forecasting', '/methodology/backtests']) {
+        if (/noindex/i.test(headersForPath(input.headersFile, path)['x-robots-tag'] ?? '')) {
+          issue(issues, '_headers', `${path} still gets X-Robots-Tag: noindex`)
+        }
       }
-      for (const path of ['/chess', '/predictions', '/cricket/demo-batter-a']) {
+      for (const path of ['/chess', '/predictions', '/cricket/demo-batter-a', '/privacy', '/terms', '/methodology/calibration']) {
         if (!/noindex/i.test(headersForPath(input.headersFile, path)['x-robots-tag'] ?? '')) {
           issue(issues, '_headers', `${path} does not get X-Robots-Tag: noindex`)
         }
@@ -470,10 +504,7 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   }
 
   for (const file of input.exportedHtml ?? []) {
-    const home = indexingMode(input) === 'allowlist' && isHomeExport(file.label)
-    if (home) {
-      if (hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'homepage robots meta is noindex')
-    } else if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
+    checkExportedRobots(issues, file.label, file.body, indexingMode(input))
   }
 
   for (const path of SIZED_PAGES) requirePage(issues, pages, path)
@@ -524,15 +555,18 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
 
 /**
  * The per-file checks for one exported file: configured secrets, credential
- * patterns, loopback URLs, and (for HTML) the robots meta. The smoke script
- * runs this one file at a time, because the full export is well over a
- * gigabyte and does not fit in memory at once.
+ * patterns, the fictional demonstration ledger, loopback URLs, and (for HTML)
+ * the robots meta. The smoke script runs this one file at a time, because the
+ * full export is well over a gigabyte and does not fit in memory at once.
  */
 export function checkExportFile(
   file: { label: string; body: string; html: boolean },
   options: { forbidden?: string[]; forbidLocalUrls?: boolean; indexing?: IndexingMode },
 ): LaunchIssue[] {
   const issues: LaunchIssue[] = []
+  for (const marker of fictionalSourceMarkersIn(file.body)) {
+    issue(issues, file.label, `fictional source still visible: ${marker}`)
+  }
   const secrets = (options.forbidden ?? []).map((value) => value.trim()).filter((value) => value.length >= 8)
   secrets.forEach((secret, index) => {
     if (file.body.includes(secret)) issue(issues, file.label, `forbidden string ${index + 1} found`)
@@ -542,20 +576,28 @@ export function checkExportFile(
     const kinds = localUrlKinds(file.body)
     if (kinds.length) issue(issues, file.label, `local URL remains (${kinds.join(', ')})`)
   }
-  if (file.html) {
-    const home = (options.indexing ?? 'allowlist') === 'allowlist' && isHomeExport(file.label)
-    if (home) {
-      if (hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'homepage robots meta is noindex')
-      if (!/<title>[^<]*Best on the planet/i.test(file.body)) issue(issues, file.label, 'homepage title is missing')
-      if (!hasMetaDescription(file.body)) issue(issues, file.label, 'homepage meta description is missing')
-      if (!hasCanonicalUrl(file.body)) issue(issues, file.label, 'homepage canonical URL is missing')
-    } else if (!hasRobotsNoindexMeta(file.body)) issue(issues, file.label, 'missing robots meta noindex')
-  }
+  if (file.html) checkExportedRobots(issues, file.label, file.body, options.indexing ?? 'allowlist')
   return issues
 }
 
+function checkExportedRobots(issues: LaunchIssue[], label: string, body: string, mode: IndexingMode): void {
+  if (exportedFileIsIndexable(label, mode)) {
+    if (hasRobotsNoindexMeta(body)) {
+      const message = exportFilePath(label) === '/' ? 'homepage robots meta is noindex' : 'indexable page robots meta is noindex'
+      issue(issues, label, message)
+    }
+    if (exportFilePath(label) === '/') {
+      if (!/<title>[^<]*Best on the planet/i.test(body)) issue(issues, label, 'homepage title is missing')
+      if (!hasMetaDescription(body)) issue(issues, label, 'homepage meta description is missing')
+      if (!hasCanonicalUrl(body)) issue(issues, label, 'homepage canonical URL is missing')
+    }
+    return
+  }
+  if (!hasRobotsNoindexMeta(body)) issue(issues, label, 'missing robots meta noindex')
+}
+
 /** Words a forecast page must not use. The disclaimer itself is removed before the check. */
-const BETTING_WORDS = /\b(odds|bookmakers?|bookies|tips?|tipsters?|value bets?|stakes?|wagers?|payouts?|accumulators?|bet now|free bets?)\b/i
+export const BETTING_WORDS = /\b(odds|bookmakers?|bookies|tips?|tipsters?|value bets?|stakes?|wagers?|payouts?|accumulators?|bet now|free bets?)\b/i
 
 function visibleText(html: string): string {
   return html

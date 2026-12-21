@@ -41,6 +41,25 @@ function present(value: string | null | undefined): string | null {
   return trimmed === '' ? null : trimmed
 }
 
+export const FICTIONAL_PUBLIC_SOURCE_MARKERS = ['Demonstration ledger', 'example.com/demo'] as const
+
+/** The fictional ledger, and any example.com/demo URL, must not reach a public page. */
+export function isFictionalPublicSource(source: {
+  name?: string | null
+  url?: string | null
+  role?: string | null
+}): boolean {
+  const name = present(source.name)?.toLowerCase()
+  const url = present(source.url)?.replace(/\/+$/, '')
+  if (source.role === 'demonstration') return true
+  if (name === 'demonstration ledger') return true
+  return url === 'https://example.com/demo' || Boolean(url?.startsWith('https://example.com/demo/'))
+}
+
+export function fictionalSourceMarkersIn(body: string): readonly string[] {
+  return FICTIONAL_PUBLIC_SOURCE_MARKERS.filter((marker) => body.includes(marker))
+}
+
 export function readSources(value: unknown): ProvenanceSource[] {
   if (!Array.isArray(value)) return []
   const sources: ProvenanceSource[] = []
@@ -50,12 +69,14 @@ export function readSources(value: unknown): ProvenanceSource[] {
     const name = present(typeof record.name === 'string' ? record.name : null)
     const licence = present(typeof record.licence === 'string' ? record.licence : null)
     if (!name || !licence) continue
-    sources.push({
+    const source = {
       name,
       url: present(typeof record.url === 'string' ? record.url : null) ?? '',
       licence,
       role: present(typeof record.role === 'string' ? record.role : null),
-    })
+    }
+    if (isFictionalPublicSource(source)) continue
+    sources.push(source)
   }
   return sources
 }

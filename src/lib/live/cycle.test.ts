@@ -250,6 +250,24 @@ describe('live prediction cycle', () => {
     const small = runLiveCycle({ ...base, retune: () => tune(0.005, true) })
     expect(small.report.retune.find((row) => row.sport === 'cricket')?.promoted).toBe(false)
     expect(small.track.models.filter((model) => model.sport === 'cricket')).toHaveLength(1)
+    const published = {
+      counted: 601,
+      accuracy: 0.5906821963394343,
+      brier: 0.46534665269687264,
+      logLoss: 0.6573604444502362,
+      gain: 0.0057,
+      candidate: { kFactor: 24, decayHalfLifeMonths: 6, recentWeightFactor: 1 },
+      comparedWith: { kFactor: 24, decayHalfLifeMonths: 6, recentWeightFactor: 1 },
+    }
+    const seeded = small.track.models.find((model) => model.id === 'cricket-0.2.0-draft')
+    if (!seeded) throw new Error('expected the cricket champion')
+    seeded.heldOut = published
+    const kept = runLiveCycle({ ...base, track: small.track, retune: () => tune(0.005, true) })
+    expect(kept.report.retune.find((row) => row.sport === 'cricket')?.promoted).toBe(false)
+    expect(kept.track.models.find((model) => model.id === 'cricket-0.2.0-draft')?.heldOut).toEqual(published)
+    const promotedHeldOut = runLiveCycle({ ...base, track: structuredClone(small.track), retune: () => tune(0.02, true) })
+    expect(promotedHeldOut.track.models.find((model) => model.id === 'cricket-0.2.0-draft')?.heldOut).toEqual(published)
+    expect(promotedHeldOut.track.models.find((model) => model.sport === 'cricket' && model.role === 'champion')?.heldOut?.logLoss).toBeCloseTo(0.68, 12)
     const locked = small.track.predictions[0]
 
     const promoted = runLiveCycle({ ...base, retune: () => tune(0.02, true) })

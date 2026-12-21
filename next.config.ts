@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
   async headers() {
     // The static export ignores this and uses `_headers` instead. On the Node
     // server, proxy.ts sets X-Robots-Tag per path. The blanket rule is only
-    // the kill switch, so an allowlisted homepage is not given the header here.
+    // the kill switch, so an allowlisted path is not given the header here.
     if (!forceAllNoindex) return []
     return [
       {

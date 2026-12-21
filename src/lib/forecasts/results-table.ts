@@ -1,4 +1,5 @@
-import { ukDay } from '@/lib/format'
+import { formatShortUk, ukDay } from '@/lib/format'
+import { calibrationBuckets, type CalibrationBucket } from '@/lib/predictions/metrics'
 
 /**
  * Client-side view of the locked forecast table.
@@ -9,8 +10,12 @@ import { ukDay } from '@/lib/format'
 export const PAGE_SIZES = [25, 50, 100] as const
 export const DEFAULT_PAGE_SIZE = 25
 export const SMALL_SAMPLE_BELOW = 30
-/** Natural log of 2. A two-way coin flip puts 0.5 on the winner, so its log loss is ln 2. */
+/** Natural log of 2. A two-way 50/50 forecast puts 0.5 on the winner, so its log loss is ln 2. */
 export const COIN_FLIP_TWO_WAY_LOG_LOSS = Math.log(2)
+/** Multiclass Brier of a two-way 50/50 forecast. Both outcomes are 0.5, so the score is 0.5. */
+export const COIN_FLIP_TWO_WAY_BRIER = 0.5
+/** A 50/50 guess of the winner. Hit rate is compared with this, and with nothing else. */
+export const COIN_PICK_RATE = 0.5
 
 export type PageSize = (typeof PAGE_SIZES)[number]
 export type ResultStatus = 'scheduled' | 'completed'
@@ -26,7 +31,7 @@ export type LockedForecast = {
   startsAt: string
   modelVersion: string
   probabilities: { id: string; probability: number }[]
-  evaluation: { correct: boolean; logLoss: number } | null
+  evaluation: { correct: boolean; logLoss: number; brier: number } | null
 }
 
 export type DrawRecord = {
@@ -53,6 +58,8 @@ export type ResultRow = {
   /** Null when the match has not been scored. A draw stays null. */
   correct: boolean | null
   logLoss: number | null
+  /** Stored multiclass Brier. Null when the row was not scored, or the score was not stored. */
+  brier: number | null
   drawn: boolean
 }
 
@@ -100,6 +107,8 @@ export type ResultFilterOptions = {
 
 export type SummaryId = 'odi' | 't20' | 'test' | 'all'
 
+export type ConfidenceJudgement = 'too-high' | 'too-low' | 'about-right'
+
 export type FormatSummary = {
   id: SummaryId
   label: string
@@ -108,11 +117,23 @@ export type FormatSummary = {
   hits: number
   /** Null when nothing was scored, so the page can show an em dash instead of 0%. */
   hitRate: number | null
+  /** Mean probability the model gave the favourite, on scored rows only. */
+  meanFavouriteProbability: number | null
+  /**
+   * Stated favourite probability minus how often the favourite won, in percentage
+   * points at one decimal place, the same rounding as the public sentence.
+   * Positive means the model was too confident. Null when nothing was scored.
+   */
+  confidenceGapPoints: number | null
+  confidenceJudgement: ConfidenceJudgement | null
   logLoss: number | null
-  baseline: number
-  comparedWithCoinFlip: 'better' | 'worse' | 'same' | null
-  /** Absolute gap against ln 2. Null when nothing was scored. */
-  margin: number | null
+  /** ln 2. Shown as the log loss of a 50/50 forecast, not as a winner count. */
+  logLossBaseline: number
+  brier: number | null
+  /** Multiclass Brier of a 50/50 forecast. */
+  brierBaseline: number
+  /** Favourite probability bins, including empty bins. The page leaves empty bins out. */
+  calibration: CalibrationBucket[]
   smallSample: boolean
   drawsUnscored: number
 }
@@ -190,6 +211,7 @@ export function toResultRows(locked: readonly LockedForecast[], drawnIds: Readon
     probabilities: row.probabilities,
     correct: row.evaluation?.correct ?? null,
     logLoss: row.evaluation && Number.isFinite(row.evaluation.logLoss) ? row.evaluation.logLoss : null,
+    brier: row.evaluation && Number.isFinite(row.evaluation.brier) ? row.evaluation.brier : null,
     drawn: drawnIds.has(row.id) && row.evaluation == null,
   }))
 }
@@ -347,28 +369,69 @@ export function resultWindow(rows: readonly ResultRow[], query: ResultQuery): Re
   return paginateResults(filterResultRows(rows, query), query.page, query.size)
 }
 
+/** Probability on the unique or tied favourite. A tie still has a stated probability; it is not a hit. */
+export function statedFavouriteProbability(probabilities: readonly { probability: number }[]): number | null {
+  if (probabilities.length === 0) return null
+  let best = -Infinity
+  for (const outcome of probabilities) {
+    if (typeof outcome.probability === 'number' && outcome.probability > best) best = outcome.probability
+  }
+  return Number.isFinite(best) ? best : null
+}
+
+function meanOf(values: readonly number[], expected: number): number | null {
+  if (expected === 0 || values.length !== expected) return null
+  return values.reduce((sum, value) => sum + value, 0) / expected
+}
+
+/**
+ * Gap between the percentages a reader sees, in percentage points.
+ * Positive means the stated chance was higher than the favourite’s wins.
+ */
+export function confidenceGapPoints(meanFavouriteProbability: number, hitRate: number): number {
+  const said = Number((meanFavouriteProbability * 100).toFixed(1))
+  const won = Number((hitRate * 100).toFixed(1))
+  return Number((said - won).toFixed(1))
+}
+
+export function confidenceJudgement(gapPoints: number): ConfidenceJudgement {
+  if (gapPoints === 0) return 'about-right'
+  return gapPoints > 0 ? 'too-high' : 'too-low'
+}
+
 function summariseGroup(id: SummaryId, label: string, rows: readonly ResultRow[]): FormatSummary {
   const scored = rows.filter(isScored)
   const hits = scored.filter((row) => row.correct).length
-  const logLoss = scored.length === 0 ? null : scored.reduce((sum, row) => sum + (row.logLoss ?? 0), 0) / scored.length
-  let comparedWithCoinFlip: FormatSummary['comparedWithCoinFlip'] = null
-  let margin: number | null = null
-  if (logLoss != null) {
-    margin = Math.abs(COIN_FLIP_TWO_WAY_LOG_LOSS - logLoss)
-    if (logLoss < COIN_FLIP_TWO_WAY_LOG_LOSS - 1e-12) comparedWithCoinFlip = 'better'
-    else if (logLoss > COIN_FLIP_TWO_WAY_LOG_LOSS + 1e-12) comparedWithCoinFlip = 'worse'
-    else comparedWithCoinFlip = 'same'
-  }
+  const hitRate = scored.length === 0 ? null : hits / scored.length
+  const favouriteProbabilities = scored.flatMap((row) => {
+    const probability = statedFavouriteProbability(row.probabilities)
+    return probability == null ? [] : [probability]
+  })
+  const meanFavouriteProbability = meanOf(favouriteProbabilities, scored.length)
+  const gap = hitRate == null || meanFavouriteProbability == null ? null : confidenceGapPoints(meanFavouriteProbability, hitRate)
+  const briers = scored.flatMap((row) => (typeof row.brier === 'number' && Number.isFinite(row.brier) ? [row.brier] : []))
+  const losses = scored.flatMap((row) => (typeof row.logLoss === 'number' && Number.isFinite(row.logLoss) ? [row.logLoss] : []))
+  const calibration = calibrationBuckets(
+    scored.flatMap((row) => {
+      const predicted = statedFavouriteProbability(row.probabilities)
+      if (predicted == null || row.correct == null) return []
+      return [{ predicted, hit: row.correct ? 1 : 0 }]
+    }),
+  )
   return {
     id,
     label,
     scored: scored.length,
     hits,
-    hitRate: scored.length === 0 ? null : hits / scored.length,
-    logLoss,
-    baseline: COIN_FLIP_TWO_WAY_LOG_LOSS,
-    comparedWithCoinFlip,
-    margin,
+    hitRate,
+    meanFavouriteProbability,
+    confidenceGapPoints: gap,
+    confidenceJudgement: gap == null ? null : confidenceJudgement(gap),
+    logLoss: meanOf(losses, scored.length),
+    logLossBaseline: COIN_FLIP_TWO_WAY_LOG_LOSS,
+    brier: meanOf(briers, scored.length),
+    brierBaseline: COIN_FLIP_TWO_WAY_BRIER,
+    calibration,
     smallSample: scored.length > 0 && scored.length < SMALL_SAMPLE_BELOW,
     drawsUnscored: rows.filter(isUnscoredDraw).length,
   }
@@ -380,17 +443,148 @@ export function summariseResults(rows: readonly ResultRow[]): FormatSummary[] {
   return [...byFormat, summariseGroup('all', 'All results', rows)]
 }
 
-export function hitRateText(row: FormatSummary): string {
-  return row.hitRate == null ? '—' : `${(row.hitRate * 100).toFixed(1)}%`
+function countText(value: number): string {
+  return value.toLocaleString('en-GB')
 }
 
-export function logLossComparisonText(row: FormatSummary): string {
-  if (row.logLoss == null || row.comparedWithCoinFlip == null || row.margin == null) return '—'
-  const loss = row.logLoss.toFixed(3)
-  const baseline = row.baseline.toFixed(3)
-  if (row.comparedWithCoinFlip === 'same') return `${loss}, the same as a coin flip (ln 2 ≈ ${baseline})`
-  const direction = row.comparedWithCoinFlip === 'better' ? 'better' : 'worse'
-  return `${loss}, ${direction} than a coin flip (ln 2 ≈ ${baseline}) by ${row.margin.toFixed(3)}`
+function percent1(value: number): string {
+  return `${(value * 100).toFixed(1)}%`
+}
+
+function pointsPhrase(points: number): string {
+  const shown = Number(Math.abs(points).toFixed(1))
+  const body = Number.isInteger(shown) ? shown.toFixed(0) : shown.toFixed(1)
+  return `${body} ${shown === 1 ? 'point' : 'points'}`
+}
+
+export function hitRateText(row: FormatSummary): string {
+  return row.hitRate == null ? '—' : percent1(row.hitRate)
+}
+
+/** How often the favourite won, next to a 50/50 guess. This is the winner count, not a confidence score. */
+export function winnerComparisonText(row: FormatSummary): string {
+  if (row.hitRate == null || row.scored === 0) return '—'
+  const picked = `Picked the winner ${countText(row.hits)} of ${countText(row.scored)} times (${hitRateText(row)})`
+  if (row.hitRate > COIN_PICK_RATE + 1e-12) return `${picked}, more often than a 50/50 guess`
+  if (row.hitRate < COIN_PICK_RATE - 1e-12) return `${picked}, less often than a 50/50 guess`
+  return `${picked}, the same as a 50/50 guess`
+}
+
+export function statedProbabilityText(row: FormatSummary): string {
+  return row.meanFavouriteProbability == null ? '—' : percent1(row.meanFavouriteProbability)
+}
+
+export function confidenceGapText(row: FormatSummary): string {
+  if (row.confidenceGapPoints == null || row.confidenceJudgement == null) return '—'
+  if (row.confidenceJudgement === 'about-right') return '0 points'
+  const size = pointsPhrase(row.confidenceGapPoints)
+  return row.confidenceJudgement === 'too-high' ? `${size} too high` : `${size} too low`
+}
+
+/** Plain sentence for the confidence section. It does not call this a hit rate. */
+export function confidenceText(row: FormatSummary): string {
+  if (row.meanFavouriteProbability == null || row.hitRate == null || row.confidenceJudgement == null || row.confidenceGapPoints == null) {
+    return '—'
+  }
+  const head = `Confidence: said ${percent1(row.meanFavouriteProbability)} on average, the favourite won ${hitRateText(row)}`
+  if (row.confidenceJudgement === 'about-right') return `${head} — confidence about right`
+  if (row.confidenceJudgement === 'too-high') return `${head} — too confident by ${pointsPhrase(row.confidenceGapPoints)}`
+  return `${head} — not confident enough by ${pointsPhrase(row.confidenceGapPoints)}`
+}
+
+/**
+ * Log loss and Brier beside the score of a 50/50 forecast.
+ * The words afterwards describe confidence. They do not say the model picked fewer winners.
+ */
+export function technicalScoreText(row: FormatSummary): string {
+  const parts: string[] = []
+  if (row.logLoss != null) {
+    parts.push(`Log loss ${row.logLoss.toFixed(3)}. A 50/50 forecast scores ${row.logLossBaseline.toFixed(3)}.`)
+  }
+  if (row.brier != null) {
+    parts.push(`Brier ${row.brier.toFixed(3)}. A 50/50 forecast scores ${row.brierBaseline.toFixed(3)}.`)
+  }
+  if (parts.length === 0) return '—'
+  if (row.confidenceJudgement === 'too-high') parts.push('Confidence too high.')
+  else if (row.confidenceJudgement === 'too-low') parts.push('Confidence too low.')
+  else if (row.confidenceJudgement === 'about-right') parts.push('Confidence about right.')
+  return parts.join(' ')
+}
+
+export function occupiedCalibrationBins(row: FormatSummary): CalibrationBucket[] {
+  return row.calibration.filter((bin) => bin.count > 0)
+}
+
+export function calibrationBinLabel(bin: { lower: number; upper: number }): string {
+  const low = Math.round(bin.lower * 100)
+  const high = Math.round(bin.upper * 100)
+  return `${low}% to ${high}%`
+}
+
+export type MonthScore = {
+  /** YYYY-MM, from the match start. */
+  month: string
+  label: string
+  locked: number
+  scored: number
+}
+
+const monthLabelFormat = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+function monthLabel(month: string): string {
+  const [year, index] = month.split('-').map(Number)
+  return monthLabelFormat.format(new Date(Date.UTC(year, index - 1, 1)))
+}
+
+/** Scored and locked counts by the month the match starts. Derived from the rows, not a fixed sentence. */
+export function startMonthScores(rows: readonly { startsAt: string; scored: boolean }[]): MonthScore[] {
+  const map = new Map<string, MonthScore>()
+  for (const row of rows) {
+    const month = row.startsAt.slice(0, 7)
+    if (!/^\d{4}-\d{2}$/.test(month)) continue
+    const current = map.get(month) ?? { month, label: monthLabel(month), locked: 0, scored: 0 }
+    current.locked += 1
+    if (row.scored) current.scored += 1
+    map.set(month, current)
+  }
+  return [...map.values()].sort((a, b) => a.month.localeCompare(b.month))
+}
+
+export function startMonthScoreText(rows: readonly { startsAt: string; scored: boolean }[]): string {
+  const months = startMonthScores(rows)
+  if (months.length === 0) return ''
+  const parts = months.map((month) => `${month.label}, ${countText(month.scored)} of ${countText(month.locked)} scored`)
+  return `By the month a match starts: ${parts.join('. ')}.`
+}
+
+export function unscoredScoreText(lockedCount: number, scoredCount: number, draws: number): string {
+  const unscored = lockedCount - scoredCount
+  if (unscored <= 0) return 'Every locked forecast has been scored.'
+  if (draws <= 0) return `${countText(unscored)} locked forecasts have no score yet.`
+  const drawText =
+    draws === 1
+      ? '1 of them is a drawn Test, which this model does not score.'
+      : `${countText(draws)} of them are drawn Tests, which this model does not score.`
+  return `${countText(unscored)} locked forecasts have no score. ${drawText}`
+}
+
+export function sportCountText(rows: readonly { sport: string }[]): string {
+  const counts = new Map<string, number>()
+  for (const row of rows) counts.set(row.sport, (counts.get(row.sport) ?? 0) + 1)
+  const parts = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en-GB'))
+  return parts
+    .map(([sport, total]) => `${countText(total)} ${sportLabel(sport).toLowerCase()}`)
+    .join(parts.length === 2 ? ' and ' : ', ')
+}
+
+/** Short UK dates for fixture checks, with one year when every date shares it. */
+export function checkedOnText(dates: readonly string[]): string {
+  const unique = [...new Set(dates.filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date)))].sort()
+  if (unique.length === 0) return ''
+  const formatted = unique.map((date) => formatShortUk(date))
+  const list = formatted.length === 1 ? formatted[0] : `${formatted.slice(0, -1).join(', ')} and ${formatted.at(-1)}`
+  const years = [...new Set(unique.map((date) => date.slice(0, 4)))]
+  return years.length === 1 ? `${list} ${years[0]}` : list
 }
 
 export function summaryNotes(row: FormatSummary): string {

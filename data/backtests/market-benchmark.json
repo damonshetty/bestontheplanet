@@ -1,0 +1,1564 @@
+{
+  "schema": "market-benchmark/1",
+  "publication": "backtest-only",
+  "publicSite": false,
+  "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
+  "disclaimerUrl": "https://www.begambleaware.org/",
+  "generatedOn": "2026-12-06",
+  "command": "npm run benchmark:market",
+  "model": {
+    "methodology": "0.2.0-draft",
+    "code": "methods.cricket in src/seed/methods.ts, scored by backtestHistory",
+    "note": "The model is the published 0.2.0-draft walk-forward. Each matched match is forecast from results on earlier dates only, inside the 12-month window, with the same code that produced data/backtests/report.json. Per-match probabilities are not stored in that report, so they are recomputed here from the current cricket.json. Ratings for a matched match still see every earlier scoreable match, including matches the odds file does not cover."
+  },
+  "cricsheet": {
+    "file": "data/backtests/cricket.json",
+    "checkedOn": "2026-12-01",
+    "licence": "Contains information from Cricsheet (https://cricsheet.org/) which is made available under the ODC Attribution License (https://opendatacommons.org/licenses/by/1.0/).",
+    "records": 2302,
+    "scoreable": 2242,
+    "window": {
+      "from": "2023-10-01",
+      "to": "2026-12-01"
+    }
+  },
+  "storedReport": {
+    "file": "data/backtests/report.json",
+    "methodology": "0.2.0-draft",
+    "checkedOn": "2026-10-25",
+    "records": 2233,
+    "scoreable": 2177,
+    "from": "2023-10-01",
+    "to": "2026-10-14",
+    "accuracy": 0.5976113918236104,
+    "brier": 0.4625781780119415,
+    "logLoss": 0.6545176191043033,
+    "note": "Full-sample figures copied from the stored report. They are not the overlap, and this command does not rewrite that file."
+  },
+  "source": {
+    "name": "cricket_2023_2026_closing_prices_vs_results.csv",
+    "url": "https://zenodo.org/api/records/23825718/files/cricket_2023_2026_closing_prices_vs_results.csv/content",
+    "recordUrl": "https://zenodo.org/records/23825718",
+    "doi": "https://doi.org/10.5281/zenodo.23825718",
+    "studyUrl": "https://betbetter.world/studies/cricket-favourites-2023-2026",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Edward Glush, Bet Better (betbetter.world). Cricket 2023-2026 favourites: closing odds vs results.",
+    "publishedOn": "2026-10-31",
+    "downloadedOn": "2026-12-06",
+    "bytes": 42405,
+    "md5": "7e19e825c50c6421618bda94c5eb2ff2",
+    "sha256": "546b3479323d96925a44eeb67d723456f0210d17824fe3841beb02ea79393960"
+  },
+  "fileCoverage": {
+    "dataRows": 424,
+    "rejected": {},
+    "byFormatLabel": {
+      "One-day internationals (ODI)": 250,
+      "Caribbean Premier League (T20)": 94,
+      "The Hundred (men)": 34,
+      "The Hundred (women)": 24,
+      "T20 internationals": 22
+    },
+    "byGender": {
+      "Men": 400,
+      "Women": 24
+    }
+  },
+  "devig": {
+    "method": "Proportional normalisation divides each raw implied probability, 1 divided by the decimal price, by the sum of those raw values. The overround is that sum minus 1. A book whose raw values already add to 1 is unchanged. A Test draw is a third price in the same sum when the caller has one.",
+    "appliedToThisFile": false,
+    "reason": "The scored column is home_no_vig_close_prob. The study says each book’s two prices were turned into chances and scaled so the two teams add to 100%, then averaged across at least three books. That scaling is proportional normalisation. The CSV does not contain the decimal prices or a per-match overround, so this run cannot recompute the margin. The other side is 1 minus the published probability, and the pair already adds to 1. The study’s average cut across all 424 matches is 5.35%, which is not a per-match input here.",
+    "tests": "src/lib/market/devig.test.ts checks the formula, including a three-outcome book whose middle price is the draw."
+  },
+  "draws": "The file has no Test label and no draw price. The study leaves out matches with no result, ties and super overs. The 0.2.0 forecast is two-way, and the stored winner sample already excludes Test draws. Three-way proportional normalisation is tested and is not applied to these rows. The column named home_team is the side the books list first. Venue home, used only by the home-team baseline, comes from cricket.json.",
+  "matching": {
+    "internationalMen": 272,
+    "insideWindow": 213,
+    "matched": 211,
+    "noCandidate": 59,
+    "noCandidateBeforeWindow": 59,
+    "noCandidateAfterWindow": 0,
+    "ambiguousBacktest": 0,
+    "ambiguousOdds": 2,
+    "resultDisagree": 0,
+    "backtestScoreable": 2242,
+    "backtestScoreableByFormat": {
+      "t20": 1771,
+      "odi": 357,
+      "test": 114
+    },
+    "matchedByFormat": {
+      "odi": 191,
+      "t20": 20
+    },
+    "matchedResultLabels": {
+      "winner": 211
+    },
+    "matchedHomeIdentified": 187,
+    "matchedOnOrBeforeStoredTo": 195,
+    "rules": [
+      "Keep a row only when gender is Men and the format label is “One-day internationals (ODI)” or “T20 internationals”. Those map to odi and t20. League rows and women’s rows stay in the file counts and do not join.",
+      "A backtest candidate is a scoreable cricket.json row with a winner. The winner is personId when outcome is win, and opponentId when outcome is loss.",
+      "The key is the calendar date, the format, and the two team names after trimming. Names are compared exactly, with no alias table and no one-day shift. The file’s home_team column is the side the books list first, not the venue home side in cricket.json.",
+      "Exactly one scoreable backtest row may carry that key. Zero rows, or more than one, leaves the odds row unused. Two odds rows that claim the same match are both unused.",
+      "The file’s home_won flag has to agree with whether the listed side is the backtest winner. A disagreement is unused.",
+      "n_books below 3 is rejected at parse time. The study’s rule is three or more books.",
+      "Closing prices are the last pre-match prices in the study, and the study says they are usually set after the toss. The 0.2.0 forecast does not read a toss."
+    ]
+  },
+  "booksOnMatched": {
+    "min": 3,
+    "max": 17,
+    "mean": 8.649289099526067
+  },
+  "overlap": {
+    "counted": 211,
+    "byFormat": {
+      "odi": 191,
+      "t20": 20
+    },
+    "homeIdentified": 187,
+    "modelCloser": 89,
+    "marketCloser": 122,
+    "logLossTie": 0,
+    "model": {
+      "counted": 211,
+      "accuracy": 0.5308056872037915,
+      "brier": 0.5024410328209675,
+      "logLoss": 0.6961393840134746,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 143,
+          "meanPredicted": 0.5456314516774117,
+          "observed": 0.5104895104895105
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 54,
+          "meanPredicted": 0.6287521530244232,
+          "observed": 0.5555555555555556
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 14,
+          "meanPredicted": 0.7294682890924978,
+          "observed": 0.6428571428571429
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "meanProbabilityOfActual": 0.5086050648173271
+    },
+    "market": {
+      "counted": 211,
+      "accuracy": 0.5829383886255924,
+      "brier": 0.47006100616113755,
+      "logLoss": 0.6601106536627773,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 77,
+          "meanPredicted": 0.5628116883116885,
+          "observed": 0.4675324675324675
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 75,
+          "meanPredicted": 0.6455586666666665,
+          "observed": 0.5866666666666667
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 37,
+          "meanPredicted": 0.7538567567567565,
+          "observed": 0.6216216216216216
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 21,
+          "meanPredicted": 0.8422238095238095,
+          "observed": 0.9047619047619048
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 1,
+          "meanPredicted": 0.9161,
+          "observed": 1
+        }
+      ],
+      "meanProbabilityOfActual": 0.5484478672985783
+    },
+    "coin": {
+      "counted": 211,
+      "accuracy": 0,
+      "brier": 0.5,
+      "logLoss": 0.6931471805599465,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 211,
+          "meanPredicted": 0.5,
+          "observed": 0.5355450236966824
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "meanProbabilityOfActual": 0.5
+    },
+    "home": {
+      "counted": 211,
+      "accuracy": 0.5402843601895735,
+      "brier": 0.7488151658767772,
+      "logLoss": 12.028275872805295,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 24,
+          "meanPredicted": 0.5,
+          "observed": 0.4583333333333333
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 187,
+          "meanPredicted": 1,
+          "observed": 0.6096256684491979
+        }
+      ],
+      "meanProbabilityOfActual": 0.5971563981042654
+    },
+    "homeWhereIdentified": {
+      "counted": 187,
+      "accuracy": 0.6096256684491979,
+      "brier": 0.7807486631016043,
+      "logLoss": 13.483051747745874,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 187,
+          "meanPredicted": 1,
+          "observed": 0.6096256684491979
+        }
+      ],
+      "meanProbabilityOfActual": 0.6096256684491979
+    },
+    "higherRated": {
+      "counted": 211,
+      "accuracy": 0.5308056872037915,
+      "brier": 0.9383886255924171,
+      "logLoss": 16.205397455432017,
+      "calibration": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 211,
+          "meanPredicted": 1,
+          "observed": 0.5308056872037915
+        }
+      ],
+      "meanProbabilityOfActual": 0.5308056872037915
+    },
+    "byFormatMetrics": {
+      "odi": {
+        "model": {
+          "counted": 191,
+          "accuracy": 0.5026178010471204,
+          "brier": 0.513240506726159,
+          "logLoss": 0.7074103784779201,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 134,
+              "meanPredicted": 0.5456098514344134,
+              "observed": 0.48507462686567165
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 46,
+              "meanPredicted": 0.6296513316917336,
+              "observed": 0.5434782608695652
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 11,
+              "meanPredicted": 0.7287892244766272,
+              "observed": 0.5454545454545454
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            }
+          ],
+          "meanProbabilityOfActual": 0.502600186918823
+        },
+        "market": {
+          "counted": 191,
+          "accuracy": 0.5549738219895288,
+          "brier": 0.4891535795811518,
+          "logLoss": 0.6816220096661442,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 74,
+              "meanPredicted": 0.5622337837837841,
+              "observed": 0.44594594594594594
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 71,
+              "meanPredicted": 0.6445676056338028,
+              "observed": 0.5774647887323944
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 30,
+              "meanPredicted": 0.7523933333333331,
+              "observed": 0.6
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 16,
+              "meanPredicted": 0.84151875,
+              "observed": 0.875
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            }
+          ],
+          "meanProbabilityOfActual": 0.5352204188481676
+        },
+        "coin": {
+          "counted": 191,
+          "accuracy": 0,
+          "brier": 0.5,
+          "logLoss": 0.6931471805599464,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 191,
+              "meanPredicted": 0.5,
+              "observed": 0.5235602094240838
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            }
+          ],
+          "meanProbabilityOfActual": 0.5
+        },
+        "home": {
+          "counted": 191,
+          "accuracy": 0.5549738219895288,
+          "brier": 0.7408376963350786,
+          "logLoss": 12.00381695546986,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 19,
+              "meanPredicted": 0.5,
+              "observed": 0.47368421052631576
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 172,
+              "meanPredicted": 1,
+              "observed": 0.6162790697674418
+            }
+          ],
+          "meanProbabilityOfActual": 0.6047120418848168
+        },
+        "higherRated": {
+          "counted": 191,
+          "accuracy": 0.5130890052356021,
+          "brier": 0.9738219895287958,
+          "logLoss": 16.817309972391055,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 191,
+              "meanPredicted": 1,
+              "observed": 0.5130890052356021
+            }
+          ],
+          "meanProbabilityOfActual": 0.5130890052356021
+        }
+      },
+      "t20": {
+        "model": {
+          "counted": 20,
+          "accuracy": 0.8,
+          "brier": 0.39930605702638927,
+          "logLoss": 0.588501386878021,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 9,
+              "meanPredicted": 0.5459530552953851,
+              "observed": 0.8888888888888888
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 8,
+              "meanPredicted": 0.6235818756873881,
+              "observed": 0.625
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 3,
+              "meanPredicted": 0.7319581926840232,
+              "observed": 1
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            }
+          ],
+          "meanProbabilityOfActual": 0.5659516487480425
+        },
+        "market": {
+          "counted": 20,
+          "accuracy": 0.85,
+          "brier": 0.28772693,
+          "logLoss": 0.45467720383062504,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 3,
+              "meanPredicted": 0.5770666666666667,
+              "observed": 1
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 4,
+              "meanPredicted": 0.66315,
+              "observed": 0.75
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 7,
+              "meanPredicted": 0.7601285714285714,
+              "observed": 0.7142857142857143
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 5,
+              "meanPredicted": 0.8444800000000001,
+              "observed": 1
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 1,
+              "meanPredicted": 0.9161,
+              "observed": 1
+            }
+          ],
+          "meanProbabilityOfActual": 0.6747699999999999
+        },
+        "coin": {
+          "counted": 20,
+          "accuracy": 0,
+          "brier": 0.5,
+          "logLoss": 0.6931471805599453,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 20,
+              "meanPredicted": 0.5,
+              "observed": 0.65
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            }
+          ],
+          "meanProbabilityOfActual": 0.5
+        },
+        "home": {
+          "counted": 20,
+          "accuracy": 0.4,
+          "brier": 0.825,
+          "logLoss": 12.261858533358726,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 5,
+              "meanPredicted": 0.5,
+              "observed": 0.4
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 15,
+              "meanPredicted": 1,
+              "observed": 0.5333333333333333
+            }
+          ],
+          "meanProbabilityOfActual": 0.525
+        },
+        "higherRated": {
+          "counted": 20,
+          "accuracy": 0.7,
+          "brier": 0.6,
+          "logLoss": 10.361632918473205,
+          "calibration": [
+            {
+              "label": "0.0–0.1",
+              "lower": 0,
+              "upper": 0.1,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.1–0.2",
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.2–0.3",
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.3–0.4",
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.4–0.5",
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.5–0.6",
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.6–0.7",
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.7–0.8",
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.8–0.9",
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "meanPredicted": null,
+              "observed": null
+            },
+            {
+              "label": "0.9–1.0",
+              "lower": 0.9,
+              "upper": 1,
+              "count": 20,
+              "meanPredicted": 1,
+              "observed": 0.7
+            }
+          ],
+          "meanProbabilityOfActual": 0.7
+        }
+      }
+    },
+    "logLossDifference": {
+      "samples": 4000,
+      "seed": 20261206,
+      "point": 0.036028730350696925,
+      "low": -0.002792842016078617,
+      "high": 0.07307029725734346,
+      "method": "Resample matches with replacement. The interval is the 2.5 and 97.5 percent type-7 quantiles of the resampled mean of (model log loss − market log loss)."
+    }
+  }
+}

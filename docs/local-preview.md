@@ -6,7 +6,7 @@ The site listens on [http://127.0.0.1:4317](http://127.0.0.1:4317) only. Postgre
 
 First start migrates, seeds, clears the demonstration, imports the licensed chess and cricket results, and recomputes both boards. That download is a few minutes. Later starts only boot the server.
 
-Flags match the v1 preview: `SITE_NOINDEX=true` (the kill switch, so this preview stays fully noindex), `BOTP_READONLY=on`, `BOTP_ENABLED_SPORTS=chess,cricket`, forecasts, public results, the widget, and reviewer credit off. Operator name and email are the placeholders `PLACEHOLDER` and `placeholder@example.com`. The Cloudflare Pages snapshot does not set `SITE_NOINDEX`, so the published homepage is indexable and every other page stays noindex.
+Flags match the v1 preview: `SITE_NOINDEX=true` (the kill switch, so this preview stays fully noindex), `BOTP_READONLY=on`, `BOTP_ENABLED_SPORTS=chess,cricket`, forecasts, public results, the widget, and reviewer credit off. Operator name and email are the placeholders `PLACEHOLDER` and `placeholder@example.com`. The Cloudflare Pages snapshot does not set `SITE_NOINDEX`, so the published allowlist is indexable: `/`, `/methodology` (and everything under it) and `/about`. Every other page stays noindex.
 
 ## Windows (PowerShell)
 
