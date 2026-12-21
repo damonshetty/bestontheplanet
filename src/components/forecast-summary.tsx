@@ -1,4 +1,5 @@
 import { HistoricalBacktests } from '@/components/forecast-backtests'
+import { ScoreMetricHeading } from '@/components/score-metric-heading'
 import { fixed, pct } from '@/lib/forecasts/public'
 import {
   COIN_FLIP_THREE_WAY_BRIER,
@@ -113,12 +114,18 @@ export function ForecastSummary({ rows, sport }: { rows: readonly ResultRow[]; s
                 <th scope="col">Gap</th>
                 <th scope="col">Confidence</th>
                 <th scope="col" className="num">
-                  Log loss
-                  <span className="stat-note">{chess ? 'Three-way coin' : '50/50'} scores {lossBaseline}</span>
+                  <ScoreMetricHeading
+                    metric="logLoss"
+                    label="Log loss"
+                    note={`${chess ? 'Three-way coin' : '50/50'} scores ${lossBaseline}`}
+                  />
                 </th>
                 <th scope="col" className="num">
-                  Brier
-                  <span className="stat-note">{chess ? 'Three-way coin' : '50/50'} scores {brierBaseline}</span>
+                  <ScoreMetricHeading
+                    metric="brier"
+                    label="Brier"
+                    note={`${chess ? 'Three-way coin' : '50/50'} scores ${brierBaseline}`}
+                  />
                 </th>
                 <th scope="col">Notes</th>
               </tr>

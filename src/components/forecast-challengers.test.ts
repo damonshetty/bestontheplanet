@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
 import { ForecastChallengers } from '@/components/forecast-challengers'
+import { BRIER_SCORE_DEFINITION, LOG_LOSS_DEFINITION } from '@/components/score-metric-heading'
 import type { ChallengerPublic } from '@/lib/challengers/types'
 
 const BETTING = /\b(odds|bookmakers?|bookies|tips?|tipsters?|wagers?|stakes?|payouts?|bet now|free bets?)\b/i
@@ -91,6 +92,8 @@ describe('challenger forecast view', () => {
     expect(text).toContain('Promotion is manual only')
     expect(text).toContain('not replaced')
     expect(text).toContain('0.6500')
+    expect(text).toContain(BRIER_SCORE_DEFINITION)
+    expect(text).toContain(LOG_LOSS_DEFINITION)
     expect(text).toContain('Test')
     expect(text).toContain('ODI')
     expect(text).toContain('T20I')

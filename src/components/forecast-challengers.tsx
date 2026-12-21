@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 
+import { ScoreMetricHeading } from '@/components/score-metric-heading'
 import { formatUkDate } from '@/lib/format'
 import type { ChallengerPublic, ChallengerStudyPublic, MetricTriple, ModelScorePublic } from '@/lib/challengers/types'
 import type { ForecastSport } from '@/lib/forecasts/results-table'
@@ -97,7 +98,9 @@ function ChessComparisonTable({ study }: { study: ChallengerStudyPublic }) {
             ))}
           </tr>
           <tr>
-            <th scope="row">Mean Brier score</th>
+            <th scope="row">
+              <ScoreMetricHeading metric="brier" label="Mean Brier score" />
+            </th>
             {models.map((model) => (
               <td key={model.id} className="num">
                 {fixed4(model.overall.brier)}
@@ -105,7 +108,9 @@ function ChessComparisonTable({ study }: { study: ChallengerStudyPublic }) {
             ))}
           </tr>
           <tr>
-            <th scope="row">Mean log loss</th>
+            <th scope="row">
+              <ScoreMetricHeading metric="logLoss" label="Mean log loss" />
+            </th>
             {models.map((model) => (
               <td key={model.id} className="num">
                 {fixed4(model.overall.logLoss)}
@@ -192,10 +197,10 @@ function StudyBlock({ study }: { study: ChallengerStudyPublic }) {
                   n
                 </th>
                 <th scope="col" className="num">
-                  Log loss
+                  <ScoreMetricHeading metric="logLoss" label="Log loss" />
                 </th>
                 <th scope="col" className="num">
-                  Brier
+                  <ScoreMetricHeading metric="brier" label="Brier" />
                 </th>
                 <th scope="col" className="num">
                   Accuracy
@@ -242,10 +247,10 @@ function StudyBlock({ study }: { study: ChallengerStudyPublic }) {
                     n
                   </th>
                   <th scope="col" className="num">
-                    Log loss
+                    <ScoreMetricHeading metric="logLoss" label="Log loss" />
                   </th>
                   <th scope="col" className="num">
-                    Brier
+                    <ScoreMetricHeading metric="brier" label="Brier" />
                   </th>
                   <th scope="col" className="num">
                     Accuracy
