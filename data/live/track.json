@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-20T05:20:49.563Z",
+  "updatedAt": "2026-12-21T15:47:19.192Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2174,7 +2174,7 @@
       "name": "Sindarov, Javokhir vs Gukesh D",
       "eventName": "FIDE World Chess Championship 2026",
       "startsAt": "2026-12-07T14:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Sindarov, Javokhir",
@@ -2195,7 +2195,7 @@
       "venue": "Geneva, Switzerland",
       "city": null,
       "externalId": "JCsNRDzc",
-      "resultId": null,
+      "resultId": "lichess-JCsNRDzc",
       "lockMissed": false
     },
     {
@@ -2204,7 +2204,7 @@
       "name": "Gukesh D vs Sindarov, Javokhir",
       "eventName": "FIDE World Chess Championship 2026",
       "startsAt": "2026-12-08T14:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Gukesh D",
@@ -2225,7 +2225,7 @@
       "venue": "Geneva, Switzerland",
       "city": null,
       "externalId": "AiVxfFne",
-      "resultId": null,
+      "resultId": "lichess-AiVxfFne",
       "lockMissed": false
     },
     {
@@ -2234,7 +2234,7 @@
       "name": "Sindarov, Javokhir vs Gukesh D",
       "eventName": "FIDE World Chess Championship 2026",
       "startsAt": "2026-12-10T14:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Sindarov, Javokhir",
@@ -2255,7 +2255,7 @@
       "venue": "Geneva, Switzerland",
       "city": null,
       "externalId": "KZhwFyVX",
-      "resultId": null,
+      "resultId": "lichess-KZhwFyVX",
       "lockMissed": false
     },
     {
@@ -2264,7 +2264,7 @@
       "name": "Gukesh D vs Sindarov, Javokhir",
       "eventName": "FIDE World Chess Championship 2026",
       "startsAt": "2026-12-11T14:00:00.000Z",
-      "status": "scheduled",
+      "status": "void",
       "entrants": [
         {
           "personId": "Gukesh D",
@@ -6393,6 +6393,60 @@
       "favouriteProbability": 0.676135,
       "bucket": "0.6–0.7",
       "resultId": "cricsheet-1529237"
+    },
+    {
+      "id": "eval-pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "fixtureId": "lichess-JCsNRDzc",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-21T15:47:19.192Z",
+      "actualId": "Gukesh D",
+      "brier": 1.194096,
+      "logLoss": 2.213074,
+      "correct": false,
+      "probabilityOfActual": 0.109364,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.491399,
+      "bucket": "0.4–0.5",
+      "resultId": "lichess-JCsNRDzc"
+    },
+    {
+      "id": "eval-pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "fixtureId": "lichess-AiVxfFne",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-21T15:47:19.192Z",
+      "actualId": "Sindarov, Javokhir",
+      "brier": 0.923381,
+      "logLoss": 1.439058,
+      "correct": false,
+      "probabilityOfActual": 0.237151,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.540284,
+      "bucket": "0.5–0.6",
+      "resultId": "lichess-AiVxfFne"
+    },
+    {
+      "id": "eval-pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "fixtureId": "lichess-KZhwFyVX",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-21T15:47:19.192Z",
+      "actualId": "draw",
+      "brier": 0.429944,
+      "logLoss": 0.71043,
+      "correct": true,
+      "probabilityOfActual": 0.491433,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.491433,
+      "bucket": "0.4–0.5",
+      "resultId": "lichess-KZhwFyVX"
     }
   ],
   "models": [
@@ -6996,10 +7050,10 @@
       "versionLabel": "0.3.0-draft",
       "sport": "chess",
       "role": "champion",
-      "n": 0,
-      "accuracy": null,
-      "brier": null,
-      "logLoss": null,
+      "n": 3,
+      "accuracy": 0.3333333333333333,
+      "brier": 0.8491404084923334,
+      "logLoss": 1.4541871289334187,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -7037,17 +7091,17 @@
           "label": "0.4–0.5",
           "lower": 0.4,
           "upper": 0.5,
-          "count": 0,
-          "meanPredicted": null,
-          "observed": null
+          "count": 2,
+          "meanPredicted": 0.49141599999999996,
+          "observed": 0.5
         },
         {
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 0,
-          "meanPredicted": null,
-          "observed": null
+          "count": 1,
+          "meanPredicted": 0.540284,
+          "observed": 0
         },
         {
           "label": "0.6–0.7",

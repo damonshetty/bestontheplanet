@@ -4,7 +4,7 @@ Private track only. The public site keeps the fictional demonstration and `noind
 
 ## Schedule
 
-This block is an example of the command. It is not installed as a server cron on a machine you own, and there is no GitHub Actions schedule that scores. A daily Actions run would spend the $10 budget.
+This block is an example of the command. It is not installed as a server cron on a machine you own. The repository is public, so GitHub-hosted Actions minutes are free. `.github/workflows/chess-lock-check.yml` runs every 30 minutes, reads Lichess round `startsAt` times even while pairings are still empty, and fetches a round PGN only when that start is within four hours (imminent rounds first) or a locked game is waiting to be scored. A quiet run writes nothing. The workflow commits to `main` only when a pre-start forecast is locked, a finished lock is scored, or a cancelled round is voided. It does not deploy.
 
 The nightly job also writes `src/lib/monitoring/calibration.json` (Brier, log loss, rolling windows, calibration bins and population stability). A push of that file to `main` runs `.github/workflows/calibration-alert.yml`, which uses the workflow `GITHUB_TOKEN` and `issues: write` only. It opens or updates one issue titled “Calibration drift monitor” when a PSI threshold is crossed on a large enough recent window (30 rows for cricket, 200 for chess) or a complete rolling Brier is more than 0.05 worse than the published walk-forward. A shorter chess window is insufficient data and does not open an issue. A manual run defaults to dry-run and does not call the API. There is no timer on that workflow.
 
@@ -12,7 +12,7 @@ The Azure job `caj-cricsheet-refresh` runs the same command, and it is off until
 
 Until the Azure job is on, scores and new locks are run locally and then committed with `npm run bake:forecasts`. After the 26 cricket forecasts were locked on 25 Oct 2026, nobody ran the job again until 1 Dec 2026; the 1 Nov `runs.jsonl` entry is the chess 0.3.0-draft promotion, not a scoring run. See [scoring-2026-12-01.md](scoring-2026-12-01.md).
 
-When it is run, do it once a day after midnight UTC, so a match dated today has already passed the lock deadline and yesterday’s results are in the open files.
+When the nightly job is run, do it once a day after midnight UTC, so a cricket match dated today has already passed the lock deadline and yesterday’s results are in the open files. Chess pairings that appear later the same day are locked by the 30-minute check, and only while `now` is still strictly before the round `startsAt`.
 
 ```cron
 20 6 * * * cd /path/to/bestontheplanet && /usr/bin/npm run live >> /var/log/bestontheplanet-live.log 2>&1
@@ -23,7 +23,7 @@ When it is run, do it once a day after midnight UTC, so a match dated today has 
 ## What one run does
 
 1. Refresh the three Cricsheet men’s international zips (`--refresh`) and rebuild `data/backtests/cricket.json`. Each row keeps its source URL and checked-on date.
-2. Read [Lichess broadcast/top](https://lichess.org/api/broadcast/top) (CC0). Finished classical rounds from the last 14 days, with both players at or above 2500 Elo, are merged into `data/backtests/chess.json`. Future rounds become fixtures only when the PGN names White and Black. A chapter with no players is counted as awaiting pairings and is not locked.
+2. Read [Lichess broadcast/top](https://lichess.org/api/broadcast/top) (CC0), including the past page. Finished classical rounds from the last 14 days, with both players at or above 2500 Elo, are merged into `data/backtests/chess.json`. Future rounds become fixtures only when the PGN names White and Black. A chapter with no players is counted as awaiting pairings and is not locked. A locked chess game is also looked up from its own round PGN, so a finished match still scores after the event leaves the active list. FIDE clocks such as `120'/40m + 30'/end` count as classical.
 3. Read `data/live/admin-fixtures.json`. That file is how an admin enters a cricket international, or a chess game Lichess has not paired yet.
 4. Lock one prediction per open fixture and champion model, and only when `now` is strictly before `startsAt`. A start that has already passed is marked `lockMissed` and is not backfilled.
 5. When a scoreable result matches a fixture, write Brier, log loss, accuracy and the favourite’s calibration bin. The prediction row is not edited. The scoreboard groups those evaluations by model version.
@@ -37,6 +37,7 @@ The logistic challenger is not part of this run. `npm run challengers` can write
 
 ```bash
 npm run live
+npm run live:chess-lock -- --dry-run
 npm run live:report
 npm run live:fixture -- --sport cricket --id nz-ind-t20-2026-10-27 --name "New Zealand vs India, 3rd T20I" --starts 2026-10-27T00:00:00.000Z --a "New Zealand" --b India --home "New Zealand" --format t20 --event "India tour of New Zealand" --venue "Wellington Regional Stadium" --source "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327"
 npm run live:approve -- --note "Checked the private track."
@@ -55,3 +56,5 @@ Contains information from Cricsheet (https://cricsheet.org/) which is made avail
 ## Honest limits
 
 The cricket champion is still 0.2.0-draft. That model has no home term and no draw. A Test draw is stored by Cricsheet and is not scored. The 26 cricket predictions locked before 1 Nov 2026 stay on 0.2.0-draft. Chess’s champion is 0.3.0-draft from that date: White +80, ν0 2.4, slope 1.5, fit on earlier games, narrow grid. A new chess lock uses that model. An existing lock is not rewritten. On 25 October 2026 the classical rounds in the broadcast list had empty chapters, so those first locked rows are the cricket fixtures.
+
+The four chess locks from 7–11 December 2026 are the Sindarov–Gukesh World Championship games. Games 11–13 were played and are scoreable once the FIDE clock is accepted. Game 14 was never played: Lichess removed that round after the match ended, so the lock stays on the track and the fixture is void rather than scored.

@@ -1,0 +1,47 @@
+name: Chess lock check
+
+# Public-repo Actions minutes are free. The job is a cheap Lichess scan every
+# 30 minutes. It commits to main only when a pre-start forecast is locked, a
+# finished lock is scored, or a cancelled round is voided. It does not deploy.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Score a copy of the tree and do not push
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chess-lock-check
+  cancel-in-progress: false
+
+jobs:
+  lock:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lock or score chess
+        env:
+          GITHUB_CONTENTS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_BRANCH: main
+          CHESS_LOCK_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+        run: |
+          if [ "$CHESS_LOCK_DRY_RUN" = "true" ]; then
+            npm run --silent live:chess-lock -- --dry-run
+          else
+            npm run --silent live:chess-lock
+          fi

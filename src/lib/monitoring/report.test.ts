@@ -18,24 +18,35 @@ describe('committed calibration monitor', () => {
       evaluations: { predictionId: string; actualId: string; sport: string }[]
     }
     const predictions = new Map(track.predictions.map((prediction) => [prediction.id, prediction]))
-    let brier = 0
-    let loss = 0
-    for (const evaluation of track.evaluations) {
-      const prediction = predictions.get(evaluation.predictionId)
-      if (!prediction) throw new Error(evaluation.predictionId)
-      const probabilities = prediction.probabilities.map((outcome) => outcome.probability)
-      const actualIndex = prediction.probabilities.findIndex((outcome) => outcome.id === evaluation.actualId)
-      brier += multiclassBrier(probabilities, actualIndex)
-      loss += logLoss(probabilities, actualIndex)
+    const scoreSport = (sport: string) => {
+      let brier = 0
+      let loss = 0
+      const rows = track.evaluations.filter((evaluation) => evaluation.sport === sport)
+      for (const evaluation of rows) {
+        const prediction = predictions.get(evaluation.predictionId)
+        if (!prediction) throw new Error(evaluation.predictionId)
+        const probabilities = prediction.probabilities.map((outcome) => outcome.probability)
+        const actualIndex = prediction.probabilities.findIndex((outcome) => outcome.id === evaluation.actualId)
+        brier += multiclassBrier(probabilities, actualIndex)
+        loss += logLoss(probabilities, actualIndex)
+      }
+      return { counted: rows.length, brier: brier / rows.length, logLoss: loss / rows.length }
     }
     const counted = track.evaluations.length
+    const cricket = scoreSport('cricket')
+    const chess = scoreSport('chess')
     const report = publishCalibration()
     expect(report.resolved.counted).toBe(counted)
-    expect(report.resolved.chessResolved).toBe(track.evaluations.filter((row) => row.sport === 'chess').length)
-    expect(report.resolved.models[0]?.brier).toBeCloseTo(brier / counted, 12)
-    expect(report.resolved.models[0]?.logLoss).toBeCloseTo(loss / counted, 12)
+    expect(report.resolved.chessResolved).toBe(chess.counted)
+    expect(report.resolved.models[0]?.sport).toBe('cricket')
+    expect(report.resolved.models[0]?.brier).toBeCloseTo(cricket.brier, 12)
+    expect(report.resolved.models[0]?.logLoss).toBeCloseTo(cricket.logLoss, 12)
     expect(report.resolved.models[0]?.rolling.every((window) => window.complete)).toBe(false)
     expect(report.resolved.models[0]?.brierAlert).toBe(false)
+    const chessModel = report.resolved.models.find((model) => model.sport === 'chess')
+    expect(chessModel?.counted).toBe(chess.counted)
+    expect(chessModel?.brier).toBeCloseTo(chess.brier, 12)
+    expect(chessModel?.logLoss).toBeCloseTo(chess.logLoss, 12)
   })
 
   it('computes cricket format PSI from the match file and the published training window', () => {

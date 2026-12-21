@@ -16,7 +16,7 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-20T05:20:49.563Z",
+    "trackUpdatedAt": "2026-12-21T15:47:19.192Z",
     "chessDatesFixedOn": "2026-12-21",
     "chessDatesRerunOn": "2026-12-01"
   },
@@ -2036,8 +2036,14 @@
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-11/bAU22Apj/JCsNRDzc",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
       "fixtureCheckedOn": "2026-12-07",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Gukesh D",
+        "correct": false,
+        "brier": 1.194096,
+        "logLoss": 2.213074,
+        "favouriteId": "draw"
+      }
     },
     {
       "id": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
@@ -2067,8 +2073,14 @@
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-12/vRbnvNEi/AiVxfFne",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
       "fixtureCheckedOn": "2026-12-08",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Sindarov, Javokhir",
+        "correct": false,
+        "brier": 0.923381,
+        "logLoss": 1.439058,
+        "favouriteId": "draw"
+      }
     },
     {
       "id": "pred-aus-nz-test-2026-12-09-cricket-0.2.0-draft",
@@ -2290,8 +2302,14 @@
       "fixtureSource": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
       "fixtureCheckedOn": "2026-12-10",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "draw",
+        "correct": true,
+        "brier": 0.429944,
+        "logLoss": 0.71043,
+        "favouriteId": "draw"
+      }
     },
     {
       "id": "pred-lichess-rslBKIa3-chess-0.3.0-draft",
@@ -3171,11 +3189,11 @@
       "evaluation": null
     }
   ],
-  "scored": 49,
+  "scored": 52,
   "trackRecord": {
     "locked": 76,
-    "scored": 49,
-    "favouritesWon": 28,
+    "scored": 52,
+    "favouritesWon": 29,
     "cricket": {
       "n": 49,
       "accuracy": 0.5714285714285714,

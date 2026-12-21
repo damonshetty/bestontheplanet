@@ -403,7 +403,10 @@ describe('published forecast rows', () => {
     )
     expect(all.logLoss).toBeCloseTo(scored.reduce((sum, item) => sum + (item.logLoss ?? 0), 0) / scored.length, 12)
     expect(all.brier).toBeCloseTo(scored.reduce((sum, item) => sum + (item.brier ?? 0), 0) / scored.length, 12)
-    expect(all.brier).toBeCloseTo(FORECASTS.trackRecord.cricket?.brier ?? 0, 5)
+    expect(cricketScored.reduce((sum, item) => sum + (item.brier ?? 0), 0) / cricketScored.length).toBeCloseTo(
+      FORECASTS.trackRecord.cricket?.brier ?? 0,
+      5,
+    )
     const favouriteProbabilities = scored.map((item) => Math.max(...item.probabilities.map((outcome) => outcome.probability)))
     expect(all.meanFavouriteProbability).toBeCloseTo(
       favouriteProbabilities.reduce((sum, value) => sum + value, 0) / favouriteProbabilities.length,

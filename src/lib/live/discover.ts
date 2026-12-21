@@ -1,7 +1,14 @@
 import { assertCollectionAllowed } from '../../importers/policy'
 import { parseBroadcastGame, splitPgnGames } from '../backtests/chess'
 import type { BacktestRecord } from '../backtests/types'
-import { fixturesFromRound, tourIsClassical, type LichessRoundInfo, type LichessTourInfo } from './lichess'
+import {
+  fixturesFromRound,
+  lichessRoundIdFromUrl,
+  tourIsClassical,
+  type LichessRoundInfo,
+  type LichessTourInfo,
+} from './lichess'
+import { approachingRounds, shouldVoidMissingRound, type ScheduledRound } from './lock-check'
 import type { LiveFixture } from './types'
 import { ukToday } from '../format'
 
@@ -10,39 +17,55 @@ export type DiscoverResult = {
   results: BacktestRecord[]
   tours: number
   awaitingPairings: number
+  missingRounds: string[]
+  skipped: boolean
   errors: string[]
 }
 
-type FetchText = (url: string) => Promise<string>
+export type FetchText = (url: string) => Promise<string>
+export type FetchStatus = (url: string) => Promise<{ status: number; text: string }>
+
+type BroadcastTop = {
+  active?: { tour?: LichessTourInfo }[]
+  upcoming?: { tour?: LichessTourInfo }[]
+  past?: { currentPageResults?: { tour?: LichessTourInfo }[] } | { tour?: LichessTourInfo }[]
+}
 
 /**
  * Reads Lichess broadcast/top. Future rounds become fixtures only when the PGN
  * names both players. Finished rounds from the last 14 days become results.
+ * `past` is included so a finished event is still scored after it leaves the
+ * active list. Pass `mode: "lock-check"` to fetch only rounds whose scheduled
+ * `startsAt` is inside the lookahead, even while pairings are still empty.
  */
 export async function discoverLichessBroadcasts(input: {
   now: string
   checkedOn: string
   getText: FetchText
+  getStatus?: FetchStatus
   minElo?: number
   pauseMs?: number
+  mode?: 'full' | 'lock-check'
+  pendingFixtures?: LiveFixture[]
 }): Promise<DiscoverResult> {
   const nowMs = Date.parse(input.now)
   const recentMs = nowMs - 14 * 86_400_000
   const horizonMs = nowMs + 21 * 86_400_000
   const from = ukToday(recentMs)
+  const mode = input.mode ?? 'full'
   const topUrl = 'https://lichess.org/api/broadcast/top'
   assertCollectionAllowed(topUrl)
-  const top = JSON.parse(await input.getText(topUrl)) as {
-    active?: { tour?: LichessTourInfo }[]
-    upcoming?: { tour?: LichessTourInfo }[]
-  }
-  const tours = [...(top.active ?? []), ...(top.upcoming ?? [])]
-    .map((row) => row.tour)
+  const top = JSON.parse(await input.getText(topUrl)) as BroadcastTop
+  const tours = uniqueTours([...(top.active ?? []), ...(top.upcoming ?? []), ...pastRows(top)])
     .filter((tour): tour is LichessTourInfo => Boolean(tour?.id && tour?.name && tourIsClassical(tour)))
   const fixtures: LiveFixture[] = []
   const results: BacktestRecord[] = []
   const errors: string[] = []
+  const missingRounds: string[] = []
   let awaitingPairings = 0
+  const scheduled: ScheduledRound[] = []
+  const details = new Map<string, { tour: LichessTourInfo; rounds: LichessRoundInfo[] }>()
+
   for (const tour of tours) {
     try {
       const detailUrl = `https://lichess.org/api/broadcast/${tour.id}`
@@ -51,34 +74,126 @@ export async function discoverLichessBroadcasts(input: {
       const detail = JSON.parse(await input.getText(detailUrl)) as { tour?: LichessTourInfo; rounds?: LichessRoundInfo[] }
       const fullTour = detail.tour ?? tour
       if (!tourIsClassical(fullTour)) continue
-      for (const round of detail.rounds ?? []) {
+      const rounds = detail.rounds ?? []
+      details.set(tour.id, { tour: fullTour, rounds })
+      for (const round of rounds) {
         if (!round.id || round.startsAt == null) continue
-        const future = round.startsAt > nowMs && round.startsAt <= horizonMs && !round.finished
-        const recentFinish = round.finished === true && round.startsAt >= recentMs && round.startsAt <= nowMs
-        if (!future && !recentFinish) continue
-        const pgnUrl = `https://lichess.org/api/broadcast/round/${round.id}.pgn`
-        assertCollectionAllowed(pgnUrl)
-        await pause(input.pauseMs ?? 0)
-        const pgn = await input.getText(pgnUrl)
-        if (future) {
-          const parsed = fixturesFromRound({
-            tour: fullTour,
-            round,
-            pgn,
-            now: input.now,
-            checkedOn: input.checkedOn,
-            minElo: input.minElo,
-          })
-          fixtures.push(...parsed.fixtures)
-          if (parsed.awaitingPairings) awaitingPairings += 1
-        }
-        if (recentFinish) results.push(...finishedGames(pgn, pgnUrl, input.checkedOn, from, input.checkedOn, input.minElo ?? 2500, fullTour))
+        scheduled.push({ ...round, tourId: tour.id, tourName: fullTour.name })
       }
     } catch (error) {
       errors.push(`${tour.name}: ${error instanceof Error ? error.message : String(error)}`)
     }
   }
-  return { fixtures, results, tours: tours.length, awaitingPairings, errors }
+
+  const approaching = approachingRounds(scheduled, input.now)
+  const pending = input.pendingFixtures ?? []
+  if (mode === 'lock-check' && approaching.length === 0 && pending.length === 0) {
+    return { fixtures, results, tours: tours.length, awaitingPairings, missingRounds, skipped: true, errors }
+  }
+
+  const pgnRounds =
+    mode === 'lock-check'
+      ? approaching
+      : scheduled.filter((round) => {
+          const future = (round.startsAt ?? 0) > nowMs && (round.startsAt ?? 0) <= horizonMs && !round.finished
+          const recentFinish = round.finished === true && (round.startsAt ?? 0) >= recentMs && (round.startsAt ?? 0) <= nowMs
+          return future || recentFinish
+        })
+
+  for (const round of pgnRounds) {
+    const detail = details.get(round.tourId)
+    if (!detail || !round.id || round.startsAt == null) continue
+    try {
+      const pgnUrl = `https://lichess.org/api/broadcast/round/${round.id}.pgn`
+      assertCollectionAllowed(pgnUrl)
+      await pause(input.pauseMs ?? 0)
+      const pgn = await input.getText(pgnUrl)
+      const future = round.startsAt > nowMs && !round.finished
+      const recentFinish = round.finished === true && round.startsAt >= recentMs && round.startsAt <= nowMs
+      if (future) {
+        const parsed = fixturesFromRound({
+          tour: detail.tour,
+          round,
+          pgn,
+          now: input.now,
+          checkedOn: input.checkedOn,
+          minElo: input.minElo,
+        })
+        fixtures.push(...parsed.fixtures)
+        if (parsed.awaitingPairings) awaitingPairings += 1
+      }
+      if (recentFinish || (mode === 'lock-check' && round.finished)) {
+        results.push(...finishedGames(pgn, pgnUrl, input.checkedOn, from, input.checkedOn, input.minElo ?? 2500, detail.tour))
+      }
+    } catch (error) {
+      errors.push(`${detail.tour.name}: ${error instanceof Error ? error.message : String(error)}`)
+    }
+  }
+
+  const locked = await collectLockedChessResults({
+    fixtures: pending,
+    now: input.now,
+    checkedOn: input.checkedOn,
+    minElo: input.minElo ?? 2500,
+    pauseMs: input.pauseMs ?? 0,
+    getText: input.getText,
+    getStatus: input.getStatus,
+  })
+  results.push(...locked.results)
+  missingRounds.push(...locked.missingRounds)
+  errors.push(...locked.errors)
+
+  return { fixtures, results, tours: tours.length, awaitingPairings, missingRounds, skipped: false, errors }
+}
+
+export async function collectLockedChessResults(input: {
+  fixtures: LiveFixture[]
+  now: string
+  checkedOn: string
+  minElo: number
+  pauseMs: number
+  getText: FetchText
+  getStatus?: FetchStatus
+}): Promise<{ results: BacktestRecord[]; missingRounds: string[]; errors: string[] }> {
+  const results: BacktestRecord[] = []
+  const missingRounds: string[] = []
+  const errors: string[] = []
+  const seen = new Set<string>()
+  for (const fixture of input.fixtures) {
+    const roundId = lichessRoundIdFromUrl(fixture.sourceUrl)
+    if (!roundId || seen.has(roundId)) continue
+    seen.add(roundId)
+    const pgnUrl = `https://lichess.org/api/broadcast/round/${roundId}.pgn`
+    assertCollectionAllowed(pgnUrl)
+    try {
+      await pause(input.pauseMs)
+      const fetched = input.getStatus ? await input.getStatus(pgnUrl) : { status: 200, text: await input.getText(pgnUrl) }
+      if (fetched.status === 404) {
+        if (shouldVoidMissingRound(fixture, input.now)) missingRounds.push(fixture.id)
+        continue
+      }
+      if (fetched.status !== 200) {
+        errors.push(`${fixture.id}: Lichess ${fetched.status} for ${pgnUrl}`)
+        continue
+      }
+      const from = '2023-10-01'
+      const to = input.checkedOn
+      results.push(
+        ...finishedGames(fetched.text, pgnUrl, input.checkedOn, from, to, input.minElo, {
+          id: roundId,
+          name: fixture.eventName,
+        }),
+      )
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      if (/\b404\b/.test(message) && shouldVoidMissingRound(fixture, input.now)) {
+        missingRounds.push(fixture.id)
+        continue
+      }
+      errors.push(`${fixture.id}: ${message}`)
+    }
+  }
+  return { results, missingRounds, errors }
 }
 
 function finishedGames(
@@ -104,6 +219,24 @@ function finishedGames(
     if (parsed.ok) records.push(parsed.record)
   }
   return records
+}
+
+function uniqueTours(rows: { tour?: LichessTourInfo }[]): LichessTourInfo[] {
+  const seen = new Set<string>()
+  const tours: LichessTourInfo[] = []
+  for (const row of rows) {
+    const tour = row.tour
+    if (!tour?.id || seen.has(tour.id)) continue
+    seen.add(tour.id)
+    tours.push(tour)
+  }
+  return tours
+}
+
+function pastRows(top: BroadcastTop): { tour?: LichessTourInfo }[] {
+  if (!top.past) return []
+  if (Array.isArray(top.past)) return top.past
+  return top.past.currentPageResults ?? []
 }
 
 function pause(ms: number): Promise<void> {

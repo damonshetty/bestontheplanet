@@ -260,10 +260,10 @@ describe('model cards follow the code and the backtest files', () => {
     expect(measured(card, 'Scored locked forecasts').counted).toBe(board.n)
     expect(measured(card, 'Scored locked forecasts').logLoss).toBe(board.logLoss)
     const chessBoard = track.scoreboard.find((row) => row.modelId === 'chess-0.3.0-draft')!
-    expect(chessBoard.n).toBe(0)
+    expect(chessBoard.n).toBe(3)
     const chessCard = modelCard('chess-0-3-0-draft')!
-    const missing = chessCard.metrics.find((metric) => metric.label === 'Scored locked forecasts on the public track')
-    expect(missing?.status).toBe('not_yet_measured')
+    expect(measured(chessCard, 'Scored locked forecasts on the public track').counted).toBe(chessBoard.n)
+    expect(measured(chessCard, 'Scored locked forecasts on the public track').logLoss).toBe(chessBoard.logLoss)
   })
 
   it('copies calibration challengers onto the live forecast cards and does not promote them', () => {
