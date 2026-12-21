@@ -30,6 +30,8 @@ export const FEATURE_SEEDS = [
   '/methodology/forecasting',
   '/methodology/backtests',
   '/predictions',
+  '/predictions/cricket',
+  '/predictions/chess',
   '/predictions/model-card',
   '/try-it-live',
   '/forecast-data/upcoming.json',

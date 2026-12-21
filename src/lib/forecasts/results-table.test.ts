@@ -77,6 +77,12 @@ describe('forecast result filters', () => {
     expect(filterResultRows(sample, { ...DEFAULT_RESULT_QUERY, team: 'wind' })).toEqual([])
   })
 
+  it('locks the sport on a dedicated sport page query', () => {
+    const resolved = resolveResultQuery('?sport=chess&team=india', sample, 'cricket')
+    expect(resolved.sport).toBe('cricket')
+    expect(filterResultRows(sample, resolved).every((row) => row.sport === 'cricket')).toBe(true)
+  })
+
   it('filters sport, competition, an inclusive date range, status and outcome', () => {
     const query = {
       ...DEFAULT_RESULT_QUERY,
@@ -319,6 +325,18 @@ describe('forecast result summary', () => {
     expect(high.meanPredicted).toBeCloseTo(0.81, 12)
     expect(high.observed).toBeCloseTo(0.5, 12)
     expect(occupied.every((bin) => bin.count > 0)).toBe(true)
+  })
+
+  it('keeps cricket formats on a cricket summary and one overall row on a chess summary', () => {
+    const cricket = summariseResults(sample, 'cricket')
+    const chess = summariseResults(sample, 'chess')
+    expect(cricket.map((row) => row.id)).toEqual(['odi', 't20', 'test', 'all'])
+    expect(cricket.find((row) => row.id === 'all')?.scored).toBe(2)
+    expect(chess).toHaveLength(1)
+    expect(chess[0]).toMatchObject({ id: 'all', label: 'All games', scored: 1, hits: 1 })
+    expect(chess[0]?.logLossBaseline).toBeCloseTo(Math.log(3), 12)
+    expect(chess[0]?.brierBaseline).toBeCloseTo(2 / 3, 12)
+    expect(winnerComparisonText(chess[0]!, 'chess')).toContain('three-way coin has no single favourite')
   })
 
   it('counts every locked row, not a filtered subset', () => {

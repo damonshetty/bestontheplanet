@@ -21,6 +21,8 @@ describe('indexable paths', () => {
     expect(pathIsAllowlisted('/cricket/demo-batter-a', {})).toBe(false)
     expect(pathIsAllowlisted('/chess', {})).toBe(false)
     expect(pathIsAllowlisted('/predictions', {})).toBe(false)
+    expect(pathIsAllowlisted('/predictions/cricket', {})).toBe(false)
+    expect(pathIsAllowlisted('/predictions/chess', {})).toBe(false)
     expect(pathIsAllowlisted('/predictions/model-card', {})).toBe(false)
     expect(pathIsAllowlisted('/privacy', {})).toBe(false)
     expect(pathIsAllowlisted('/terms', {})).toBe(false)

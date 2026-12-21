@@ -12,6 +12,8 @@ export const DISABLED_SPORTS = ['/snooker', '/darts', '/formula-1'] as const
 
 export const HIDDEN_ROUTES = [
   '/predictions',
+  '/predictions/cricket',
+  '/predictions/chess',
   '/widgets',
   '/log-a-result',
   '/propose-a-category',
@@ -342,7 +344,14 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
     for (const marker of DEMO_MARKERS) {
       if (page.body.includes(marker)) issue(issues, path, `demo marker still visible: ${marker}`)
     }
-    const hiddenLinks = ['/snooker', '/darts', '/formula-1', '/widgets', '/log-a-result', ...(input.forecasts ? [] : ['/predictions'])]
+    const hiddenLinks = [
+      '/snooker',
+      '/darts',
+      '/formula-1',
+      '/widgets',
+      '/log-a-result',
+      ...(input.forecasts ? [] : ['/predictions', '/predictions/cricket', '/predictions/chess']),
+    ]
     for (const sport of hiddenLinks) {
       if (page.body.includes(`href="${sport}"`) || page.body.includes(`href="${sport}/"`)) {
         issue(issues, path, `links to hidden route ${sport}`)
@@ -371,7 +380,9 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
   }
 
   for (const path of HIDDEN_ROUTES) {
-    if (input.forecasts && path === '/predictions') continue
+    if (input.forecasts && (path === '/predictions' || path === '/predictions/cricket' || path === '/predictions/chess')) {
+      continue
+    }
     const page = requirePage(issues, pages, path)
     if (!page) continue
     if (page.status !== 404) issue(issues, path, `expected 404 while the feature is off, got ${page.status}`)
@@ -450,7 +461,16 @@ export function checkLaunch(input: LaunchInput): LaunchReport {
           issue(issues, '_headers', `${path} still gets X-Robots-Tag: noindex`)
         }
       }
-      for (const path of ['/chess', '/predictions', '/cricket/demo-batter-a', '/privacy', '/terms', '/methodology/calibration']) {
+      for (const path of [
+        '/chess',
+        '/predictions',
+        '/predictions/cricket',
+        '/predictions/chess',
+        '/cricket/demo-batter-a',
+        '/privacy',
+        '/terms',
+        '/methodology/calibration',
+      ]) {
         if (!/noindex/i.test(headersForPath(input.headersFile, path)['x-robots-tag'] ?? '')) {
           issue(issues, '_headers', `${path} does not get X-Robots-Tag: noindex`)
         }

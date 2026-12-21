@@ -11,6 +11,8 @@ export const BEGAMBLEAWARE_URL = 'https://www.begambleaware.org/'
 /** Pages that show model probabilities or forecast scores. Each carries the disclaimer. */
 export const FORECAST_PAGE_PATHS = [
   '/predictions',
+  '/predictions/cricket',
+  '/predictions/chess',
   '/predictions/model-card',
   '/methodology/forecasting',
   '/methodology/backtests',

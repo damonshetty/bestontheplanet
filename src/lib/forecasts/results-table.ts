@@ -16,6 +16,12 @@ export const COIN_FLIP_TWO_WAY_LOG_LOSS = Math.log(2)
 export const COIN_FLIP_TWO_WAY_BRIER = 0.5
 /** A 50/50 guess of the winner. Hit rate is compared with this, and with nothing else. */
 export const COIN_PICK_RATE = 0.5
+/** Natural log of 3. A three-way coin puts 1/3 on each chess outcome. */
+export const COIN_FLIP_THREE_WAY_LOG_LOSS = Math.log(3)
+/** Multiclass Brier of a three-way coin. Each outcome is 1/3, so the score is 2/3. */
+export const COIN_FLIP_THREE_WAY_BRIER = 2 / 3
+
+export type ForecastSport = 'cricket' | 'chess'
 
 export type PageSize = (typeof PAGE_SIZES)[number]
 export type ResultStatus = 'scheduled' | 'completed'
@@ -153,10 +159,11 @@ export function sportLabel(sport: string): string {
   return sport
 }
 
-export function formatLabel(format: string | null): string {
+export function formatLabel(format: string | null, sport?: string): string {
   if (format === 'test') return 'Test'
   if (format === 'odi') return 'ODI'
   if (format === 't20') return 'T20I'
+  if (format === 'classical' || (sport === 'chess' && !format)) return 'Classical'
   return format || '—'
 }
 
@@ -341,11 +348,12 @@ export function paginateResults(rows: readonly ResultRow[], page: number, size: 
 /**
  * Drop choices the table cannot satisfy, then clamp the page to the filtered length.
  * Outcome is ignored while status is scheduled, because a hit or a miss needs a score.
+ * A sport page locks the sport, so a query cannot mix the other sport back in.
  */
-export function resolveResultQuery(search: string, rows: readonly ResultRow[]): ResultQuery {
+export function resolveResultQuery(search: string, rows: readonly ResultRow[], lockedSport = ''): ResultQuery {
   const parsed = parseResultQuery(search)
   const sportOptions = resultFilterOptions(rows)
-  const sport = sportOptions.sports.includes(parsed.sport) ? parsed.sport : ''
+  const sport = lockedSport || (sportOptions.sports.includes(parsed.sport) ? parsed.sport : '')
   const options = resultFilterOptions(rows, sport)
   const status = options.statuses.includes(parsed.status as ResultStatus) ? parsed.status : ''
   const outcomeAllowed = status !== 'scheduled' && options.outcomes.includes(parsed.outcome as ResultOutcome)
@@ -399,7 +407,15 @@ export function confidenceJudgement(gapPoints: number): ConfidenceJudgement {
   return gapPoints > 0 ? 'too-high' : 'too-low'
 }
 
-function summariseGroup(id: SummaryId, label: string, rows: readonly ResultRow[]): FormatSummary {
+function summariseGroup(
+  id: SummaryId,
+  label: string,
+  rows: readonly ResultRow[],
+  baselines: { logLoss: number; brier: number } = {
+    logLoss: COIN_FLIP_TWO_WAY_LOG_LOSS,
+    brier: COIN_FLIP_TWO_WAY_BRIER,
+  },
+): FormatSummary {
   const scored = rows.filter(isScored)
   const hits = scored.filter((row) => row.correct).length
   const hitRate = scored.length === 0 ? null : hits / scored.length
@@ -428,19 +444,30 @@ function summariseGroup(id: SummaryId, label: string, rows: readonly ResultRow[]
     confidenceGapPoints: gap,
     confidenceJudgement: gap == null ? null : confidenceJudgement(gap),
     logLoss: meanOf(losses, scored.length),
-    logLossBaseline: COIN_FLIP_TWO_WAY_LOG_LOSS,
+    logLossBaseline: baselines.logLoss,
     brier: meanOf(briers, scored.length),
-    brierBaseline: COIN_FLIP_TWO_WAY_BRIER,
+    brierBaseline: baselines.brier,
     calibration,
     smallSample: scored.length > 0 && scored.length < SMALL_SAMPLE_BELOW,
     drawsUnscored: rows.filter(isUnscoredDraw).length,
   }
 }
 
-/** One row per cricket format, then every locked forecast. Draws stay out of the rates. */
-export function summariseResults(rows: readonly ResultRow[]): FormatSummary[] {
-  const byFormat = FORMAT_ORDER.map((format) => summariseGroup(format.id, format.label, rows.filter((row) => row.format === format.id)))
-  return [...byFormat, summariseGroup('all', 'All results', rows)]
+/** One row per cricket format, then every locked forecast. Draws stay out of the rates. Chess is one overall row. */
+export function summariseResults(rows: readonly ResultRow[], sport?: ForecastSport): FormatSummary[] {
+  const pool = sport ? rows.filter((row) => row.sport === sport) : rows
+  if (sport === 'chess') {
+    return [
+      summariseGroup('all', 'All games', pool, {
+        logLoss: COIN_FLIP_THREE_WAY_LOG_LOSS,
+        brier: COIN_FLIP_THREE_WAY_BRIER,
+      }),
+    ]
+  }
+  const byFormat = FORMAT_ORDER.map((format) =>
+    summariseGroup(format.id, format.label, pool.filter((row) => row.format === format.id)),
+  )
+  return [...byFormat, summariseGroup('all', 'All results', pool)]
 }
 
 function countText(value: number): string {
@@ -462,9 +489,12 @@ export function hitRateText(row: FormatSummary): string {
 }
 
 /** How often the favourite won, next to a 50/50 guess. This is the winner count, not a confidence score. */
-export function winnerComparisonText(row: FormatSummary): string {
+export function winnerComparisonText(row: FormatSummary, sport?: ForecastSport): string {
   if (row.hitRate == null || row.scored === 0) return '—'
   const picked = `Picked the winner ${countText(row.hits)} of ${countText(row.scored)} times (${hitRateText(row)})`
+  if (sport === 'chess') {
+    return `${picked}. A three-way coin has no single favourite, so it is not compared here`
+  }
   if (row.hitRate > COIN_PICK_RATE + 1e-12) return `${picked}, more often than a 50/50 guess`
   if (row.hitRate < COIN_PICK_RATE - 1e-12) return `${picked}, less often than a 50/50 guess`
   return `${picked}, the same as a 50/50 guess`
@@ -498,11 +528,12 @@ export function confidenceText(row: FormatSummary): string {
  */
 export function technicalScoreText(row: FormatSummary): string {
   const parts: string[] = []
+  const coin = row.logLossBaseline === COIN_FLIP_THREE_WAY_LOG_LOSS ? 'three-way coin' : '50/50 forecast'
   if (row.logLoss != null) {
-    parts.push(`Log loss ${row.logLoss.toFixed(3)}. A 50/50 forecast scores ${row.logLossBaseline.toFixed(3)}.`)
+    parts.push(`Log loss ${row.logLoss.toFixed(3)}. A ${coin} scores ${row.logLossBaseline.toFixed(3)}.`)
   }
   if (row.brier != null) {
-    parts.push(`Brier ${row.brier.toFixed(3)}. A 50/50 forecast scores ${row.brierBaseline.toFixed(3)}.`)
+    parts.push(`Brier ${row.brier.toFixed(3)}. A ${coin} scores ${row.brierBaseline.toFixed(3)}.`)
   }
   if (parts.length === 0) return '—'
   if (row.confidenceJudgement === 'too-high') parts.push('Confidence too high.')

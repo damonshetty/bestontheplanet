@@ -132,6 +132,8 @@ const PUBLIC_PATHS = [
   '/sports',
   '/mind-sports',
   '/predictions',
+  '/predictions/cricket',
+  '/predictions/chess',
   '/predictions/model-card',
   '/search',
   '/compare',

@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 
 import { formatUkDate } from '@/lib/format'
 import type { ChallengerPublic, ChallengerStudyPublic, MetricTriple, ModelScorePublic } from '@/lib/challengers/types'
+import type { ForecastSport } from '@/lib/forecasts/results-table'
 
 function fixed4(value: number | null): string {
   return value == null || !Number.isFinite(value) ? '—' : value.toFixed(4)
@@ -165,7 +166,9 @@ function StudyBlock({ study }: { study: ChallengerStudyPublic }) {
 }
 
 /** Champion probabilities beside the logistic challenger. Probabilities only. */
-export function ForecastChallengers({ report }: { report: ChallengerPublic }) {
+export function ForecastChallengers({ report, sport }: { report: ChallengerPublic; sport?: ForecastSport }) {
+  const studies = sport ? report.studies.filter((study) => study.sport === sport) : report.studies
+  const matches = sport ? report.matches.filter((match) => match.sport === sport) : report.matches
   return (
     <section className="forecast-section" id="challengers" aria-labelledby="challengers-heading">
       <h2 id="challengers-heading">Champion and challengers</h2>
@@ -177,7 +180,7 @@ export function ForecastChallengers({ report }: { report: ChallengerPublic }) {
         </p>
         <p>{report.promotionNote}</p>
       </div>
-      {report.studies.map((study) => (
+      {studies.map((study) => (
         <StudyBlock key={study.sport} study={study} />
       ))}
       <h3>Locked matches, side by side</h3>
@@ -190,7 +193,13 @@ export function ForecastChallengers({ report }: { report: ChallengerPublic }) {
       </div>
       <div className="scroll-x">
         <table className="stat-table">
-          <caption>Locked forecasts with the logistic challenger beside the champion. Probabilities only.</caption>
+          <caption>
+            {sport === 'cricket'
+              ? 'Locked cricket forecasts with the logistic challenger beside the champion. Probabilities only.'
+              : sport === 'chess'
+                ? 'Locked chess forecasts with the logistic challenger beside the champion. Probabilities only.'
+                : 'Locked forecasts with the logistic challenger beside the champion. Probabilities only.'}
+          </caption>
           <thead>
             <tr>
               <th scope="col">Match</th>
@@ -201,7 +210,7 @@ export function ForecastChallengers({ report }: { report: ChallengerPublic }) {
             </tr>
           </thead>
           <tbody>
-            {report.matches.map((match) => (
+            {matches.map((match) => (
               <tr key={match.id}>
                 <th scope="row">{match.fixture}</th>
                 <td>{formatLabel(match.format)}</td>
