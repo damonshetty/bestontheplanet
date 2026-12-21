@@ -50,6 +50,19 @@ describe('challenger study', () => {
     expect(first.study.testN).toBe(2)
     expect(first.study.trainN).toBe(4)
     expect(first.scored.map((entry) => entry.logistic)).toEqual(second.scored.map((entry) => entry.logistic))
+    expect(first.study.models.map((model) => model.id)).toEqual([
+      'cricket-0.2.0-draft',
+      'logistic-rating-gap',
+      'gbdt-softmax',
+      'glicko-2',
+      'ordered-logit',
+      'mlp-hidden',
+      'random-forest',
+      'coin-flip',
+    ])
+    for (const id of ['gbdt-softmax', 'ordered-logit', 'mlp-hidden', 'random-forest'] as const) {
+      expect(first.scored.map((entry) => entry.extras[id])).toEqual(second.scored.map((entry) => entry.extras[id]))
+    }
   })
 
   it('keeps home only when earlier matches support it', () => {

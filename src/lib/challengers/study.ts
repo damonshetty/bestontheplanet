@@ -8,9 +8,20 @@ import {
   type ChessChallengerFits,
   type ChessModelId,
 } from './chess-models'
+import {
+  CRICKET_MODEL_DESCRIPTION,
+  CRICKET_MODEL_IDS,
+  CRICKET_MODEL_LABEL,
+  fitCricketChallengers,
+  predictCricketChallenger,
+  type CricketChallengerFits,
+  type CricketModelId,
+} from './cricket-models'
 import { fitBinaryLogistic, fitMultinomialLogistic, predictBinary, predictMultinomial, type LogisticFit, type MultinomialFit } from './logistic'
 import { CHALLENGER_LOG_LOSS_BAR, challengerPromotionAllowed } from './promotion'
 import type { ChallengerStudyPublic, FormatSlice, MetricTriple, ModelScorePublic } from './types'
+
+export type ExtraModelId = ChessModelId | CricketModelId
 
 export type FeatureRow = {
   id: string
@@ -37,7 +48,7 @@ export type ScoredRow = {
   champion: number[]
   logistic: number[]
   baseline: number[]
-  extras: Partial<Record<ChessModelId, number[]>>
+  extras: Partial<Record<ExtraModelId, number[]>>
 }
 
 const HOME_MIN_ROWS = 30
@@ -234,10 +245,14 @@ export function scoreStudy(input: {
   const classes = input.sport === 'cricket' ? 2 : 3
   const drawRates = input.sport === 'chess' ? drawRateProbabilities(input.rows, new Set(test.map((row) => row.id))) : null
   const chessFits: ChessChallengerFits | null = input.sport === 'chess' ? fitChessChallengers(train, input.rows) : null
+  const cricketFits: CricketChallengerFits | null = input.sport === 'cricket' ? fitCricketChallengers(train, input.rows) : null
   const scored: ScoredRow[] = test.map((row) => {
     const extras: ScoredRow['extras'] = {}
     if (chessFits) {
       for (const id of CHESS_MODEL_IDS) extras[id] = predictChessChallenger(chessFits, id, row)
+    }
+    if (cricketFits) {
+      for (const id of CRICKET_MODEL_IDS) extras[id] = predictCricketChallenger(cricketFits, id, row)
     }
     return {
       id: row.id,
@@ -257,7 +272,10 @@ export function scoreStudy(input: {
     id: input.championId,
     label: `Champion ${input.championVersion}`,
     role: 'champion',
-    description: 'Elo-style champion with White offset and draw curve, fit on earlier games only.',
+    description:
+      input.sport === 'cricket'
+        ? 'Elo-style champion, walk-forward on earlier matches only. Draws are not scored.'
+        : 'Elo-style champion with White offset and draw curve, fit on earlier games only.',
     rows: scored,
     probabilities: (row) => row.champion,
     formats,
@@ -290,6 +308,23 @@ export function scoreStudy(input: {
     baselineLoss,
   })
   const models = [champion, logistic]
+  if (input.sport === 'cricket') {
+    for (const id of CRICKET_MODEL_IDS) {
+      models.push(
+        modelScore({
+          id,
+          label: CRICKET_MODEL_LABEL[id],
+          role: 'challenger',
+          description: CRICKET_MODEL_DESCRIPTION[id],
+          rows: scored,
+          probabilities: (row) => row.extras[id] ?? coin(2),
+          formats,
+          championLoss: champion.overall.logLoss,
+          baselineLoss,
+        }),
+      )
+    }
+  }
   if (input.sport === 'chess') {
     for (const id of CHESS_MODEL_IDS) {
       models.push(
