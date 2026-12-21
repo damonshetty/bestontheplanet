@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build the static snapshot. Used by the Cloudflare Pages workflow.
-# Indexing follows INDEXABLE_PATHS (code default: the homepage only).
+# Indexing follows INDEXABLE_PATHS (code default: /, /methodology and /about).
 # SITE_NOINDEX=all, force, true, on, or 1 forces every page noindex again.
 # Postgres must already be accepting connections. PAYLOAD_SECRET, DATABASE_URL
 # and SITE_URL must be set. Loopback SITE_URL values are rewritten to the
@@ -15,7 +15,7 @@ fi
 SITE_URL=${SITE_URL%/}
 export SITE_URL
 # Gradual indexing. Unset the kill switch so only INDEXABLE_PATHS is indexable.
-# The code default is the homepage. Set SITE_NOINDEX=all to hide every page again.
+# The code default is /, /methodology and /about. Set SITE_NOINDEX=all to hide every page again.
 unset SITE_NOINDEX
 export BOTP_READONLY=on
 export BOTP_ENABLED_SPORTS=chess,cricket
@@ -92,6 +92,18 @@ fi
 echo "pages-snapshot: smoking the snapshot."
 npx tsx scripts/serve-static.ts static-export 4321 > /tmp/pages-snapshot-static.log 2>&1 &
 static_pid=$!
+# The first curl otherwise races tsx: run 47729330670 logged
+# "Failed to connect to 127.0.0.1 port 4321" before the process had bound.
+i=0
+while ! grep -q "on http://127.0.0.1:4321" /tmp/pages-snapshot-static.log 2>/dev/null; do
+  i=$((i + 1))
+  if [ "$i" -gt 50 ]; then
+    echo "pages-snapshot: the static server did not become ready." >&2
+    tail -20 /tmp/pages-snapshot-static.log >&2 || true
+    exit 1
+  fi
+  sleep 0.2
+done
 i=0
 until curl -fsS -o /dev/null http://127.0.0.1:4321/; do
   i=$((i + 1))

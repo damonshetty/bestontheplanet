@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import baseline from '../../../e2e/lighthouse-baseline.json'
 import { people } from '../../seed/catalogue'
+import { modelCardPath, modelCards } from '../governance/model-cards'
+import { CORE_INDEXABLE_PATHS, exportPathIsIndexable } from '../indexing'
+import { pathIsIndexable } from '../indexing-policy'
+import { CALIBRATION_PATH } from '../monitoring/paths'
+import { RESPONSIBLE_AI_PATH } from '../governance/responsible-ai'
 import { NOINDEX_HEADERS_FILE, headersForPath, noindexHeadersFile } from './headers'
 import {
   ADMIN_WRITE_PATHS,
@@ -31,7 +36,7 @@ function html(title: string, extra = '', robots: string | null = 'noindex, nofol
   const robotsMeta = robots ? `<meta name="robots" content="${robots}">` : ''
   const home = robots
     ? ''
-    : '<meta name="description" content="Who is best on the planet right now, scored from verified results. Unofficial live form rankings."><link rel="canonical" href="https://bestontheplanet.org/">'
+    : '<meta name="description" content="Who is best on the planet right now, scored from verified results. Unofficial live form rankings."><link rel="canonical" href="https://bestontheplanet.org">'
   return `<!doctype html><html><head>${robotsMeta}${home}<title>${title}</title></head><body><h1>${title}</h1>${extra}</body></html>`
 }
 
@@ -51,10 +56,10 @@ function passing(mode: 'server' | 'static'): LaunchInput {
     const contact = (LEGAL_PAGES as readonly string[]).includes(path)
       ? '<p>A public contact email will appear here before the site is opened to search engines.</p>'
       : ''
-    if (path === '/') return page(path, 200, html(HEADS[path], contact, null), {})
+    if (pathIsIndexable(path, {})) return page(path, 200, html(HEADS[path], contact, null), {})
     return page(path, 200, html(HEADS[path], contact), noindex)
   })
-  pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft'), noindex))
+  pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft', '', null), {}))
   pages.push(page('/cricket/demo-batter-a', 200, html('Demo Batter A'), noindex))
   for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) {
     const body = path === '/predictions' ? html('Forecasts and track record') : 'missing'
@@ -64,7 +69,16 @@ function passing(mode: 'server' | 'static'): LaunchInput {
   const player = String.raw`\"kind\":\"player\"`
   for (const path of ['/about', '/compare']) pages.find((entry) => entry.path === path)!.body += player
   pages.push(page('/robots.txt', 200, 'User-agent: *\nAllow: /\n\nSitemap: https://bestontheplanet.org/sitemap.xml\n'))
-  pages.push(page('/sitemap.xml', 200, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://bestontheplanet.org/</loc></url></urlset>'))
+  const sitemapLocs = ['', '/methodology', '/methodology/forecasting', '/methodology/backtests', '/about']
+    .map((path) => `<url><loc>https://bestontheplanet.org${path}</loc></url>`)
+    .join('')
+  pages.push(
+    page(
+      '/sitemap.xml',
+      200,
+      `<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapLocs}</urlset>`,
+    ),
+  )
   const input: LaunchInput = {
     mode,
     pages,
@@ -167,9 +181,13 @@ describe('launch smoke', () => {
   it('accepts a kill-switch snapshot that noindexes the homepage', () => {
     const input = passing('server')
     input.indexing = 'force-all'
-    const home = input.pages.find((entry) => entry.path === '/')!
-    home.body = home.body.replace('<title>', '<meta name="robots" content="noindex, nofollow"><title>')
-    home.headers['x-robots-tag'] = 'noindex, nofollow'
+    for (const entry of input.pages) {
+      if (!entry.body.includes('<html>')) continue
+      if (!entry.body.includes('noindex')) {
+        entry.body = entry.body.replace('<title>', '<meta name="robots" content="noindex, nofollow"><title>')
+      }
+      entry.headers['x-robots-tag'] = 'noindex, nofollow'
+    }
     input.pages.find((entry) => entry.path === '/robots.txt')!.body = 'User-agent: *\nDisallow: /\n'
     input.pages.find((entry) => entry.path === '/sitemap.xml')!.body =
       '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>'
@@ -371,12 +389,13 @@ describe('player link sample', () => {
 })
 
 describe('headers file', () => {
-  it('does not send X-Robots-Tag for the homepage and does for every other path', () => {
-    expect(headersForPath(NOINDEX_HEADERS_FILE, '/')['x-robots-tag']).toBeUndefined()
-    expect(headersForPath(NOINDEX_HEADERS_FILE, '/index.html')['x-robots-tag']).toBeUndefined()
-    expect(headersForPath(NOINDEX_HEADERS_FILE, '/chess')['x-robots-tag']).toMatch(/noindex/)
-    expect(headersForPath(NOINDEX_HEADERS_FILE, '/cricket/demo-batter-a')['x-robots-tag']).toMatch(/noindex/)
-    expect(headersForPath(NOINDEX_HEADERS_FILE, '/predictions')['x-robots-tag']).toMatch(/noindex/)
+  it('drops X-Robots-Tag for the default allowlist and keeps it everywhere else', () => {
+    for (const path of ['/', '/index.html', '/about', '/about/index.html', '/methodology', '/methodology/forecasting', '/methodology/backtests', '/methodology/chess-form-v0-2-0-draft']) {
+      expect(headersForPath(NOINDEX_HEADERS_FILE, path)['x-robots-tag'], path).toBeUndefined()
+    }
+    for (const path of ['/chess', '/cricket', '/cricket/demo-batter-a', '/predictions', '/predictions/model-card', '/methodology/calibration', '/privacy', '/terms', '/search', '/sports']) {
+      expect(headersForPath(NOINDEX_HEADERS_FILE, path)['x-robots-tag'], path).toMatch(/noindex/)
+    }
   })
 
   it('drops the header for an allowlisted section and keeps it everywhere else', () => {
@@ -407,6 +426,104 @@ describe('checkExportFile', () => {
     expect(messages).toMatch(/forbidden string 1 found/)
     expect(messages).toMatch(/local URL remains/)
     expect(messages).toMatch(/missing robots meta noindex/)
+  })
+
+  it('flags the demonstration ledger in an exported page', async () => {
+    const { checkExportFile } = await import('./smoke')
+    const issues = checkExportFile(
+      {
+        label: 'cricket/index.html',
+        body: '<html><meta name="robots" content="noindex"><a href="https://example.com/demo">Demonstration ledger</a> · Fictional. Not a real source. · demonstration source</html>',
+        html: true,
+      },
+      {},
+    )
+    const messages = issues.map((entry) => entry.message)
+    expect(messages).toContain('fictional source still visible: Demonstration ledger')
+    expect(messages).toContain('fictional source still visible: example.com/demo')
+  })
+
+  it('accepts a ranking page that lists only the real sources', async () => {
+    const { checkExportFile } = await import('./smoke')
+    const issues = checkExportFile(
+      {
+        label: 'chess/index.html',
+        body: '<html><meta name="robots" content="noindex"><ul><li><a href="https://cricsheet.org/">Cricsheet</a> · Open Data Commons Attribution License (ODC-By)</li><li><a href="https://www.wikidata.org/">Wikidata</a> · CC0</li></ul><p>For demonstration only, not betting advice. 18+ if you gamble</p></html>',
+        html: true,
+      },
+      {},
+    )
+    expect(issues.filter((entry) => entry.message.startsWith('fictional source'))).toEqual([])
+  })
+})
+
+describe('smoke indexability', () => {
+  const env = { SITE_NOINDEX: 'allowlist' }
+
+  it('keeps the editorial allowlist and does not treat every methodology URL as indexable', () => {
+    expect([...CORE_INDEXABLE_PATHS]).toEqual([
+      '/',
+      '/methodology',
+      '/methodology/forecasting',
+      '/methodology/backtests',
+      '/about',
+      '/privacy',
+      '/terms',
+    ])
+    for (const path of ['/', '/methodology', '/methodology/forecasting', '/methodology/backtests', '/about']) {
+      expect(exportPathIsIndexable(path, env), path).toBe(true)
+    }
+    expect(exportPathIsIndexable('/methodology/cricket-form-v0-2-0-draft', env)).toBe(true)
+    expect(exportPathIsIndexable('/methodology/chess-form-v0-2-0-draft', env)).toBe(true)
+    for (const path of ['/privacy', '/terms', '/chess', '/cricket', CALIBRATION_PATH, RESPONSIBLE_AI_PATH, '/methodology/model-cards']) {
+      expect(exportPathIsIndexable(path, env), path).toBe(false)
+    }
+    for (const card of modelCards()) {
+      expect(exportPathIsIndexable(modelCardPath(card.slug), env), card.slug).toBe(false)
+    }
+    expect(exportPathIsIndexable('/methodology/snooker-form-v0-2-0-draft', env)).toBe(false)
+    expect(exportPathIsIndexable('/methodology/darts-form-v0-2-0-draft', env)).toBe(false)
+    expect(exportPathIsIndexable('/methodology/formula-1-form-v0-2-0-draft', env)).toBe(false)
+    expect(exportPathIsIndexable('/', { SITE_NOINDEX: 'all' })).toBe(false)
+    expect(exportPathIsIndexable('/methodology/forecasting', { SITE_NOINDEX: 'allowlist', INDEXABLE_PATHS: '/,/about' })).toBe(false)
+  })
+
+  it('fails indexable exports that are noindex, and noindex exports that dropped the meta', async () => {
+    const { checkExportFile } = await import('./smoke')
+    const messages = (label: string, body: string) =>
+      checkExportFile({ label, body, html: true }, { indexing: 'allowlist' }).map((entry) => entry.message)
+
+    expect(messages('index.html', '<html><meta name="robots" content="noindex"></html>')).toContain(
+      'homepage robots meta is noindex',
+    )
+    expect(messages('methodology/forecasting/index.html', '<html><meta name="robots" content="noindex"></html>')).toContain(
+      'indexable page robots meta is noindex',
+    )
+    expect(messages('methodology/forecasting/index.html', '<html><title>How forecasts are made</title></html>')).toEqual([])
+    expect(messages('methodology/chess-form-v0-2-0-draft/index.html', '<html></html>')).toEqual([])
+
+    expect(messages('privacy/index.html', '<html><meta name="robots" content="noindex, nofollow"></html>')).toEqual([])
+    expect(messages('privacy/index.html', '<html></html>')).toContain('missing robots meta noindex')
+    expect(messages('terms/index.html', '<html></html>')).toContain('missing robots meta noindex')
+
+    expect(messages('methodology/model-cards/index.html', '<html><meta name="robots" content="noindex, nofollow"></html>')).toEqual([])
+    expect(messages('methodology/model-cards/index.html', '<html></html>')).toContain('missing robots meta noindex')
+    for (const card of modelCards()) {
+      const label = `methodology/model-cards/${card.slug}/index.html`
+      expect(messages(label, '<html><meta name="robots" content="noindex, nofollow"></html>'), label).toEqual([])
+      expect(messages(label, '<html></html>'), label).toContain('missing robots meta noindex')
+    }
+    expect(messages('methodology/responsible-ai/index.html', '<html><meta name="robots" content="noindex"></html>')).toEqual([])
+    expect(messages('methodology/responsible-ai/index.html', '<html></html>')).toContain('missing robots meta noindex')
+    expect(messages('methodology/calibration/index.html', '<html><meta name="robots" content="noindex, nofollow"></html>')).toEqual([])
+    expect(messages('methodology/calibration/index.html', '<html></html>')).toContain('missing robots meta noindex')
+  })
+
+  it('requires the static headers file to noindex calibration', () => {
+    const input = passing('static')
+    input.headersFile = (input.headersFile ?? '').replace('/methodology/calibration\n  X-Robots-Tag: noindex, nofollow\n', '')
+    const report = checkLaunch(input)
+    expect(report.issues.some((item) => item.message.includes('/methodology/calibration'))).toBe(true)
   })
 })
 

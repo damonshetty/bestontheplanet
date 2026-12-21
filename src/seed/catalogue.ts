@@ -382,16 +382,10 @@ export const races: SeedRace[] = [
   },
 ]
 
+/** Real sources stored on every ranking category. */
+export const rankingSourceUrls = ['https://cricsheet.org/', 'https://www.wikidata.org/'] as const
+
 export const sources = [
-  {
-    name: 'Demonstration ledger',
-    url: 'https://example.com/demo',
-    licence: 'Fictional. Not a real source.',
-    credit: 'Invented for the demonstration seed. example.com does not host these results.',
-    role: 'demonstration' as const,
-    termsCheckedOn: '2026-10-24',
-    notes: 'Used only by fictional demo rows. Remove them with npm run clear-demo.',
-  },
   {
     name: 'Cricsheet',
     url: 'https://cricsheet.org/',

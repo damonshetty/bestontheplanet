@@ -1,13 +1,16 @@
 import { ukDay } from '@/lib/format'
+import { normalizeIndexPath, pathIsIndexable } from '@/lib/indexing-policy'
+import { isSportEnabled } from '@/lib/sports'
 import { pickFreshest } from '@/lib/snapshots'
+import { methodVersionSlug, methods } from '@/seed/methods'
 
 /**
  * Minimum-content gate for search indexing.
  *
  * A page may appear in the sitemap, and may be served without meta robots
  * noindex, only when it is on the INDEXABLE_PATHS allowlist (see
- * indexing-policy.ts) *and* it meets the thresholds below. The homepage is
- * allowlisted by default. Demo records are never indexable. Utility, game,
+ * indexing-policy.ts) *and* it meets the thresholds below. The default
+ * allowlist is `/`, `/methodology` and `/about`. Demo records are never indexable. Utility, game,
  * widget, forecast and query-variant routes set indexable false and stay
  * noindex even when a parent section is opened.
  *
@@ -27,8 +30,51 @@ export const MIN_INDEXABLE_PERSON_RESULTS = 3
 /** Payload page size used when collecting sitemap records. The previous hard cap of 500 is no longer a ceiling. */
 export const SITEMAP_PAGE_SIZE = 500
 
-/** Editorial pages that may be indexed on a public build, independent of ranking volume. */
-export const CORE_INDEXABLE_PATHS = ['/', '/methodology', '/methodology/forecasting', '/about', '/privacy', '/terms'] as const
+/**
+ * Editorial pages that may be indexed on a public build, independent of ranking volume.
+ * `/methodology/backtests` is one of these. It is indexable whenever `/methodology`
+ * is, and it has to be listed here or the sitemap omits a page the robots tags allow.
+ */
+export const CORE_INDEXABLE_PATHS = [
+  '/',
+  '/methodology',
+  '/methodology/forecasting',
+  '/methodology/backtests',
+  '/about',
+  '/privacy',
+  '/terms',
+] as const
+
+type IndexEnv = Record<string, string | undefined>
+
+/**
+ * Method notes the sitemap adds for sports the public site actually shows.
+ * The seed slug is the page `getMethods` publishes.
+ */
+export function publishedMethodNotePaths(env: IndexEnv = process.env): string[] {
+  return (Object.keys(methods) as Array<keyof typeof methods>)
+    .filter((sport) => isSportEnabled(sport, env))
+    .map((sport) => `/methodology/${methodVersionSlug(sport, methods[sport].version)}`)
+}
+
+/**
+ * Whether the launch smoke should treat a page as indexable.
+ *
+ * `pathIsIndexable` opens a whole section, so `/methodology` also matches
+ * model cards, responsible AI and calibration. Those pages set `indexable:
+ * false` and must stay noindex. This helper is the narrower list: an editorial
+ * path in `CORE_INDEXABLE_PATHS`, or a published method note, and only when
+ * that path is on the robots allowlist. `/privacy` and `/terms` are editorial
+ * and still noindex, because they are not on that allowlist.
+ */
+export function exportPathIsIndexable(pathname: string, env: IndexEnv = process.env): boolean {
+  const path = normalizeIndexPath(pathname)
+  if (!path) return false
+  const editorial = (CORE_INDEXABLE_PATHS as readonly string[]).includes(path)
+  const methodNote = publishedMethodNotePaths(env).includes(path)
+  if (!editorial && !methodNote) return false
+  return pathIsIndexable(path, env)
+}
 
 /**
  * Routes that stay noindex and out of the sitemap. /search is already marked

@@ -1,0 +1,12 @@
+{
+  "active": "ask.regressed",
+  "versions": [
+    {
+      "id": "ask.regressed",
+      "prompt": "ask.regressed.md",
+      "settings": "ask.regressed.settings.json",
+      "promptSha256": "b33bb42cadea46af5e94c51dacbd3db37570ec6cd8940010a7fec4a91a628bee",
+      "settingsSha256": "3389236cc249b0f567b1ae36e53b389d0c46b4c3c8266104cd1999f39ee80e71"
+    }
+  ]
+}

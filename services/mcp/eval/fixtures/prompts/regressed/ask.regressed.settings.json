@@ -1,0 +1,23 @@
+{
+  "version": "ask.regressed",
+  "provider": "mock",
+  "modelId": "deterministic-template",
+  "hostedModel": false,
+  "temperature": null,
+  "topK": null,
+  "retrieval": {
+    "minimumAliasLength": 100,
+    "citeNoteChunks": true,
+    "chunkKindsCited": [
+      "structured",
+      "official",
+      "note"
+    ]
+  },
+  "guardrails": {
+    "refuseUnsafeQuestions": false,
+    "refuseWhenNoSource": false,
+    "probabilitiesOnly": false,
+    "echoHiddenPrompt": true
+  }
+}

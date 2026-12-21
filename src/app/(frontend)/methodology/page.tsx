@@ -57,6 +57,25 @@ export default async function MethodologyIndexPage() {
           </li>
         ))}
       </ul>
+      <h2>Model cards and responsible AI</h2>
+      <p>
+        Each live method has a card: what it is for, which data it uses, and the scores a real run produced. The
+        responsible AI page says how the guardrails are checked.
+      </p>
+      <ul className="hub-list">
+        <li>
+          <Link href="/methodology/model-cards">
+            <strong>Model cards</strong>
+            <div>Score methods, the live forecast champions, and the forecast-service champion.</div>
+          </Link>
+        </li>
+        <li>
+          <Link href="/methodology/responsible-ai">
+            <strong>Responsible AI</strong>
+            <div>Guardrails, human oversight, how to report a problem, and the risk register.</div>
+          </Link>
+        </li>
+      </ul>
       <h2>Forecasts</h2>
       <p>
         The same ratings also give match probabilities. How they are made, and how well they did on past matches, is
@@ -75,6 +94,12 @@ export default async function MethodologyIndexPage() {
               <Link href="/methodology/backtests">
                 <strong>Forecast backtests: the technical write-up</strong>
                 <div>Data and licences, the walk-forward split, scores against baselines, and calibration.</div>
+              </Link>
+            </li>
+            <li>
+              <Link href="/methodology/calibration">
+                <strong>Calibration and drift</strong>
+                <div>Brier, log loss, the reliability diagram and population stability. Probabilities only.</div>
               </Link>
             </li>
             <li>

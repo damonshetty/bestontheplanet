@@ -20,6 +20,11 @@ export const uncertainty = {
 
 export const METHOD_VERSION = '0.2.0-draft'
 
+/** Slug of a published methodology version, shared with the seed and the model cards. */
+export function methodVersionSlug(sport: string, version = METHOD_VERSION): string {
+  return `${sport}-form-v${version.replaceAll('.', '-')}`
+}
+
 const extensionNote =
   '0.2.0-draft keeps an Elo point rating so K stays a parameter, and adds a Glicko-2 rating deviation. The 95% band is the rating ± 1.96 deviations. Deviation starts at 350, falls when results arrive, and widens by one rating period every 7 days without a result, capped at 350. A wide deviation pulls a forecast toward even. It does not invent a result.'
 

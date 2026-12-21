@@ -84,6 +84,8 @@ export function SiteFooter({ showMovers = false }: { showMovers?: boolean }) {
       </p>
       <p className="footer-links">
         <Link href="/methodology">Methodology</Link>
+        <Link href="/methodology/responsible-ai">Responsible AI</Link>
+        <Link href="/methodology/model-cards">Model cards</Link>
         {forecastsPublic() ? (
           <>
             <Link href="/predictions">Forecasts and track record</Link>

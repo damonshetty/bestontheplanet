@@ -1,0 +1,46 @@
+name: Calibration drift
+
+# Wakes when the nightly refresh commits a new monitor file. It does not run
+# on a timer, and it does not install npm. One open issue with this title.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/lib/monitoring/calibration.json'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the issue body and do not call the GitHub API
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Choose dry-run
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "dry=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.dry_run }}" = "false" ]; then
+            echo "dry=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or update one drift issue
+        env:
+          MONITOR_DRY_RUN: ${{ steps.mode.outputs.dry }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/calibration-alert.mjs

@@ -1,10 +1,10 @@
 # Cloudflare Pages for v1
 
-This is the static snapshot (option B). The homepage is the only indexable URL. Every other page stays `noindex, nofollow`. Do not point the domain until you have looked at a deployment and said yes. Nothing in the repository creates a Cloudflare account or an API token. A deploy creates the Pages project `bestontheplanet` only if it is not already there.
+This is the static snapshot (option B). The code default allowlist is `/`, `/methodology` and `/about`. `/methodology` also covers everything under it. Every other page stays `noindex, nofollow`. Do not point the domain until you have looked at a deployment and said yes. Nothing in the repository creates a Cloudflare account or an API token. A deploy creates the Pages project `bestontheplanet` only if it is not already there.
 
-The folder to publish is `static-export/`. It includes `_headers` and `404.html`. `_headers` sets `X-Robots-Tag: noindex, nofollow` on `/*`, then `! X-Robots-Tag` removes that header for `/` (and `/index.html`). `/robots.txt` is `Allow: /` plus the sitemap, so a crawler can fetch a noindex page and read its meta tag. `/sitemap.xml` lists only the homepage. Pages serves `404.html` for unknown paths such as `/snooker`, so no `_redirects` file is required.
+The folder to publish is `static-export/`. It includes `_headers` and `404.html`. `_headers` sets `X-Robots-Tag: noindex, nofollow` on `/*`, then `! X-Robots-Tag` removes that header for each allowlisted path (`/`, `/methodology` and `/methodology/*`, `/about` and `/about/*`, plus `/index.html`). `/robots.txt` is `Allow: /` plus the sitemap, so a crawler can fetch a noindex page and read its meta tag. `/sitemap.xml` lists the allowlisted URLs that pass the content gates. Pages serves `404.html` for unknown paths such as `/snooker`, so no `_redirects` file is required.
 
-To index a section later, set `INDEXABLE_PATHS=/,/cricket` or `INDEXABLE_PATHS=/,/cricket,/chess` for the snapshot build and upload again. `SITE_NOINDEX=all` (or `true`) forces every page, including `/`, back to noindex. See [adr/0007-noindex-until-launch.md](adr/0007-noindex-until-launch.md).
+To index a ranking section later, set `INDEXABLE_PATHS=/,/methodology,/about,/cricket` or `INDEXABLE_PATHS=/,/methodology,/about,/cricket,/chess` for the snapshot build and upload again. That variable replaces the code default, so keep `/`, `/methodology` and `/about` in the list. `SITE_NOINDEX=all` (or `true`) forces every page, including `/`, back to noindex. See [adr/0007-noindex-until-launch.md](adr/0007-noindex-until-launch.md).
 
 ## 1. Create the project
 

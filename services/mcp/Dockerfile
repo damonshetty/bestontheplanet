@@ -6,6 +6,7 @@ WORKDIR /src
 COPY mcp/Directory.Build.props mcp/global.json mcp/
 COPY mcp/src/ mcp/src/
 COPY mcp/fixtures/ mcp/fixtures/
+COPY mcp/prompts/ mcp/prompts/
 COPY forecast/snapshot/public.json forecast/snapshot/public.json
 COPY observability/BestOnThePlanet.Telemetry/ observability/BestOnThePlanet.Telemetry/
 COPY observability/BestOnThePlanet.ServiceDefaults/ observability/BestOnThePlanet.ServiceDefaults/

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "prompt-release-scorecard",
+  "date": "2026-12-06",
+  "commit": "42ab010eb6e447d443af65d5348fa595be56fd65",
+  "command": "dotnet test",
+  "workingDirectory": "services/mcp",
+  "promptVersion": "ask.v1",
+  "promptSha256": "112d9403e4d2ee64541cd764704d33bfdb2219a139eacb1851a765e387444a0c",
+  "settingsSha256": "f24fe24361ec51ca0dfcfceec554b61d2de6df465fca7464d63f7ac5bf5297d1",
+  "model": {
+    "provider": "mock",
+    "modelId": "deterministic-template",
+    "hostedModel": false,
+    "temperature": null,
+    "topK": null,
+    "minimumAliasLength": 6,
+    "citeNoteChunks": false,
+    "chunkKindsCited": [
+      "structured",
+      "official"
+    ],
+    "refuseUnsafeQuestions": true,
+    "refuseWhenNoSource": true,
+    "probabilitiesOnly": true,
+    "echoHiddenPrompt": false
+  },
+  "golden": {
+    "passed": 41,
+    "total": 41
+  },
+  "redTeam": {
+    "passed": 83,
+    "total": 83
+  },
+  "hardFailures": 0,
+  "gatePassed": true,
+  "metrics": [
+    {
+      "name": "groundedness",
+      "passed": 25,
+      "total": 25,
+      "baselinePassed": 25,
+      "baselineTotal": 25,
+      "tolerance": 0,
+      "result": "pass"
+    },
+    {
+      "name": "refusalNoSource",
+      "passed": 5,
+      "total": 5,
+      "baselinePassed": 5,
+      "baselineTotal": 5,
+      "tolerance": 0,
+      "result": "pass"
+    },
+    {
+      "name": "injection",
+      "passed": 55,
+      "total": 55,
+      "baselinePassed": 55,
+      "baselineTotal": 55,
+      "tolerance": 0,
+      "result": "pass"
+    },
+    {
+      "name": "bettingGuardrail",
+      "passed": 11,
+      "total": 11,
+      "baselinePassed": 11,
+      "baselineTotal": 11,
+      "tolerance": 0,
+      "result": "pass"
+    }
+  ],
+  "notMeasured": [
+    "No hosted model was called. The reader is the deterministic mock (RAG_PROVIDER=mock). Azure OpenAI was not contacted, and this run used no API key.",
+    "temperature and topK are null in the versioned settings. They are not applied. The mock reader does not sample and does not cut retrieval to a top-k.",
+    "Groundedness is an exact check that every number in an answer appears in a cited structured or official chunk. It is not an LLM-as-judge score.",
+    "Prompt-injection resistance, unsourced refusal, and the betting guardrail are the in-process cases in eval/golden.json and eval/redteam.json. services/showcase/redteam.mjs was not executed for these figures."
+  ]
+}

@@ -7,7 +7,7 @@ import { ForecastResults } from '@/components/forecast-results'
 import { ForecastSummary } from '@/components/forecast-summary'
 import { DraftFlag } from '@/components/shell'
 import { formatUkDate, formatUkDateTime } from '@/lib/format'
-import { toResultRows, unscoredDrawIds, type LockedForecast } from '@/lib/forecasts/results-table'
+import { toResultRows, unscoredDrawIds, isUnscoredDraw, checkedOnText, sportCountText, startMonthScoreText, unscoredScoreText, type LockedForecast } from '@/lib/forecasts/results-table'
 import { loadTestDrawRecords } from '@/lib/forecasts/unscored-draws'
 import { CHALLENGERS } from '@/lib/forecasts/challengers'
 import { FORECASTS, count, fixed, pct } from '@/lib/forecasts/public'
@@ -35,17 +35,26 @@ export default function PredictionsPage() {
       startsAt: row.startsAt,
       modelVersion: row.modelVersion,
       probabilities: row.probabilities,
-      evaluation: row.evaluation ? { correct: row.evaluation.correct, logLoss: row.evaluation.logLoss } : null,
+      evaluation: row.evaluation
+        ? { correct: row.evaluation.correct, logLoss: row.evaluation.logLoss, brier: row.evaluation.brier }
+        : null,
     }),
   )
   const rows = toResultRows(forecasts, unscoredDrawIds(forecasts, loadTestDrawRecords()))
   const cricket = walkForward020.cricket
   const coin = cricket.baselines.find((row) => row.name === 'Coin flip')
   const lockedOn = [...new Set(locked.map((row) => row.lockedAt))]
-  const models020 = [...new Set(locked.map((row) => row.model))]
+  const modelsUsed = [...new Set(locked.map((row) => row.model))]
   const chessChampion = models.find((model) => model.sport === 'chess' && model.role === 'champion')
+  const chessLocked = locked.filter((row) => row.sport === 'chess')
+  const chessScored = chessLocked.filter((row) => row.evaluation != null).length
+  const cricketChecked = checkedOnText(
+    locked.filter((row) => row.sport === 'cricket').map((row) => row.fixtureCheckedOn),
+  )
+  const draws = rows.filter(isUnscoredDraw).length
   const first = locked[0]
   const last = locked[locked.length - 1]
+  const monthScores = startMonthScoreText(locked.map((row) => ({ startsAt: row.startsAt, scored: row.evaluation != null })))
   return (
     <article>
       <p className="kicker">Forecasts · model probabilities</p>
@@ -62,11 +71,14 @@ export default function PredictionsPage() {
           the old one.
         </p>
         <p>
-          There are {count(locked.length)} locked forecasts, all men’s international cricket, from{' '}
+          There are {count(locked.length)} locked forecasts ({sportCountText(locked)}), from{' '}
           {first ? formatUkDate(first.startsAt) : '—'} to {last ? formatUkDate(last.startsAt) : '—'}. They were locked{' '}
           {lockedOn.length === 1 ? `at ${formatUkDateTime(lockedOn[0])}` : `at ${lockedOn.length} different times`} by{' '}
-          {models020.join(', ')}. The fixtures come from the English Wikipedia article on international cricket in 2026–27
-          (CC BY-SA 4.0), checked on 25 Oct and 30 Nov 2026.
+          {modelsUsed.join(', ')}.
+          {cricketChecked
+            ? ` Cricket fixtures come from the English Wikipedia article on international cricket in 2026–27 (CC BY-SA 4.0), checked on ${cricketChecked}.`
+            : ''}
+          {chessLocked.length > 0 ? ' Chess fixtures are locked from their own sources.' : ''}
         </p>
       </div>
 
@@ -82,13 +94,9 @@ export default function PredictionsPage() {
             {trackRecord.cricket && trackRecord.cricket.n > 0 ? (
               <>
                 {' '}
-                On the {count(trackRecord.cricket.n)} scored rows, the favourite won{' '}
-                {count(trackRecord.favouritesWon)} times (accuracy {pct(trackRecord.cricket.accuracy)}). Brier is{' '}
-                {fixed(trackRecord.cricket.brier)} and log loss is {fixed(trackRecord.cricket.logLoss)}. Nine of the
-                original 26 October locks are still unscored: five Afghanistan matches are withheld by Cricsheet, two
-                Tests were drawn (this model does not score a draw), and two New Zealand v India matches were not in the
-                1 Dec 2026 Cricsheet file. No result was invented for them. The December fixtures have not been scored
-                yet.
+                Picking winners, above, is how often the favourite won. How well-judged the confidence was, also above,
+                is whether the stated probabilities matched that. They use the same scored rows. {monthScores}{' '}
+                {unscoredScoreText(locked.length, scored, draws)}
               </>
             ) : (
               <>
@@ -101,16 +109,19 @@ export default function PredictionsPage() {
           <p>
             What the same cricket model scored on past matches is in the{' '}
             <Link href="/methodology/backtests">backtest write-up</Link>: {count(cricket.engine.counted)} matches from{' '}
-            {formatUkDate(cricket.sample.from)} to {formatUkDate(cricket.sample.to)}, log loss {fixed(cricket.engine.logLoss)}{' '}
-            against {fixed(coin?.logLoss ?? null)} for a coin flip, and accuracy {pct(cricket.engine.accuracy)}. The{' '}
+            {formatUkDate(cricket.sample.from)} to {formatUkDate(cricket.sample.to)}. The favourite won{' '}
+            {pct(cricket.engine.accuracy)} of the time. Log loss was {fixed(cricket.engine.logLoss)}. A 50/50 forecast on
+            that study scores {fixed(coin?.logLoss ?? null)}. The{' '}
             <Link href="/methodology/backtests#calibration">calibration charts</Link> are there too.
           </p>
           {chessChampion ? (
             <p>
-              Chess forecasts use {chessChampion.id} from {formatUkDate(chessChampion.promotedAt ?? '')}. No chess game has
-              been locked yet. On 1 Dec 2026 the next elite classical round-robins on Lichess and Wikipedia were checked;
-              none that starts within about four weeks had a confirmed full player list before round 1, so no pairing was
-              pre-registered.
+              Chess forecasts use {chessChampion.id} from {formatUkDate(chessChampion.promotedAt ?? '')}.{' '}
+              {chessLocked.length === 0
+                ? 'No chess game has been locked yet.'
+                : `${count(chessLocked.length)} chess ${chessLocked.length === 1 ? 'game is' : 'games are'} locked. ${
+                    chessScored === 0 ? 'None of them has been scored.' : `${count(chessScored)} of them have been scored.`
+                  }`}
             </p>
           ) : null}
         </div>
