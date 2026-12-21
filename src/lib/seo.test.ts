@@ -29,6 +29,8 @@ describe('siteRobots', () => {
     expect(siteRobots(true, {}, '/cricket/demo-batter-a')).toEqual({ index: false, follow: false })
     expect(siteRobots(true, {}, '/chess')).toEqual({ index: false, follow: false })
     expect(siteRobots(true, {}, '/predictions')).toEqual({ index: false, follow: false })
+    expect(siteRobots(true, {}, '/predictions/cricket')).toEqual({ index: false, follow: false })
+    expect(siteRobots(true, {}, '/predictions/chess')).toEqual({ index: false, follow: false })
     expect(siteRobots(true, {}, '/privacy')).toEqual({ index: false, follow: false })
     expect(siteRobots(true, {}, '/terms')).toEqual({ index: false, follow: false })
     expect(siteRobots(false, {}, '/')).toEqual({ index: false, follow: false })

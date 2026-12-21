@@ -62,7 +62,10 @@ function passing(mode: 'server' | 'static'): LaunchInput {
   pages.push(page('/methodology/chess-form-v0-2-0-draft', 200, html('Chess Form 0.2.0-draft', '', null), {}))
   pages.push(page('/cricket/demo-batter-a', 200, html('Demo Batter A'), noindex))
   for (const path of [...DISABLED_SPORTS, ...HIDDEN_ROUTES]) {
-    const body = path === '/predictions' ? html('Forecasts and track record') : 'missing'
+    const body =
+      path === '/predictions' || path === '/predictions/cricket' || path === '/predictions/chess'
+        ? html('Forecasts and track record')
+        : 'missing'
     pages.push(page(path, 404, body, noindex))
   }
   pages.push(page('/compare', 200, html('Compare players'), noindex))
@@ -393,7 +396,7 @@ describe('headers file', () => {
     for (const path of ['/', '/index.html', '/about', '/about/index.html', '/methodology', '/methodology/forecasting', '/methodology/backtests', '/methodology/chess-form-v0-2-0-draft']) {
       expect(headersForPath(NOINDEX_HEADERS_FILE, path)['x-robots-tag'], path).toBeUndefined()
     }
-    for (const path of ['/chess', '/cricket', '/cricket/demo-batter-a', '/predictions', '/predictions/model-card', '/methodology/calibration', '/privacy', '/terms', '/search', '/sports']) {
+    for (const path of ['/chess', '/cricket', '/cricket/demo-batter-a', '/predictions', '/predictions/cricket', '/predictions/chess', '/predictions/model-card', '/methodology/calibration', '/privacy', '/terms', '/search', '/sports']) {
       expect(headersForPath(NOINDEX_HEADERS_FILE, path)['x-robots-tag'], path).toMatch(/noindex/)
     }
   })

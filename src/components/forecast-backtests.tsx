@@ -16,6 +16,7 @@ import {
   TEACHING_SPLIT,
   TEACHING_TRAIN_LOG_LOSS,
 } from '@/lib/forecasts/historical-backtests'
+import type { ForecastSport } from '@/lib/forecasts/results-table'
 
 function ScoreCells({ accuracy, brier, logLoss }: { accuracy: string; brier: string; logLoss: string }) {
   return (
@@ -28,7 +29,9 @@ function ScoreCells({ accuracy, brier, logLoss }: { accuracy: string; brier: str
 }
 
 /** Historical method comparisons. Rendered under the locked-forecast summary, not in place of it. */
-export function HistoricalBacktests() {
+export function HistoricalBacktests({ sport }: { sport?: ForecastSport }) {
+  const showCricket = sport !== 'chess'
+  const showChess = sport !== 'cricket'
   return (
     <div className="forecast-backtests" id="historical-backtests">
       <h3 id="historical-backtests-heading">Historical backtests</h3>
@@ -42,11 +45,23 @@ export function HistoricalBacktests() {
           This is a time-based backtest. The model is fit on earlier matches only, then scored on later matches it did
           not see. A match in the held-out window is never used to fit the model that is scored on it.
         </p>
-        <p>
-          Three studies are below. Each has its own training dates, its own held-out dates and its own baseline. They
-          were not scored on the same matches. Cricket percentages are two-way, a win for one side or the other. Chess
-          is further down and is scored on three outcomes, so a chess percentage is not the same kind of hit rate.
-        </p>
+        {sport === 'cricket' ? (
+          <p>
+            Two cricket studies are below. Each has its own training dates, its own held-out dates and its own baseline.
+            They were not scored on the same matches. Cricket percentages are two-way, a win for one side or the other.
+          </p>
+        ) : sport === 'chess' ? (
+          <p>
+            The chess study below is scored on three outcomes, White win, draw or Black win. A chess percentage is not
+            the same kind of hit rate as a two-way cricket table.
+          </p>
+        ) : (
+          <p>
+            Three studies are below. Each has its own training dates, its own held-out dates and its own baseline. They
+            were not scored on the same matches. Cricket percentages are two-way, a win for one side or the other. Chess
+            is further down and is scored on three outcomes, so a chess percentage is not the same kind of hit rate.
+          </p>
+        )}
       </div>
       <div className="scroll-x">
         <table className="stat-table">
@@ -61,36 +76,42 @@ export function HistoricalBacktests() {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">Teaching comparison</th>
-              <td>
-                {TEACHING_SPLIT.trainFrom} to {TEACHING_SPLIT.trainTo} ({TEACHING_SPLIT.trainN} decisive matches).
-                Cut-off {TEACHING_SPLIT.cutoff}.
-              </td>
-              <td>
-                {TEACHING_SPLIT.testFrom} to {TEACHING_SPLIT.testTo} ({TEACHING_SPLIT.testN})
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Cricket home and calibration</th>
-              <td>
-                {EXPERIMENT_SPLIT.trainFrom} to {EXPERIMENT_SPLIT.trainTo} ({EXPERIMENT_SPLIT.trainN} scoreable matches)
-              </td>
-              <td>
-                {EXPERIMENT_SPLIT.testFrom} to {EXPERIMENT_SPLIT.testTo} ({EXPERIMENT_SPLIT.testN})
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Chess 0.3.0-draft</th>
-              <td>
-                Occupied dates {CHESS_SPLIT.trainOccupiedFrom} to {CHESS_SPLIT.trainOccupiedTo}. Calendar cut: games on
-                or before {CHESS_SPLIT.calendarTrainThrough}.
-              </td>
-              <td>
-                Occupied dates {CHESS_SPLIT.heldOutOccupiedFrom} to {CHESS_SPLIT.heldOutOccupiedTo} ({CHESS_SPLIT.heldOutN}{' '}
-                games). Calendar cut: games on or after {CHESS_SPLIT.calendarHeldOutFrom}.
-              </td>
-            </tr>
+            {showCricket ? (
+              <>
+                <tr>
+                  <th scope="row">Teaching comparison</th>
+                  <td>
+                    {TEACHING_SPLIT.trainFrom} to {TEACHING_SPLIT.trainTo} ({TEACHING_SPLIT.trainN} decisive matches).
+                    Cut-off {TEACHING_SPLIT.cutoff}.
+                  </td>
+                  <td>
+                    {TEACHING_SPLIT.testFrom} to {TEACHING_SPLIT.testTo} ({TEACHING_SPLIT.testN})
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Cricket home and calibration</th>
+                  <td>
+                    {EXPERIMENT_SPLIT.trainFrom} to {EXPERIMENT_SPLIT.trainTo} ({EXPERIMENT_SPLIT.trainN} scoreable matches)
+                  </td>
+                  <td>
+                    {EXPERIMENT_SPLIT.testFrom} to {EXPERIMENT_SPLIT.testTo} ({EXPERIMENT_SPLIT.testN})
+                  </td>
+                </tr>
+              </>
+            ) : null}
+            {showChess ? (
+              <tr>
+                <th scope="row">Chess 0.3.0-draft</th>
+                <td>
+                  Occupied dates {CHESS_SPLIT.trainOccupiedFrom} to {CHESS_SPLIT.trainOccupiedTo}. Calendar cut: games on
+                  or before {CHESS_SPLIT.calendarTrainThrough}.
+                </td>
+                <td>
+                  Occupied dates {CHESS_SPLIT.heldOutOccupiedFrom} to {CHESS_SPLIT.heldOutOccupiedTo} ({CHESS_SPLIT.heldOutN}{' '}
+                  games). Calendar cut: games on or after {CHESS_SPLIT.calendarHeldOutFrom}.
+                </td>
+              </tr>
+            ) : null}
           </tbody>
         </table>
       </div>
@@ -116,8 +137,10 @@ export function HistoricalBacktests() {
         </p>
         <p>
           Home advantage, a calibration step, and a switch to logistic regression are not in that search. They stay
-          experiments until someone decides to adopt one. The logistic table below is a separate lesson, written in
-          Python with scikit-learn LogisticRegression. It is not this job.
+          experiments until someone decides to adopt one.
+          {showCricket
+            ? ' The logistic table below is a separate lesson, written in Python with scikit-learn LogisticRegression. It is not this job.'
+            : ' A logistic lesson written in Python with scikit-learn LogisticRegression is a separate study. It is not this job.'}
         </p>
         <p>
           The rating model and this search are TypeScript in this repository. They are not a third-party AI model and
@@ -125,6 +148,7 @@ export function HistoricalBacktests() {
         </p>
       </div>
 
+      {showCricket ? (
       <div className="prose">
         <h4>Technical summary</h4>
         <p>
@@ -143,10 +167,15 @@ export function HistoricalBacktests() {
           {TEACHING_SPLIT.testN} matches are not the {EXPERIMENT_SPLIT.testN} matches in the 0.2.0-draft experiment. Brier
           in the teaching table is the one-event score, where a coin flip is 0.2500. Brier in the cricket experiment, and
           the Brier stored on locked rows, is the two-way score, where a coin flip is 0.5. The two Brier numbers are not
-          interchangeable. Chess, below, is a third study and uses three outcomes. These are model probabilities only.
+          interchangeable.
+          {showChess ? ' Chess, below, is a third study and uses three outcomes.' : ''} These are model probabilities
+          only.
         </p>
       </div>
+      ) : null}
 
+      {showCricket ? (
+      <>
       <h4>Teaching comparison: simplified Elo and logistic regression</h4>
       <div className="prose">
         <p>
@@ -323,13 +352,17 @@ export function HistoricalBacktests() {
           </tbody>
         </table>
       </div>
+      </>
+      ) : null}
 
+      {showChess ? (
+      <>
       <h4 id="backtest-chess">Chess, date-corrected held-out</h4>
       <div className="prose">
         <p>
           This block is chess, not cricket. Chess is scored on three outcomes: White win, draw, or Black win. A
           percentage here is how often the highest of those three probabilities was the result. It is not the same kind
-          of hit rate as the two-way cricket tables above.
+          of hit rate as a two-way cricket table.
         </p>
         <p>
           The model is chess 0.3.0-draft. It was fit on earlier games only. Training occupied dates run from{' '}
@@ -378,6 +411,8 @@ export function HistoricalBacktests() {
           </tbody>
         </table>
       </div>
+      </>
+      ) : null}
     </div>
   )
 }

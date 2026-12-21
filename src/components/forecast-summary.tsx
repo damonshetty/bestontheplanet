@@ -1,6 +1,8 @@
 import { HistoricalBacktests } from '@/components/forecast-backtests'
 import { fixed, pct } from '@/lib/forecasts/public'
 import {
+  COIN_FLIP_THREE_WAY_BRIER,
+  COIN_FLIP_THREE_WAY_LOG_LOSS,
   COIN_FLIP_TWO_WAY_BRIER,
   COIN_FLIP_TWO_WAY_LOG_LOSS,
   calibrationBinLabel,
@@ -13,29 +15,41 @@ import {
   summaryNotes,
   technicalScoreText,
   winnerComparisonText,
+  type ForecastSport,
   type ResultRow,
 } from '@/lib/forecasts/results-table'
 
 /** Format totals for every locked forecast. The table filters do not change this. */
-export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
-  const summary = summariseResults(rows)
-  const lossBaseline = fixed(COIN_FLIP_TWO_WAY_LOG_LOSS)
-  const brierBaseline = fixed(COIN_FLIP_TWO_WAY_BRIER)
+export function ForecastSummary({ rows, sport }: { rows: readonly ResultRow[]; sport?: ForecastSport }) {
+  const summary = summariseResults(rows, sport)
+  const chess = sport === 'chess'
+  const lossBaseline = fixed(chess ? COIN_FLIP_THREE_WAY_LOG_LOSS : COIN_FLIP_TWO_WAY_LOG_LOSS)
+  const brierBaseline = fixed(chess ? COIN_FLIP_THREE_WAY_BRIER : COIN_FLIP_TWO_WAY_BRIER)
+  const coinLabel = chess ? 'three-way coin' : '50/50 forecast'
   return (
     <>
       <section className="forecast-section" id="picking-winners" aria-labelledby="picking-winners-heading">
         <h2 id="picking-winners-heading">Picking winners</h2>
         <div className="prose">
           <p>
-            This counts how often the favourite won. The hit rate is that count divided by the matches scored, set next
-            to a 50/50 guess, which is right about half the time. It does not say how sure the model was. These figures
-            count every locked forecast. The filters on the table below do not change them. A drawn Test is not scored,
-            because this model has no draw term, so draws are not in the hit rate.
+            This counts how often the favourite won. The hit rate is that count divided by the matches scored
+            {chess
+              ? '. Chess is scored on three outcomes, White win, draw or Black win, so a three-way coin has no single favourite'
+              : ', set next to a 50/50 guess, which is right about half the time'}
+            . It does not say how sure the model was. These figures count every locked forecast on this page. The filters
+            on the table below do not change them.
+            {chess
+              ? ''
+              : ' A drawn Test is not scored, because this model has no draw term, so draws are not in the hit rate.'}
           </p>
         </div>
         <div className="scroll-x">
           <table className="stat-table forecast-summary-table">
-            <caption>Winners picked, by format and overall. All locked forecasts, not the filtered rows.</caption>
+            <caption>
+              {chess
+                ? 'Winners picked, all locked chess games. Not the filtered rows.'
+                : 'Winners picked, by format and overall. All locked forecasts, not the filtered rows.'}
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Format</th>
@@ -48,7 +62,7 @@ export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
                 <th scope="col" className="num">
                   Hit rate
                 </th>
-                <th scope="col">Compared with a 50/50 guess</th>
+                <th scope="col">{chess ? 'Winner count' : 'Compared with a 50/50 guess'}</th>
                 <th scope="col">Notes</th>
               </tr>
             </thead>
@@ -59,7 +73,7 @@ export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
                   <td className="num">{row.scored.toLocaleString('en-GB')}</td>
                   <td className="num">{row.hits.toLocaleString('en-GB')}</td>
                   <td className="num">{hitRateText(row)}</td>
-                  <td className="plain">{winnerComparisonText(row)}</td>
+                  <td className="plain">{winnerComparisonText(row, sport)}</td>
                   <td>{summaryNotes(row) || '—'}</td>
                 </tr>
               ))}
@@ -74,16 +88,18 @@ export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
           <p>
             This is a confidence score, separate from the count of winners. It compares the probability the model gave
             the favourite with how often that favourite won. A model can pick the winner more often than a 50/50 guess
-            and still be too confident, which can push log loss and Brier above the score of a 50/50 forecast. Lower is
-            better on both. A 50/50 forecast scores {lossBaseline} on log loss and {brierBaseline} on Brier. Drawn Tests
-            stay out of these scores. The rows are the same scored matches as Picking winners.
+            and still be too confident, which can push log loss and Brier above the score of a {coinLabel}. Lower is
+            better on both. A {coinLabel} scores {lossBaseline} on log loss and {brierBaseline} on Brier.
+            {chess ? '' : ' Drawn Tests stay out of these scores.'} The rows are the same scored matches as Picking
+            winners.
           </p>
         </div>
         <div className="scroll-x">
           <table className="stat-table forecast-summary-table">
             <caption>
-              Confidence by format and overall. A positive gap means the model said a higher chance than the favourite’s
-              wins. Log loss and Brier are the technical scores. A 50/50 forecast scores {lossBaseline} and {brierBaseline}.
+              {chess ? 'Confidence, all locked chess games.' : 'Confidence by format and overall.'} A positive gap means
+              the model said a higher chance than the favourite’s wins. Log loss and Brier are the technical scores. A{' '}
+              {coinLabel} scores {lossBaseline} and {brierBaseline}.
             </caption>
             <thead>
               <tr>
@@ -98,11 +114,11 @@ export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
                 <th scope="col">Confidence</th>
                 <th scope="col" className="num">
                   Log loss
-                  <span className="stat-note">50/50 scores {lossBaseline}</span>
+                  <span className="stat-note">{chess ? 'Three-way coin' : '50/50'} scores {lossBaseline}</span>
                 </th>
                 <th scope="col" className="num">
                   Brier
-                  <span className="stat-note">50/50 scores {brierBaseline}</span>
+                  <span className="stat-note">{chess ? 'Three-way coin' : '50/50'} scores {brierBaseline}</span>
                 </th>
                 <th scope="col">Notes</th>
               </tr>
@@ -180,7 +196,7 @@ export function ForecastSummary({ rows }: { rows: readonly ResultRow[] }) {
           )
         })}
       </section>
-      <HistoricalBacktests />
+      <HistoricalBacktests sport={sport} />
     </>
   )
 }

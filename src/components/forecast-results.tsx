@@ -17,6 +17,7 @@ import {
   serializeResultQuery,
   sportLabel,
   withResultQuery,
+  type ForecastSport,
   type PageSize,
   type ResultQuery,
   type ResultRow,
@@ -44,14 +45,17 @@ function ForecastResultsView({
   onChange,
   onTeam,
   team,
+  sport,
 }: {
   rows: readonly ResultRow[]
   query: ResultQuery
   onChange: (patch: Partial<ResultQuery>) => void
   onTeam: (value: string) => void
   team: string
+  sport?: ForecastSport
 }) {
-  const options = resultFilterOptions(rows, query.sport)
+  const options = resultFilterOptions(rows, sport || query.sport)
+  const sideLabel = sport === 'chess' ? 'Player' : 'Team'
   const window = resultWindow(rows, query)
   const statusText =
     window.total === 0
@@ -62,17 +66,19 @@ function ForecastResultsView({
       <form className="filters forecast-filters" aria-controls="forecast-results" onSubmit={(event) => event.preventDefault()}>
         <fieldset>
           <legend>Filter forecasts</legend>
-          <label htmlFor="forecast-sport">
-            Sport
-            <select id="forecast-sport" value={query.sport} onChange={(event) => onChange({ sport: event.target.value })}>
-              <option value="">All sports</option>
-              {options.sports.map((sport) => (
-                <option key={sport} value={sport}>
-                  {sportLabel(sport)}
-                </option>
-              ))}
-            </select>
-          </label>
+          {sport ? null : (
+            <label htmlFor="forecast-sport">
+              Sport
+              <select id="forecast-sport" value={query.sport} onChange={(event) => onChange({ sport: event.target.value })}>
+                <option value="">All sports</option>
+                {options.sports.map((item) => (
+                  <option key={item} value={item}>
+                    {sportLabel(item)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label htmlFor="forecast-comp">
             Competition
             <select id="forecast-comp" value={query.comp} onChange={(event) => onChange({ comp: event.target.value })}>
@@ -85,7 +91,7 @@ function ForecastResultsView({
             </select>
           </label>
           <label htmlFor="forecast-team">
-            Team
+            {sideLabel}
             <input
               id="forecast-team"
               type="search"
@@ -180,8 +186,9 @@ function ForecastResultsView({
       <div className="scroll-x">
         <table className="stat-table" id="forecast-results">
           <caption>
-            Win probability for each side. A Test can also be drawn; this model does not score a draw, so a drawn Test is
-            not in the hit rate.
+            {sport === 'chess'
+              ? 'Win, draw and loss probability for each locked chess game. Probabilities only.'
+              : 'Win probability for each side. A Test can also be drawn; this model does not score a draw, so a drawn Test is not in the hit rate.'}
           </caption>
           <thead>
             <tr>
@@ -220,7 +227,7 @@ function ForecastResultsView({
                       </div>
                       {row.venue ? <div className="meta">{row.venue}</div> : null}
                     </th>
-                    <td>{formatLabel(row.format)}</td>
+                    <td>{formatLabel(row.format, row.sport)}</td>
                     <td>
                       {row.probabilities.map((item) => (
                         <div key={item.id}>
@@ -241,37 +248,37 @@ function ForecastResultsView({
   )
 }
 
-function ForecastResultsClient({ rows }: { rows: readonly ResultRow[] }) {
+function ForecastResultsClient({ rows, sport }: { rows: readonly ResultRow[]; sport?: ForecastSport }) {
   const searchParams = useSearchParams()
   const searchKey = searchParams.toString()
   // The first render matches the saved HTML. The effect then reads the address,
   // which is what a static file can see: the server that saved it had no query.
-  const [query, setQuery] = useState(DEFAULT_RESULT_QUERY)
+  const [query, setQuery] = useState(() => (sport ? { ...DEFAULT_RESULT_QUERY, sport } : DEFAULT_RESULT_QUERY))
   const [team, setTeam] = useState('')
   const teamTimer = useRef<number | null>(null)
 
   const commit = useCallback(
     (patch: Partial<ResultQuery>) => {
-      const drafted = withResultQuery(query, patch)
-      const next = resolveResultQuery(serializeResultQuery(drafted), rows)
-      writeQuery(next)
+      const drafted = withResultQuery(query, sport ? { ...patch, sport } : patch)
+      const next = resolveResultQuery(serializeResultQuery(drafted), rows, sport ?? '')
+      writeQuery(sport ? { ...next, sport: '' } : next)
       setQuery(next)
       setTeam(next.team)
     },
-    [query, rows],
+    [query, rows, sport],
   )
 
   useEffect(() => {
     const applyLocation = () => {
       if (teamTimer.current != null) window.clearTimeout(teamTimer.current)
-      const next = resolveResultQuery(window.location.search, rows)
+      const next = resolveResultQuery(window.location.search, rows, sport ?? '')
       setQuery(next)
       setTeam(next.team)
     }
     applyLocation()
     window.addEventListener('popstate', applyLocation)
     return () => window.removeEventListener('popstate', applyLocation)
-  }, [rows, searchKey])
+  }, [rows, searchKey, sport])
 
   function onTeam(value: string) {
     setTeam(value)
@@ -279,14 +286,14 @@ function ForecastResultsClient({ rows }: { rows: readonly ResultRow[] }) {
     teamTimer.current = window.setTimeout(() => commit({ team: value }), 300)
   }
 
-  return <ForecastResultsView rows={rows} query={query} onChange={commit} onTeam={onTeam} team={team} />
+  return <ForecastResultsView rows={rows} query={query} onChange={commit} onTeam={onTeam} team={team} sport={sport} />
 }
 
 /** Filters, pages and the locked-forecast table. The address is read in the browser. */
-export function ForecastResults({ rows }: { rows: readonly ResultRow[] }) {
+export function ForecastResults({ rows, sport }: { rows: readonly ResultRow[]; sport?: ForecastSport }) {
   return (
     <Suspense fallback={<p className="meta">Loading the forecast table…</p>}>
-      <ForecastResultsClient rows={rows} />
+      <ForecastResultsClient rows={rows} sport={sport} />
     </Suspense>
   )
 }

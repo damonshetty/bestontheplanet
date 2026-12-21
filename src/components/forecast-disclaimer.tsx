@@ -17,6 +17,8 @@ export function ForecastDisclaimer() {
 
 const LINKS = [
   ['/predictions', 'Forecasts and track record'],
+  ['/predictions/cricket', 'Cricket forecasts'],
+  ['/predictions/chess', 'Chess forecasts'],
   ['/predictions/model-card', 'Model card'],
   ['/methodology/backtests', 'Backtests: the technical write-up'],
   ['/methodology/calibration', 'Calibration and drift'],

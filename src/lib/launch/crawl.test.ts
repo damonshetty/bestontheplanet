@@ -23,6 +23,10 @@ describe('export crawl queue', () => {
       expect(crawlTier(path)).toBe(0)
     }
     expect(crawlTier('/methodology/cricket-form-v0-2-0-draft')).toBe(0)
+    expect(FEATURE_SEEDS).toContain('/predictions/cricket')
+    expect(FEATURE_SEEDS).toContain('/predictions/chess')
+    expect(crawlTier('/predictions/cricket')).toBe(0)
+    expect(crawlTier('/predictions/chess')).toBe(0)
   })
 
   it('keeps the cap bounded and inside the Cloudflare Pages file limit', () => {
