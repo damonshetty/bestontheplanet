@@ -203,8 +203,8 @@ describe('Glicko-2 cricket walk', () => {
     const prefix = matches.filter((match) => match.date <= '2025-12-31')
     const fromPrefix = updateGlickoCricketFromState(captureGlickoCricketState(prefix, trainFit.homeElo), matches)
     expect(fromPrefix.state.teams).toEqual(rebuilt.teams)
-    expect(fromPrefix.state.matchCount).toBe(6871)
-    expect(fromPrefix.state.asOfDate).toBe('2026-12-19')
+    expect(fromPrefix.state.matchCount).toBe(6880)
+    expect(fromPrefix.state.asOfDate).toBe('2026-12-21')
   })
 })
 

@@ -1,6 +1,6 @@
 # Challenger models
 
-The live champion stays the Elo-style rating in `data/live/track.json`. Cricket and chess also score five extra challengers beside the logistic regression: gradient-boosted trees, Glicko-2, an ordered logit, a small neural net, and a random forest. The nightly job does not fit a challenger, does not read its file, and does not promote it.
+The live champion stays the Elo-style rating in `data/live/track.json`. Cricket and chess also score five extra challengers beside the logistic regression: gradient-boosted trees, Glicko-2, an ordered logit, a small neural net, and a random forest. The nightly job does not fit a challenger and does not promote one. After the champion has locked and scored, it updates the saved chess Elo and Glicko-2 state from newly completed games and leaves the batch-fit chess weights unchanged.
 
 ## What is fit
 
@@ -21,6 +21,14 @@ The cricket Elo champion is a rolling 12-month rating, not a career Elo. `data/l
 `data/live/cricket-challenger-state.json` stores the five batch-fit challengers: logistic regression, ordered logit, gradient-boosted trees, random forest and the small neural net. Each fit records `trainedThrough`, the training match count, and the feature list. These models are not updated match by match. Their saved weights and trees pair with the incrementally updated Elo rating gap and home flag, so an upcoming match can be scored without refitting on the 6,127 training matches.
 
 `predictAllCricketModelsFromState` loads those three files and scores one upcoming fixture across all seven models. It does not read the historical match archive. `npm run cricket:state` rebuilds the files. `npm run cricket:state -- --incremental` updates the Elo and Glicko-2 state and leaves the batch-fit weights unchanged. The held-out comparison still walks the full history, so the published scores do not depend on the saved files.
+
+The chess Elo champion is also a rolling 12-month rating. `data/live/elo-chess.json` stores each player's Elo, rating deviation, form and blended rating, plus `asOfDate`, `matchCount`, the window and half-life, the 0.3.0 White-offset fit, and the scoreable games needed to rebuild that rating. The White offset and draw curve are fit on every earlier game, including games that have left the 12-month window, so the file keeps the full classical history rather than the in-window slice alone. `updateEloChessFromState` applies only scoreable games strictly after `asOfDate`. A forecast for a later date uses the day before that game, so same-day results stay out.
+
+The latest chess Glicko-2 player state is saved in `data/live/glicko-chess.json`: rating, rating deviation, volatility and last game date for each player, plus `asOfDate`, `matchCount`, the training `whiteElo`, `nu0` and `nuSlope`, and the Glicko-2 parameters. `updateGlickoChessFromState` applies only games strictly after `asOfDate` and keeps the same-day morning-rating rule. `predictFromGlickoChessState` scores an upcoming game from that saved state. `npm run glicko:chess` rebuilds the file. `npm run glicko:chess -- --incremental` continues from the saved state.
+
+`data/live/chess-challenger-state.json` stores the five batch-fit challengers: multinomial logistic regression, ordered logit, gradient-boosted trees, random forest and the small neural net. Each fit records `trainedThrough`, the training game count, and the feature list. These models are not updated game by game. Their saved weights and trees pair with the incrementally updated Elo rating gap, so an upcoming game can be scored without refitting on the 1,643 training games.
+
+`predictAllChessModelsFromState` loads those three files and scores one upcoming game across all seven models, returning White, draw and Black probabilities. It does not read the historical game archive. `npm run chess:state` rebuilds the files. `npm run chess:state -- --incremental` updates the Elo and Glicko-2 state and leaves the batch-fit weights unchanged. The nightly refresh runs that incremental update after the champion has locked and scored.
 
 ## Cut-offs
 
@@ -48,6 +56,9 @@ The 0.01 held-out log-loss bar is reported. Clearing it does not promote the cha
 - `data/live/glicko-cricket.json` — the cricket Glicko-2 state after the latest decisive match. Future Glicko-2 updates can start from this file.
 - `data/live/elo-cricket.json` — the cricket Elo champion state, including the rolling-window results needed for exact parity.
 - `data/live/cricket-challenger-state.json` — fitted logistic, ordered-logit, GBDT, forest and neural-net artifacts for instant inference.
+- `data/live/elo-chess.json` — the chess Elo champion state, including the classical games needed for exact parity.
+- `data/live/glicko-chess.json` — the chess Glicko-2 state after the latest classical game. Future Glicko-2 updates can start from this file.
+- `data/live/chess-challenger-state.json` — fitted multinomial logistic, ordered-logit, GBDT, forest and neural-net artifacts for instant inference.
 
 The command does not write `data/live/track.json`.
 

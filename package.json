@@ -33,6 +33,8 @@
     "challengers": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/challengers.ts",
     "glicko:cricket": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/glicko-cricket-state.ts",
     "cricket:state": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/cricket-model-state.ts",
+    "glicko:chess": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/glicko-chess-state.ts",
+    "chess:state": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/chess-model-state.ts",
     "backtest:chess-long": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-chess-long.ts",
     "backtest:calibration": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/backtest-calibration.ts",
     "import:backtest:cricsheet": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/import-backtest-cricsheet.ts",
