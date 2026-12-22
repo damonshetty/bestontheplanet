@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-21T15:47:19.192Z",
+  "updatedAt": "2026-12-22T05:20:48.170Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -1724,7 +1724,7 @@
       "name": "Namibia vs United Arab Emirates, 25th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-20T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Namibia",
@@ -1745,7 +1745,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561124",
       "lockMissed": false
     },
     {
@@ -1754,7 +1754,7 @@
       "name": "Italy vs Jersey, 26th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-20T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Italy",
@@ -1775,7 +1775,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561125",
       "lockMissed": false
     },
     {
@@ -1784,7 +1784,7 @@
       "name": "Nepal vs Kuwait, 27th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-21T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Nepal",
@@ -1805,7 +1805,7 @@
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561126",
       "lockMissed": false
     },
     {
@@ -1814,7 +1814,7 @@
       "name": "Canada vs Uganda, 28th ODI",
       "eventName": "2026 Cricket World Cup Qualifier Play-off",
       "startsAt": "2026-12-21T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Canada",
@@ -1835,7 +1835,7 @@
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1561127",
       "lockMissed": false
     },
     {
@@ -1874,7 +1874,7 @@
       "name": "Australia vs New Zealand, 2nd Test",
       "eventName": "World Test Championship, New Zealand tour of Australia",
       "startsAt": "2026-12-17T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Australia",
@@ -1895,7 +1895,7 @@
       "venue": "Adelaide Oval",
       "city": "Adelaide",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1528712",
       "lockMissed": false
     },
     {
@@ -2114,7 +2114,7 @@
       "name": "South Africa vs England, 1st Test",
       "eventName": "World Test Championship, England tour of South Africa",
       "startsAt": "2026-12-17T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "South Africa",
@@ -2135,7 +2135,7 @@
       "venue": "Wanderers Stadium",
       "city": "Johannesburg",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1525671",
       "lockMissed": false
     },
     {
@@ -6447,6 +6447,114 @@
       "favouriteProbability": 0.491433,
       "bucket": "0.4–0.5",
       "resultId": "lichess-KZhwFyVX"
+    },
+    {
+      "id": "eval-pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "nam-uae-odi-2026-12-20",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.492735,
+      "logLoss": 0.685882,
+      "correct": true,
+      "probabilityOfActual": 0.503646,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.503646,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561124"
+    },
+    {
+      "id": "eval-pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "ita-jer-odi-2026-12-20",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "Jersey",
+      "brier": 0.18482,
+      "logLoss": 0.362391,
+      "correct": true,
+      "probabilityOfActual": 0.69601,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.69601,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561125"
+    },
+    {
+      "id": "eval-pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "nep-kuw-odi-2026-12-21",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "Nepal",
+      "brier": 0.559771,
+      "logLoss": 0.752986,
+      "correct": false,
+      "probabilityOfActual": 0.470958,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.529042,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561126"
+    },
+    {
+      "id": "eval-pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "predictionId": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "can-uga-odi-2026-12-21",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "Canada",
+      "brier": 1.062121,
+      "logLoss": 1.304674,
+      "correct": false,
+      "probabilityOfActual": 0.271261,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.728739,
+      "bucket": "0.7–0.8",
+      "resultId": "cricsheet-1561127"
+    },
+    {
+      "id": "eval-pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "New Zealand",
+      "brier": 0.542922,
+      "logLoss": 0.736094,
+      "correct": false,
+      "probabilityOfActual": 0.478981,
+      "favouriteId": "Australia",
+      "favouriteProbability": 0.521019,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1528712"
+    },
+    {
+      "id": "eval-pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "England",
+      "brier": 0.423903,
+      "logLoss": 0.616894,
+      "correct": true,
+      "probabilityOfActual": 0.539618,
+      "favouriteId": "England",
+      "favouriteProbability": 0.539618,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1525671"
     }
   ],
   "models": [
@@ -6866,10 +6974,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 49,
-      "accuracy": 0.5714285714285714,
-      "brier": 0.49404638923281613,
-      "logLoss": 0.686881348431338,
+      "n": 55,
+      "accuracy": 0.5636363636363636,
+      "brier": 0.49953716733781794,
+      "logLoss": 0.6930201325650883,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -6915,25 +7023,25 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 25,
-          "meanPredicted": 0.5453883999999999,
-          "observed": 0.6
+          "count": 29,
+          "meanPredicted": 0.5423460344827586,
+          "observed": 0.5862068965517241
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 21,
-          "meanPredicted": 0.6327316190476191,
-          "observed": 0.47619047619047616
+          "count": 22,
+          "meanPredicted": 0.635607909090909,
+          "observed": 0.5
         },
         {
           "label": "0.7–0.8",
           "lower": 0.7,
           "upper": 0.8,
-          "count": 3,
-          "meanPredicted": 0.7274833333333334,
-          "observed": 1
+          "count": 4,
+          "meanPredicted": 0.7277972500000001,
+          "observed": 0.75
         },
         {
           "label": "0.8–0.9",

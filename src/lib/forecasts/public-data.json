@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-21T15:47:19.192Z",
-    "chessDatesFixedOn": "2026-12-21",
+    "trackUpdatedAt": "2026-12-22T05:20:48.170Z",
+    "chessDatesFixedOn": "2026-12-22",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -2750,8 +2750,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "New Zealand",
+        "correct": false,
+        "brier": 0.542922,
+        "logLoss": 0.736094,
+        "favouriteId": "Australia"
+      }
     },
     {
       "id": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
@@ -2843,8 +2849,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "England",
+        "correct": true,
+        "brier": 0.423903,
+        "logLoss": 0.616894,
+        "favouriteId": "England"
+      }
     },
     {
       "id": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
@@ -2969,8 +2981,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Jersey",
+        "correct": true,
+        "brier": 0.18482,
+        "logLoss": 0.362391,
+        "favouriteId": "Jersey"
+      }
     },
     {
       "id": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
@@ -2996,8 +3014,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "United Arab Emirates",
+        "correct": true,
+        "brier": 0.492735,
+        "logLoss": 0.685882,
+        "favouriteId": "United Arab Emirates"
+      }
     },
     {
       "id": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
@@ -3023,8 +3047,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Canada",
+        "correct": false,
+        "brier": 1.062121,
+        "logLoss": 1.304674,
+        "favouriteId": "Uganda"
+      }
     },
     {
       "id": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
@@ -3050,8 +3080,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Nepal",
+        "correct": false,
+        "brier": 0.559771,
+        "logLoss": 0.752986,
+        "favouriteId": "Kuwait"
+      }
     },
     {
       "id": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
@@ -3189,16 +3225,16 @@
       "evaluation": null
     }
   ],
-  "scored": 52,
+  "scored": 58,
   "trackRecord": {
     "locked": 76,
-    "scored": 52,
-    "favouritesWon": 29,
+    "scored": 58,
+    "favouritesWon": 32,
     "cricket": {
-      "n": 49,
-      "accuracy": 0.5714285714285714,
-      "brier": 0.49404638923281613,
-      "logLoss": 0.686881348431338
+      "n": 55,
+      "accuracy": 0.5636363636363636,
+      "brier": 0.49953716733781794,
+      "logLoss": 0.6930201325650883
     }
   }
 }

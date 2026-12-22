@@ -3,7 +3,7 @@
   "publication": "backtest-only",
   "publicSite": false,
   "sport": "chess",
-  "checkedOn": "2026-12-21",
+  "checkedOn": "2026-12-22",
   "licence": {
     "name": "CC0 1.0 Universal",
     "uri": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -51329,6 +51329,28 @@
       "city": null
     },
     {
+      "id": "lichess-NL2QyL2o",
+      "matchId": "NL2QyL2o",
+      "eventDate": "2026-12-12",
+      "eventName": "Round 9: Jacobson, Brandon - Gavrilescu, David",
+      "eventTier": 4,
+      "personId": "Jacobson, Brandon",
+      "opponentId": "Gavrilescu, David",
+      "outcome": "win",
+      "scoreable": true,
+      "resultLabel": "1-0",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2631,
+      "blackElo": 2502,
+      "sourceUrl": "https://lichess.org/broadcast/sunway-sitges-2026-group-a/round-9/z9nyitAy/NL2QyL2o",
+      "checkedOn": "2026-12-22",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/sunway-sitges-2026-group-a/round-9/z9nyitAy/NL2QyL2o",
+      "city": null
+    },
+    {
       "id": "lichess-Q1Uwaxmi",
       "matchId": "Q1Uwaxmi",
       "eventDate": "2026-12-12",
@@ -52382,6 +52404,28 @@
       "credit": "Lichess data, CC0. https://lichess.org/",
       "secondSourceUrl": null,
       "venue": "https://lichess.org/broadcast/magistral-szmetan-giardelli-2026/round-8/exoXBzNF/wrsRVOHa",
+      "city": null
+    },
+    {
+      "id": "lichess-DIqf9VfQ",
+      "matchId": "DIqf9VfQ",
+      "eventDate": "2026-12-21",
+      "eventName": "Round 6: Donchenko, Alexander - Visakh N R",
+      "eventTier": 4,
+      "personId": "Donchenko, Alexander",
+      "opponentId": "Visakh N R",
+      "outcome": "win",
+      "scoreable": true,
+      "resultLabel": "1-0",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2606,
+      "blackElo": 2523,
+      "sourceUrl": "https://lichess.org/broadcast/open-de-vandoeuvre-2026-open-a/round-6/jVRo326m/DIqf9VfQ",
+      "checkedOn": "2026-12-22",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/open-de-vandoeuvre-2026-open-a/round-6/jVRo326m/DIqf9VfQ",
       "city": null
     }
   ]
