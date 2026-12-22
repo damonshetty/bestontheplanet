@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 
 import { bakeForecastSnapshot } from '../lib/forecasts/bake'
+import { refreshChessModelState, type ChessModelStateRefresh } from '../lib/live/chess-model-state'
 import {
   COMMIT_MESSAGE,
   commitFiles,
@@ -45,9 +46,9 @@ async function main() {
 
 async function runDry(root: string) {
   const before = await readLocal(root, COMMIT_PATHS)
-  const { result, calibrationAlert, shadow, cricketState } = await runAndBake(root, true)
+  const { result, calibrationAlert, shadow, cricketState, chessState } = await runAndBake(root, true)
   const files = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
-  return report({ dryRun: true, pushed: false, commit: null, files, result, calibrationAlert, shadow, cricketState })
+  return report({ dryRun: true, pushed: false, commit: null, files, result, calibrationAlert, shadow, cricketState, chessState })
 }
 
 async function runLive(root: string) {
@@ -68,11 +69,11 @@ async function runLive(root: string) {
   let baked = await runAndBake(root, false)
   let chosen = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   if (chosen.length === 0) {
-    return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState })
+    return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState, chessState: baked.chessState })
   }
   try {
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState, chessState: baked.chessState })
   } catch (error) {
     if (!(error instanceof FastForwardError)) throw error
     console.error('branch moved; scoring once more and pushing only if it is still a fast-forward')
@@ -82,10 +83,10 @@ async function runLive(root: string) {
     baked = await runAndBake(root, false)
     chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
     if (chosen.length === 0) {
-      return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState })
+      return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState, chessState: baked.chessState })
     }
     const sha = await push(request, parent.sha, root, chosen)
-    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState })
+    return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState, chessState: baked.chessState })
   }
 }
 
@@ -105,7 +106,7 @@ async function push(request: ReturnType<typeof githubRequest>, parentSha: string
   })
 }
 
-async function runAndBake(root: string, dryRun: boolean): Promise<{ result: LiveJobResult; calibrationAlert: boolean; shadow: ShadowRunSummary | { error: string }; cricketState: CricketStateRefreshSummary }> {
+async function runAndBake(root: string, dryRun: boolean): Promise<{ result: LiveJobResult; calibrationAlert: boolean; shadow: ShadowRunSummary | { error: string }; cricketState: CricketStateRefreshSummary; chessState: ChessModelStateRefresh | { error: string } }> {
   const result = await runLiveJob({
     root,
     now: flag('--now'),
@@ -133,7 +134,17 @@ async function runAndBake(root: string, dryRun: boolean): Promise<{ result: Live
     shadow = { error: error instanceof Error ? error.message : String(error) }
     console.error('shadow: ' + shadow.error)
   }
-  return { result, calibrationAlert: calibration.alert, shadow, cricketState }
+  // Incremental chess model state. Elo and Glicko-2 advance from newly
+  // completed games. Batch-fit challenger weights stay unchanged. The live
+  // champion and already-locked probabilities are not rewritten.
+  let chessState: ChessModelStateRefresh | { error: string }
+  try {
+    chessState = await refreshChessModelState(root, { incremental: true, quiet: true })
+  } catch (error) {
+    chessState = { error: error instanceof Error ? error.message : String(error) }
+    console.error('chess-state: ' + chessState.error)
+  }
+  return { result, calibrationAlert: calibration.alert, shadow, cricketState, chessState }
 }
 
 function report(input: {
@@ -145,6 +156,7 @@ function report(input: {
   calibrationAlert: boolean
   shadow: ShadowRunSummary | { error: string }
   cricketState: CricketStateRefreshSummary
+  chessState: ChessModelStateRefresh | { error: string }
 }) {
   return {
     dryRun: input.dryRun,
@@ -160,6 +172,7 @@ function report(input: {
     calibrationAlert: input.calibrationAlert,
     shadow: input.shadow,
     cricketState: input.cricketState,
+    chessState: input.chessState,
     skipped: [...(input.dryRun ? ['import', 'discover'] : []), 'retune'],
   }
 }

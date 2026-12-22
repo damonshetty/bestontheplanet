@@ -14,6 +14,9 @@ export const CHALLENGER_FEATURES_PATH = 'data/live/challenger-features.json'
 export const ELO_CRICKET_PATH = 'data/live/elo-cricket.json'
 export const GLICKO_CRICKET_PATH = 'data/live/glicko-cricket.json'
 export const CRICKET_CHALLENGER_STATE_PATH = 'data/live/cricket-challenger-state.json'
+export const ELO_CHESS_PATH = 'data/live/elo-chess.json'
+export const GLICKO_CHESS_PATH = 'data/live/glicko-chess.json'
+export const CHESS_CHALLENGER_STATE_PATH = 'data/live/chess-challenger-state.json'
 
 export const COMMIT_PATHS = [
   CRICKET_PATH,
@@ -28,6 +31,9 @@ export const COMMIT_PATHS = [
   ELO_CRICKET_PATH,
   GLICKO_CRICKET_PATH,
   CRICKET_CHALLENGER_STATE_PATH,
+  ELO_CHESS_PATH,
+  GLICKO_CHESS_PATH,
+  CHESS_CHALLENGER_STATE_PATH,
 ] as const
 
 export const SYNC_PATHS = [
