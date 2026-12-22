@@ -132,6 +132,11 @@ function windowMeta(config: ScoringConfig): EloCricketState['window'] {
   }
 }
 
+/** Scoreable cricket rows the champion state counts, including draws. */
+export function eloCricketMatchCount(records: BacktestRecord[]): number {
+  return compactResults(records).length
+}
+
 /** End-of-day champion state after every scoreable match on or before the latest date. */
 export function captureEloCricketState(input: {
   records: BacktestRecord[]

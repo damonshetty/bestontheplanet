@@ -11,6 +11,9 @@ export const SERVICE_SNAPSHOT_PATH = 'services/forecast/snapshot/public.json'
 export const ADMIN_FIXTURES_PATH = 'data/live/admin-fixtures.json'
 export const SHADOW_LEDGER_PATH = 'data/live/shadow-leaderboard.json'
 export const CHALLENGER_FEATURES_PATH = 'data/live/challenger-features.json'
+export const ELO_CRICKET_PATH = 'data/live/elo-cricket.json'
+export const GLICKO_CRICKET_PATH = 'data/live/glicko-cricket.json'
+export const CRICKET_CHALLENGER_STATE_PATH = 'data/live/cricket-challenger-state.json'
 export const ELO_CHESS_PATH = 'data/live/elo-chess.json'
 export const GLICKO_CHESS_PATH = 'data/live/glicko-chess.json'
 export const CHESS_CHALLENGER_STATE_PATH = 'data/live/chess-challenger-state.json'
@@ -25,6 +28,9 @@ export const COMMIT_PATHS = [
   CALIBRATION_FILE,
   SHADOW_LEDGER_PATH,
   CHALLENGER_FEATURES_PATH,
+  ELO_CRICKET_PATH,
+  GLICKO_CRICKET_PATH,
+  CRICKET_CHALLENGER_STATE_PATH,
   ELO_CHESS_PATH,
   GLICKO_CHESS_PATH,
   CHESS_CHALLENGER_STATE_PATH,
