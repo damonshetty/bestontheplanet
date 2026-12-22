@@ -1,6 +1,6 @@
 # Challenger models
 
-The live champion stays the Elo-style rating in `data/live/track.json`. Cricket and chess also score five extra challengers beside the logistic regression: gradient-boosted trees, Glicko-2, an ordered logit, a small neural net, and a random forest. The nightly job does not fit a challenger, does not read its file, and does not promote it.
+The live champion stays the Elo-style rating in `data/live/track.json`. Cricket and chess also score five extra challengers beside the logistic regression: gradient-boosted trees, Glicko-2, an ordered logit, a small neural net, and a random forest. The nightly job does not fit a challenger and does not promote one. After it refreshes Cricsheet results, it incrementally updates `data/live/elo-cricket.json` and `data/live/glicko-cricket.json` from matches after each file's `asOfDate`. That step takes seconds. It does not refit the batch-fit weights in `data/live/cricket-challenger-state.json`, does not change the cricket champion `cricket-0.2.0-draft`, and does not rewrite locked probabilities.
 
 ## What is fit
 
@@ -20,7 +20,7 @@ The cricket Elo champion is a rolling 12-month rating, not a career Elo. `data/l
 
 `data/live/cricket-challenger-state.json` stores the five batch-fit challengers: logistic regression, ordered logit, gradient-boosted trees, random forest and the small neural net. Each fit records `trainedThrough`, the training match count, and the feature list. These models are not updated match by match. Their saved weights and trees pair with the incrementally updated Elo rating gap and home flag, so an upcoming match can be scored without refitting on the 6,127 training matches.
 
-`predictAllCricketModelsFromState` loads those three files and scores one upcoming fixture across all seven models. It does not read the historical match archive. `npm run cricket:state` rebuilds the files. `npm run cricket:state -- --incremental` updates the Elo and Glicko-2 state and leaves the batch-fit weights unchanged. The held-out comparison still walks the full history, so the published scores do not depend on the saved files.
+`predictAllCricketModelsFromState` loads those three files and scores one upcoming fixture across all seven models. It does not read the historical match archive. `npm run cricket:state` rebuilds the files. `npm run cricket:state -- --incremental` updates the Elo and Glicko-2 state and leaves the batch-fit weights unchanged. The nightly refresh runs that same incremental update and commits the saved state files with the other `data/live/*` outputs. The held-out comparison still walks the full history, so the published scores do not depend on the saved files.
 
 ## Cut-offs
 

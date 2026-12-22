@@ -2,16 +2,13 @@ import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { readBacktestDataset } from '../lib/backtests/dataset'
-import type { BacktestRecord } from '../lib/backtests/types'
 import { fitForest } from '../lib/challengers/forest'
 import { fitGbdt } from '../lib/challengers/gbdt'
-import { captureEloCricketState, updateEloCricketFromState, parseEloCricketState } from '../lib/challengers/elo-cricket'
+import { captureEloCricketState } from '../lib/challengers/elo-cricket'
 import {
   captureGlickoCricketState,
   fitGlickoCricket,
   glickoMatchesFromCricketRecords,
-  parseGlickoCricketState,
-  updateGlickoCricketFromState,
   walkGlickoCricketMatches,
 } from '../lib/challengers/glicko-cricket'
 import { fitMlp } from '../lib/challengers/mlp'
@@ -19,6 +16,7 @@ import { fitBinaryOrderedLogit } from '../lib/challengers/ordered-logit'
 import { CRICKET_STATE_PATHS, type CricketBatchModelState } from '../lib/challengers/cricket-state'
 import { trainBinary } from '../lib/challengers/study'
 import { walkCricket } from '../lib/challengers/walk'
+import { mergeCricketRecords, updateCricketModelStateIncremental } from '../lib/live/cricket-state-refresh'
 import type { ScoringConfig } from '../lib/scoring/types'
 
 /**
@@ -32,58 +30,37 @@ type TrackFile = {
   models: { id: string; sport: string; role: string; versionLabel: string; parameters: ScoringConfig }[]
 }
 
-function mergeCricket(longRecords: BacktestRecord[], shortRecords: BacktestRecord[]): BacktestRecord[] {
-  const byId = new Map<string, BacktestRecord>()
-  for (const record of longRecords) byId.set(record.id, record)
-  for (const record of shortRecords) byId.set(record.id, record)
-  return [...byId.values()].sort((left, right) => left.eventDate.localeCompare(right.eventDate) || left.id.localeCompare(right.id))
-}
-
-async function readJson(file: string): Promise<unknown | null> {
-  try {
-    return JSON.parse(await readFile(file, 'utf8'))
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null
-    throw error
-  }
-}
-
 async function main(): Promise<void> {
   const root = process.cwd()
   const incremental = process.argv.includes('--incremental')
+  if (incremental) {
+    const summary = await updateCricketModelStateIncremental(root)
+    console.log(
+      `updated ${CRICKET_STATE_PATHS.elo} and ${CRICKET_STATE_PATHS.glicko} through ${summary.asOfDate} (${summary.matchCount} matches); batch-fit challengers left unchanged`,
+    )
+    return
+  }
   const long = await readBacktestDataset(path.join(root, 'data/backtests/cricket-long.json'))
   const short = await readBacktestDataset(path.join(root, 'data/backtests/cricket.json'))
-  const records = mergeCricket(long.records, short.records)
+  const records = mergeCricketRecords(long.records, short.records)
   const track = JSON.parse(await readFile(path.join(root, 'data/live/track.json'), 'utf8')) as TrackFile
   const champion = track.models.find((model) => model.sport === 'cricket' && model.role === 'champion')
   if (!champion) throw new Error('No cricket champion in data/live/track.json.')
 
   const eloPath = path.join(root, CRICKET_STATE_PATHS.elo)
-  const savedElo = incremental ? await readJson(eloPath) : null
-  const elo = savedElo
-    ? updateEloCricketFromState(parseEloCricketState(savedElo), records)
-    : captureEloCricketState({
-        records,
-        config: champion.parameters,
-        championId: champion.id,
-        championVersion: champion.versionLabel,
-      })
+  const elo = captureEloCricketState({
+    records,
+    config: champion.parameters,
+    championId: champion.id,
+    championVersion: champion.versionLabel,
+  })
   await writeFile(eloPath, `${JSON.stringify(elo, null, 2)}\n`)
 
   const matches = glickoMatchesFromCricketRecords(records)
   const homeElo = fitGlickoCricket(walkGlickoCricketMatches(matches.filter((match) => match.date <= TRAIN_THROUGH))).homeElo
   const glickoPath = path.join(root, CRICKET_STATE_PATHS.glicko)
-  const savedGlicko = incremental ? await readJson(glickoPath) : null
-  const glicko =
-    savedGlicko && parseGlickoCricketState(savedGlicko).homeElo === homeElo
-      ? updateGlickoCricketFromState(parseGlickoCricketState(savedGlicko), matches).state
-      : captureGlickoCricketState(matches, homeElo)
+  const glicko = captureGlickoCricketState(matches, homeElo)
   await writeFile(glickoPath, `${JSON.stringify(glicko, null, 2)}\n`)
-
-  if (incremental && (await readJson(path.join(root, CRICKET_STATE_PATHS.challengers)))) {
-    console.log(`updated ${CRICKET_STATE_PATHS.elo} and ${CRICKET_STATE_PATHS.glicko}; batch-fit challengers left unchanged`)
-    return
-  }
 
   console.error(`cricket: walk ${records.length} rows for batch-fit features`)
   const rows = walkCricket({
