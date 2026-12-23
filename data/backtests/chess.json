@@ -52055,6 +52055,28 @@
       "city": null
     },
     {
+      "id": "lichess-5grRzp36",
+      "matchId": "5grRzp36",
+      "eventDate": "2026-12-17",
+      "eventName": "Round 7: Sethuraman, S.P. - Van Foreest, Lucas",
+      "eventTier": 4,
+      "personId": "Sethuraman, S.P.",
+      "opponentId": "Van Foreest, Lucas",
+      "outcome": "loss",
+      "scoreable": true,
+      "resultLabel": "0-1",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2556,
+      "blackElo": 2558,
+      "sourceUrl": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
+      "checkedOn": "2026-12-23",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
+      "city": null
+    },
+    {
       "id": "lichess-b6N5fSj7",
       "matchId": "b6N5fSj7",
       "eventDate": "2026-12-17",

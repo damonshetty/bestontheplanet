@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-23T05:20:52.043Z",
-  "asOf": "2026-12-23T05:20:52.043Z",
+  "generatedAt": "2026-12-23T13:32:04.380Z",
+  "asOf": "2026-12-23T13:32:04.380Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -2064,7 +2064,7 @@
       "sport": "chess",
       "startsAt": "2026-12-23T09:00:00.000Z",
       "lockedAt": "2026-12-23T05:20:52.043Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "chess-0.3.0-draft",
       "modelVersion": "0.3.0-draft",
       "fixture": "Sethuraman, S.P. vs Van Foreest, Lucas",
@@ -2084,7 +2084,11 @@
           "id": "Van Foreest, Lucas",
           "probability": 0.187329
         }
-      ]
+      ],
+      "actual": "Van Foreest, Lucas",
+      "brier": 1.027034,
+      "logLoss": 1.674889,
+      "correct": false
     },
     {
       "id": "e464299e-2a94-e551-acf4-bd93935627a9",
@@ -3877,6 +3881,38 @@
       "actual": "Nepal",
       "brier": 0.559771,
       "logLoss": 0.752986,
+      "correct": false
+    },
+    {
+      "id": "fe204ca4-d829-785a-a186-bbc7ffb6213c",
+      "matchId": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "sport": "chess",
+      "startsAt": "2026-12-23T09:00:00.000Z",
+      "lockedAt": "2026-12-23T05:20:52.043Z",
+      "status": "scored",
+      "modelName": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "fixture": "Sethuraman, S.P. vs Van Foreest, Lucas",
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
+      "sideA": "Sethuraman, S.P.",
+      "sideB": "Van Foreest, Lucas",
+      "outcomes": [
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.27146
+        },
+        {
+          "id": "draw",
+          "probability": 0.541211
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.187329
+        }
+      ],
+      "actual": "Van Foreest, Lucas",
+      "brier": 1.027034,
+      "logLoss": 1.674889,
       "correct": false
     }
   ],

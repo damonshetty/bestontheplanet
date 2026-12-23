@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-23T05:20:52.043Z",
+  "updatedAt": "2026-12-23T13:32:04.380Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2294,7 +2294,7 @@
       "name": "Sethuraman, S.P. vs Van Foreest, Lucas",
       "eventName": "Chessfestival Groningen 2026 | Open A",
       "startsAt": "2026-12-23T09:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "Sethuraman, S.P.",
@@ -2315,7 +2315,7 @@
       "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
       "city": null,
       "externalId": "5grRzp36",
-      "resultId": null,
+      "resultId": "lichess-5grRzp36",
       "lockMissed": false
     }
   ],
@@ -6634,6 +6634,24 @@
       "favouriteProbability": 0.539618,
       "bucket": "0.5–0.6",
       "resultId": "cricsheet-1525671"
+    },
+    {
+      "id": "eval-pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "fixtureId": "lichess-5grRzp36",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-23T13:32:04.380Z",
+      "actualId": "Van Foreest, Lucas",
+      "brier": 1.027034,
+      "logLoss": 1.674889,
+      "correct": false,
+      "probabilityOfActual": 0.187329,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.541211,
+      "bucket": "0.5–0.6",
+      "resultId": "lichess-5grRzp36"
     }
   ],
   "models": [
@@ -7237,10 +7255,10 @@
       "versionLabel": "0.3.0-draft",
       "sport": "chess",
       "role": "champion",
-      "n": 3,
-      "accuracy": 0.3333333333333333,
-      "brier": 0.8491404084923334,
-      "logLoss": 1.4541871289334187,
+      "n": 4,
+      "accuracy": 0.25,
+      "brier": 0.8936138144597501,
+      "logLoss": 1.509362559124238,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -7286,8 +7304,8 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 1,
-          "meanPredicted": 0.540284,
+          "count": 2,
+          "meanPredicted": 0.5407474999999999,
           "observed": 0
         },
         {

@@ -16,7 +16,7 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-23T05:20:52.043Z",
+    "trackUpdatedAt": "2026-12-23T13:32:04.380Z",
     "chessDatesFixedOn": "2026-12-23",
     "chessDatesRerunOn": "2026-12-01"
   },
@@ -3144,8 +3144,14 @@
       "fixtureSource": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
       "fixtureCheckedOn": "2026-12-23",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "Van Foreest, Lucas",
+        "correct": false,
+        "brier": 1.027034,
+        "logLoss": 1.674889,
+        "favouriteId": "draw"
+      }
     },
     {
       "id": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
@@ -3256,10 +3262,10 @@
       "evaluation": null
     }
   ],
-  "scored": 58,
+  "scored": 59,
   "trackRecord": {
     "locked": 77,
-    "scored": 58,
+    "scored": 59,
     "favouritesWon": 32,
     "cricket": {
       "n": 55,
