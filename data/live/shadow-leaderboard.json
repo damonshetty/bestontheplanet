@@ -6,7 +6,7 @@
   "officialForecast": "champion",
   "promotion": "manual-only",
   "autoPromote": false,
-  "updatedAt": "2026-12-22T05:20:48.170Z",
+  "updatedAt": "2026-12-23T05:20:52.043Z",
   "rules": {
     "lock": "A shadow forecast is written once per fixture, beside the champion lock, and only while the start is still ahead. It is never backfilled and never shown as the official forecast.",
     "score": "Champion and challenger are scored on the same fixtures, the ones with both a champion evaluation and a shadow forecast, using the same result.",
@@ -485,6 +485,35 @@
         {
           "id": "England",
           "probability": 0.334725
+        }
+      ]
+    },
+    {
+      "id": "shadow-lichess-5grRzp36-logistic-multinomial",
+      "fixtureId": "lichess-5grRzp36",
+      "sport": "chess",
+      "challengerId": "logistic-multinomial",
+      "championPredictionId": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "championModelId": "chess-0.3.0-draft",
+      "shadowLockedAt": "2026-12-23T05:20:52.043Z",
+      "championLockedAt": "2026-12-23T05:20:52.043Z",
+      "startsAt": "2026-12-23T09:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2026-12-23",
+      "trainN": 2370,
+      "homeUsed": false,
+      "probabilities": [
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.272851
+        },
+        {
+          "id": "draw",
+          "probability": 0.573878
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.153271
         }
       ]
     }
@@ -1371,8 +1400,8 @@
       "sport": "chess",
       "championId": "chess-0.3.0-draft",
       "challengerId": "logistic-multinomial",
-      "shadowLocked": 0,
-      "awaitingResult": 0,
+      "shadowLocked": 1,
+      "awaitingResult": 1,
       "skipped": 4,
       "windows": [
         {

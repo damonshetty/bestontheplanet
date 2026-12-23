@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-22T05:20:48.170Z",
-    "chessDatesFixedOn": "2026-12-22",
+    "trackUpdatedAt": "2026-12-23T05:20:52.043Z",
+    "chessDatesFixedOn": "2026-12-23",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -3117,6 +3117,37 @@
       "evaluation": null
     },
     {
+      "id": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Sethuraman, S.P. vs Van Foreest, Lucas",
+      "event": "Chessfestival Groningen 2026 | Open A",
+      "format": null,
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
+      "startsAt": "2026-12-23T09:00:00.000Z",
+      "lockedAt": "2026-12-23T05:20:52.043Z",
+      "model": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "probabilities": [
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.27146
+        },
+        {
+          "id": "draw",
+          "probability": 0.541211
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.187329
+        }
+      ],
+      "fixtureSource": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
+      "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
+      "fixtureCheckedOn": "2026-12-23",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
       "id": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
       "sport": "cricket",
       "fixture": "India vs Sri Lanka, 2nd T20I",
@@ -3227,7 +3258,7 @@
   ],
   "scored": 58,
   "trackRecord": {
-    "locked": 76,
+    "locked": 77,
     "scored": 58,
     "favouritesWon": 32,
     "cricket": {

@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-22T05:20:48.170Z",
+  "updatedAt": "2026-12-23T05:20:52.043Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2285,6 +2285,36 @@
       "venue": "Geneva, Switzerland",
       "city": null,
       "externalId": "rslBKIa3",
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "lichess-5grRzp36",
+      "sport": "chess",
+      "name": "Sethuraman, S.P. vs Van Foreest, Lucas",
+      "eventName": "Chessfestival Groningen 2026 | Open A",
+      "startsAt": "2026-12-23T09:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Sethuraman, S.P.",
+          "side": "a"
+        },
+        {
+          "personId": "Van Foreest, Lucas",
+          "side": "b"
+        }
+      ],
+      "timeControl": "classical",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
+      "checkedOn": "2026-12-23",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "enteredBy": "lichess",
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-7/mtkgnjBE/5grRzp36",
+      "city": null,
+      "externalId": "5grRzp36",
       "resultId": null,
       "lockMissed": false
     }
@@ -5506,6 +5536,55 @@
           "deviation": 96.22,
           "low": 1379.63,
           "high": 1756.8
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "fixtureId": "lichess-5grRzp36",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-23T05:20:52.043Z",
+      "startsAt": "2026-12-23T09:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.27146
+        },
+        {
+          "id": "draw",
+          "probability": 0.541211
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.187329
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Sethuraman, S.P.",
+        "personB": "Van Foreest, Lucas",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Sethuraman, S.P.",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Van Foreest, Lucas",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
         }
       ],
       "replay": false
