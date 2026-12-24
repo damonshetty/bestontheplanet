@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-24T05:20:52.699Z",
-    "chessDatesFixedOn": "2026-12-23",
+    "trackUpdatedAt": "2026-12-24T14:46:15.688Z",
+    "chessDatesFixedOn": "2026-12-24",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -3208,8 +3208,14 @@
       "fixtureSource": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
       "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
       "fixtureCheckedOn": "2026-12-24",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "draw",
+        "correct": true,
+        "brier": 0.25578,
+        "logLoss": 0.532628,
+        "favouriteId": "draw"
+      }
     },
     {
       "id": "pred-aus-nz-test-2026-12-26-cricket-0.2.0-draft",
@@ -3293,11 +3299,11 @@
       "evaluation": null
     }
   ],
-  "scored": 59,
+  "scored": 60,
   "trackRecord": {
     "locked": 78,
-    "scored": 59,
-    "favouritesWon": 32,
+    "scored": 60,
+    "favouritesWon": 33,
     "cricket": {
       "n": 55,
       "accuracy": 0.5636363636363636,

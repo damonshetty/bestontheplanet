@@ -3,7 +3,7 @@
   "publication": "backtest-only",
   "publicSite": false,
   "sport": "chess",
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-24",
   "licence": {
     "name": "CC0 1.0 Universal",
     "uri": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -52624,6 +52624,28 @@
       "credit": "Lichess data, CC0. https://lichess.org/",
       "secondSourceUrl": null,
       "venue": "https://lichess.org/broadcast/magistral-szmetan-giardelli-2026/round-9/pOLBhBFa/uRufJfyJ",
+      "city": null
+    },
+    {
+      "id": "lichess-JS4wYjJz",
+      "matchId": "JS4wYjJz",
+      "eventDate": "2026-12-23",
+      "eventName": "Round 9: Beerdsen, Thomas - Van Foreest, Lucas",
+      "eventTier": 4,
+      "personId": "Beerdsen, Thomas",
+      "opponentId": "Van Foreest, Lucas",
+      "outcome": "draw",
+      "scoreable": true,
+      "resultLabel": "1/2-1/2",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2514,
+      "blackElo": 2558,
+      "sourceUrl": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "checkedOn": "2026-12-24",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
       "city": null
     }
   ]
