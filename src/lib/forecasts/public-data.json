@@ -16,7 +16,7 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-23T13:32:04.380Z",
+    "trackUpdatedAt": "2026-12-24T05:20:52.699Z",
     "chessDatesFixedOn": "2026-12-23",
     "chessDatesRerunOn": "2026-12-01"
   },
@@ -3181,6 +3181,37 @@
       "evaluation": null
     },
     {
+      "id": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Beerdsen, Thomas vs Van Foreest, Lucas",
+      "event": "Chessfestival Groningen 2026 | Open A",
+      "format": null,
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "startsAt": "2026-12-24T09:00:00.000Z",
+      "lockedAt": "2026-12-24T05:20:52.699Z",
+      "model": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "probabilities": [
+        {
+          "id": "Beerdsen, Thomas",
+          "probability": 0.207072
+        },
+        {
+          "id": "draw",
+          "probability": 0.58706
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.205868
+        }
+      ],
+      "fixtureSource": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
+      "fixtureCheckedOn": "2026-12-24",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
       "id": "pred-aus-nz-test-2026-12-26-cricket-0.2.0-draft",
       "sport": "cricket",
       "fixture": "Australia vs New Zealand, 3rd Test",
@@ -3264,7 +3295,7 @@
   ],
   "scored": 59,
   "trackRecord": {
-    "locked": 77,
+    "locked": 78,
     "scored": 59,
     "favouritesWon": 32,
     "cricket": {

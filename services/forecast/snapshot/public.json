@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-23T13:32:04.380Z",
-  "asOf": "2026-12-23T13:32:04.380Z",
+  "generatedAt": "2026-12-24T05:20:52.699Z",
+  "asOf": "2026-12-24T05:20:52.699Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -2112,6 +2112,34 @@
         {
           "id": "Sri Lanka",
           "probability": 0.327044
+        }
+      ]
+    },
+    {
+      "id": "fdcc3e19-4e1b-e85a-93f3-0893ce1ce563",
+      "matchId": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+      "sport": "chess",
+      "startsAt": "2026-12-24T09:00:00.000Z",
+      "lockedAt": "2026-12-24T05:20:52.699Z",
+      "status": "locked",
+      "modelName": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "fixture": "Beerdsen, Thomas vs Van Foreest, Lucas",
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "sideA": "Beerdsen, Thomas",
+      "sideB": "Van Foreest, Lucas",
+      "outcomes": [
+        {
+          "id": "Beerdsen, Thomas",
+          "probability": 0.207072
+        },
+        {
+          "id": "draw",
+          "probability": 0.58706
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.205868
         }
       ]
     },

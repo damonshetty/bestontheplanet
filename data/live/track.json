@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-23T13:32:04.380Z",
+  "updatedAt": "2026-12-24T05:20:52.699Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2316,6 +2316,36 @@
       "city": null,
       "externalId": "5grRzp36",
       "resultId": "lichess-5grRzp36",
+      "lockMissed": false
+    },
+    {
+      "id": "lichess-JS4wYjJz",
+      "sport": "chess",
+      "name": "Beerdsen, Thomas vs Van Foreest, Lucas",
+      "eventName": "Chessfestival Groningen 2026 | Open A",
+      "startsAt": "2026-12-24T09:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Beerdsen, Thomas",
+          "side": "a"
+        },
+        {
+          "personId": "Van Foreest, Lucas",
+          "side": "b"
+        }
+      ],
+      "timeControl": "classical",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "checkedOn": "2026-12-24",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "enteredBy": "lichess",
+      "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "city": null,
+      "externalId": "JS4wYjJz",
+      "resultId": null,
       "lockMissed": false
     }
   ],
@@ -5585,6 +5615,55 @@
           "deviation": 350,
           "low": 814,
           "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+      "fixtureId": "lichess-JS4wYjJz",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-24T05:20:52.699Z",
+      "startsAt": "2026-12-24T09:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Beerdsen, Thomas",
+          "probability": 0.207072
+        },
+        {
+          "id": "draw",
+          "probability": 0.58706
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.205868
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Beerdsen, Thomas",
+        "personB": "Van Foreest, Lucas",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Beerdsen, Thomas",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Van Foreest, Lucas",
+          "rating": 1516,
+          "deviation": 290.48,
+          "low": 946.66,
+          "high": 2085.34
         }
       ],
       "replay": false
