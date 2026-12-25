@@ -6,7 +6,7 @@
   "officialForecast": "champion",
   "promotion": "manual-only",
   "autoPromote": false,
-  "updatedAt": "2026-12-24T05:20:52.699Z",
+  "updatedAt": "2026-12-25T05:20:55.043Z",
   "rules": {
     "lock": "A shadow forecast is written once per fixture, beside the champion lock, and only while the start is still ahead. It is never backfilled and never shown as the official forecast.",
     "score": "Champion and challenger are scored on the same fixtures, the ones with both a champion evaluation and a shadow forecast, using the same result.",
@@ -862,6 +862,27 @@
         "logLoss": 1.875548,
         "brier": 1.120734
       }
+    },
+    {
+      "fixtureId": "lichess-JS4wYjJz",
+      "sport": "chess",
+      "startsAt": "2026-12-24T09:00:00.000Z",
+      "scoredAt": "2026-12-25T05:20:55.043Z",
+      "actualId": "draw",
+      "resultId": "lichess-JS4wYjJz",
+      "champion": {
+        "predictionId": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+        "modelId": "chess-0.3.0-draft",
+        "probabilityOfActual": 0.58706,
+        "logLoss": 0.532628,
+        "brier": 0.25578
+      },
+      "challenger": {
+        "shadowId": "shadow-lichess-JS4wYjJz-logistic-multinomial",
+        "probabilityOfActual": 0.585966,
+        "logLoss": 0.534494,
+        "brier": 0.257357
+      }
     }
   ],
   "skipped": [
@@ -1451,53 +1472,53 @@
       "championId": "chess-0.3.0-draft",
       "challengerId": "logistic-multinomial",
       "shadowLocked": 2,
-      "awaitingResult": 1,
+      "awaitingResult": 0,
       "skipped": 4,
       "windows": [
         {
           "window": "all",
-          "n": 1,
+          "n": 2,
           "complete": true,
           "champion": {
-            "logLoss": 1.674889,
-            "brier": 1.027034
+            "logLoss": 1.1037585,
+            "brier": 0.6414070000000001
           },
           "challenger": {
-            "logLoss": 1.875548,
-            "brier": 1.120734
+            "logLoss": 1.205021,
+            "brier": 0.6890455
           },
-          "logLossGain": -0.20065899999999992,
-          "brierGain": -0.0936999999999999
+          "logLossGain": -0.10126249999999981,
+          "brierGain": -0.04763849999999992
         },
         {
           "window": "last-30",
-          "n": 1,
+          "n": 2,
           "complete": false,
           "champion": {
-            "logLoss": 1.674889,
-            "brier": 1.027034
+            "logLoss": 1.1037585,
+            "brier": 0.6414070000000001
           },
           "challenger": {
-            "logLoss": 1.875548,
-            "brier": 1.120734
+            "logLoss": 1.205021,
+            "brier": 0.6890455
           },
-          "logLossGain": -0.20065899999999992,
-          "brierGain": -0.0936999999999999
+          "logLossGain": -0.10126249999999981,
+          "brierGain": -0.04763849999999992
         },
         {
           "window": "last-90",
-          "n": 1,
+          "n": 2,
           "complete": false,
           "champion": {
-            "logLoss": 1.674889,
-            "brier": 1.027034
+            "logLoss": 1.1037585,
+            "brier": 0.6414070000000001
           },
           "challenger": {
-            "logLoss": 1.875548,
-            "brier": 1.120734
+            "logLoss": 1.205021,
+            "brier": 0.6890455
           },
-          "logLossGain": -0.20065899999999992,
-          "brierGain": -0.0936999999999999
+          "logLossGain": -0.10126249999999981,
+          "brierGain": -0.04763849999999992
         }
       ],
       "calibration": {
@@ -1547,9 +1568,9 @@
             "label": "0.5–0.6",
             "lower": 0.5,
             "upper": 0.6,
-            "count": 1,
-            "meanPredicted": 0.541211,
-            "observed": 0
+            "count": 2,
+            "meanPredicted": 0.5641355,
+            "observed": 0.5
           },
           {
             "label": "0.6–0.7",
@@ -1629,9 +1650,9 @@
             "label": "0.5–0.6",
             "lower": 0.5,
             "upper": 0.6,
-            "count": 1,
-            "meanPredicted": 0.573878,
-            "observed": 0
+            "count": 2,
+            "meanPredicted": 0.579922,
+            "observed": 0.5
           },
           {
             "label": "0.6–0.7",
@@ -1671,13 +1692,13 @@
         "sport": "chess",
         "status": "insufficient-sample",
         "eligible": false,
-        "n": 1,
+        "n": 2,
         "minSample": 30,
         "bar": 0.01,
-        "championLogLoss": 1.674889,
-        "challengerLogLoss": 1.875548,
-        "logLossGain": -0.20065899999999992,
-        "reason": "1 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
+        "championLogLoss": 1.1037585,
+        "challengerLogLoss": 1.205021,
+        "logLossGain": -0.10126249999999981,
+        "reason": "2 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
         "autoPromoted": false,
         "promotion": "manual-only",
         "signOff": null

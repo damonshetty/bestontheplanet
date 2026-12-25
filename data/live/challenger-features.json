@@ -236,7 +236,7 @@
   "builtAt": "2026-12-14T20:27:00.000Z",
   "coveredThrough": {
     "cricket": "2026-12-21",
-    "chess": "2026-12-21"
+    "chess": "2026-12-23"
   },
   "columns": [
     "id",
@@ -80896,6 +80896,16 @@
       0,
       0,
       0
+    ],
+    [
+      "lichess-JS4wYjJz",
+      "2026-12-23",
+      "classical",
+      "Beerdsen, Thomas",
+      "Van Foreest, Lucas",
+      -0.295556,
+      0,
+      1
     ]
   ]
 }

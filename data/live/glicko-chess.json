@@ -1,7 +1,7 @@
 {
   "schema": "glicko-chess/1",
-  "asOfDate": "2026-12-21",
-  "matchCount": 2382,
+  "asOfDate": "2026-12-23",
+  "matchCount": 2383,
   "whiteElo": 100,
   "nu0": 2.4,
   "nuSlope": 0.5,
@@ -201,6 +201,12 @@
       "rd": 106.65944623045878,
       "sigma": 0.059988640083768224,
       "lastDate": "2025-11-02"
+    },
+    "Beerdsen, Thomas": {
+      "rating": 1500,
+      "rd": 290.31896161384265,
+      "sigma": 0.05999896144314354,
+      "lastDate": "2026-12-23"
     },
     "Bellahcene, Bilel": {
       "rating": 1330.9523514637115,
@@ -2019,6 +2025,12 @@
       "rd": 79.8653114834992,
       "sigma": 0.0599400146356098,
       "lastDate": "2026-08-19"
+    },
+    "Van Foreest, Lucas": {
+      "rating": 1500,
+      "rd": 290.31896161384265,
+      "sigma": 0.05999896144314354,
+      "lastDate": "2026-12-23"
     },
     "Velten, Paul": {
       "rating": 1423.3113356931362,

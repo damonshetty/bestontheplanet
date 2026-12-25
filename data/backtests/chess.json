@@ -3,7 +3,7 @@
   "publication": "backtest-only",
   "publicSite": false,
   "sport": "chess",
-  "checkedOn": "2026-12-24",
+  "checkedOn": "2026-12-25",
   "licence": {
     "name": "CC0 1.0 Universal",
     "uri": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -52316,6 +52316,28 @@
       "credit": "Lichess data, CC0. https://lichess.org/",
       "secondSourceUrl": null,
       "venue": "Nitra, Slovakia",
+      "city": null
+    },
+    {
+      "id": "lichess-QSw3DhH3",
+      "matchId": "QSw3DhH3",
+      "eventDate": "2026-12-19",
+      "eventName": "Round 9: Eugene, Floryan - Donchenko, Alexander",
+      "eventTier": 4,
+      "personId": "Eugene, Floryan",
+      "opponentId": "Donchenko, Alexander",
+      "outcome": "draw",
+      "scoreable": true,
+      "resultLabel": "1/2-1/2",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2512,
+      "blackElo": 2606,
+      "sourceUrl": "https://lichess.org/broadcast/open-de-vandoeuvre-2026-open-a/round-9/wgZdtlYw/QSw3DhH3",
+      "checkedOn": "2026-12-25",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/open-de-vandoeuvre-2026-open-a/round-9/wgZdtlYw/QSw3DhH3",
       "city": null
     },
     {
