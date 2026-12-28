@@ -1,10 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import { readBacktestDataset } from '../backtests/dataset'
+import { readBacktestDataset, toStudyResults } from '../backtests/dataset'
+import type { BacktestRecord } from '../backtests/types'
 import { fitForest } from '../challengers/forest'
 import { fitGbdt } from '../challengers/gbdt'
-import { captureEloChessState, parseEloChessState, updateEloChessFromState } from '../challengers/elo-chess'
+import { captureEloChessState, parseEloChessState, updateEloChessFromState, type EloChessState } from '../challengers/elo-chess'
 import {
   captureGlickoChessState,
   fitGlickoChess,
@@ -58,6 +59,21 @@ function sameFit(
   return saved.whiteElo === fit.whiteElo && saved.nu0 === fit.nu0 && saved.nuSlope === fit.nuSlope
 }
 
+function archiveGameIds(records: BacktestRecord[]): Set<string> {
+  return new Set(
+    toStudyResults(records)
+      .filter((result) => result.opponentId && (result.outcome === 'win' || result.outcome === 'loss' || result.outcome === 'draw'))
+      .map((result) => result.id),
+  )
+}
+
+/** Incremental updates only apply games after `asOfDate`. Late archive rows on earlier dates need a full rebuild. */
+export function savedChessEloCoversArchive(saved: EloChessState, records: BacktestRecord[]): boolean {
+  const archive = archiveGameIds(records)
+  if (saved.results.length !== archive.size || saved.matchCount !== archive.size) return false
+  return saved.results.every((row) => archive.has(row.id))
+}
+
 export async function refreshChessModelState(
   root = process.cwd(),
   options: { incremental?: boolean; quiet?: boolean } = {},
@@ -73,9 +89,11 @@ export async function refreshChessModelState(
   }
 
   const eloPath = path.join(root, CHESS_STATE_PATHS.elo)
-  const savedElo = incremental ? await readJson(eloPath) : null
-  const elo = savedElo
-    ? updateEloChessFromState(parseEloChessState(savedElo), records)
+  const savedEloRaw = incremental ? await readJson(eloPath) : null
+  const parsedElo = savedEloRaw ? parseEloChessState(savedEloRaw) : null
+  const eloCurrent = parsedElo != null && savedChessEloCoversArchive(parsedElo, records)
+  const elo = eloCurrent
+    ? updateEloChessFromState(parsedElo, records)
     : captureEloChessState({
         records,
         config: champion.parameters,
@@ -90,7 +108,7 @@ export async function refreshChessModelState(
   const savedGlicko = incremental ? await readJson(glickoPath) : null
   const parsedGlicko = savedGlicko ? parseGlickoChessState(savedGlicko) : null
   const glicko =
-    parsedGlicko && sameFit(parsedGlicko, trainFit)
+    eloCurrent && parsedGlicko && sameFit(parsedGlicko, trainFit) && parsedGlicko.matchCount === games.length
       ? updateGlickoChessFromState(parsedGlicko, games).state
       : captureGlickoChessState(games, trainFit)
   await writeFile(glickoPath, `${JSON.stringify(glicko, null, 2)}\n`)

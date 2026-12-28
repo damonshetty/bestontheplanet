@@ -12,7 +12,8 @@ import {
 } from '../lib/live/github'
 import { runLiveJob, type LiveJobResult } from '../lib/live/job'
 import { runPrestartRetry } from '../lib/live/lock-check'
-import { chooseCommitFiles, COMMIT_PATHS, SYNC_PATHS, type FileMap } from '../lib/live/persist'
+import { chooseCommitFiles, COMMIT_PATHS, PUBLIC_DATA_PATH, reconcilePublicDataTrackTimestamp, SYNC_PATHS, TRACK_PATH, type FileMap } from '../lib/live/persist'
+import { writeChallengerPublic } from './challengers'
 import { writeCalibrationFile } from '../lib/monitoring/alert'
 import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
 
@@ -43,9 +44,17 @@ async function main() {
   }
 }
 
+async function reconcileBakedTrackTimestamp(root: string, before: FileMap) {
+  const after = await readLocal(root, [TRACK_PATH, PUBLIC_DATA_PATH])
+  if (!before[TRACK_PATH] || !after[TRACK_PATH] || !after[PUBLIC_DATA_PATH]) return
+  const reconciled = reconcilePublicDataTrackTimestamp(before[TRACK_PATH], after[TRACK_PATH], after[PUBLIC_DATA_PATH])
+  if (reconciled !== after[PUBLIC_DATA_PATH]) await writeFile(path.join(root, PUBLIC_DATA_PATH), reconciled)
+}
+
 async function runDry(root: string) {
   const before = await readLocal(root, COMMIT_PATHS)
   const baked = await runAndBake(root)
+  await reconcileBakedTrackTimestamp(root, before)
   const files = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   return report({ dryRun: true, pushed: false, commit: null, files, result: baked.result, calibrationAlert: baked.calibrationAlert })
 }
@@ -66,6 +75,7 @@ async function runLive(root: string) {
   await writeMap(root, parent.files)
   const before = pick(parent.files, COMMIT_PATHS)
   let baked = await runAndBake(root)
+  await reconcileBakedTrackTimestamp(root, before)
   let chosen = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   if (chosen.length === 0) {
     return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert })
@@ -80,6 +90,7 @@ async function runLive(root: string) {
     await writeMap(root, parent.files)
     const againBefore = pick(parent.files, COMMIT_PATHS)
     baked = await runAndBake(root)
+    await reconcileBakedTrackTimestamp(root, againBefore)
     chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
     if (chosen.length === 0) {
       return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert })
@@ -146,6 +157,8 @@ async function runAndBake(root: string): Promise<{ result: LiveJobResult; calibr
   await mkdir(path.dirname(path.join(root, 'src/lib/forecasts/public-data.json')), { recursive: true })
   await writeFile(path.join(root, 'src/lib/forecasts/public-data.json'), `${JSON.stringify(baked, null, 2)}\n`)
   writePublishedSnapshot(root)
+  const dryRun = process.argv.includes('--dry-run') || process.env.CHESS_LOCK_DRY_RUN === 'true'
+  if (!dryRun) await writeChallengerPublic(root, true)
   const calibration = writeCalibrationFile(root)
   return { result, calibrationAlert: calibration.alert }
 }

@@ -18,7 +18,7 @@ import {
   resolveWriteToken,
   type GitHubRequest,
 } from './github'
-import { chooseCommitFiles, CRICKET_PATH, PUBLIC_DATA_PATH, RUN_LOG_PATH, SERVICE_SNAPSHOT_PATH, TRACK_PATH } from './persist'
+import { chooseCommitFiles, CRICKET_PATH, PUBLIC_DATA_PATH, reconcilePublicDataTrackTimestamp, RUN_LOG_PATH, SERVICE_SNAPSHOT_PATH, TRACK_PATH } from './persist'
 import { buildPublishedSnapshot, PUBLIC_DISCLAIMER, PUBLIC_DISCLAIMER_URL, stableForecastId } from './publish-snapshot'
 import { emptyTrack } from './store'
 import type { LiveFixture, LiveTrack } from './types'
@@ -182,6 +182,21 @@ describe('nightly scoring and persist', () => {
       },
     )
     expect(files).toEqual([CRICKET_PATH, TRACK_PATH, RUN_LOG_PATH, PUBLIC_DATA_PATH, SERVICE_SNAPSHOT_PATH])
+  })
+
+  it('keeps baked trackUpdatedAt aligned when track.json itself is only restamped', () => {
+    const beforeTrack = JSON.stringify({ updatedAt: '2026-12-24T14:46:15.688Z', predictions: [{ id: 'pred-1' }], evaluations: [] })
+    const stampedTrack = JSON.stringify({ updatedAt: '2026-12-28T15:01:11.863Z', predictions: [{ id: 'pred-1' }], evaluations: [] })
+    const baked = `${JSON.stringify({ checked: { trackUpdatedAt: '2026-12-28T15:01:11.863Z', chessDatesFixedOn: '2026-12-28' }, scored: 0 }, null, 2)}\n`
+    const reconciled = reconcilePublicDataTrackTimestamp(beforeTrack, stampedTrack, baked)
+    expect(JSON.parse(reconciled).checked.trackUpdatedAt).toBe('2026-12-24T14:46:15.688Z')
+    expect(JSON.parse(reconciled).checked.chessDatesFixedOn).toBe('2026-12-28')
+    const scoredTrack = JSON.stringify({
+      updatedAt: '2026-12-28T15:01:11.863Z',
+      predictions: [{ id: 'pred-1' }],
+      evaluations: [{ id: 'eval-1' }],
+    })
+    expect(reconcilePublicDataTrackTimestamp(beforeTrack, scoredTrack, baked)).toBe(baked)
   })
 
   it('uses the noreply author and does not push on a dry run', async () => {

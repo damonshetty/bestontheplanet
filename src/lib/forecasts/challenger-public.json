@@ -12,8 +12,8 @@
       "trainTo": "2025-12-29",
       "trainN": 6127,
       "testFrom": "2026-01-04",
-      "testTo": "2026-12-19",
-      "testN": 744,
+      "testTo": "2026-12-21",
+      "testN": 753,
       "features": "Pre-match blended Elo gap from the cricket champion, divided by the Elo scale of 400. Side A is the alphabetically first side, so the gap does not depend on who won. Home is +1 when side A is at home, −1 when side B is at home, and 0 at a neutral venue. There is no intercept, so swapping the sides swaps the probability. Home is kept only when it lowers log loss on the training matches.",
       "homeUsed": true,
       "homeNote": "Home is included. On the training matches it lowered log loss by 0.0064, from matches before the cut-off only.",
@@ -25,45 +25,45 @@
           "role": "champion",
           "description": "Elo-style champion, walk-forward on earlier matches only. Draws are not scored.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.6563402207364357,
-            "brier": 0.4643347716001853,
-            "accuracy": 0.5967741935483871
+            "n": 753,
+            "logLoss": 0.657910513894483,
+            "brier": 0.46586870232255045,
+            "accuracy": 0.5922974767596282
           },
           "byFormat": [
             {
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.6422308792454797,
-                "brier": 0.4505232609046544,
-                "accuracy": 0.625
+                "n": 26,
+                "logLoss": 0.6526469879514576,
+                "brier": 0.4607752676322293,
+                "accuracy": 0.5769230769230769
               }
             },
             {
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
-                "logLoss": 0.6486798341389192,
-                "brier": 0.45697967339500956,
-                "accuracy": 0.6097560975609756
+                "n": 577,
+                "logLoss": 0.6497432099550832,
+                "brier": 0.4580225201107302,
+                "accuracy": 0.6065857885615251
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
-                "logLoss": 0.6887764269197038,
-                "brier": 0.4955217758910313,
-                "accuracy": 0.541095890410959
+                "n": 150,
+                "logLoss": 0.6902397542114964,
+                "brier": 0.4969332119103413,
+                "accuracy": 0.54
               }
             }
           ],
           "logLossGainVsChampion": 0,
-          "skillVsBaseline": 0.0531012184075782,
+          "skillVsBaseline": 0.05083576425572067,
           "beatsChampionBy001": false
         },
         {
@@ -72,45 +72,45 @@
           "role": "challenger",
           "description": "Binary logistic regression on the pre-match rating gap.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.6485059753047642,
-            "brier": 0.457552822916461,
-            "accuracy": 0.6061827956989247
+            "n": 753,
+            "logLoss": 0.650755464834691,
+            "brier": 0.4597218646564061,
+            "accuracy": 0.601593625498008
           },
           "byFormat": [
             {
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.6020773202184855,
-                "brier": 0.4137564746729833,
-                "accuracy": 0.6666666666666666
+                "n": 26,
+                "logLoss": 0.6303881408209584,
+                "brier": 0.4410924271297482,
+                "accuracy": 0.6153846153846154
               }
             },
             {
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
-                "logLoss": 0.6404131748642728,
-                "brier": 0.4500733680241965,
-                "accuracy": 0.6167247386759582
+                "n": 577,
+                "logLoss": 0.6417807430631342,
+                "brier": 0.45139786278548466,
+                "accuracy": 0.6135181975736569
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
-                "logLoss": 0.6879549833521111,
-                "brier": 0.49415775076579616,
-                "accuracy": 0.5547945205479452
+                "n": 150,
+                "logLoss": 0.6888085640783268,
+                "brier": 0.49497062769116934,
+                "accuracy": 0.5533333333333333
               }
             }
           ],
-          "logLossGainVsChampion": 0.00783424543167155,
-          "skillVsBaseline": 0.06440364544095778,
+          "logLossGainVsChampion": 0.007155049059791918,
+          "skillVsBaseline": 0.06115831805159977,
           "beatsChampionBy001": false
         },
         {
@@ -119,45 +119,45 @@
           "role": "challenger",
           "description": "Shallow softmax trees on the rating gap and home flag, depth 3, learning rate 0.08, L2 leaves.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.6549315285117043,
-            "brier": 0.4631047896411307,
-            "accuracy": 0.6075268817204301
+            "n": 753,
+            "logLoss": 0.6564034285637474,
+            "brier": 0.46454239856897983,
+            "accuracy": 0.6055776892430279
           },
           "byFormat": [
             {
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.6310032619708207,
-                "brier": 0.44038114349463703,
-                "accuracy": 0.6666666666666666
+                "n": 26,
+                "logLoss": 0.6482139332245654,
+                "brier": 0.45729141641054566,
+                "accuracy": 0.6153846153846154
               }
             },
             {
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
-                "logLoss": 0.6485822118065229,
-                "brier": 0.45701629367269964,
-                "accuracy": 0.6184668989547039
+                "n": 577,
+                "logLoss": 0.6494973500695439,
+                "brier": 0.4579121440553211,
+                "accuracy": 0.6169844020797227
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
-                "logLoss": 0.6838273243045503,
-                "brier": 0.490777147130137,
-                "accuracy": 0.5547945205479452
+                "n": 150,
+                "logLoss": 0.6843883230302436,
+                "brier": 0.49130361450564614,
+                "accuracy": 0.56
               }
             }
           ],
-          "logLossGainVsChampion": 0.0014086922247313893,
-          "skillVsBaseline": 0.0551335316943371,
+          "logLossGainVsChampion": 0.0015070853307355137,
+          "skillVsBaseline": 0.05301002878856931,
           "beatsChampionBy001": false
         },
         {
@@ -166,45 +166,45 @@
           "role": "challenger",
           "description": "True Glicko-2 rating, RD and volatility, then a home edge fit on training matches. Cricket has no draw.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.5658975817207529,
-            "brier": 0.3888609930484128,
-            "accuracy": 0.6868279569892473
+            "n": 753,
+            "logLoss": 0.5688842601660552,
+            "brier": 0.39165433191694216,
+            "accuracy": 0.6826029216467463
           },
           "byFormat": [
             {
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.5623546929826134,
-                "brier": 0.380900444401381,
-                "accuracy": 0.6666666666666666
+                "n": 26,
+                "logLoss": 0.5945622384421793,
+                "brier": 0.4116642701957961,
+                "accuracy": 0.6153846153846154
               }
             },
             {
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
-                "logLoss": 0.5350368263856873,
-                "brier": 0.36292656889987823,
-                "accuracy": 0.7212543554006968
+                "n": 577,
+                "logLoss": 0.5366765855848804,
+                "brier": 0.3644358551193828,
+                "accuracy": 0.7192374350086655
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
-                "logLoss": 0.6878092453648826,
-                "brier": 0.4921309425606575,
-                "accuracy": 0.5547945205479452
+                "n": 150,
+                "logLoss": 0.6883255988204456,
+                "brier": 0.4928863500298862,
+                "accuracy": 0.5533333333333333
               }
             }
           ],
-          "logLossGainVsChampion": 0.09044263901568284,
-          "skillVsBaseline": 0.18358236520041427,
+          "logLossGainVsChampion": 0.08902625372842776,
+          "skillVsBaseline": 0.17927349901864598,
           "beatsChampionBy001": true
         },
         {
@@ -213,45 +213,45 @@
           "role": "challenger",
           "description": "Two-outcome cumulative link: one cut between a win for side B and a win for side A. Draws are not scored.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.6493122819062178,
-            "brier": 0.4582416536008513,
-            "accuracy": 0.6169354838709677
+            "n": 753,
+            "logLoss": 0.6515175558515927,
+            "brier": 0.4603843072954702,
+            "accuracy": 0.6122177954847278
           },
           "byFormat": [
             {
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.6043509041818376,
-                "brier": 0.4159661018333061,
-                "accuracy": 0.6666666666666666
+                "n": 26,
+                "logLoss": 0.6323185857077929,
+                "brier": 0.4430842667126393,
+                "accuracy": 0.6153846153846154
               }
             },
             {
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
-                "logLoss": 0.6411330570717303,
-                "brier": 0.45070889355779487,
-                "accuracy": 0.6376306620209059
+                "n": 577,
+                "logLoss": 0.6423805814094163,
+                "brier": 0.45192460900929154,
+                "accuracy": 0.634315424610052
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
-                "logLoss": 0.6888598717718445,
-                "brier": 0.49480615707438474,
-                "accuracy": 0.5273972602739726
+                "n": 150,
+                "logLoss": 0.6899922723640938,
+                "brier": 0.4959246204039979,
+                "accuracy": 0.5266666666666666
               }
             }
           ],
-          "logLossGainVsChampion": 0.007027938830217906,
-          "skillVsBaseline": 0.06324039090560463,
+          "logLossGainVsChampion": 0.0063929580428903066,
+          "skillVsBaseline": 0.06005885312080972,
           "beatsChampionBy001": false
         },
         {
@@ -260,45 +260,45 @@
           "role": "challenger",
           "description": "One hidden layer, fixed seed, L2, two-way softmax on the rating gap and home flag.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.6607528574066857,
-            "brier": 0.4683302750076036,
-            "accuracy": 0.614247311827957
+            "n": 753,
+            "logLoss": 0.662125230580568,
+            "brier": 0.4696852146711298,
+            "accuracy": 0.6082337317397079
           },
           "byFormat": [
             {
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.6276980616526905,
-                "brier": 0.43632268576660066,
-                "accuracy": 0.625
+                "n": 26,
+                "logLoss": 0.6497969931758454,
+                "brier": 0.45804024867288445,
+                "accuracy": 0.5769230769230769
               }
             },
             {
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
-                "logLoss": 0.656082948430722,
-                "brier": 0.4637947922161378,
-                "accuracy": 0.6376306620209059
+                "n": 577,
+                "logLoss": 0.656674285941818,
+                "brier": 0.464380646917741,
+                "accuracy": 0.634315424610052
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
-                "logLoss": 0.6845463015868136,
-                "brier": 0.4914230781862736,
-                "accuracy": 0.5205479452054794
+                "n": 150,
+                "logLoss": 0.685230092107777,
+                "brier": 0.49210857940219666,
+                "accuracy": 0.5133333333333333
               }
             }
           ],
-          "logLossGainVsChampion": -0.0044126366702499364,
-          "skillVsBaseline": 0.04673512936616386,
+          "logLossGainVsChampion": -0.004214716686085085,
+          "skillVsBaseline": 0.04475521339395383,
           "beatsChampionBy001": false
         },
         {
@@ -307,45 +307,45 @@
           "role": "challenger",
           "description": "Fixed-seed bagged trees with training-set temperature scaling.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.6558632113251703,
-            "brier": 0.46401565190134425,
-            "accuracy": 0.6075268817204301
+            "n": 753,
+            "logLoss": 0.657556287319699,
+            "brier": 0.4656481071186062,
+            "accuracy": 0.6055776892430279
           },
           "byFormat": [
             {
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.616568377596676,
-                "brier": 0.42818164725365143,
-                "accuracy": 0.6666666666666666
+                "n": 26,
+                "logLoss": 0.6389590245752637,
+                "brier": 0.449983488533475,
+                "accuracy": 0.6153846153846154
               }
             },
             {
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
-                "logLoss": 0.6482832253252314,
-                "brier": 0.45690956390744125,
-                "accuracy": 0.6184668989547039
+                "n": 577,
+                "logLoss": 0.6493827128320487,
+                "brier": 0.45797138388208214,
+                "accuracy": 0.6169844020797227
               }
             },
             {
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
-                "logLoss": 0.692123402924134,
-                "brier": 0.49784380683316415,
-                "accuracy": 0.5547945205479452
+                "n": 150,
+                "logLoss": 0.6922208293912288,
+                "brier": 0.4978931030565305,
+                "accuracy": 0.56
               }
             }
           ],
-          "logLossGainVsChampion": 0.0004770094112653833,
-          "skillVsBaseline": 0.05378939751966816,
+          "logLossGainVsChampion": 0.0003542265747840112,
+          "skillVsBaseline": 0.051346805178512644,
           "beatsChampionBy001": false
         },
         {
@@ -354,8 +354,8 @@
           "role": "baseline",
           "description": "Equal probability on each side.",
           "overall": {
-            "n": 744,
-            "logLoss": 0.6931471805599465,
+            "n": 753,
+            "logLoss": 0.6931471805599458,
             "brier": 0.5,
             "accuracy": 0
           },
@@ -364,8 +364,8 @@
               "format": "test",
               "label": "Test",
               "metrics": {
-                "n": 24,
-                "logLoss": 0.6931471805599453,
+                "n": 26,
+                "logLoss": 0.6931471805599452,
                 "brier": 0.5,
                 "accuracy": 0
               }
@@ -374,7 +374,7 @@
               "format": "t20",
               "label": "T20I",
               "metrics": {
-                "n": 574,
+                "n": 577,
                 "logLoss": 0.6931471805599468,
                 "brier": 0.5,
                 "accuracy": 0
@@ -384,14 +384,14 @@
               "format": "odi",
               "label": "ODI",
               "metrics": {
-                "n": 146,
+                "n": 150,
                 "logLoss": 0.6931471805599463,
                 "brier": 0.5,
                 "accuracy": 0
               }
             }
           ],
-          "logLossGainVsChampion": -0.03680695982351079,
+          "logLossGainVsChampion": -0.03523666666546288,
           "skillVsBaseline": 0,
           "beatsChampionBy001": false
         }
@@ -406,8 +406,8 @@
       "trainTo": "2025-10-01",
       "trainN": 1643,
       "testFrom": "2025-11-01",
-      "testTo": "2026-12-20",
-      "testN": 737,
+      "testTo": "2026-12-27",
+      "testN": 751,
       "features": "Pre-match blended Elo gap from the chess champion, White minus Black, divided by 400, plus an intercept for a White win and an intercept for a draw. The gap is taken before the champion’s White-offset bonus. The champion probability still includes that bonus and the draw curve, both fit on earlier games only. Chess rows have no home side.",
       "homeUsed": false,
       "homeNote": "Chess rows have no home side, so there is no home flag. The two intercepts are a White win and a draw against a Black win. They stand in for White’s first move.",
@@ -419,25 +419,25 @@
           "role": "champion",
           "description": "Elo-style champion with White offset and draw curve, fit on earlier games only.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.9305286445463558,
-            "brier": 0.552367969371962,
-            "accuracy": 0.6105834464043419
+            "n": 751,
+            "logLoss": 0.9301167199744171,
+            "brier": 0.5519107804337609,
+            "accuracy": 0.611185086551265
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.9305286445463558,
-                "brier": 0.552367969371962,
-                "accuracy": 0.6105834464043419
+                "n": 751,
+                "logLoss": 0.9301167199744171,
+                "brier": 0.5519107804337609,
+                "accuracy": 0.611185086551265
               }
             }
           ],
           "logLossGainVsChampion": 0,
-          "skillVsBaseline": 0.0028927291875685546,
+          "skillVsBaseline": 0.0027518178060577103,
           "beatsChampionBy001": false
         },
         {
@@ -446,25 +446,25 @@
           "role": "challenger",
           "description": "Multinomial logistic regression on the pre-match rating gap.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.9303250225497479,
-            "brier": 0.5516923906576303,
-            "accuracy": 0.6092265943012212
+            "n": 751,
+            "logLoss": 0.9299918576406169,
+            "brier": 0.5512060618276821,
+            "accuracy": 0.6098535286284953
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.9303250225497479,
-                "brier": 0.5516923906576303,
-                "accuracy": 0.6092265943012212
+                "n": 751,
+                "logLoss": 0.9299918576406169,
+                "brier": 0.5512060618276821,
+                "accuracy": 0.6098535286284953
               }
             }
           ],
-          "logLossGainVsChampion": 0.00020362199660783897,
-          "skillVsBaseline": 0.0031109201852396184,
+          "logLossGainVsChampion": 0.00012486233380026857,
+          "skillVsBaseline": 0.002885692117456151,
           "beatsChampionBy001": false
         },
         {
@@ -473,25 +473,25 @@
           "role": "challenger",
           "description": "Shallow softmax trees, depth 3, learning rate 0.08, L2 leaves.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.9367418663586505,
-            "brier": 0.5557710186099344,
-            "accuracy": 0.5970149253731343
+            "n": 751,
+            "logLoss": 0.9354898704888192,
+            "brier": 0.5546657748750926,
+            "accuracy": 0.5992010652463382
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.9367418663586505,
-                "brier": 0.5557710186099344,
-                "accuracy": 0.5970149253731343
+                "n": 751,
+                "logLoss": 0.9354898704888192,
+                "brier": 0.5546657748750926,
+                "accuracy": 0.5992010652463382
               }
             }
           ],
-          "logLossGainVsChampion": -0.006213221812294778,
-          "skillVsBaseline": -0.0037650439831109495,
+          "logLossGainVsChampion": -0.005373150514402014,
+          "skillVsBaseline": -0.0030091415101980434,
           "beatsChampionBy001": false
         },
         {
@@ -500,25 +500,25 @@
           "role": "challenger",
           "description": "True Glicko-2 rating, RD and volatility, then White edge and a draw curve.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.9158844862905791,
-            "brier": 0.5463707690525276,
-            "accuracy": 0.6119402985074627
+            "n": 751,
+            "logLoss": 0.9155853522372497,
+            "brier": 0.5456765735643134,
+            "accuracy": 0.6125166444740346
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.9158844862905791,
-                "brier": 0.5463707690525276,
-                "accuracy": 0.6119402985074627
+                "n": 751,
+                "logLoss": 0.9155853522372497,
+                "brier": 0.5456765735643134,
+                "accuracy": 0.6125166444740346
               }
             }
           ],
-          "logLossGainVsChampion": 0.014644158255776696,
-          "skillVsBaseline": 0.018584665977844805,
+          "logLossGainVsChampion": 0.014531367737167455,
+          "skillVsBaseline": 0.01833199150842968,
           "beatsChampionBy001": true
         },
         {
@@ -527,25 +527,25 @@
           "role": "challenger",
           "description": "Cumulative link: Black win, then draw, then White win.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.931185298899737,
-            "brier": 0.5516024903128618,
-            "accuracy": 0.6105834464043419
+            "n": 751,
+            "logLoss": 0.9309043043995534,
+            "brier": 0.5512457916426987,
+            "accuracy": 0.611185086551265
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.931185298899737,
-                "brier": 0.5516024903128618,
-                "accuracy": 0.6105834464043419
+                "n": 751,
+                "logLoss": 0.9309043043995534,
+                "brier": 0.5512457916426987,
+                "accuracy": 0.611185086551265
               }
             }
           ],
-          "logLossGainVsChampion": -0.0006566543533812474,
-          "skillVsBaseline": 0.002189091707944013,
+          "logLossGainVsChampion": -0.0007875844251362674,
+          "skillVsBaseline": 0.0019073892312084784,
           "beatsChampionBy001": false
         },
         {
@@ -554,25 +554,25 @@
           "role": "challenger",
           "description": "One hidden layer, fixed seed, L2, softmax outputs.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.9307135205531193,
-            "brier": 0.5511808982861034,
-            "accuracy": 0.6105834464043419
+            "n": 751,
+            "logLoss": 0.9304674528290157,
+            "brier": 0.5508600195775325,
+            "accuracy": 0.611185086551265
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.9307135205531193,
-                "brier": 0.5511808982861034,
-                "accuracy": 0.6105834464043419
+                "n": 751,
+                "logLoss": 0.9304674528290157,
+                "brier": 0.5508600195775325,
+                "accuracy": 0.611185086551265
               }
             }
           ],
-          "logLossGainVsChampion": -0.00018487600676353466,
-          "skillVsBaseline": 0.0026946254412486548,
+          "logLossGainVsChampion": -0.0003507328545985233,
+          "skillVsBaseline": 0.0023757706990948924,
           "beatsChampionBy001": false
         },
         {
@@ -581,25 +581,25 @@
           "role": "challenger",
           "description": "Fixed-seed bagged trees with training-set temperature scaling.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.9314635261854431,
-            "brier": 0.5530817728798053,
-            "accuracy": 0.6024423337856174
+            "n": 751,
+            "logLoss": 0.9306580234655069,
+            "brier": 0.5521644792440956,
+            "accuracy": 0.6045272969374168
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.9314635261854431,
-                "brier": 0.5530817728798053,
-                "accuracy": 0.6024423337856174
+                "n": 751,
+                "logLoss": 0.9306580234655069,
+                "brier": 0.5521644792440956,
+                "accuracy": 0.6045272969374168
               }
             }
           ],
-          "logLossGainVsChampion": -0.0009348816390873926,
-          "skillVsBaseline": 0.001890957468722143,
+          "logLossGainVsChampion": -0.0005413034910897174,
+          "skillVsBaseline": 0.0021714455679161526,
           "beatsChampionBy001": false
         },
         {
@@ -608,9 +608,9 @@
           "role": "baseline",
           "description": "Equal probability on White, draw and Black.",
           "overall": {
-            "n": 737,
-            "logLoss": 1.0986122886681284,
-            "brier": 0.6666666666666737,
+            "n": 751,
+            "logLoss": 1.098612288668129,
+            "brier": 0.666666666666674,
             "accuracy": 0
           },
           "byFormat": [
@@ -618,15 +618,15 @@
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 1.0986122886681284,
-                "brier": 0.6666666666666737,
+                "n": 751,
+                "logLoss": 1.098612288668129,
+                "brier": 0.666666666666674,
                 "accuracy": 0
               }
             }
           ],
-          "logLossGainVsChampion": -0.16808364412177268,
-          "skillVsBaseline": -0.17721717354430755,
+          "logLossGainVsChampion": -0.16849556869371196,
+          "skillVsBaseline": -0.17790497072276312,
           "beatsChampionBy001": false
         },
         {
@@ -635,24 +635,24 @@
           "role": "baseline",
           "description": "Walk-forward White, draw and Black rates from earlier dates only.",
           "overall": {
-            "n": 737,
-            "logLoss": 0.933228221060079,
-            "brier": 0.551388046365175,
-            "accuracy": 0.6105834464043419
+            "n": 751,
+            "logLoss": 0.9326832944715565,
+            "brier": 0.5509760581167934,
+            "accuracy": 0.611185086551265
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 737,
-                "logLoss": 0.933228221060079,
-                "brier": 0.551388046365175,
-                "accuracy": 0.6105834464043419
+                "n": 751,
+                "logLoss": 0.9326832944715565,
+                "brier": 0.5509760581167934,
+                "accuracy": 0.611185086551265
               }
             }
           ],
-          "logLossGainVsChampion": -0.002699576513723212,
+          "logLossGainVsChampion": -0.0025665744971393734,
           "skillVsBaseline": 0,
           "beatsChampionBy001": false
         }
@@ -2101,12 +2101,12 @@
         {
           "id": "Nepal",
           "champion": 0.587319,
-          "logistic": 0.576594
+          "logistic": 0.57656
         },
         {
           "id": "Namibia",
           "champion": 0.412681,
-          "logistic": 0.423406
+          "logistic": 0.42344
         }
       ]
     },
@@ -2123,12 +2123,12 @@
         {
           "id": "Uganda",
           "champion": 0.620423,
-          "logistic": 0.604158
+          "logistic": 0.604112
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.379577,
-          "logistic": 0.395842
+          "logistic": 0.395888
         }
       ]
     },
@@ -2145,12 +2145,12 @@
         {
           "id": "India",
           "champion": 0.676135,
-          "logistic": 0.748029
+          "logistic": 0.747687
         },
         {
           "id": "Sri Lanka",
           "champion": 0.323865,
-          "logistic": 0.251971
+          "logistic": 0.252313
         }
       ]
     },
@@ -2167,12 +2167,12 @@
         {
           "id": "Italy",
           "champion": 0.30399,
-          "logistic": 0.453842
+          "logistic": 0.453863
         },
         {
           "id": "Jersey",
           "champion": 0.69601,
-          "logistic": 0.546158
+          "logistic": 0.546137
         }
       ]
     },
@@ -2189,12 +2189,12 @@
         {
           "id": "Namibia",
           "champion": 0.496354,
-          "logistic": 0.522031
+          "logistic": 0.522021
         },
         {
           "id": "United Arab Emirates",
           "champion": 0.503646,
-          "logistic": 0.477969
+          "logistic": 0.477979
         }
       ]
     },
@@ -2211,12 +2211,12 @@
         {
           "id": "Canada",
           "champion": 0.271261,
-          "logistic": 0.342471
+          "logistic": 0.34272
         },
         {
           "id": "Uganda",
           "champion": 0.728739,
-          "logistic": 0.657529
+          "logistic": 0.65728
         }
       ]
     },
@@ -2233,12 +2233,12 @@
         {
           "id": "Nepal",
           "champion": 0.470958,
-          "logistic": 0.551012
+          "logistic": 0.550925
         },
         {
           "id": "Kuwait",
           "champion": 0.529042,
-          "logistic": 0.448988
+          "logistic": 0.449075
         }
       ]
     },
@@ -2255,12 +2255,39 @@
         {
           "id": "India",
           "champion": 0.672997,
-          "logistic": 0.759494
+          "logistic": 0.758929
         },
         {
           "id": "Sri Lanka",
           "champion": 0.327003,
-          "logistic": 0.240506
+          "logistic": 0.241071
+        }
+      ]
+    },
+    {
+      "id": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Sethuraman, S.P. vs Van Foreest, Lucas",
+      "format": "classical",
+      "startsAt": "2026-12-23T09:00:00.000Z",
+      "championModel": "chess-0.3.0-draft",
+      "trainedBefore": "2026-12-23",
+      "homeUsed": false,
+      "sides": [
+        {
+          "id": "Sethuraman, S.P.",
+          "champion": 0.27146,
+          "logistic": 0.134191
+        },
+        {
+          "id": "draw",
+          "champion": 0.541211,
+          "logistic": 0.57755
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "champion": 0.187329,
+          "logistic": 0.288259
         }
       ]
     },
@@ -2277,12 +2304,39 @@
         {
           "id": "India",
           "champion": 0.672956,
-          "logistic": 0.759494
+          "logistic": 0.758929
         },
         {
           "id": "Sri Lanka",
           "champion": 0.327044,
-          "logistic": 0.240506
+          "logistic": 0.241071
+        }
+      ]
+    },
+    {
+      "id": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+      "sport": "chess",
+      "fixture": "Beerdsen, Thomas vs Van Foreest, Lucas",
+      "format": "classical",
+      "startsAt": "2026-12-24T09:00:00.000Z",
+      "championModel": "chess-0.3.0-draft",
+      "trainedBefore": "2026-12-24",
+      "homeUsed": false,
+      "sides": [
+        {
+          "id": "Beerdsen, Thomas",
+          "champion": 0.207072,
+          "logistic": 0.229767
+        },
+        {
+          "id": "draw",
+          "champion": 0.58706,
+          "logistic": 0.585195
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "champion": 0.205868,
+          "logistic": 0.185038
         }
       ]
     },
@@ -2299,12 +2353,12 @@
         {
           "id": "Australia",
           "champion": 0.520073,
-          "logistic": 0.57868
+          "logistic": 0.544518
         },
         {
           "id": "New Zealand",
           "champion": 0.479927,
-          "logistic": 0.42132
+          "logistic": 0.455482
         }
       ]
     },
@@ -2321,12 +2375,12 @@
         {
           "id": "South Africa",
           "champion": 0.460679,
-          "logistic": 0.661264
+          "logistic": 0.624596
         },
         {
           "id": "England",
           "champion": 0.539321,
-          "logistic": 0.338736
+          "logistic": 0.375404
         }
       ]
     },
@@ -2343,12 +2397,12 @@
         {
           "id": "India",
           "champion": 0.672891,
-          "logistic": 0.759493
+          "logistic": 0.758928
         },
         {
           "id": "Sri Lanka",
           "champion": 0.327109,
-          "logistic": 0.240507
+          "logistic": 0.241072
         }
       ]
     }
