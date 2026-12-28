@@ -3,7 +3,7 @@
   "publication": "backtest-only",
   "publicSite": false,
   "sport": "chess",
-  "checkedOn": "2026-12-25",
+  "checkedOn": "2026-12-28",
   "licence": {
     "name": "CC0 1.0 Universal",
     "uri": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -52668,6 +52668,28 @@
       "credit": "Lichess data, CC0. https://lichess.org/",
       "secondSourceUrl": null,
       "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "city": null
+    },
+    {
+      "id": "lichess-NykKunZ0",
+      "matchId": "NykKunZ0",
+      "eventDate": "2026-12-27",
+      "eventName": "Round 4: Petriashvili, Nikoloz - Macias Pino, Diego",
+      "eventTier": 4,
+      "personId": "Petriashvili, Nikoloz",
+      "opponentId": "Macias Pino, Diego",
+      "outcome": "draw",
+      "scoreable": true,
+      "resultLabel": "1/2-1/2",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2517,
+      "blackElo": 2500,
+      "sourceUrl": "https://lichess.org/broadcast/v-festival-de-navidad-diagonal-alcorcon-cerrado-a-gm/round-4/uSITMUZR/NykKunZ0",
+      "checkedOn": "2026-12-28",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/v-festival-de-navidad-diagonal-alcorcon-cerrado-a-gm/round-4/uSITMUZR/NykKunZ0",
       "city": null
     }
   ]

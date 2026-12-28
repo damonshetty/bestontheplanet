@@ -1,7 +1,7 @@
 {
   "schema": "glicko-chess/1",
-  "asOfDate": "2026-12-23",
-  "matchCount": 2383,
+  "asOfDate": "2026-12-27",
+  "matchCount": 2384,
   "whiteElo": 100,
   "nu0": 2.4,
   "nuSlope": 0.5,
@@ -1114,6 +1114,12 @@
       "sigma": 0.05999226952932737,
       "lastDate": "2023-12-10"
     },
+    "Macias Pino, Diego": {
+      "rating": 1500,
+      "rd": 290.31896161384265,
+      "sigma": 0.05999896144314354,
+      "lastDate": "2026-12-27"
+    },
     "Madaminov, Mukhiddin": {
       "rating": 1370.2737564850017,
       "rd": 122.22432546827785,
@@ -1551,6 +1557,12 @@
       "rd": 246.57195415682483,
       "sigma": 0.05999805116715754,
       "lastDate": "2024-09-22"
+    },
+    "Petriashvili, Nikoloz": {
+      "rating": 1500,
+      "rd": 290.31896161384265,
+      "sigma": 0.05999896144314354,
+      "lastDate": "2026-12-27"
     },
     "Petrov, Martin": {
       "rating": 1459.828301348979,
