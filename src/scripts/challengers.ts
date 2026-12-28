@@ -97,8 +97,7 @@ function printStudy(study: ChallengerStudyPublic): void {
   }
 }
 
-async function main(): Promise<void> {
-  const root = process.cwd()
+export async function writeChallengerPublic(root = process.cwd(), quiet = false): Promise<number> {
   const long = await readBacktestDataset(path.join(root, 'data/backtests/cricket-long.json'))
   const short = await readBacktestDataset(path.join(root, 'data/backtests/cricket.json'))
   const chess = await readBacktestDataset(path.join(root, 'data/backtests/chess.json'))
@@ -106,21 +105,25 @@ async function main(): Promise<void> {
   const cricketConfig = champion(track, 'cricket')
   const chessConfig = champion(track, 'chess')
   const cricketRecords = mergeCricket(long.records, short.records)
-  console.error(`cricket: walk ${cricketRecords.length} rows`)
+  if (!quiet) console.error(`cricket: walk ${cricketRecords.length} rows`)
   const cricketRows = walkCricket({
     config: cricketConfig.parameters,
     records: cricketRecords,
-    onProgress: (done, total) => {
-      if (done === 1 || done === total || done % 400 === 0) console.error(`cricket dates ${done}/${total}`)
-    },
+    onProgress: quiet
+      ? undefined
+      : (done, total) => {
+          if (done === 1 || done === total || done % 400 === 0) console.error(`cricket dates ${done}/${total}`)
+        },
   })
-  console.error(`chess: walk ${chess.records.length} games`)
+  if (!quiet) console.error(`chess: walk ${chess.records.length} games`)
   const chessRows = walkChess({
     config: chessConfig.parameters,
     records: chess.records,
-    onProgress: (done, total) => {
-      if (done === 1 || done === total || done % 40 === 0) console.error(`chess dates ${done}/${total}`)
-    },
+    onProgress: quiet
+      ? undefined
+      : (done, total) => {
+          if (done === 1 || done === total || done % 40 === 0) console.error(`chess dates ${done}/${total}`)
+        },
   })
   const cricket = scoreStudy({
     sport: 'cricket',
@@ -199,13 +202,23 @@ async function main(): Promise<void> {
   }
   await writeFile(path.join(root, 'data/live/challengers.json'), `${JSON.stringify(shadow, null, 2)}\n`)
   await writeFile(path.join(root, 'src/lib/forecasts/challenger-public.json'), `${JSON.stringify(report, null, 2)}\n`)
-  printStudy(cricket.study)
-  printStudy(chessStudy.study)
-  console.log(`locked side-by-side rows: ${matches.length}`)
-  console.log('wrote data/live/challengers.json and src/lib/forecasts/challenger-public.json')
+  if (!quiet) {
+    printStudy(cricket.study)
+    printStudy(chessStudy.study)
+    console.log(`locked side-by-side rows: ${matches.length}`)
+    console.log('wrote data/live/challengers.json and src/lib/forecasts/challenger-public.json')
+  }
+  return matches.length
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error)
-  process.exitCode = 1
-})
+async function main(): Promise<void> {
+  await writeChallengerPublic(process.cwd())
+}
+
+const invokedDirectly = process.argv[1] != null && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)
+if (invokedDirectly) {
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error)
+    process.exitCode = 1
+  })
+}

@@ -248,6 +248,8 @@ describe('model cards follow the code and the backtest files', () => {
     expect(compared.cricket.heldOutGain).toBeLessThan(0)
     const track = readJson('data/live/track.json') as {
       models: Array<{ id: string; heldOut: { logLoss: number } }>
+      predictions: Array<{ id: string; modelId: string }>
+      evaluations: Array<{ predictionId: string }>
       scoreboard: Array<{ modelId: string; n: number; logLoss: number }>
     }
     expect(held.logLoss).toBe(track.models.find((model) => model.id === 'cricket-0.2.0-draft')!.heldOut.logLoss)
@@ -260,7 +262,10 @@ describe('model cards follow the code and the backtest files', () => {
     expect(measured(card, 'Scored locked forecasts').counted).toBe(board.n)
     expect(measured(card, 'Scored locked forecasts').logLoss).toBe(board.logLoss)
     const chessBoard = track.scoreboard.find((row) => row.modelId === 'chess-0.3.0-draft')!
-    expect(chessBoard.n).toBe(3)
+    const chessChampionIds = new Set(track.predictions.filter((row) => row.modelId === 'chess-0.3.0-draft').map((row) => row.id))
+    const chessScored = track.evaluations.filter((row) => chessChampionIds.has(row.predictionId)).length
+    expect(chessBoard.n).toBe(chessScored)
+    expect(chessBoard.n).toBeGreaterThan(0)
     const chessCard = modelCard('chess-0-3-0-draft')!
     expect(measured(chessCard, 'Scored locked forecasts on the public track').counted).toBe(chessBoard.n)
     expect(measured(chessCard, 'Scored locked forecasts on the public track').logLoss).toBe(chessBoard.logLoss)

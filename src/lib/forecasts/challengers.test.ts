@@ -9,6 +9,23 @@ import { CHALLENGERS } from '@/lib/forecasts/challengers'
 import { FORECASTS } from '@/lib/forecasts/public'
 import { metadata } from '@/app/(frontend)/predictions/page'
 
+type BacktestFile = {
+  records: Array<{ eventDate: string; scoreable?: boolean; outcome?: string | null; cricketFormat?: string | null }>
+}
+
+function heldOutRows(file: BacktestFile, from: string, cricket: boolean) {
+  return file.records.filter((row) => {
+    if (row.eventDate < from) return false
+    if (row.scoreable === false) return false
+    if (cricket && row.outcome === 'draw') return false
+    return row.outcome === 'win' || row.outcome === 'loss' || row.outcome === 'draw'
+  })
+}
+
+function logLossText(value: number | null | undefined): string {
+  return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(4) : ''
+}
+
 const BETTING = /\b(odds|bookmakers?|bookies|tips?|tipsters?|wagers?|stakes?|payouts?|bet now|free bets?)\b/i
 
 describe('committed challenger snapshot', () => {
@@ -18,6 +35,10 @@ describe('committed challenger snapshot', () => {
   const chessLogistic = chess?.models.find((model) => model.id === 'logistic-multinomial')
 
   it('scores the published held-out windows and reports the 0.01 bar without promoting', () => {
+    const cricketFile = JSON.parse(readFileSync('data/backtests/cricket.json', 'utf8')) as BacktestFile
+    const chessFile = JSON.parse(readFileSync('data/backtests/chess.json', 'utf8')) as BacktestFile
+    const cricketHeldOut = heldOutRows(cricketFile, '2026-01-04', true)
+    const chessHeldOut = heldOutRows(chessFile, '2025-11-01', false)
     expect(CHALLENGERS.promotion).toBe('manual-only')
     expect(cricket).toMatchObject({
       trainFrom: '2002-06-27',
@@ -25,8 +46,8 @@ describe('committed challenger snapshot', () => {
       trainN: 6127,
       cutoff: '2025-12-31',
       testFrom: '2026-01-04',
-      testTo: '2026-12-19',
-      testN: 744,
+      testTo: cricketHeldOut.map((row) => row.eventDate).sort().at(-1),
+      testN: cricketHeldOut.length,
       homeUsed: true,
       championVersion: '0.2.0-draft',
     })
@@ -34,18 +55,20 @@ describe('committed challenger snapshot', () => {
       trainN: 1643,
       cutoff: '2025-10-27',
       testFrom: '2025-11-01',
-      testTo: '2026-12-20',
-      testN: 737,
+      testTo: chessHeldOut.map((row) => row.eventDate).sort().at(-1),
+      testN: chessHeldOut.length,
       homeUsed: false,
       championVersion: '0.3.0-draft',
     })
+    expect(cricket?.testN).toBeGreaterThan(0)
+    expect(chess?.testN).toBeGreaterThan(0)
     expect(logistic?.beatsChampionBy001).toBe(false)
     expect(logistic?.logLossGainVsChampion ?? 0).toBeLessThan(0.01)
     expect(logistic?.logLossGainVsChampion ?? 0).toBeGreaterThan(0)
     expect(chessLogistic?.beatsChampionBy001).toBe(false)
     const cricketGlicko = cricket?.models.find((model) => model.id === 'glicko-2')
     expect(cricketGlicko?.beatsChampionBy001).toBe(true)
-    expect(cricketGlicko?.overall.logLoss).toBeCloseTo(0.5659, 4)
+    expect(cricketGlicko?.overall.logLoss).toBeLessThan(cricket?.models.find((model) => model.role === 'champion')?.overall.logLoss ?? 0)
     expect(CHALLENGERS.promotion).toBe('manual-only')
     expect(cricket?.models.map((model) => model.id)).toEqual([
       'cricket-0.2.0-draft',
@@ -57,7 +80,7 @@ describe('committed challenger snapshot', () => {
       'random-forest',
       'coin-flip',
     ])
-    expect(cricket?.models.map((model) => model.overall.n)).toEqual([744, 744, 744, 744, 744, 744, 744, 744])
+    expect(cricket?.models.map((model) => model.overall.n)).toEqual(Array.from({ length: 8 }, () => cricket?.testN))
     expect(cricket?.outcomes).toContain('Draws are not scored')
     expect(chess?.models.map((model) => model.id)).toEqual([
       'chess-0.3.0-draft',
@@ -70,7 +93,7 @@ describe('committed challenger snapshot', () => {
       'coin-flip',
       'draw-rate',
     ])
-    expect(chess?.models.map((model) => model.overall.n)).toEqual([737, 737, 737, 737, 737, 737, 737, 737, 737])
+    expect(chess?.models.map((model) => model.overall.n)).toEqual(Array.from({ length: 9 }, () => chess?.testN))
     const formats = ['test', 'odi', 't20']
     for (const format of formats) {
       const counts = cricket?.models.map((model) => model.byFormat.find((slice) => slice.format === format)?.metrics.n)
@@ -95,15 +118,23 @@ describe('committed challenger snapshot', () => {
   it('renders probabilities only, and the forecasts page stays noindex', () => {
     const html = renderToStaticMarkup(createElement(ForecastChallengers, { report: CHALLENGERS }))
     const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-    expect(text).toContain('0.6563')
-    expect(text).toContain('0.6485')
-    expect(text).toContain('0.5659')
+    const cricketChampion = cricket?.models.find((model) => model.role === 'champion')
+    const cricketLogistic = cricket?.models.find((model) => model.id === 'logistic-rating-gap')
+    const cricketGlicko = cricket?.models.find((model) => model.id === 'glicko-2')
+    const chessChampion = chess?.models.find((model) => model.role === 'champion')
+    const chessLogisticModel = chess?.models.find((model) => model.id === 'logistic-multinomial')
+    const chessGlicko = chess?.models.find((model) => model.id === 'glicko-2')
+    const chessCoin = chess?.models.find((model) => model.id === 'coin-flip')
+    const chessDraw = chess?.models.find((model) => model.id === 'draw-rate')
+    expect(text).toContain(logLossText(cricketChampion?.overall.logLoss))
+    expect(text).toContain(logLossText(cricketLogistic?.overall.logLoss))
+    expect(text).toContain(logLossText(cricketGlicko?.overall.logLoss))
     expect(text).toContain('Draws are not scored')
-    expect(text).toContain('0.9305')
-    expect(text).toContain('0.9303')
-    expect(text).toContain('0.9159')
-    expect(text).toContain('1.0986')
-    expect(text).toContain('0.9332')
+    expect(text).toContain(logLossText(chessChampion?.overall.logLoss))
+    expect(text).toContain(logLossText(chessLogisticModel?.overall.logLoss))
+    expect(text).toContain(logLossText(chessGlicko?.overall.logLoss))
+    expect(text).toContain(logLossText(chessCoin?.overall.logLoss))
+    expect(text).toContain(logLossText(chessDraw?.overall.logLoss))
     expect(text).toContain('Gradient-boosted trees')
     expect(text).toContain('Glicko-2')
     expect(text).toContain('Ordered logit')

@@ -281,8 +281,10 @@ describe('chess batch-fit challenger state', () => {
     expect(state.challengers.trainN).toBe(1643)
     expect(state.challengers.trainedThrough).toBe('2025-10-27')
     expect(state.challengers.featureNote).toContain('does not refit')
+    const upcoming = new Date(`${state.elo.asOfDate}T00:00:00.000Z`)
+    upcoming.setUTCDate(upcoming.getUTCDate() + 1)
     const scored = predictAllChessModelsFromState(
-      { white: 'Carlsen, Magnus', black: 'Nakamura, Hikaru', date: '2026-12-26' },
+      { white: 'Carlsen, Magnus', black: 'Nakamura, Hikaru', date: upcoming.toISOString().slice(0, 10) },
       state,
     )
     expect(scored.white).toBe('Carlsen, Magnus')

@@ -14,7 +14,8 @@ import {
 } from '../lib/live/github'
 import { updateCricketModelStateIncremental, type CricketStateRefreshSummary } from '../lib/live/cricket-state-refresh'
 import { runLiveJob, type LiveJobResult } from '../lib/live/job'
-import { chooseCommitFiles, COMMIT_PATHS, SYNC_PATHS, type FileMap } from '../lib/live/persist'
+import { chooseCommitFiles, COMMIT_PATHS, PUBLIC_DATA_PATH, reconcilePublicDataTrackTimestamp, SYNC_PATHS, TRACK_PATH, type FileMap } from '../lib/live/persist'
+import { writeChallengerPublic } from './challengers'
 import { writeCalibrationFile } from '../lib/monitoring/alert'
 import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
 import { runShadowPass, type ShadowRunSummary } from '../lib/shadow/run'
@@ -44,9 +45,17 @@ async function main() {
   }
 }
 
+async function reconcileBakedTrackTimestamp(root: string, before: FileMap) {
+  const after = await readLocal(root, [TRACK_PATH, PUBLIC_DATA_PATH])
+  if (!before[TRACK_PATH] || !after[TRACK_PATH] || !after[PUBLIC_DATA_PATH]) return
+  const reconciled = reconcilePublicDataTrackTimestamp(before[TRACK_PATH], after[TRACK_PATH], after[PUBLIC_DATA_PATH])
+  if (reconciled !== after[PUBLIC_DATA_PATH]) await writeFile(path.join(root, PUBLIC_DATA_PATH), reconciled)
+}
+
 async function runDry(root: string) {
   const before = await readLocal(root, COMMIT_PATHS)
   const { result, calibrationAlert, shadow, cricketState, chessState } = await runAndBake(root, true)
+  await reconcileBakedTrackTimestamp(root, before)
   const files = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   return report({ dryRun: true, pushed: false, commit: null, files, result, calibrationAlert, shadow, cricketState, chessState })
 }
@@ -67,6 +76,7 @@ async function runLive(root: string) {
   await writeMap(root, parent.files)
   const before = pick(parent.files, COMMIT_PATHS)
   let baked = await runAndBake(root, false)
+  await reconcileBakedTrackTimestamp(root, before)
   let chosen = chooseCommitFiles(before, await readLocal(root, COMMIT_PATHS))
   if (chosen.length === 0) {
     return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState, chessState: baked.chessState })
@@ -81,6 +91,7 @@ async function runLive(root: string) {
     await writeMap(root, parent.files)
     const againBefore = pick(parent.files, COMMIT_PATHS)
     baked = await runAndBake(root, false)
+    await reconcileBakedTrackTimestamp(root, againBefore)
     chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
     if (chosen.length === 0) {
       return report({ dryRun: false, pushed: false, commit: null, files: [], result: baked.result, calibrationAlert: baked.calibrationAlert, shadow: baked.shadow, cricketState: baked.cricketState, chessState: baked.chessState })
@@ -123,6 +134,11 @@ async function runAndBake(root: string, dryRun: boolean): Promise<{ result: Live
   await mkdir(path.dirname(path.join(root, 'src/lib/forecasts/public-data.json')), { recursive: true })
   await writeFile(path.join(root, 'src/lib/forecasts/public-data.json'), `${JSON.stringify(baked, null, 2)}\n`)
   writePublishedSnapshot(root)
+  // Held-out challenger studies and locked side-by-side rows. Dry-run skips
+  // this walk so CI stays inside the check-job timeout; a live refresh writes
+  // the committed public snapshot. Locked champion probabilities are copied,
+  // not rewritten.
+  if (!dryRun) await writeChallengerPublic(root, true)
   const calibration = writeCalibrationFile(root)
   // Shadow challenger pass. It runs after the champion has locked and scored,
   // writes only the shadow ledger and feature cache, and never promotes.

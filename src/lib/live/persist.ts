@@ -17,6 +17,7 @@ export const CRICKET_CHALLENGER_STATE_PATH = 'data/live/cricket-challenger-state
 export const ELO_CHESS_PATH = 'data/live/elo-chess.json'
 export const GLICKO_CHESS_PATH = 'data/live/glicko-chess.json'
 export const CHESS_CHALLENGER_STATE_PATH = 'data/live/chess-challenger-state.json'
+export const CHALLENGER_PUBLIC_PATH = 'src/lib/forecasts/challenger-public.json'
 
 export const COMMIT_PATHS = [
   CRICKET_PATH,
@@ -34,6 +35,7 @@ export const COMMIT_PATHS = [
   ELO_CHESS_PATH,
   GLICKO_CHESS_PATH,
   CHESS_CHALLENGER_STATE_PATH,
+  CHALLENGER_PUBLIC_PATH,
 ] as const
 
 export const SYNC_PATHS = [
@@ -94,6 +96,22 @@ function canonicalPublicData(text: string): string {
   const value = JSON.parse(text) as { checked?: { trackUpdatedAt?: string } }
   if (value.checked) delete value.checked.trackUpdatedAt
   return JSON.stringify(value)
+}
+
+/**
+ * A quiet night can stamp `track.updatedAt` in memory, bake that stamp into
+ * `public-data.json`, then skip committing `track.json` because only the
+ * timestamp changed. Keep the baked `trackUpdatedAt` equal to the track file
+ * that will actually be committed.
+ */
+export function reconcilePublicDataTrackTimestamp(beforeTrack: string, afterTrack: string, afterPublic: string): string {
+  if (!materiallySame(TRACK_PATH, beforeTrack, afterTrack)) return afterPublic
+  const committedUpdatedAt = (JSON.parse(beforeTrack) as { updatedAt?: string }).updatedAt
+  if (!committedUpdatedAt) return afterPublic
+  const published = JSON.parse(afterPublic) as { checked?: { trackUpdatedAt?: string } }
+  if (!published.checked || published.checked.trackUpdatedAt === committedUpdatedAt) return afterPublic
+  published.checked.trackUpdatedAt = committedUpdatedAt
+  return `${JSON.stringify(published, null, 2)}\n`
 }
 
 function canonicalShadow(text: string): string {

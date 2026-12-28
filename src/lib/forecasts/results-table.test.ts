@@ -21,6 +21,7 @@ import {
   resultFilterOptions,
   resultWindow,
   serializeResultQuery,
+  sortResultRowsNewestFirst,
   SMALL_SAMPLE_BELOW,
   sportCountText,
   startMonthScoreText,
@@ -37,6 +38,7 @@ import {
   type LockedForecast,
   type ResultRow,
 } from './results-table'
+import { forecastResultRows, lockedForecasts } from './locked-rows'
 import { loadTestDrawRecords } from './unscored-draws'
 
 function row(partial: Partial<ResultRow> & Pick<ResultRow, 'id'>): ResultRow {
@@ -140,6 +142,65 @@ describe('forecast result pages', () => {
     expect(paginateResults(rows, 1, 100)).toMatchObject({ page: 1, pages: 1, from: 1, to: 30, total: 30 })
     expect(paginateResults(rows, 9, 50).page).toBe(1)
     expect(paginateResults([], 4, 25)).toMatchObject({ page: 1, pages: 1, from: 0, to: 0, total: 0, rows: [] })
+  })
+})
+
+function newestFirstIds(rows: readonly ResultRow[]): string[] {
+  return sortResultRowsNewestFirst(rows).map((item) => item.id)
+}
+
+describe('forecast result newest-first order', () => {
+  it('puts the latest start first and keeps same-day fixtures A–Z, then id', () => {
+    const mixed = [
+      row({ id: 'early', fixture: 'Z vs A', startsAt: '2026-11-01T10:00:00.000Z', day: '2026-11-01' }),
+      row({ id: 'late-b', fixture: 'B vs C', startsAt: '2026-12-20T00:00:00.000Z', day: '2026-12-20' }),
+      row({ id: 'late-a', fixture: 'A vs B', startsAt: '2026-12-20T00:00:00.000Z', day: '2026-12-20' }),
+      row({ id: 'same-id-b', fixture: 'Same vs Same', startsAt: '2026-12-20T00:00:00.000Z', day: '2026-12-20' }),
+      row({ id: 'same-id-a', fixture: 'Same vs Same', startsAt: '2026-12-20T00:00:00.000Z', day: '2026-12-20' }),
+    ]
+    expect(newestFirstIds(mixed)).toEqual(['late-a', 'late-b', 'same-id-a', 'same-id-b', 'early'])
+  })
+
+  it('pages cricket and chess from the newest locked match', () => {
+    for (const sport of ['cricket', 'chess'] as const) {
+      const rows = forecastResultRows(sport)
+      const locked = lockedForecasts(sport)
+      expect(rows.map((item) => item.id)).toEqual(newestFirstIds(rows))
+      const newestLocked = [...locked].sort(
+        (a, b) => b.startsAt.localeCompare(a.startsAt) || a.fixture.localeCompare(b.fixture) || a.id.localeCompare(b.id),
+      )[0]
+      expect(rows[0]?.id).toBe(newestLocked?.id)
+      expect(rows.at(-1)?.startsAt).toBe(locked[0]?.startsAt)
+
+      const first = resultWindow(rows, { ...DEFAULT_RESULT_QUERY, sport })
+      expect(first.page).toBe(1)
+      expect(first.rows.map((item) => item.id)).toEqual(rows.slice(0, first.rows.length).map((item) => item.id))
+      expect(first.rows[0]?.id).toBe(rows[0]?.id)
+      expect(first.rows.every((item, index) => index === 0 || (first.rows[index - 1]?.startsAt ?? '') >= item.startsAt)).toBe(true)
+      if (rows.length > 25) {
+        expect(first).toMatchObject({ pages: Math.ceil(rows.length / 25), from: 1, to: 25, total: rows.length })
+        const second = resultWindow(rows, { ...DEFAULT_RESULT_QUERY, sport, page: 2 })
+        expect(second.rows[0]?.id).toBe(rows[25]?.id)
+        expect(second.rows.every((item, index) => index === 0 || (second.rows[index - 1]?.startsAt ?? '') >= item.startsAt)).toBe(true)
+        expect(first.rows.some((item) => item.startsAt === locked[0]?.startsAt)).toBe(false)
+      } else {
+        expect(first.rows).toHaveLength(rows.length)
+        expect(first.rows.at(-1)?.startsAt).toBe(locked[0]?.startsAt)
+      }
+    }
+  })
+
+  it('keeps newest-first order after a cricket or chess filter', () => {
+    const cricket = forecastResultRows('cricket')
+    const december = resultWindow(cricket, { ...DEFAULT_RESULT_QUERY, sport: 'cricket', from: '2026-12-01' })
+    expect(december.total).toBeGreaterThan(0)
+    expect(december.rows.map((item) => item.id)).toEqual(newestFirstIds(cricket.filter((item) => item.day >= '2026-12-01')).slice(0, december.rows.length))
+    expect(december.rows.every((item) => item.day >= '2026-12-01')).toBe(true)
+
+    const chess = forecastResultRows('chess')
+    const named = resultWindow(chess, { ...DEFAULT_RESULT_QUERY, sport: 'chess', team: 'gukesh' })
+    expect(named.total).toBeGreaterThan(0)
+    expect(named.rows.map((item) => item.id)).toEqual(newestFirstIds(chess.filter((item) => `${item.fixture}\n${item.teams.join('\n')}`.toLowerCase().includes('gukesh'))))
   })
 })
 

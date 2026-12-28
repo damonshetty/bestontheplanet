@@ -28,6 +28,12 @@ import { siteRobots } from '@/lib/seo'
 
 const BETTING = /\b(odds|bookmakers?|bookies|tips?|tipsters?|wagers?|stakes?|payouts?|bet now|free bets?)\b/i
 
+function forecastResultFixtures(html: string): string[] {
+  const table = html.split('id="forecast-results"')[1] ?? ''
+  const body = table.split('<tbody>')[1]?.split('</tbody>')[0] ?? ''
+  return [...body.matchAll(/<th scope="row">([^<]+)/g)].map((match) => match[1] ?? '')
+}
+
 function visible(html: string): string {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -109,6 +115,13 @@ describe('forecast hub and sport pages', () => {
     expect(text).toContain(LOG_LOSS_DEFINITION)
     expect(text).not.toContain('How the chess ratings work')
     expect(text).toContain(cricket[0]?.fixture ?? '')
+    const cricketRows = forecastResultRows('cricket')
+    const cricketPage = forecastResultFixtures(html)
+    expect(html.indexOf('id="forecast-results"')).toBeGreaterThan(-1)
+    expect(cricketPage[0]).toBe(cricketRows[0]?.fixture)
+    expect(cricketPage).toEqual(cricketRows.slice(0, 25).map((row) => row.fixture))
+    expect(cricketPage).not.toContain(cricket[0]?.fixture)
+    expect(text).toContain('1–25 of')
     for (const row of chess) expect(text).not.toContain(row.fixture)
     expect(text).not.toMatch(BETTING)
   })
@@ -136,6 +149,11 @@ describe('forecast hub and sport pages', () => {
     expect(html.indexOf('id="forecast-results"')).toBeGreaterThan(-1)
     expect(html.indexOf('How the chess ratings work')).toBeGreaterThan(html.indexOf('id="forecast-results"'))
     expect(text).toContain(chess[0]?.fixture ?? '')
+    const chessRows = forecastResultRows('chess')
+    const chessPage = forecastResultFixtures(html)
+    expect(chessPage[0]).toBe(chessRows[0]?.fixture)
+    expect(chessPage).toEqual(chessRows.map((row) => row.fixture))
+    expect(chessPage.at(-1)).toBe(chess[0]?.fixture)
     for (const row of cricket) expect(text).not.toContain(row.fixture)
     expect(text).not.toMatch(BETTING)
   })

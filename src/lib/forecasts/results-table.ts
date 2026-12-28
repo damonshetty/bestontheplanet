@@ -335,6 +335,18 @@ export function filterResultRows(rows: readonly ResultRow[], query: ResultQuery)
   })
 }
 
+/**
+ * Newest match first. Same start time keeps fixture A–Z, then id, so a shared
+ * day stays stable across cricket and chess pages.
+ */
+export function compareResultRowsNewestFirst(left: ResultRow, right: ResultRow): number {
+  return right.startsAt.localeCompare(left.startsAt) || left.fixture.localeCompare(right.fixture) || left.id.localeCompare(right.id)
+}
+
+export function sortResultRowsNewestFirst(rows: readonly ResultRow[]): ResultRow[] {
+  return [...rows].sort(compareResultRowsNewestFirst)
+}
+
 export function paginateResults(rows: readonly ResultRow[], page: number, size: PageSize): ResultPage {
   const total = rows.length
   const pages = Math.max(1, Math.ceil(total / size))
@@ -374,7 +386,7 @@ export function resolveResultQuery(search: string, rows: readonly ResultRow[], l
 }
 
 export function resultWindow(rows: readonly ResultRow[], query: ResultQuery): ResultPage {
-  return paginateResults(filterResultRows(rows, query), query.page, query.size)
+  return paginateResults(sortResultRowsNewestFirst(filterResultRows(rows, query)), query.page, query.size)
 }
 
 /** Probability on the unique or tied favourite. A tie still has a stated probability; it is not a hit. */

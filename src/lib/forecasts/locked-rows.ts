@@ -1,5 +1,6 @@
 import { FORECASTS } from '@/lib/forecasts/public'
 import {
+  sortResultRowsNewestFirst,
   toResultRows,
   unscoredDrawIds,
   type ForecastSport,
@@ -38,10 +39,10 @@ function asLockedForecast(row: SnapshotLocked): LockedForecast {
   }
 }
 
-/** Locked forecast rows for the public tables. Pass a sport to keep that sport only. */
+/** Locked forecast rows for the public tables, newest match first. Pass a sport to keep that sport only. */
 export function forecastResultRows(sport?: ForecastSport): ResultRow[] {
   const locked = lockedForecasts().map(asLockedForecast)
-  const rows = toResultRows(locked, unscoredDrawIds(locked, loadTestDrawRecords()))
+  const rows = sortResultRowsNewestFirst(toResultRows(locked, unscoredDrawIds(locked, loadTestDrawRecords())))
   return sport ? rows.filter((row) => row.sport === sport) : rows
 }
 
