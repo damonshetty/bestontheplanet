@@ -1,6 +1,6 @@
 {
   "schema": "live-admin-fixtures/1",
-  "credit": "Teams, dates and venues checked on 2026-10-25 against the English Wikipedia article \"International cricket in 2026\u201327\", CC BY-SA 4.0. https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327 Wikipedia did not publish a clock time. startsAt is 00:00 UTC on the listed date, which is before a morning start in New Zealand, Namibia, the UAE, Bangladesh and South Africa. The row is an admin entry, not a scrape of a forbidden site. December 2026 men's internationals were added on 2026-11-30 from the same article, still CC BY-SA 4.0. Only fixtures with a confirmed date and two named teams were kept. The 4th Australia\u2013New Zealand Test and the 3rd South Africa\u2013England Test start in January 2027 and were left out. startsAt is again 00:00 UTC on the listed date. Qualifier Play-off homeId is null, as for the earlier UAE tri-series.",
+  "credit": "Teams, dates and venues checked on 2026-10-25 against the English Wikipedia article \"International cricket in 2026–27\", CC BY-SA 4.0. https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327 Wikipedia did not publish a clock time. startsAt is 00:00 UTC on the listed date, which is before a morning start in New Zealand, Namibia, the UAE, Bangladesh and South Africa. The row is an admin entry, not a scrape of a forbidden site. December 2026 men's internationals were added on 2026-11-30 from the same article, still CC BY-SA 4.0. Only fixtures with a confirmed date and two named teams were kept. The 4th Australia–New Zealand Test and the 3rd South Africa–England Test start in January 2027 and were left out. startsAt is again 00:00 UTC on the listed date. Qualifier Play-off homeId is null, as for the earlier UAE tri-series. January 2027 men's internationals listed in the same article were prepared on 2026-12-30, still CC BY-SA 4.0.",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -22,7 +22,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Newlands Cricket Ground",
       "city": "Cape Town"
     },
@@ -46,7 +46,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Wellington Regional Stadium",
       "city": "Wellington"
     },
@@ -70,7 +70,7 @@
       "homeId": "Namibia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "High Performance Oval",
       "city": "Windhoek"
     },
@@ -94,7 +94,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -118,7 +118,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -142,7 +142,7 @@
       "homeId": "Bangladesh",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Sher-e-Bangla National Cricket Stadium",
       "city": "Dhaka"
     },
@@ -166,7 +166,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -190,7 +190,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -214,7 +214,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Eden Park",
       "city": "Auckland"
     },
@@ -238,7 +238,7 @@
       "homeId": "Namibia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "High Performance Oval",
       "city": "Windhoek"
     },
@@ -262,7 +262,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -286,7 +286,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Seddon Park",
       "city": "Hamilton"
     },
@@ -310,7 +310,7 @@
       "homeId": "Namibia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "High Performance Oval",
       "city": "Windhoek"
     },
@@ -334,7 +334,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -358,7 +358,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -382,7 +382,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Eden Park",
       "city": "Auckland"
     },
@@ -406,7 +406,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "ICC Academy Ground",
       "city": "Dubai"
     },
@@ -430,7 +430,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -454,7 +454,7 @@
       "homeId": "Bangladesh",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Sylhet International Cricket Stadium",
       "city": "Sylhet"
     },
@@ -478,7 +478,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Wellington Regional Stadium",
       "city": "Wellington"
     },
@@ -502,7 +502,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Seddon Park",
       "city": "Hamilton"
     },
@@ -526,7 +526,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Bay Oval",
       "city": "Tauranga"
     },
@@ -550,7 +550,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Sharjah Cricket Stadium",
       "city": "Sharjah"
     },
@@ -574,7 +574,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Bay Oval",
       "city": "Tauranga"
     },
@@ -598,7 +598,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Basin Reserve",
       "city": "Wellington"
     },
@@ -622,7 +622,7 @@
       "homeId": "New Zealand",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-10-25",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Hagley Oval",
       "city": "Christchurch"
     },
@@ -646,7 +646,7 @@
       "homeId": "Australia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Manuka Oval",
       "city": "Canberra"
     },
@@ -670,7 +670,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Buffalo Park",
       "city": "East London"
     },
@@ -694,7 +694,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "St George's Park Cricket Ground",
       "city": "Gqeberha"
     },
@@ -718,7 +718,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Newlands Cricket Ground",
       "city": "Cape Town"
     },
@@ -742,7 +742,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "De Beers Diamond Oval",
       "city": "Kimberley"
     },
@@ -766,7 +766,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Willowmoore Park",
       "city": "Benoni"
     },
@@ -790,7 +790,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Centurion Park",
       "city": "Centurion"
     },
@@ -814,7 +814,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -838,7 +838,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -862,7 +862,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -886,7 +886,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -910,7 +910,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -934,7 +934,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -958,7 +958,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -982,7 +982,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1006,7 +1006,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1030,7 +1030,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1054,7 +1054,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1078,7 +1078,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1102,7 +1102,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1126,7 +1126,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1150,7 +1150,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1174,7 +1174,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1198,7 +1198,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1222,7 +1222,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1246,7 +1246,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1270,7 +1270,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1294,7 +1294,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1318,7 +1318,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1342,7 +1342,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1366,7 +1366,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1390,7 +1390,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1414,7 +1414,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1438,7 +1438,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Tribhuvan University International Cricket Ground",
       "city": "Kirtipur"
     },
@@ -1462,7 +1462,7 @@
       "homeId": null,
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Mulpani International Cricket Ground",
       "city": "Mulpani"
     },
@@ -1486,7 +1486,7 @@
       "homeId": "Australia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Perth Stadium",
       "city": "Perth"
     },
@@ -1510,7 +1510,7 @@
       "homeId": "Australia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Adelaide Oval",
       "city": "Adelaide"
     },
@@ -1534,7 +1534,7 @@
       "homeId": "Australia",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Melbourne Cricket Ground",
       "city": "Melbourne"
     },
@@ -1558,8 +1558,8 @@
       "homeId": "India",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
-      "venue": "ACA\u2013VDCA Cricket Stadium",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "ACA–VDCA Cricket Stadium",
       "city": "Visakhapatnam"
     },
     {
@@ -1582,7 +1582,7 @@
       "homeId": "India",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "M. Chinnaswamy Stadium",
       "city": "Bengaluru"
     },
@@ -1606,7 +1606,7 @@
       "homeId": "India",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Narendra Modi Stadium",
       "city": "Ahmedabad"
     },
@@ -1630,7 +1630,7 @@
       "homeId": "India",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Niranjan Shah Stadium",
       "city": "Rajkot"
     },
@@ -1654,7 +1654,7 @@
       "homeId": "India",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Barabati Stadium",
       "city": "Cuttack"
     },
@@ -1678,7 +1678,7 @@
       "homeId": "India",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Maharashtra Cricket Association Stadium",
       "city": "Pune"
     },
@@ -1702,7 +1702,7 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Wanderers Stadium",
       "city": "Johannesburg"
     },
@@ -1726,9 +1726,465 @@
       "homeId": "South Africa",
       "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "checkedOn": "2026-11-30",
-      "credit": "Wikipedia, International cricket in 2026\u201327, CC BY-SA 4.0.",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "venue": "Centurion Park",
       "city": "Centurion"
+    },
+    {
+      "id": "ind-zim-odi-2027-01-03",
+      "sport": "cricket",
+      "name": "India vs Zimbabwe, 1st ODI",
+      "eventName": "Zimbabwe tour of India",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Eden Gardens",
+      "city": "Kolkata"
+    },
+    {
+      "id": "sa-eng-test-2027-01-03",
+      "sport": "cricket",
+      "name": "South Africa vs England, 3rd Test",
+      "eventName": "World Test Championship, England tour of South Africa",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Newlands Cricket Ground",
+      "city": "Cape Town"
+    },
+    {
+      "id": "aus-nz-test-2027-01-04",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 4th Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Sydney Cricket Ground",
+      "city": "Sydney"
+    },
+    {
+      "id": "ind-zim-odi-2027-01-06",
+      "sport": "cricket",
+      "name": "India vs Zimbabwe, 2nd ODI",
+      "eventName": "Zimbabwe tour of India",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Rajiv Gandhi International Cricket Stadium",
+      "city": "Hyderabad"
+    },
+    {
+      "id": "ind-zim-odi-2027-01-09",
+      "sport": "cricket",
+      "name": "India vs Zimbabwe, 3rd ODI",
+      "eventName": "Zimbabwe tour of India",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Wankhede Stadium",
+      "city": "Mumbai"
+    },
+    {
+      "id": "sa-eng-odi-2027-01-10",
+      "sport": "cricket",
+      "name": "South Africa vs England, 1st ODI",
+      "eventName": "England tour of South Africa",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Boland Park",
+      "city": "Paarl"
+    },
+    {
+      "id": "sa-eng-odi-2027-01-13",
+      "sport": "cricket",
+      "name": "South Africa vs England, 2nd ODI",
+      "eventName": "England tour of South Africa",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Mangaung Oval",
+      "city": "Bloemfontein"
+    },
+    {
+      "id": "sa-eng-odi-2027-01-15",
+      "sport": "cricket",
+      "name": "South Africa vs England, 3rd ODI",
+      "eventName": "England tour of South Africa",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Mangaung Oval",
+      "city": "Bloemfontein"
+    },
+    {
+      "id": "nz-sl-odi-2027-01-16",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 1st ODI",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "McLean Park",
+      "city": "Napier"
+    },
+    {
+      "id": "nz-sl-odi-2027-01-19",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 2nd ODI",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Basin Reserve",
+      "city": "Wellington"
+    },
+    {
+      "id": "pak-ire-odi-2027-01-20",
+      "sport": "cricket",
+      "name": "Pakistan vs Ireland, 1st ODI",
+      "eventName": "Ireland tour of Pakistan",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Pakistan",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "Pakistan",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Gaddafi Stadium",
+      "city": "Lahore"
+    },
+    {
+      "id": "ind-aus-test-2027-01-21",
+      "sport": "cricket",
+      "name": "India vs Australia, 1st Test",
+      "eventName": "World Test Championship, Australia tour of India",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Australia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Vidarbha Cricket Association Stadium",
+      "city": "Nagpur"
+    },
+    {
+      "id": "nz-sl-odi-2027-01-22",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 3rd ODI",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "University of Otago Oval",
+      "city": "Dunedin"
+    },
+    {
+      "id": "pak-ire-odi-2027-01-22",
+      "sport": "cricket",
+      "name": "Pakistan vs Ireland, 2nd ODI",
+      "eventName": "Ireland tour of Pakistan",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Pakistan",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "Pakistan",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Gaddafi Stadium",
+      "city": "Lahore"
+    },
+    {
+      "id": "pak-ire-odi-2027-01-24",
+      "sport": "cricket",
+      "name": "Pakistan vs Ireland, 3rd ODI",
+      "eventName": "Ireland tour of Pakistan",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "Pakistan",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "homeId": "Pakistan",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Gaddafi Stadium",
+      "city": "Lahore"
+    },
+    {
+      "id": "nz-sl-t20-2027-01-26",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 1st T20I",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Hagley Oval",
+      "city": "Christchurch"
+    },
+    {
+      "id": "ind-aus-test-2027-01-29",
+      "sport": "cricket",
+      "name": "India vs Australia, 2nd Test",
+      "eventName": "World Test Championship, Australia tour of India",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Australia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "M. A. Chidambaram Stadium",
+      "city": "Chennai"
+    },
+    {
+      "id": "nz-sl-t20-2027-01-29",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 2nd T20I",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Saxton Oval",
+      "city": "Nelson"
+    },
+    {
+      "id": "nz-sl-t20-2027-01-31",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 3rd T20I",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "venue": "Saxton Oval",
+      "city": "Nelson"
     }
   ]
 }
