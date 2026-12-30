@@ -3,7 +3,7 @@
   "publication": "backtest-only",
   "publicSite": false,
   "sport": "chess",
-  "checkedOn": "2026-12-28",
+  "checkedOn": "2026-12-30",
   "licence": {
     "name": "CC0 1.0 Universal",
     "uri": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -52668,6 +52668,28 @@
       "credit": "Lichess data, CC0. https://lichess.org/",
       "secondSourceUrl": null,
       "venue": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-a/round-9/98jCYgnN/JS4wYjJz",
+      "city": null
+    },
+    {
+      "id": "lichess-KMdd1wrq",
+      "matchId": "KMdd1wrq",
+      "eventDate": "2026-12-27",
+      "eventName": "Round 6: Petrovskiy, Vadym - Koellner, Ruben Gideon",
+      "eventTier": 4,
+      "personId": "Petrovskiy, Vadym",
+      "opponentId": "Koellner, Ruben Gideon",
+      "outcome": "draw",
+      "scoreable": true,
+      "resultLabel": "1/2-1/2",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2508,
+      "blackElo": 2521,
+      "sourceUrl": "https://lichess.org/broadcast/20-paderborner-schachturken-cup-gr-a/round-6/oCGG9C28/KMdd1wrq",
+      "checkedOn": "2026-12-30",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/20-paderborner-schachturken-cup-gr-a/round-6/oCGG9C28/KMdd1wrq",
       "city": null
     },
     {
