@@ -18,7 +18,12 @@ describe('chess lock Pages rebuild', () => {
     expect(lockWorkflow).toContain('secrets: inherit')
     expect(lockWorkflow).toContain('group: chess-lock-check')
     expect(lockWorkflow).toMatch(/jobs:\n {2}lock:[\s\S]*concurrency:\n {6}group: chess-lock-check/)
+    expect(lockWorkflow).toContain('timeout-minutes: 55')
     expect(lockWorkflow).not.toMatch(/^concurrency:/m)
+    const lockScript = readFileSync('src/scripts/chess-lock-check.ts', 'utf8')
+    expect(lockScript).not.toContain('writeChallengerPublic')
+    expect(lockScript).toContain('reuseDiscover')
+    expect(lockScript).toContain('skipPrestartRetry: true')
 
     expect(pagesWorkflow).toContain('workflow_call:')
     expect(pagesWorkflow).toContain('workflow_dispatch:')

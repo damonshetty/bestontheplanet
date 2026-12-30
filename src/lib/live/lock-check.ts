@@ -19,6 +19,9 @@ export const RETRY_MAX_WAIT_MS = 25 * 60 * 1000
 export type AwaitingRound = {
   id: string
   startsAt: number
+  tourId?: string
+  tourName?: string
+  finished?: boolean
 }
 
 export type ScheduledRound = LichessRoundInfo & {
@@ -96,7 +99,7 @@ export type PrestartRetryClock = {
 export async function runPrestartRetry(input: {
   awaiting: AwaitingRound[]
   clock: PrestartRetryClock
-  recheck: (roundIds: string[], nowIso: string) => Promise<{ awaiting: AwaitingRound[]; locked: string[] }>
+  recheck: (rounds: AwaitingRound[], nowIso: string) => Promise<{ awaiting: AwaitingRound[]; locked: string[] }>
 }): Promise<{ waitedMs: number; rechecks: number; locked: string[] }> {
   let remaining = input.awaiting.filter((round) => round.id && Number.isFinite(round.startsAt))
   let budget = RETRY_MAX_WAIT_MS
@@ -117,10 +120,7 @@ export async function runPrestartRetry(input: {
     const afterMs = input.clock.now()
     remaining = remaining.filter((round) => round.startsAt > afterMs)
     if (remaining.length === 0) break
-    const result = await input.recheck(
-      remaining.map((round) => round.id),
-      new Date(afterMs).toISOString(),
-    )
+    const result = await input.recheck(remaining, new Date(afterMs).toISOString())
     rechecks += 1
     locked.push(...result.locked)
     remaining = result.awaiting

@@ -6,8 +6,8 @@ import { promisify } from 'node:util'
 import { readBacktestDataset, writeBacktestDataset } from '../backtests/dataset'
 import { adminFixturesToLive, type AdminFixtureFile } from './admin'
 import { runLiveCycle } from './cycle'
-import { discoverLichessBroadcasts, mergeResultRecords } from './discover'
-import { pendingChessScores } from './lock-check'
+import { discoverLichessBroadcasts, mergeResultRecords, type DiscoverResult } from './discover'
+import { pendingChessScores, type AwaitingRound } from './lock-check'
 import { appendRunLog, readTrack, writeTrack } from './store'
 import { methods } from '../../seed/methods'
 
@@ -25,6 +25,10 @@ export type LiveJobOptions = {
   mode?: 'full' | 'chess-lock'
   /** Recheck only these Lichess round ids. The pre-start retry uses this. */
   onlyRoundIds?: string[]
+  /** Known unpaired rounds for a cheap recheck. Skips the broadcast list. */
+  onlyRounds?: AwaitingRound[]
+  /** Reuse a previous Lichess scan instead of fetching again. Used after main moves. */
+  reuseDiscover?: DiscoverResult
   /** The `npm run live` command prints a one-line summary. The nightly job prints its own. */
   quiet?: boolean
 }
@@ -37,7 +41,9 @@ export type LiveJobResult = {
   chessAdded: number
   chessUpdated: number
   awaitingPairings: number
-  awaitingRounds: { id: string; startsAt: number }[]
+  awaitingRounds: AwaitingRound[]
+  /** Present after a Lichess scan so a later retry can reuse it. Not written to the run log. */
+  discover?: DiscoverResult
   fixtures: number
   fixturesAdded: string[]
   fixtureConflicts: string[]
@@ -88,22 +94,36 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
   const admin = chessLock ? [] : adminFixturesToLive(JSON.parse(await readFile(adminPath, 'utf8')) as AdminFixtureFile)
   const incoming = [...admin]
   let awaitingPairings = 0
-  let awaitingRounds: { id: string; startsAt: number }[] = []
+  let awaitingRounds: AwaitingRound[] = []
   let chessAdded = 0
   let chessUpdated = 0
   const voided: string[] = []
-  if (!options.skipDiscover) {
-    console.error(chessLock ? 'chess: lock-check Lichess rounds whose start is near' : 'chess: read Lichess broadcasts')
-    const discovered = await discoverLichessBroadcasts({
+  let discovered: DiscoverResult | undefined
+  if (options.reuseDiscover) {
+    discovered = options.reuseDiscover
+    console.error('chess: reuse the Lichess scan already collected in this run')
+  } else if (!options.skipDiscover) {
+    const recheck = Boolean(options.onlyRounds?.length)
+    console.error(
+      chessLock
+        ? recheck
+          ? 'chess: recheck unpaired rounds whose start is near'
+          : 'chess: lock-check Lichess rounds whose start is near'
+        : 'chess: read Lichess broadcasts',
+    )
+    discovered = await discoverLichessBroadcasts({
       now,
       checkedOn,
       pauseMs: 150,
       getText: (url) => cachedText(root, url),
       getStatus: (url) => cachedStatus(root, url),
       mode: chessLock ? 'lock-check' : 'full',
-      pendingFixtures: options.onlyRoundIds ? [] : pendingChessScores(trackBefore, now),
+      pendingFixtures: options.onlyRoundIds || options.onlyRounds ? [] : pendingChessScores(trackBefore, now),
       onlyRoundIds: options.onlyRoundIds,
+      onlyRounds: options.onlyRounds,
     })
+  }
+  if (discovered) {
     if (chessLock && discovered.skipped) {
       const idle: LiveJobResult = {
         at: now,
@@ -114,6 +134,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
         chessUpdated: 0,
         awaitingPairings: 0,
         awaitingRounds: [],
+        discover: discovered,
         fixtures: trackBefore.fixtures.length,
         fixturesAdded: [],
         fixtureConflicts: [],
@@ -234,7 +255,7 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
       track: trackPath,
     }))
   }
-  return entry
+  return { ...entry, discover: discovered }
 }
 
 async function cachedText(root: string, url: string): Promise<string> {
@@ -256,10 +277,14 @@ async function cachedStatus(root: string, url: string): Promise<{ status: number
   }
   let last = `request failed for ${url}`
   for (let attempt = 0; attempt < 5; attempt += 1) {
-    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 800 * 2 ** attempt))
     const response = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json, application/x-chess-pgn, text/plain' } })
     if (response.status === 429 || response.status >= 500) {
       last = `Lichess ${response.status} for ${url}`
+      if (attempt < 4) {
+        const retryAfter = Number(response.headers.get('retry-after'))
+        const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 30_000) : 800 * 2 ** (attempt + 1)
+        await new Promise((resolve) => setTimeout(resolve, waitMs))
+      }
       continue
     }
     const text = await response.text()

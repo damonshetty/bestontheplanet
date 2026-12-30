@@ -1,7 +1,7 @@
 {
   "schema": "glicko-chess/1",
   "asOfDate": "2026-12-27",
-  "matchCount": 2394,
+  "matchCount": 2395,
   "whiteElo": 100,
   "nu0": 2.4,
   "nuSlope": 0.5,
@@ -946,6 +946,12 @@
       "sigma": 0.059996789849876636,
       "lastDate": "2026-12-19"
     },
+    "Koellner, Ruben Gideon": {
+      "rating": 1500,
+      "rd": 290.31896161384265,
+      "sigma": 0.05999896144314354,
+      "lastDate": "2026-12-27"
+    },
     "Kollars, Dmitrij": {
       "rating": 1499.0428490946372,
       "rd": 98.40358774934819,
@@ -1581,6 +1587,12 @@
       "rd": 147.82494584009157,
       "sigma": 0.05998717683452254,
       "lastDate": "2026-12-08"
+    },
+    "Petrovskiy, Vadym": {
+      "rating": 1500,
+      "rd": 290.31896161384265,
+      "sigma": 0.05999896144314354,
+      "lastDate": "2026-12-27"
     },
     "Pichot, Alan": {
       "rating": 1707.6430124617718,

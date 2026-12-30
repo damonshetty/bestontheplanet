@@ -11,9 +11,9 @@ import {
   resolveWriteToken,
 } from '../lib/live/github'
 import { runLiveJob, type LiveJobResult } from '../lib/live/job'
+import { mergeDiscoverResults, type DiscoverResult } from '../lib/live/discover'
 import { runPrestartRetry } from '../lib/live/lock-check'
 import { chooseCommitFiles, COMMIT_PATHS, PUBLIC_DATA_PATH, reconcilePublicDataTrackTimestamp, SYNC_PATHS, TRACK_PATH, type FileMap } from '../lib/live/persist'
-import { writeChallengerPublic } from './challengers'
 import { writeCalibrationFile } from '../lib/monitoring/alert'
 import { PUBLIC_DISCLAIMER, writePublishedSnapshot } from '../lib/live/publish-snapshot'
 
@@ -31,6 +31,10 @@ Locks a classical pairing only while its start is still ahead, and scores a fini
  * when a pre-start forecast is locked, a finished lock is scored, or a
  * cancelled round is voided. The JSON report includes `pushed` and `commit`
  * so the workflow can rebuild Pages only after a real push.
+ *
+ * The held-out challenger walk stays on the nightly refresh. This check has to
+ * finish inside the workflow timeout, including a pre-start wait and one cheap
+ * replay if `main` moves before the push.
  */
 async function main() {
   const dryRun = process.argv.includes('--dry-run') || process.env.CHESS_LOCK_DRY_RUN === 'true'
@@ -85,11 +89,11 @@ async function runLive(root: string) {
     return report({ dryRun: false, pushed: true, commit: sha, files: chosen, result: baked.result, calibrationAlert: baked.calibrationAlert })
   } catch (error) {
     if (!(error instanceof FastForwardError)) throw error
-    console.error('branch moved; checking chess locks once more and pushing only if it is still a fast-forward')
+    console.error('branch moved; replaying chess locks on the new main and pushing only if it is still a fast-forward')
     parent = await readBranchFiles(request, REPOSITORY, BRANCH, [...SYNC_PATHS])
     await writeMap(root, parent.files)
     const againBefore = pick(parent.files, COMMIT_PATHS)
-    baked = await runAndBake(root)
+    baked = await runAndBake(root, { reuseDiscover: baked.discover, skipPrestartRetry: true })
     await reconcileBakedTrackTimestamp(root, againBefore)
     chosen = chooseCommitFiles(againBefore, await readLocal(root, COMMIT_PATHS))
     if (chosen.length === 0) {
@@ -116,34 +120,43 @@ async function push(request: ReturnType<typeof githubRequest>, parentSha: string
   })
 }
 
-async function runAndBake(root: string): Promise<{ result: LiveJobResult; calibrationAlert: boolean }> {
+async function runAndBake(
+  root: string,
+  options: { reuseDiscover?: DiscoverResult; skipPrestartRetry?: boolean } = {},
+): Promise<{ result: LiveJobResult; calibrationAlert: boolean; discover?: DiscoverResult }> {
   const frozenNow = flag('--now')
+  let discover = options.reuseDiscover
   let result = await runLiveJob({
     root,
     now: frozenNow,
     skipImport: true,
-    skipDiscover: process.argv.includes('--skip-discover'),
+    skipDiscover: process.argv.includes('--skip-discover') || Boolean(options.reuseDiscover),
     skipRetune: true,
     mode: 'chess-lock',
+    reuseDiscover: options.reuseDiscover,
     quiet: true,
   })
-  if (!result.skipped && !frozenNow && !process.argv.includes('--skip-discover')) {
+  discover = result.discover ?? discover
+  if (!result.skipped && !frozenNow && !process.argv.includes('--skip-discover') && !options.skipPrestartRetry) {
     const retry = await runPrestartRetry({
       awaiting: result.awaitingRounds,
       clock: {
         now: () => Date.now(),
         sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
       },
-      recheck: async (roundIds, nowIso) => {
+      recheck: async (rounds, nowIso) => {
         const again = await runLiveJob({
           root,
           now: nowIso,
           skipImport: true,
           skipRetune: true,
           mode: 'chess-lock',
-          onlyRoundIds: roundIds,
+          onlyRoundIds: rounds.map((round) => round.id),
+          onlyRounds: rounds,
           quiet: true,
         })
+        if (discover && again.discover) discover = mergeDiscoverResults(discover, again.discover)
+        else discover = again.discover ?? discover
         result = mergeJobResults(result, again)
         return { awaiting: again.awaitingRounds, locked: again.locked }
       },
@@ -152,15 +165,13 @@ async function runAndBake(root: string): Promise<{ result: LiveJobResult; calibr
       console.error(`chess: pre-start retry waited ${retry.waitedMs}ms, rechecked ${retry.rechecks}, locked ${retry.locked.length}`)
     }
   }
-  if (result.skipped) return { result, calibrationAlert: false }
+  if (result.skipped) return { result, calibrationAlert: false, discover }
   const baked = bakeForecastSnapshot(root)
   await mkdir(path.dirname(path.join(root, 'src/lib/forecasts/public-data.json')), { recursive: true })
   await writeFile(path.join(root, 'src/lib/forecasts/public-data.json'), `${JSON.stringify(baked, null, 2)}\n`)
   writePublishedSnapshot(root)
-  const dryRun = process.argv.includes('--dry-run') || process.env.CHESS_LOCK_DRY_RUN === 'true'
-  if (!dryRun) await writeChallengerPublic(root, true)
   const calibration = writeCalibrationFile(root)
-  return { result, calibrationAlert: calibration.alert }
+  return { result, calibrationAlert: calibration.alert, discover }
 }
 
 function mergeJobResults(first: LiveJobResult, next: LiveJobResult): LiveJobResult {
@@ -176,6 +187,7 @@ function mergeJobResults(first: LiveJobResult, next: LiveJobResult): LiveJobResu
     evaluated: [...new Set([...first.evaluated, ...next.evaluated])],
     voided: [...new Set([...first.voided, ...next.voided])],
     skipped: false,
+    discover: next.discover ?? first.discover,
   }
 }
 
