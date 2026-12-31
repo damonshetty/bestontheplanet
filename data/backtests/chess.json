@@ -3,7 +3,7 @@
   "publication": "backtest-only",
   "publicSite": false,
   "sport": "chess",
-  "checkedOn": "2026-12-30",
+  "checkedOn": "2026-12-31",
   "licence": {
     "name": "CC0 1.0 Universal",
     "uri": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -52712,6 +52712,28 @@
       "credit": "Lichess data, CC0. https://lichess.org/",
       "secondSourceUrl": null,
       "venue": "https://lichess.org/broadcast/v-festival-de-navidad-diagonal-alcorcon-cerrado-a-gm/round-4/uSITMUZR/NykKunZ0",
+      "city": null
+    },
+    {
+      "id": "lichess-0XoaCeRR",
+      "matchId": "0XoaCeRR",
+      "eventDate": "2026-12-29",
+      "eventName": "Round 8: Mikaelyan, Arman - Harikrishnan.A.Ra",
+      "eventTier": 4,
+      "personId": "Mikaelyan, Arman",
+      "opponentId": "Harikrishnan.A.Ra",
+      "outcome": "win",
+      "scoreable": true,
+      "resultLabel": "1-0",
+      "timeControl": "classical",
+      "homeId": null,
+      "whiteElo": 2511,
+      "blackElo": 2509,
+      "sourceUrl": "https://lichess.org/broadcast/36th-annual-north-american-open/round-8/hm599CzS/0XoaCeRR",
+      "checkedOn": "2026-12-31",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "secondSourceUrl": null,
+      "venue": "https://lichess.org/broadcast/36th-annual-north-american-open/round-8/hm599CzS/0XoaCeRR",
       "city": null
     }
   ]

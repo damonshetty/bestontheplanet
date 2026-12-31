@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-30T05:20:59.848Z",
-    "chessDatesFixedOn": "2026-12-30",
+    "trackUpdatedAt": "2026-12-31T05:20:53.071Z",
+    "chessDatesFixedOn": "2026-12-31",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -3297,11 +3297,524 @@
       "fixtureCheckedOn": "2026-11-30",
       "resultRecorded": false,
       "evaluation": null
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Zimbabwe, 1st ODI",
+      "event": "Zimbabwe tour of India",
+      "format": "odi",
+      "venue": "Eden Gardens, Kolkata",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.637692
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.362308
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-eng-test-2027-01-03-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 3rd Test",
+      "event": "World Test Championship, England tour of South Africa",
+      "format": "test",
+      "venue": "Newlands Cricket Ground, Cape Town",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.54648
+        },
+        {
+          "id": "England",
+          "probability": 0.45352
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-aus-nz-test-2027-01-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 4th Test",
+      "event": "World Test Championship, New Zealand tour of Australia",
+      "format": "test",
+      "venue": "Sydney Cricket Ground, Sydney",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.473999
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.526001
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-06-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Zimbabwe, 2nd ODI",
+      "event": "Zimbabwe tour of India",
+      "format": "odi",
+      "venue": "Rajiv Gandhi International Cricket Stadium, Hyderabad",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.638836
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.361164
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Zimbabwe, 3rd ODI",
+      "event": "Zimbabwe tour of India",
+      "format": "odi",
+      "venue": "Wankhede Stadium, Mumbai",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.639028
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.360972
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 1st ODI",
+      "event": "England tour of South Africa",
+      "format": "odi",
+      "venue": "Boland Park, Paarl",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.541672
+        },
+        {
+          "id": "England",
+          "probability": 0.458328
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 2nd ODI",
+      "event": "England tour of South Africa",
+      "format": "odi",
+      "venue": "Mangaung Oval, Bloemfontein",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.542286
+        },
+        {
+          "id": "England",
+          "probability": 0.457714
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 3rd ODI",
+      "event": "England tour of South Africa",
+      "format": "odi",
+      "venue": "Mangaung Oval, Bloemfontein",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.542275
+        },
+        {
+          "id": "England",
+          "probability": 0.457725
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-16-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 1st ODI",
+      "event": "Sri Lanka tour of New Zealand",
+      "format": "odi",
+      "venue": "McLean Park, Napier",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609273
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390727
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 2nd ODI",
+      "event": "Sri Lanka tour of New Zealand",
+      "format": "odi",
+      "venue": "Basin Reserve, Wellington",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609231
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390769
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-20-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Pakistan vs Ireland, 1st ODI",
+      "event": "Ireland tour of Pakistan",
+      "format": "odi",
+      "venue": "Gaddafi Stadium, Lahore",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.53516
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.46484
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-21-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Australia, 1st Test",
+      "event": "World Test Championship, Australia tour of India",
+      "format": "test",
+      "venue": "Vidarbha Cricket Association Stadium, Nagpur",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.60838
+        },
+        {
+          "id": "Australia",
+          "probability": 0.39162
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 3rd ODI",
+      "event": "Sri Lanka tour of New Zealand",
+      "format": "odi",
+      "venue": "University of Otago Oval, Dunedin",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.605597
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.394403
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Pakistan vs Ireland, 2nd ODI",
+      "event": "Ireland tour of Pakistan",
+      "format": "odi",
+      "venue": "Gaddafi Stadium, Lahore",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535151
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464849
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-24-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Pakistan vs Ireland, 3rd ODI",
+      "event": "Ireland tour of Pakistan",
+      "format": "odi",
+      "venue": "Gaddafi Stadium, Lahore",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535095
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464905
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 1st T20I",
+      "event": "Sri Lanka tour of New Zealand",
+      "format": "t20",
+      "venue": "Hagley Oval, Christchurch",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613091
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386909
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Australia, 2nd Test",
+      "event": "World Test Championship, Australia tour of India",
+      "format": "test",
+      "venue": "M. A. Chidambaram Stadium, Chennai",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.602965
+        },
+        {
+          "id": "Australia",
+          "probability": 0.397035
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 2nd T20I",
+      "event": "Sri Lanka tour of New Zealand",
+      "format": "t20",
+      "venue": "Saxton Oval, Nelson",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613104
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386896
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-31-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 3rd T20I",
+      "event": "Sri Lanka tour of New Zealand",
+      "format": "t20",
+      "venue": "Saxton Oval, Nelson",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "model": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609579
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390421
+        }
+      ],
+      "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "fixtureCheckedOn": "2026-12-30",
+      "resultRecorded": false,
+      "evaluation": null
     }
   ],
   "scored": 60,
   "trackRecord": {
-    "locked": 78,
+    "locked": 97,
     "scored": 60,
     "favouritesWon": 33,
     "cricket": {
