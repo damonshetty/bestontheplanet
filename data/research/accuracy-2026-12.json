@@ -1,0 +1,1511 @@
+{
+  "schema": "accuracy-research/1",
+  "publication": "backtest-only",
+  "publicSite": false,
+  "generatedAt": "2026-12-31T20:59:45.972Z",
+  "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble. https://www.begambleaware.org/",
+  "altersLockedForecasts": false,
+  "championUnchanged": true,
+  "cricket": {
+    "championId": "cricket-0.2.0-draft",
+    "trainThrough": "2025-12-31",
+    "trainN": 6127,
+    "heldOutN": 753,
+    "heldOutFrom": "2026-01-04",
+    "heldOutTo": "2026-12-21",
+    "liveDecember": {
+      "locked": 46,
+      "scored": 38,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "metrics": {
+        "n": 38,
+        "logLoss": 0.7064474808643425,
+        "brier": 0.5126638133295263,
+        "accuracy": 0.5526315789473685
+      },
+      "favouriteHits": 21,
+      "calibration": {
+        "intercept": 0.09818880567807318,
+        "slope": 0.3071234473711826
+      },
+      "reliability": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 14,
+          "meanPredicted": 0.5506437857142856,
+          "observed": 0.6428571428571429
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 20,
+          "meanPredicted": 0.63890075,
+          "observed": 0.45
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 4,
+          "meanPredicted": 0.7277972500000001,
+          "observed": 0.75
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "ece": 0.13573192105263163,
+      "slices": {
+        "format": [
+          {
+            "label": "odi",
+            "n": 34,
+            "logLoss": 0.7097284500409151,
+            "brier": 0.5158074473609412,
+            "accuracy": 0.5588235294117647
+          },
+          {
+            "label": "t20",
+            "n": 2,
+            "logLoss": 0.6806244129816417,
+            "brier": 0.48847346384,
+            "accuracy": 0.5
+          },
+          {
+            "label": "test",
+            "n": 2,
+            "logLoss": 0.676494072745309,
+            "brier": 0.483412384285,
+            "accuracy": 0.5
+          }
+        ],
+        "membership": [
+          {
+            "label": "associate v associate",
+            "n": 28,
+            "logLoss": 0.7411973929308464,
+            "brier": 0.5466633882197857,
+            "accuracy": 0.5
+          },
+          {
+            "label": "full-member v full-member",
+            "n": 10,
+            "logLoss": 0.6091477270781317,
+            "brier": 0.4174650036368,
+            "accuracy": 0.7
+          }
+        ],
+        "home": [
+          {
+            "label": "home side named",
+            "n": 10,
+            "logLoss": 0.6091477270781317,
+            "brier": 0.4174650036368,
+            "accuracy": 0.7
+          },
+          {
+            "label": "neutral or unknown",
+            "n": 28,
+            "logLoss": 0.7411973929308464,
+            "brier": 0.5466633882197857,
+            "accuracy": 0.5
+          }
+        ]
+      },
+      "unscored": [
+        "South Africa vs Bangladesh, 2nd T20I",
+        "South Africa vs Bangladesh, 3rd T20I",
+        "Australia vs New Zealand, 1st Test",
+        "Australia vs New Zealand, 3rd Test",
+        "India vs Sri Lanka, 1st T20I",
+        "India vs Sri Lanka, 2nd T20I",
+        "India vs Sri Lanka, 3rd T20I",
+        "South Africa vs England, 2nd Test"
+      ]
+    },
+    "liveOctober": {
+      "scored": 17,
+      "metrics": {
+        "n": 17,
+        "logLoss": 0.6630060598961678,
+        "brier": 0.4701952527681177,
+        "accuracy": 0.5882352941176471
+      }
+    },
+    "heldOutChampion": {
+      "metrics": {
+        "n": 753,
+        "logLoss": 0.657910513894483,
+        "brier": 0.46586870232255057,
+        "accuracy": 0.5922974767596282
+      },
+      "calibration": {
+        "intercept": -0.010198813229250089,
+        "slope": 1.344741563568322
+      },
+      "reliability": [
+        {
+          "label": "0.0–0.1",
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.1–0.2",
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.2–0.3",
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.3–0.4",
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.4–0.5",
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.5–0.6",
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 475,
+          "meanPredicted": 0.5442512089973363,
+          "observed": 0.5368421052631579
+        },
+        {
+          "label": "0.6–0.7",
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 248,
+          "meanPredicted": 0.6406301046243749,
+          "observed": 0.6693548387096774
+        },
+        {
+          "label": "0.7–0.8",
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 30,
+          "meanPredicted": 0.7326291803945247,
+          "observed": 0.8666666666666667
+        },
+        {
+          "label": "0.8–0.9",
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        },
+        {
+          "label": "0.9–1.0",
+          "lower": 0.9,
+          "upper": 1,
+          "count": 0,
+          "meanPredicted": null,
+          "observed": null
+        }
+      ],
+      "ece": 0.019474346500735727,
+      "favouriteHitRate": 0.5936254980079682,
+      "meanFavourite": 0.5834986263378693,
+      "slices": {
+        "format": [
+          {
+            "label": "odi",
+            "n": 150,
+            "logLoss": 0.6902397542114963,
+            "brier": 0.4969332119103413,
+            "accuracy": 0.54
+          },
+          {
+            "label": "t20",
+            "n": 577,
+            "logLoss": 0.6497432099550832,
+            "brier": 0.4580225201107302,
+            "accuracy": 0.6065857885615251
+          },
+          {
+            "label": "test",
+            "n": 26,
+            "logLoss": 0.6526469879514576,
+            "brier": 0.4607752676322294,
+            "accuracy": 0.5769230769230769
+          }
+        ],
+        "membership": [
+          {
+            "label": "associate v associate",
+            "n": 535,
+            "logLoss": 0.6474773566455578,
+            "brier": 0.45572306064661655,
+            "accuracy": 0.6205607476635514
+          },
+          {
+            "label": "full-member v associate",
+            "n": 38,
+            "logLoss": 0.6969318392470392,
+            "brier": 0.503833053706263,
+            "accuracy": 0.42105263157894735
+          },
+          {
+            "label": "full-member v full-member",
+            "n": 180,
+            "logLoss": 0.6806823403654682,
+            "brier": 0.48800910756723703,
+            "accuracy": 0.5444444444444444
+          }
+        ],
+        "home": [
+          {
+            "label": "home side named",
+            "n": 255,
+            "logLoss": 0.6746589534969778,
+            "brier": 0.48220698553219093,
+            "accuracy": 0.5450980392156862
+          },
+          {
+            "label": "neutral or unknown",
+            "n": 498,
+            "logLoss": 0.6493345056642891,
+            "brier": 0.45750271393207237,
+            "accuracy": 0.6164658634538153
+          }
+        ]
+      },
+      "form": [
+        {
+          "label": "favourite colder than opponent",
+          "n": 66,
+          "logLoss": 0.7148942639100385,
+          "brier": 0.5216939784740646,
+          "accuracy": 0.3484848484848485
+        },
+        {
+          "label": "form agrees or unknown",
+          "n": 687,
+          "logLoss": 0.6524360924956082,
+          "brier": 0.4605055753560291,
+          "accuracy": 0.6157205240174672
+        }
+      ],
+      "sparseActivity": [
+        {
+          "label": "a side has fewer than 3 matches in 90 days",
+          "n": 303,
+          "logLoss": 0.671765971673614,
+          "brier": 0.4791767636150002,
+          "accuracy": 0.5973597359735974
+        },
+        {
+          "label": "both sides have 3 or more matches in 90 days",
+          "n": 450,
+          "logLoss": 0.6485811723232007,
+          "brier": 0.4569079410523019,
+          "accuracy": 0.5888888888888889
+        }
+      ]
+    },
+    "liveDecemberWalkForward": {
+      "n": 38,
+      "metrics": {
+        "n": 38,
+        "logLoss": 0.6970448148663972,
+        "brier": 0.5050961291426483,
+        "accuracy": 0.5
+      },
+      "note": "Same champion engine, but ratings update after each earlier December date. Live locks all used ratings frozen on 30 Nov 2026."
+    },
+    "liveDecemberGlicko": {
+      "n": 38,
+      "metrics": {
+        "n": 38,
+        "logLoss": 0.6956192085537306,
+        "brier": 0.5051934061075011,
+        "accuracy": 0.5
+      },
+      "note": "Glicko-2 scored after the fact on the same December results. These probabilities were not locked and are not a live forecast."
+    },
+    "models": [
+      {
+        "id": "champion",
+        "label": "Champion 0.2.0-draft",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.657910513894483,
+          "brier": 0.46586870232255057,
+          "accuracy": 0.5922974767596282
+        },
+        "vsChampionLogLoss": null,
+        "vsChampionBrier": null
+      },
+      {
+        "id": "coin-flip",
+        "label": "Coin flip",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6931471805599458,
+          "brier": 0.5,
+          "accuracy": 0
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.035236666665462664,
+          "low": -0.04887127503798503,
+          "high": -0.020990062013294605,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": -0.034131297677449345,
+          "low": -0.04729008499991721,
+          "high": -0.020417278531943004,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "logistic-rating-gap",
+        "label": "Logistic regression",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.650755464834691,
+          "brier": 0.4597218646564061,
+          "accuracy": 0.601593625498008
+        },
+        "vsChampionLogLoss": {
+          "estimate": 0.007155049059792654,
+          "low": -0.00011515703105043682,
+          "high": 0.01428483759549296,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.006146837666144735,
+          "low": -0.00041831619140631523,
+          "high": 0.01273799608069506,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "gbdt-softmax",
+        "label": "gbdt-softmax",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6564034285637474,
+          "brier": 0.46454239856897983,
+          "accuracy": 0.6055776892430279
+        },
+        "vsChampionLogLoss": {
+          "estimate": 0.0015070853307360954,
+          "low": -0.005310614278471692,
+          "high": 0.008699270895338349,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.0013263037535710786,
+          "low": -0.005134118308629654,
+          "high": 0.008242640860856944,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "glicko-2",
+        "label": "glicko-2",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.5688842601660552,
+          "brier": 0.39165433191694216,
+          "accuracy": 0.6826029216467463
+        },
+        "vsChampionLogLoss": {
+          "estimate": 0.08902625372842717,
+          "low": 0.06759811450022829,
+          "high": 0.11179404938275123,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.07421437040560841,
+          "low": 0.056682071448026165,
+          "high": 0.09326435851576355,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "ordered-logit",
+        "label": "ordered-logit",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6515175557361677,
+          "brier": 0.4603843072346004,
+          "accuracy": 0.6122177954847278
+        },
+        "vsChampionLogLoss": {
+          "estimate": 0.0063929581583152695,
+          "low": -0.001204844176120154,
+          "high": 0.013726194453693198,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.005484395087951074,
+          "low": -0.0013963811855716409,
+          "high": 0.012383982520828712,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "mlp-hidden",
+        "label": "mlp-hidden",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6621252305805679,
+          "brier": 0.4696852146711298,
+          "accuracy": 0.6082337317397079
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.004214716686084486,
+          "low": -0.012832936072847223,
+          "high": 0.004405468981484424,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": -0.0038165123485796497,
+          "low": -0.012177381271712128,
+          "high": 0.004598584717413362,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "random-forest",
+        "label": "random-forest",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.657556287319699,
+          "brier": 0.4656481071186062,
+          "accuracy": 0.6055776892430279
+        },
+        "vsChampionLogLoss": {
+          "estimate": 0.0003542265747844674,
+          "low": -0.011183392508118534,
+          "high": 0.012144442194700887,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.0002205952039440411,
+          "low": -0.009642977325798337,
+          "high": 0.010927983352429022,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      }
+    ],
+    "kWindow": [
+      {
+        "label": "champion K=24, window 12, half-life 6",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.657910513894483,
+          "brier": 0.46586870232255057,
+          "accuracy": 0.5922974767596282
+        }
+      },
+      {
+        "label": "K=16, window 12, half-life 6",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6580879576304156,
+          "brier": 0.4659898595474271,
+          "accuracy": 0.5936254980079682
+        }
+      },
+      {
+        "label": "K=32, window 12, half-life 6",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6577525185108846,
+          "brier": 0.46576044388599774,
+          "accuracy": 0.5909694555112882
+        }
+      },
+      {
+        "label": "K=24, window 18, half-life 6",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6545487997977155,
+          "brier": 0.46270415877423954,
+          "accuracy": 0.6082337317397079
+        }
+      },
+      {
+        "label": "K=24, window 12, half-life 4",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.6549089535423123,
+          "brier": 0.46305348839251587,
+          "accuracy": 0.600265604249668
+        }
+      }
+    ],
+    "worstLiveMisses": [
+      {
+        "date": "2026-12-21",
+        "match": "Canada vs Uganda, 28th ODI",
+        "format": "odi",
+        "favourite": "Uganda",
+        "favouriteProbability": 0.728739,
+        "winner": "Canada",
+        "logLoss": 1.304674,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "high favourite probability missed; associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-13",
+        "match": "India vs Sri Lanka, 1st ODI",
+        "format": "odi",
+        "favourite": "India",
+        "favouriteProbability": 0.678968,
+        "winner": "Sri Lanka",
+        "logLoss": 1.136214,
+        "homeId": "India",
+        "associateInvolved": false,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "high favourite probability missed; ODI; home side lost; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-14",
+        "match": "Jersey vs Namibia, 18th ODI",
+        "format": "odi",
+        "favourite": "Jersey",
+        "favouriteProbability": 0.675343,
+        "winner": "Namibia",
+        "logLoss": 1.124986,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "high favourite probability missed; associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-05",
+        "match": "Jersey vs United Arab Emirates, 3rd ODI",
+        "format": "odi",
+        "favourite": "Jersey",
+        "favouriteProbability": 0.671791,
+        "winner": "United Arab Emirates",
+        "logLoss": 1.114105,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "high favourite probability missed; associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-15",
+        "match": "Italy vs Uganda, 19th ODI",
+        "format": "odi",
+        "favourite": "Uganda",
+        "favouriteProbability": 0.652885,
+        "winner": "Italy",
+        "logLoss": 1.058099,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "high favourite probability missed; associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-07",
+        "match": "Canada vs United Arab Emirates, 8th ODI",
+        "format": "odi",
+        "favourite": "United Arab Emirates",
+        "favouriteProbability": 0.630834,
+        "winner": "Canada",
+        "logLoss": 0.996509,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-12",
+        "match": "Canada vs Namibia, 14th ODI",
+        "format": "odi",
+        "favourite": "Namibia",
+        "favouriteProbability": 0.628332,
+        "winner": "Canada",
+        "logLoss": 0.989754,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-04",
+        "match": "Namibia vs Uganda, 2nd ODI",
+        "format": "odi",
+        "favourite": "Uganda",
+        "favouriteProbability": 0.624813,
+        "winner": "Namibia",
+        "logLoss": 0.980331,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-04",
+        "match": "Nepal vs Italy, 1st ODI",
+        "format": "odi",
+        "favourite": "Nepal",
+        "favouriteProbability": 0.621876,
+        "winner": "Italy",
+        "logLoss": 0.972533,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      },
+      {
+        "date": "2026-12-18",
+        "match": "Uganda vs United Arab Emirates, 24th ODI",
+        "format": "odi",
+        "favourite": "Uganda",
+        "favouriteProbability": 0.620423,
+        "winner": "United Arab Emirates",
+        "logLoss": 0.968698,
+        "homeId": null,
+        "associateInvolved": true,
+        "lockedAt": "2026-11-30T23:59:50.000Z",
+        "whatWentWrong": "associate side involved; ODI; forecast locked on 30 Nov 2026, so later December results were not in the rating"
+      }
+    ],
+    "toss": {
+      "inBacktestFile": false,
+      "inCricsheetSource": true,
+      "usableAtLock": false,
+      "reason": "December cricket forecasts were locked at 2026-11-30T23:59:50.000Z, and live locks use 00:00 UTC on the match date. The toss is not known then. cricket.json does not store the toss. Toss is unusable as a pre-lock feature."
+    },
+    "bookmakerOdds": {
+      "decemberLiveMatchesWithOddsInRepo": 0,
+      "note": "The committed market benchmark ends on 2026-10-27. The public closing-price CSV used by that study also ends on 2026-10-27, so the reported 20 December matches with bookmaker odds cannot be re-verified from repo data. Odds were not used as a model input."
+    }
+  },
+  "chess": {
+    "championId": "chess-0.3.0-draft",
+    "trainThrough": "2025-10-27",
+    "trainN": 1643,
+    "heldOutN": 753,
+    "heldOutFrom": "2025-11-01",
+    "heldOutTo": "2026-12-29",
+    "models": [
+      {
+        "id": "champion",
+        "label": "Champion 0.3.0-draft",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.9301932843519752,
+          "brier": 0.5520093467753722,
+          "accuracy": 0.6108897742363878
+        },
+        "vsChampionLogLoss": null,
+        "vsChampionBrier": null
+      },
+      {
+        "id": "coin-flip",
+        "label": "Three-way coin",
+        "metrics": {
+          "n": 753,
+          "logLoss": 1.098612288668129,
+          "brier": 0.666666666666674,
+          "accuracy": 0
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.16841900431613313,
+          "low": -0.198227230987967,
+          "high": -0.13824562482247194,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": -0.11465731989129402,
+          "low": -0.1350872182605269,
+          "high": -0.09419945864917237,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "draw-rate",
+        "label": "Draw-rate baseline",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.932681606303159,
+          "brier": 0.5510591730794402,
+          "accuracy": 0.6108897742363878
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.0024883219511825003,
+          "low": -0.009677599100729264,
+          "high": 0.004875084526551788,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.0009501736959305706,
+          "low": -0.003498508992223472,
+          "high": 0.005556025549424941,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "logistic-multinomial",
+        "label": "Multinomial logistic regression",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.9299670783535857,
+          "brier": 0.5512672437777003,
+          "accuracy": 0.6095617529880478
+        },
+        "vsChampionLogLoss": {
+          "estimate": 0.00022620599839111131,
+          "low": -0.004262752789699119,
+          "high": 0.004883225360759634,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.0007421029976717863,
+          "low": -0.002409344062390131,
+          "high": 0.004035589787338409,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "gbdt-softmax",
+        "label": "gbdt-softmax",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.935467341152007,
+          "brier": 0.5547218042044253,
+          "accuracy": 0.598937583001328
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.0052740568000304525,
+          "low": -0.012039772066383474,
+          "high": 0.0013343002681711256,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": -0.002712457429052454,
+          "low": -0.007321874199209781,
+          "high": 0.001943418376225772,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "glicko-2",
+        "label": "glicko-2",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.9155993407296539,
+          "brier": 0.5457495191193634,
+          "accuracy": 0.6122177954847278
+        },
+        "vsChampionLogLoss": {
+          "estimate": 0.014593943622322041,
+          "low": 0.004725211478136912,
+          "high": 0.024266786248530278,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.006259827656008649,
+          "low": 0.0014078902093392102,
+          "high": 0.011234971221686436,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "ordered-logit",
+        "label": "ordered-logit",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.9308706385119736,
+          "brier": 0.5513027747507139,
+          "accuracy": 0.6108897742363878
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.0006773541599954446,
+          "low": -0.004865338247099398,
+          "high": 0.0035426356901682404,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.0007065720246586216,
+          "low": -0.0019272779929380966,
+          "high": 0.003410154660147748,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "mlp-hidden",
+        "label": "mlp-hidden",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.930442137237895,
+          "brier": 0.550921746303218,
+          "accuracy": 0.6108897742363878
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.00024885288591840703,
+          "low": -0.004556279114510463,
+          "high": 0.004189668060069074,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": 0.0010876004721549174,
+          "low": -0.0016430636700927022,
+          "high": 0.003988984655337263,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      },
+      {
+        "id": "random-forest",
+        "label": "random-forest",
+        "metrics": {
+          "n": 753,
+          "logLoss": 0.9306637033692615,
+          "brier": 0.5522389135768686,
+          "accuracy": 0.6042496679946879
+        },
+        "vsChampionLogLoss": {
+          "estimate": -0.0004704190172865374,
+          "low": -0.010106173890283288,
+          "high": 0.008957184109313574,
+          "replicates": 2000,
+          "seed": 20261231
+        },
+        "vsChampionBrier": {
+          "estimate": -0.00022956680149720644,
+          "low": -0.006757701359269028,
+          "high": 0.006088749731817916,
+          "replicates": 2000,
+          "seed": 20261231
+        }
+      }
+    ],
+    "heldOutChampionCalibration": {
+      "intercept": 0.3165640529388679,
+      "slope": 0.8210270103287012
+    },
+    "december14to20": {
+      "n": 30,
+      "recordsInFile": 30,
+      "draws": 23,
+      "decisive": 7,
+      "picks": {
+        "championDrawPicks": 30,
+        "glickoDrawPicks": 30,
+        "forestDrawPicks": 30,
+        "draws": 23,
+        "decisive": 7
+      },
+      "models": {
+        "champion": {
+          "n": 30,
+          "logLoss": 0.8231817817141739,
+          "brier": 0.46692812743699164,
+          "accuracy": 0.7666666666666667
+        },
+        "drawRate": {
+          "n": 30,
+          "logLoss": 0.8077735355380222,
+          "brier": 0.4537224399167534,
+          "accuracy": 0.7666666666666667
+        },
+        "glicko": {
+          "n": 30,
+          "logLoss": 0.8296755017622404,
+          "brier": 0.4648833546090928,
+          "accuracy": 0.7666666666666667
+        },
+        "forest": {
+          "n": 30,
+          "logLoss": 0.7900886109056237,
+          "brier": 0.4357763494558997,
+          "accuracy": 0.7666666666666667
+        },
+        "logistic": {
+          "n": 30,
+          "logLoss": 0.8174188286358454,
+          "brier": 0.45613647606430957,
+          "accuracy": 0.7666666666666667
+        },
+        "gapDraw": {
+          "n": 30,
+          "logLoss": 0.8324659788200877,
+          "brier": 0.46679498493739374,
+          "accuracy": 0.7666666666666667
+        },
+        "tendency": {
+          "n": 30,
+          "logLoss": 0.8091722459750902,
+          "brier": 0.45124939827889027,
+          "accuracy": 0.7666666666666667
+        }
+      }
+    },
+    "decisiveDiagnosis": {
+      "n": 293,
+      "championPicksDraw": 293,
+      "meanAbsGap": 0.104913770592822,
+      "drawMeanAbsGap": 0.09821779071235406,
+      "whiteWins": 181,
+      "blackWins": 112,
+      "draws": 460,
+      "roundsKnown": 192,
+      "timeControls": [
+        "classical"
+      ],
+      "championAlwaysPicksDraw": true,
+      "glickoAlwaysPicksDraw": false
+    },
+    "liveLocks": [
+      {
+        "fixtureId": "lichess-JCsNRDzc",
+        "startsAt": "2026-12-07T14:00:00.000Z",
+        "probabilities": [
+          {
+            "id": "Sindarov, Javokhir",
+            "probability": 0.399238
+          },
+          {
+            "id": "draw",
+            "probability": 0.491399
+          },
+          {
+            "id": "Gukesh D",
+            "probability": 0.109364
+          }
+        ],
+        "actualId": "Gukesh D",
+        "logLoss": 2.213074
+      },
+      {
+        "fixtureId": "lichess-AiVxfFne",
+        "startsAt": "2026-12-08T14:00:00.000Z",
+        "probabilities": [
+          {
+            "id": "Gukesh D",
+            "probability": 0.222565
+          },
+          {
+            "id": "draw",
+            "probability": 0.540284
+          },
+          {
+            "id": "Sindarov, Javokhir",
+            "probability": 0.237151
+          }
+        ],
+        "actualId": "Sindarov, Javokhir",
+        "logLoss": 1.439058
+      },
+      {
+        "fixtureId": "lichess-KZhwFyVX",
+        "startsAt": "2026-12-10T14:00:00.000Z",
+        "probabilities": [
+          {
+            "id": "Sindarov, Javokhir",
+            "probability": 0.399169
+          },
+          {
+            "id": "draw",
+            "probability": 0.491433
+          },
+          {
+            "id": "Gukesh D",
+            "probability": 0.109398
+          }
+        ],
+        "actualId": "draw",
+        "logLoss": 0.71043
+      },
+      {
+        "fixtureId": "lichess-rslBKIa3",
+        "startsAt": "2026-12-11T14:00:00.000Z",
+        "probabilities": [
+          {
+            "id": "Gukesh D",
+            "probability": 0.222567
+          },
+          {
+            "id": "draw",
+            "probability": 0.540285
+          },
+          {
+            "id": "Sindarov, Javokhir",
+            "probability": 0.237148
+          }
+        ],
+        "actualId": null,
+        "logLoss": null
+      },
+      {
+        "fixtureId": "lichess-5grRzp36",
+        "startsAt": "2026-12-23T09:00:00.000Z",
+        "probabilities": [
+          {
+            "id": "Sethuraman, S.P.",
+            "probability": 0.27146
+          },
+          {
+            "id": "draw",
+            "probability": 0.541211
+          },
+          {
+            "id": "Van Foreest, Lucas",
+            "probability": 0.187329
+          }
+        ],
+        "actualId": "Van Foreest, Lucas",
+        "logLoss": 1.674889
+      },
+      {
+        "fixtureId": "lichess-JS4wYjJz",
+        "startsAt": "2026-12-24T09:00:00.000Z",
+        "probabilities": [
+          {
+            "id": "Beerdsen, Thomas",
+            "probability": 0.207072
+          },
+          {
+            "id": "draw",
+            "probability": 0.58706
+          },
+          {
+            "id": "Van Foreest, Lucas",
+            "probability": 0.205868
+          }
+        ],
+        "actualId": "draw",
+        "logLoss": 0.532628
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "sport": "cricket",
+      "round": 1,
+      "change": "Temperature-scale the champion, T=0.797 fit on matches through 2025-12-31 only",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.6557836859878076,
+        "brier": 0.464180327343178,
+        "accuracy": 0.5922974767596282
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.657910513894483,
+        "brier": 0.46586870232255057,
+        "accuracy": 0.5922974767596282
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.6931471805599458,
+        "brier": 0.5,
+        "accuracy": 0
+      },
+      "vsChampionLogLoss": {
+        "estimate": 0.0021268279066745245,
+        "low": -0.0014410627025534192,
+        "high": 0.005521771164016009,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": false,
+      "reason": "Point log-loss gain 0.0021 is not robust: the paired interval includes 0 or a loss."
+    },
+    {
+      "sport": "cricket",
+      "round": 2,
+      "change": "Add a home Elo offset of 60 to the champion, fit on training matches only",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.6535774504247909,
+        "brier": 0.4618931381344804,
+        "accuracy": 0.6055776892430279
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.657910513894483,
+        "brier": 0.46586870232255057,
+        "accuracy": 0.5922974767596282
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.6931471805599458,
+        "brier": 0.5,
+        "accuracy": 0
+      },
+      "vsChampionLogLoss": {
+        "estimate": 0.004333063469691857,
+        "low": -0.002209962510561519,
+        "high": 0.010993441273838599,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": false,
+      "reason": "Point log-loss gain 0.0043 is not robust: the paired interval includes 0 or a loss."
+    },
+    {
+      "sport": "cricket",
+      "round": 3,
+      "change": "Shrink associate-involved champion probabilities toward 0.5 by 0, fit on training only",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.657910513894483,
+        "brier": 0.46586870232255057,
+        "accuracy": 0.5922974767596282
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.657910513894483,
+        "brier": 0.46586870232255057,
+        "accuracy": 0.5922974767596282
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.6931471805599458,
+        "brier": 0.5,
+        "accuracy": 0
+      },
+      "vsChampionLogLoss": {
+        "estimate": 2.9487995341969627e-19,
+        "low": 0,
+        "high": 8.846398602590889e-19,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": false,
+      "reason": "Held-out log loss did not beat the champion (gain 0.0000)."
+    },
+    {
+      "sport": "cricket",
+      "round": 4,
+      "change": "Replace the pooled champion with a walk-forward Elo kept separately for Test, ODI and T20I, K=24",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.630389431012489,
+        "brier": 0.4415733781738378,
+        "accuracy": 0.6228419654714475
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.657910513894483,
+        "brier": 0.46586870232255057,
+        "accuracy": 0.5922974767596282
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.6931471805599458,
+        "brier": 0.5,
+        "accuracy": 0
+      },
+      "vsChampionLogLoss": {
+        "estimate": 0.027521082881994115,
+        "low": 0.009930420231723466,
+        "high": 0.043677078148259614,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": true,
+      "reason": "Held-out log loss improved by 0.0275, the paired interval stays above 0, and the candidate beats the baseline."
+    },
+    {
+      "sport": "cricket",
+      "round": 5,
+      "change": "Score the existing Glicko-2 cricket challenger, home edge fit on training only, ratings from earlier dates only",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.5688842601660552,
+        "brier": 0.39165433191694216,
+        "accuracy": 0.6826029216467463
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.657910513894483,
+        "brier": 0.46586870232255057,
+        "accuracy": 0.5922974767596282
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.6931471805599458,
+        "brier": 0.5,
+        "accuracy": 0
+      },
+      "vsChampionLogLoss": {
+        "estimate": 0.08902625372842717,
+        "low": 0.06759811450022829,
+        "high": 0.11179404938275123,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": true,
+      "reason": "Held-out log loss improved by 0.0890, the paired interval stays above 0, and the candidate beats the baseline."
+    },
+    {
+      "sport": "chess",
+      "round": 1,
+      "change": "Score the existing Glicko-2 chess challenger on the full held-out set",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.9155993407296539,
+        "brier": 0.5457495191193634,
+        "accuracy": 0.6122177954847278
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.9301932843519752,
+        "brier": 0.5520093467753722,
+        "accuracy": 0.6108897742363878
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.932681606303159,
+        "brier": 0.5510591730794402,
+        "accuracy": 0.6108897742363878
+      },
+      "vsChampionLogLoss": {
+        "estimate": 0.014593943622322041,
+        "low": 0.004725211478136912,
+        "high": 0.024266786248530278,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": true,
+      "reason": "Held-out log loss improved by 0.0146, the paired interval stays above 0, and the candidate beats the baseline."
+    },
+    {
+      "sport": "chess",
+      "round": 2,
+      "change": "Score the existing random-forest chess challenger on the full held-out set",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.9306637033692615,
+        "brier": 0.5522389135768686,
+        "accuracy": 0.6042496679946879
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.9301932843519752,
+        "brier": 0.5520093467753722,
+        "accuracy": 0.6108897742363878
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.932681606303159,
+        "brier": 0.5510591730794402,
+        "accuracy": 0.6108897742363878
+      },
+      "vsChampionLogLoss": {
+        "estimate": -0.0004704190172865374,
+        "low": -0.010106173890283288,
+        "high": 0.008957184109313574,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": false,
+      "reason": "Held-out log loss did not beat the champion (gain -0.0005)."
+    },
+    {
+      "sport": "chess",
+      "round": 3,
+      "change": "Two-stage model: P(draw) from |rating gap|, then White vs Black from the signed gap, both fit on training games only",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.9282986561505497,
+        "brier": 0.549947474011854,
+        "accuracy": 0.6108897742363878
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.9301932843519752,
+        "brier": 0.5520093467753722,
+        "accuracy": 0.6108897742363878
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.932681606303159,
+        "brier": 0.5510591730794402,
+        "accuracy": 0.6108897742363878
+      },
+      "vsChampionLogLoss": {
+        "estimate": 0.0018946282014281387,
+        "low": -0.0021590789011858677,
+        "high": 0.006056912636820274,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": false,
+      "reason": "Point log-loss gain 0.0019 is not robust: the paired interval includes 0 or a loss."
+    },
+    {
+      "sport": "chess",
+      "round": 4,
+      "change": "Multinomial logistic on rating gap plus each pair’s earlier draw rate, fit on training games only",
+      "heldOutN": 753,
+      "candidate": {
+        "n": 753,
+        "logLoss": 0.9265073123185991,
+        "brier": 0.5485335495519787,
+        "accuracy": 0.6082337317397079
+      },
+      "champion": {
+        "n": 753,
+        "logLoss": 0.9301932843519752,
+        "brier": 0.5520093467753722,
+        "accuracy": 0.6108897742363878
+      },
+      "baseline": {
+        "n": 753,
+        "logLoss": 0.932681606303159,
+        "brier": 0.5510591730794402,
+        "accuracy": 0.6108897742363878
+      },
+      "vsChampionLogLoss": {
+        "estimate": 0.0036859720333771388,
+        "low": -0.0024454024778932256,
+        "high": 0.009576621291487826,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "kept": false,
+      "reason": "Point log-loss gain 0.0037 is not robust: the paired interval includes 0 or a loss."
+    }
+  ],
+  "recommendations": {
+    "cricket": {
+      "model": "glicko-2",
+      "expectedImprovement": {
+        "estimate": 0.08902625372842717,
+        "low": 0.06759811450022829,
+        "high": 0.11179404938275123,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "caveat": "Research only. The live champion stays cricket-0.2.0-draft. Promotion is manual and must not rewrite locked forecasts. Glicko-2 uses career ratings from 2002, while the champion is a 12-month window."
+    },
+    "chess": {
+      "model": "glicko-2",
+      "expectedImprovement": {
+        "estimate": 0.014593943622322041,
+        "low": 0.004725211478136912,
+        "high": 0.024266786248530278,
+        "replicates": 2000,
+        "seed": 20261231
+      },
+      "caveat": "Research only. The live champion stays chess-0.3.0-draft. A switch needs a robust held-out win and a manual sign-off. December 14-20 is a small, high-draw slice and is not the promotion sample."
+    }
+  }
+}
