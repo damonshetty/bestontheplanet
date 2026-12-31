@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-24T14:46:15.688Z",
-  "asOf": "2026-12-24T14:46:15.688Z",
+  "generatedAt": "2026-12-31T05:20:53.071Z",
+  "asOf": "2026-12-31T05:20:53.071Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -2219,6 +2219,481 @@
         {
           "id": "Sri Lanka",
           "probability": 0.327109
+        }
+      ]
+    },
+    {
+      "id": "79646daa-ffed-0450-9850-4b870c5fbbce",
+      "matchId": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Zimbabwe, 1st ODI",
+      "format": "odi",
+      "venue": "Eden Gardens, Kolkata",
+      "sideA": "India",
+      "sideB": "Zimbabwe",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.637692
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.362308
+        }
+      ]
+    },
+    {
+      "id": "7bce9595-838a-4253-bd3e-179d470a0f24",
+      "matchId": "pred-sa-eng-test-2027-01-03-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "South Africa vs England, 3rd Test",
+      "format": "test",
+      "venue": "Newlands Cricket Ground, Cape Town",
+      "sideA": "South Africa",
+      "sideB": "England",
+      "outcomes": [
+        {
+          "id": "South Africa",
+          "probability": 0.54648
+        },
+        {
+          "id": "England",
+          "probability": 0.45352
+        }
+      ]
+    },
+    {
+      "id": "20017a0c-bbfa-eb57-966c-ffdcf57bbe52",
+      "matchId": "pred-aus-nz-test-2027-01-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Australia vs New Zealand, 4th Test",
+      "format": "test",
+      "venue": "Sydney Cricket Ground, Sydney",
+      "sideA": "Australia",
+      "sideB": "New Zealand",
+      "outcomes": [
+        {
+          "id": "Australia",
+          "probability": 0.473999
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.526001
+        }
+      ]
+    },
+    {
+      "id": "bc3272cf-6e00-6053-8b51-2728c491fffd",
+      "matchId": "pred-ind-zim-odi-2027-01-06-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Zimbabwe, 2nd ODI",
+      "format": "odi",
+      "venue": "Rajiv Gandhi International Cricket Stadium, Hyderabad",
+      "sideA": "India",
+      "sideB": "Zimbabwe",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.638836
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.361164
+        }
+      ]
+    },
+    {
+      "id": "0c7531fd-d064-7353-860c-59fd9d166279",
+      "matchId": "pred-ind-zim-odi-2027-01-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Zimbabwe, 3rd ODI",
+      "format": "odi",
+      "venue": "Wankhede Stadium, Mumbai",
+      "sideA": "India",
+      "sideB": "Zimbabwe",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.639028
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.360972
+        }
+      ]
+    },
+    {
+      "id": "2c622d8d-714f-7c50-a83d-2a76a5960269",
+      "matchId": "pred-sa-eng-odi-2027-01-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "South Africa vs England, 1st ODI",
+      "format": "odi",
+      "venue": "Boland Park, Paarl",
+      "sideA": "South Africa",
+      "sideB": "England",
+      "outcomes": [
+        {
+          "id": "South Africa",
+          "probability": 0.541672
+        },
+        {
+          "id": "England",
+          "probability": 0.458328
+        }
+      ]
+    },
+    {
+      "id": "361c725a-9281-cb57-987c-df07cd1d0648",
+      "matchId": "pred-sa-eng-odi-2027-01-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "South Africa vs England, 2nd ODI",
+      "format": "odi",
+      "venue": "Mangaung Oval, Bloemfontein",
+      "sideA": "South Africa",
+      "sideB": "England",
+      "outcomes": [
+        {
+          "id": "South Africa",
+          "probability": 0.542286
+        },
+        {
+          "id": "England",
+          "probability": 0.457714
+        }
+      ]
+    },
+    {
+      "id": "135c9308-6d24-cf59-baa9-985c66f88035",
+      "matchId": "pred-sa-eng-odi-2027-01-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "South Africa vs England, 3rd ODI",
+      "format": "odi",
+      "venue": "Mangaung Oval, Bloemfontein",
+      "sideA": "South Africa",
+      "sideB": "England",
+      "outcomes": [
+        {
+          "id": "South Africa",
+          "probability": 0.542275
+        },
+        {
+          "id": "England",
+          "probability": 0.457725
+        }
+      ]
+    },
+    {
+      "id": "5b0ac596-19de-285c-9e83-ba88a9c56bb7",
+      "matchId": "pred-nz-sl-odi-2027-01-16-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "New Zealand vs Sri Lanka, 1st ODI",
+      "format": "odi",
+      "venue": "McLean Park, Napier",
+      "sideA": "New Zealand",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609273
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390727
+        }
+      ]
+    },
+    {
+      "id": "f70c9e50-2129-3959-9625-7dc31223c964",
+      "matchId": "pred-nz-sl-odi-2027-01-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "New Zealand vs Sri Lanka, 2nd ODI",
+      "format": "odi",
+      "venue": "Basin Reserve, Wellington",
+      "sideA": "New Zealand",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609231
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390769
+        }
+      ]
+    },
+    {
+      "id": "4035768e-6ec4-695c-bfce-c1294b6fe802",
+      "matchId": "pred-pak-ire-odi-2027-01-20-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Pakistan vs Ireland, 1st ODI",
+      "format": "odi",
+      "venue": "Gaddafi Stadium, Lahore",
+      "sideA": "Pakistan",
+      "sideB": "Ireland",
+      "outcomes": [
+        {
+          "id": "Pakistan",
+          "probability": 0.53516
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.46484
+        }
+      ]
+    },
+    {
+      "id": "b621bac0-fa82-2c57-865d-1829b20c85e5",
+      "matchId": "pred-ind-aus-test-2027-01-21-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Australia, 1st Test",
+      "format": "test",
+      "venue": "Vidarbha Cricket Association Stadium, Nagpur",
+      "sideA": "India",
+      "sideB": "Australia",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.60838
+        },
+        {
+          "id": "Australia",
+          "probability": 0.39162
+        }
+      ]
+    },
+    {
+      "id": "be66e9d0-44d2-ca50-a0d7-31f6fed04dfe",
+      "matchId": "pred-nz-sl-odi-2027-01-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "New Zealand vs Sri Lanka, 3rd ODI",
+      "format": "odi",
+      "venue": "University of Otago Oval, Dunedin",
+      "sideA": "New Zealand",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "New Zealand",
+          "probability": 0.605597
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.394403
+        }
+      ]
+    },
+    {
+      "id": "5a5ab140-819d-1759-87ae-e0f29a5f0e3b",
+      "matchId": "pred-pak-ire-odi-2027-01-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Pakistan vs Ireland, 2nd ODI",
+      "format": "odi",
+      "venue": "Gaddafi Stadium, Lahore",
+      "sideA": "Pakistan",
+      "sideB": "Ireland",
+      "outcomes": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535151
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464849
+        }
+      ]
+    },
+    {
+      "id": "5dae0cad-7203-695f-ae80-ddbf46a25ad2",
+      "matchId": "pred-pak-ire-odi-2027-01-24-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "Pakistan vs Ireland, 3rd ODI",
+      "format": "odi",
+      "venue": "Gaddafi Stadium, Lahore",
+      "sideA": "Pakistan",
+      "sideB": "Ireland",
+      "outcomes": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535095
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464905
+        }
+      ]
+    },
+    {
+      "id": "94974886-6c3e-645e-80da-4a09584ec393",
+      "matchId": "pred-nz-sl-t20-2027-01-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "New Zealand vs Sri Lanka, 1st T20I",
+      "format": "t20",
+      "venue": "Hagley Oval, Christchurch",
+      "sideA": "New Zealand",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613091
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386909
+        }
+      ]
+    },
+    {
+      "id": "8d579614-1d9a-7f5d-ad74-04810aebb17d",
+      "matchId": "pred-ind-aus-test-2027-01-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Australia, 2nd Test",
+      "format": "test",
+      "venue": "M. A. Chidambaram Stadium, Chennai",
+      "sideA": "India",
+      "sideB": "Australia",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.602965
+        },
+        {
+          "id": "Australia",
+          "probability": 0.397035
+        }
+      ]
+    },
+    {
+      "id": "c39d8fad-358b-8052-b904-9e58d5e182bf",
+      "matchId": "pred-nz-sl-t20-2027-01-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "New Zealand vs Sri Lanka, 2nd T20I",
+      "format": "t20",
+      "venue": "Saxton Oval, Nelson",
+      "sideA": "New Zealand",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613104
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386896
+        }
+      ]
+    },
+    {
+      "id": "8f92728a-4163-2458-b1f5-624d1df52e48",
+      "matchId": "pred-nz-sl-t20-2027-01-31-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "status": "locked",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "New Zealand vs Sri Lanka, 3rd T20I",
+      "format": "t20",
+      "venue": "Saxton Oval, Nelson",
+      "sideA": "New Zealand",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609579
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390421
         }
       ]
     }

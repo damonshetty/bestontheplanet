@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-24T14:46:15.688Z",
+  "updatedAt": "2026-12-31T05:20:53.071Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2346,6 +2346,576 @@
       "city": null,
       "externalId": "JS4wYjJz",
       "resultId": "lichess-JS4wYjJz",
+      "lockMissed": false
+    },
+    {
+      "id": "ind-zim-odi-2027-01-03",
+      "sport": "cricket",
+      "name": "India vs Zimbabwe, 1st ODI",
+      "eventName": "Zimbabwe tour of India",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Eden Gardens",
+      "city": "Kolkata",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-eng-test-2027-01-03",
+      "sport": "cricket",
+      "name": "South Africa vs England, 3rd Test",
+      "eventName": "World Test Championship, England tour of South Africa",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Newlands Cricket Ground",
+      "city": "Cape Town",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "aus-nz-test-2027-01-04",
+      "sport": "cricket",
+      "name": "Australia vs New Zealand, 4th Test",
+      "eventName": "World Test Championship, New Zealand tour of Australia",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Australia",
+          "side": "a"
+        },
+        {
+          "personId": "New Zealand",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "Australia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Sydney Cricket Ground",
+      "city": "Sydney",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-zim-odi-2027-01-06",
+      "sport": "cricket",
+      "name": "India vs Zimbabwe, 2nd ODI",
+      "eventName": "Zimbabwe tour of India",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Rajiv Gandhi International Cricket Stadium",
+      "city": "Hyderabad",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-zim-odi-2027-01-09",
+      "sport": "cricket",
+      "name": "India vs Zimbabwe, 3rd ODI",
+      "eventName": "Zimbabwe tour of India",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Zimbabwe",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Wankhede Stadium",
+      "city": "Mumbai",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-eng-odi-2027-01-10",
+      "sport": "cricket",
+      "name": "South Africa vs England, 1st ODI",
+      "eventName": "England tour of South Africa",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Boland Park",
+      "city": "Paarl",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-eng-odi-2027-01-13",
+      "sport": "cricket",
+      "name": "South Africa vs England, 2nd ODI",
+      "eventName": "England tour of South Africa",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mangaung Oval",
+      "city": "Bloemfontein",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "sa-eng-odi-2027-01-15",
+      "sport": "cricket",
+      "name": "South Africa vs England, 3rd ODI",
+      "eventName": "England tour of South Africa",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "South Africa",
+          "side": "a"
+        },
+        {
+          "personId": "England",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "South Africa",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Mangaung Oval",
+      "city": "Bloemfontein",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-sl-odi-2027-01-16",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 1st ODI",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "McLean Park",
+      "city": "Napier",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-sl-odi-2027-01-19",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 2nd ODI",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Basin Reserve",
+      "city": "Wellington",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "pak-ire-odi-2027-01-20",
+      "sport": "cricket",
+      "name": "Pakistan vs Ireland, 1st ODI",
+      "eventName": "Ireland tour of Pakistan",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Pakistan",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "Pakistan",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Gaddafi Stadium",
+      "city": "Lahore",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-aus-test-2027-01-21",
+      "sport": "cricket",
+      "name": "India vs Australia, 1st Test",
+      "eventName": "World Test Championship, Australia tour of India",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Australia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Vidarbha Cricket Association Stadium",
+      "city": "Nagpur",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-sl-odi-2027-01-22",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 3rd ODI",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "University of Otago Oval",
+      "city": "Dunedin",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "pak-ire-odi-2027-01-22",
+      "sport": "cricket",
+      "name": "Pakistan vs Ireland, 2nd ODI",
+      "eventName": "Ireland tour of Pakistan",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Pakistan",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "Pakistan",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Gaddafi Stadium",
+      "city": "Lahore",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "pak-ire-odi-2027-01-24",
+      "sport": "cricket",
+      "name": "Pakistan vs Ireland, 3rd ODI",
+      "eventName": "Ireland tour of Pakistan",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Pakistan",
+          "side": "a"
+        },
+        {
+          "personId": "Ireland",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "odi",
+      "eventTier": 4,
+      "homeId": "Pakistan",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Gaddafi Stadium",
+      "city": "Lahore",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-sl-t20-2027-01-26",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 1st T20I",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Hagley Oval",
+      "city": "Christchurch",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "ind-aus-test-2027-01-29",
+      "sport": "cricket",
+      "name": "India vs Australia, 2nd Test",
+      "eventName": "World Test Championship, Australia tour of India",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "India",
+          "side": "a"
+        },
+        {
+          "personId": "Australia",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "test",
+      "eventTier": 5,
+      "homeId": "India",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "M. A. Chidambaram Stadium",
+      "city": "Chennai",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-sl-t20-2027-01-29",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 2nd T20I",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Saxton Oval",
+      "city": "Nelson",
+      "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "nz-sl-t20-2027-01-31",
+      "sport": "cricket",
+      "name": "New Zealand vs Sri Lanka, 3rd T20I",
+      "eventName": "Sri Lanka tour of New Zealand",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "New Zealand",
+          "side": "a"
+        },
+        {
+          "personId": "Sri Lanka",
+          "side": "b"
+        }
+      ],
+      "cricketFormat": "t20",
+      "eventTier": 4,
+      "homeId": "New Zealand",
+      "sourceUrl": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+      "checkedOn": "2026-12-30",
+      "credit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
+      "enteredBy": "admin",
+      "venue": "Saxton Oval",
+      "city": "Nelson",
+      "externalId": null,
+      "resultId": null,
       "lockMissed": false
     }
   ],
@@ -5664,6 +6234,804 @@
           "deviation": 290.48,
           "low": 946.66,
           "high": 2085.34
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
+      "fixtureId": "ind-zim-odi-2027-01-03",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.637692
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.362308
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1584.18,
+          "deviation": 82.33,
+          "low": 1422.82,
+          "high": 1745.54
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1464.81,
+          "deviation": 105.38,
+          "low": 1258.27,
+          "high": 1671.36
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-test-2027-01-03-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2027-01-03",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.54648
+        },
+        {
+          "id": "England",
+          "probability": 0.45352
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1628.44,
+          "deviation": 87.61,
+          "low": 1456.72,
+          "high": 1800.15
+        },
+        {
+          "personId": "England",
+          "rating": 1605,
+          "deviation": 81.85,
+          "low": 1444.58,
+          "high": 1765.43
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2027-01-04-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2027-01-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.473999
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.526001
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1502.19,
+          "deviation": 84.2,
+          "low": 1337.16,
+          "high": 1667.22
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1536.22,
+          "deviation": 87.27,
+          "low": 1365.16,
+          "high": 1707.28
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-06-cricket-0.2.0-draft",
+      "fixtureId": "ind-zim-odi-2027-01-06",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.638836
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.361164
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1585.64,
+          "deviation": 82.65,
+          "low": 1423.64,
+          "high": 1747.64
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1463.56,
+          "deviation": 105.67,
+          "low": 1256.45,
+          "high": 1670.67
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-09-cricket-0.2.0-draft",
+      "fixtureId": "ind-zim-odi-2027-01-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.639028
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.360972
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1586.06,
+          "deviation": 82.93,
+          "low": 1423.51,
+          "high": 1748.6
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1463.42,
+          "deviation": 105.92,
+          "low": 1255.82,
+          "high": 1671.02
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-10-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-odi-2027-01-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.541672
+        },
+        {
+          "id": "England",
+          "probability": 0.458328
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1626.78,
+          "deviation": 88.33,
+          "low": 1453.65,
+          "high": 1799.91
+        },
+        {
+          "personId": "England",
+          "rating": 1608.43,
+          "deviation": 83.13,
+          "low": 1445.49,
+          "high": 1771.37
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-13-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-odi-2027-01-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.542286
+        },
+        {
+          "id": "England",
+          "probability": 0.457714
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1627.49,
+          "deviation": 88.66,
+          "low": 1453.72,
+          "high": 1801.26
+        },
+        {
+          "personId": "England",
+          "rating": 1607.83,
+          "deviation": 83.56,
+          "low": 1444.05,
+          "high": 1771.6
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-15-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-odi-2027-01-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.542275
+        },
+        {
+          "id": "England",
+          "probability": 0.457725
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1627.49,
+          "deviation": 88.83,
+          "low": 1453.38,
+          "high": 1801.61
+        },
+        {
+          "personId": "England",
+          "rating": 1607.83,
+          "deviation": 83.74,
+          "low": 1443.69,
+          "high": 1771.97
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-16-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-odi-2027-01-16",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609273
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390727
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1537.17,
+          "deviation": 89.32,
+          "low": 1362.11,
+          "high": 1712.23
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1429.04,
+          "deviation": 89.96,
+          "low": 1252.71,
+          "high": 1605.36
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-19-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-odi-2027-01-19",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609231
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390769
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1537.17,
+          "deviation": 89.58,
+          "low": 1361.6,
+          "high": 1712.74
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1429.04,
+          "deviation": 90.22,
+          "low": 1252.2,
+          "high": 1605.87
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-20-cricket-0.2.0-draft",
+      "fixtureId": "pak-ire-odi-2027-01-20",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.53516
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.46484
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Pakistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Pakistan",
+          "rating": 1529.77,
+          "deviation": 93.07,
+          "low": 1347.34,
+          "high": 1712.2
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1496.51,
+          "deviation": 129.34,
+          "low": 1243,
+          "high": 1750.01
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-21-cricket-0.2.0-draft",
+      "fixtureId": "ind-aus-test-2027-01-21",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.60838
+        },
+        {
+          "id": "Australia",
+          "probability": 0.39162
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1587.64,
+          "deviation": 85.22,
+          "low": 1420.61,
+          "high": 1754.67
+        },
+        {
+          "personId": "Australia",
+          "rating": 1497.63,
+          "deviation": 86.56,
+          "low": 1327.99,
+          "high": 1667.28
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-22-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-odi-2027-01-22",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.605597
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.394403
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1534.83,
+          "deviation": 90.37,
+          "low": 1357.69,
+          "high": 1711.96
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1429.39,
+          "deviation": 90.55,
+          "low": 1251.92,
+          "high": 1606.86
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-22-cricket-0.2.0-draft",
+      "fixtureId": "pak-ire-odi-2027-01-22",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535151
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464849
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Pakistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Pakistan",
+          "rating": 1529.77,
+          "deviation": 93.24,
+          "low": 1347.02,
+          "high": 1712.52
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1496.51,
+          "deviation": 129.46,
+          "low": 1242.77,
+          "high": 1750.24
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-24-cricket-0.2.0-draft",
+      "fixtureId": "pak-ire-odi-2027-01-24",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535095
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464905
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Pakistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Pakistan",
+          "rating": 1529.45,
+          "deviation": 93.59,
+          "low": 1346.01,
+          "high": 1712.88
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1496.26,
+          "deviation": 129.74,
+          "low": 1241.96,
+          "high": 1750.56
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-26-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-t20-2027-01-26",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613091
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386909
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1538.35,
+          "deviation": 91.36,
+          "low": 1359.28,
+          "high": 1717.43
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1428.96,
+          "deviation": 92.06,
+          "low": 1248.53,
+          "high": 1609.4
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-29-cricket-0.2.0-draft",
+      "fixtureId": "ind-aus-test-2027-01-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.602965
+        },
+        {
+          "id": "Australia",
+          "probability": 0.397035
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1583.3,
+          "deviation": 86.59,
+          "low": 1413.58,
+          "high": 1753.02
+        },
+        {
+          "personId": "Australia",
+          "rating": 1496.94,
+          "deviation": 87.4,
+          "low": 1325.63,
+          "high": 1668.25
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-29-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-t20-2027-01-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613104
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386896
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1539.97,
+          "deviation": 92.07,
+          "low": 1359.52,
+          "high": 1720.42
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1432.46,
+          "deviation": 92.68,
+          "low": 1250.81,
+          "high": 1614.11
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-31-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-t20-2027-01-31",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609579
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390421
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1538.03,
+          "deviation": 92.78,
+          "low": 1356.19,
+          "high": 1719.88
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1432.69,
+          "deviation": 93.03,
+          "low": 1250.35,
+          "high": 1615.03
         }
       ],
       "replay": false

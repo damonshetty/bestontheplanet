@@ -406,8 +406,8 @@
       "trainTo": "2025-10-01",
       "trainN": 1643,
       "testFrom": "2025-11-01",
-      "testTo": "2026-12-27",
-      "testN": 752,
+      "testTo": "2026-12-29",
+      "testN": 753,
       "features": "Pre-match blended Elo gap from the chess champion, White minus Black, divided by 400, plus an intercept for a White win and an intercept for a draw. The gap is taken before the champion’s White-offset bonus. The champion probability still includes that bonus and the draw curve, both fit on earlier games only. Chess rows have no home side.",
       "homeUsed": false,
       "homeNote": "Chess rows have no home side, so there is no home flag. The two intercepts are a White win and a draw against a Black win. They stand in for White’s first move.",
@@ -419,25 +419,25 @@
           "role": "champion",
           "description": "Elo-style champion with White offset and draw curve, fit on earlier games only.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9296962802023272,
-            "brier": 0.551601417698342,
-            "accuracy": 0.6117021276595744
+            "n": 753,
+            "logLoss": 0.9301932843519752,
+            "brier": 0.5520093467753722,
+            "accuracy": 0.6108897742363878
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9296962802023272,
-                "brier": 0.551601417698342,
-                "accuracy": 0.6117021276595744
+                "n": 753,
+                "logLoss": 0.9301932843519752,
+                "brier": 0.5520093467753722,
+                "accuracy": 0.6108897742363878
               }
             }
           ],
           "logLossGainVsChampion": 0,
-          "skillVsBaseline": 0.0026725636254851803,
+          "skillVsBaseline": 0.0026679221873439074,
           "beatsChampionBy001": false
         },
         {
@@ -446,25 +446,25 @@
           "role": "challenger",
           "description": "Multinomial logistic regression on the pre-match rating gap.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9295384842055546,
-            "brier": 0.5508789858373169,
-            "accuracy": 0.6103723404255319
+            "n": 753,
+            "logLoss": 0.9299670783535857,
+            "brier": 0.5512672437777003,
+            "accuracy": 0.6095617529880478
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9295384842055546,
-                "brier": 0.5508789858373169,
-                "accuracy": 0.6103723404255319
+                "n": 753,
+                "logLoss": 0.9299670783535857,
+                "brier": 0.5512672437777003,
+                "accuracy": 0.6095617529880478
               }
             }
           ],
-          "logLossGainVsChampion": 0.0001577959967725695,
-          "skillVsBaseline": 0.0028418385599799922,
+          "logLossGainVsChampion": 0.00022620599838951705,
+          "skillVsBaseline": 0.002910455112686061,
           "beatsChampionBy001": false
         },
         {
@@ -473,25 +473,25 @@
           "role": "challenger",
           "description": "Shallow softmax trees, depth 3, learning rate 0.08, L2 leaves.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9350466631815013,
-            "brier": 0.5543459251362922,
-            "accuracy": 0.5997340425531915
+            "n": 753,
+            "logLoss": 0.935467341152007,
+            "brier": 0.5547218042044253,
+            "accuracy": 0.598937583001328
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9350466631815013,
-                "brier": 0.5543459251362922,
-                "accuracy": 0.5997340425531915
+                "n": 753,
+                "logLoss": 0.935467341152007,
+                "brier": 0.5547218042044253,
+                "accuracy": 0.598937583001328
               }
             }
           ],
-          "logLossGainVsChampion": -0.0053503829791741175,
-          "skillVsBaseline": -0.0030670352670481016,
+          "logLossGainVsChampion": -0.00527405680003179,
+          "skillVsBaseline": -0.0029868015301488526,
           "beatsChampionBy001": false
         },
         {
@@ -500,25 +500,25 @@
           "role": "challenger",
           "description": "True Glicko-2 rating, RD and volatility, then White edge and a draw curve.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9151678757802532,
-            "brier": 0.5453692862300212,
-            "accuracy": 0.613031914893617
+            "n": 753,
+            "logLoss": 0.9155993407296539,
+            "brier": 0.5457495191193634,
+            "accuracy": 0.6122177954847278
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9151678757802532,
-                "brier": 0.5453692862300212,
-                "accuracy": 0.613031914893617
+                "n": 753,
+                "logLoss": 0.9155993407296539,
+                "brier": 0.5457495191193634,
+                "accuracy": 0.6122177954847278
               }
             }
           ],
-          "logLossGainVsChampion": 0.014528404422074037,
-          "skillVsBaseline": 0.018257843082262082,
+          "logLossGainVsChampion": 0.01459394362232136,
+          "skillVsBaseline": 0.01831521653055168,
           "beatsChampionBy001": true
         },
         {
@@ -527,25 +527,25 @@
           "role": "challenger",
           "description": "Cumulative link: Black win, then draw, then White win.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9304566154761722,
-            "brier": 0.5509242718865404,
-            "accuracy": 0.6117021276595744
+            "n": 753,
+            "logLoss": 0.9308706387705187,
+            "brier": 0.5513027749509075,
+            "accuracy": 0.6108897742363878
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9304566154761722,
-                "brier": 0.5509242718865404,
-                "accuracy": 0.6117021276595744
+                "n": 753,
+                "logLoss": 0.9308706387705187,
+                "brier": 0.5513027749509075,
+                "accuracy": 0.6108897742363878
               }
             }
           ],
-          "logLossGainVsChampion": -0.0007603352738450031,
-          "skillVsBaseline": 0.0018569174347916606,
+          "logLossGainVsChampion": -0.000677354418543441,
+          "skillVsBaseline": 0.0019416781894288082,
           "beatsChampionBy001": false
         },
         {
@@ -554,25 +554,25 @@
           "role": "challenger",
           "description": "One hidden layer, fixed seed, L2, softmax outputs.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9300169923366987,
-            "brier": 0.5505359871343088,
-            "accuracy": 0.6117021276595744
+            "n": 753,
+            "logLoss": 0.930442137237895,
+            "brier": 0.550921746303218,
+            "accuracy": 0.6108897742363878
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9300169923366987,
-                "brier": 0.5505359871343088,
-                "accuracy": 0.6117021276595744
+                "n": 753,
+                "logLoss": 0.930442137237895,
+                "brier": 0.550921746303218,
+                "accuracy": 0.6108897742363878
               }
             }
           ],
-          "logLossGainVsChampion": -0.0003207121343714592,
-          "skillVsBaseline": 0.0023285211488203172,
+          "logLossGainVsChampion": -0.0002488528859198036,
+          "skillVsBaseline": 0.002401107784402945,
           "beatsChampionBy001": false
         },
         {
@@ -581,25 +581,25 @@
           "role": "challenger",
           "description": "Fixed-seed bagged trees with training-set temperature scaling.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9301934537238608,
-            "brier": 0.5518263158324798,
-            "accuracy": 0.6050531914893617
+            "n": 753,
+            "logLoss": 0.9306637033692615,
+            "brier": 0.5522389135768686,
+            "accuracy": 0.6042496679946879
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9301934537238608,
-                "brier": 0.5518263158324798,
-                "accuracy": 0.6050531914893617
+                "n": 753,
+                "logLoss": 0.9306637033692615,
+                "brier": 0.5522389135768686,
+                "accuracy": 0.6042496679946879
               }
             }
           ],
-          "logLossGainVsChampion": -0.000497173521533556,
-          "skillVsBaseline": 0.0021392230020759184,
+          "logLossGainVsChampion": -0.0004704190172862832,
+          "skillVsBaseline": 0.002163549618927063,
           "beatsChampionBy001": false
         },
         {
@@ -608,7 +608,7 @@
           "role": "baseline",
           "description": "Equal probability on White, draw and Black.",
           "overall": {
-            "n": 752,
+            "n": 753,
             "logLoss": 1.098612288668129,
             "brier": 0.666666666666674,
             "accuracy": 0
@@ -618,15 +618,15 @@
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
+                "n": 753,
                 "logLoss": 1.098612288668129,
                 "brier": 0.666666666666674,
                 "accuracy": 0
               }
             }
           ],
-          "logLossGainVsChampion": -0.1689160084658019,
-          "skillVsBaseline": -0.17853131260079325,
+          "logLossGainVsChampion": -0.16841900431615386,
+          "skillVsBaseline": -0.17790710274931265,
           "beatsChampionBy001": false
         },
         {
@@ -635,24 +635,24 @@
           "role": "baseline",
           "description": "Walk-forward White, draw and Black rates from earlier dates only.",
           "overall": {
-            "n": 752,
-            "logLoss": 0.9321876109033554,
-            "brier": 0.5506187704230263,
-            "accuracy": 0.6117021276595744
+            "n": 753,
+            "logLoss": 0.932681606303159,
+            "brier": 0.5510591730794402,
+            "accuracy": 0.6108897742363878
           },
           "byFormat": [
             {
               "format": "classical",
               "label": "Classical",
               "metrics": {
-                "n": 752,
-                "logLoss": 0.9321876109033554,
-                "brier": 0.5506187704230263,
-                "accuracy": 0.6117021276595744
+                "n": 753,
+                "logLoss": 0.932681606303159,
+                "brier": 0.5510591730794402,
+                "accuracy": 0.6108897742363878
               }
             }
           ],
-          "logLossGainVsChampion": -0.0024913307010282493,
+          "logLossGainVsChampion": -0.0024883219511837584,
           "skillVsBaseline": 0,
           "beatsChampionBy001": false
         }
@@ -2403,6 +2403,424 @@
           "id": "Sri Lanka",
           "champion": 0.327109,
           "logistic": 0.241072
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Zimbabwe, 1st ODI",
+      "format": "odi",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-03",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.637692,
+          "logistic": 0.722418
+        },
+        {
+          "id": "Zimbabwe",
+          "champion": 0.362308,
+          "logistic": 0.277582
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-eng-test-2027-01-03-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 3rd Test",
+      "format": "test",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-03",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.54648,
+          "logistic": 0.627744
+        },
+        {
+          "id": "England",
+          "champion": 0.45352,
+          "logistic": 0.372256
+        }
+      ]
+    },
+    {
+      "id": "pred-aus-nz-test-2027-01-04-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Australia vs New Zealand, 4th Test",
+      "format": "test",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-04",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Australia",
+          "champion": 0.473999,
+          "logistic": 0.549106
+        },
+        {
+          "id": "New Zealand",
+          "champion": 0.526001,
+          "logistic": 0.450894
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-06-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Zimbabwe, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-06",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.638836,
+          "logistic": 0.723609
+        },
+        {
+          "id": "Zimbabwe",
+          "champion": 0.361164,
+          "logistic": 0.276391
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-09-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Zimbabwe, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-09",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.639028,
+          "logistic": 0.723854
+        },
+        {
+          "id": "Zimbabwe",
+          "champion": 0.360972,
+          "logistic": 0.276146
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-10-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 1st ODI",
+      "format": "odi",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-10",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.541672,
+          "logistic": 0.622724
+        },
+        {
+          "id": "England",
+          "champion": 0.458328,
+          "logistic": 0.377276
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-13-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-13",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.542286,
+          "logistic": 0.623401
+        },
+        {
+          "id": "England",
+          "champion": 0.457714,
+          "logistic": 0.376599
+        }
+      ]
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-15-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "South Africa vs England, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-15",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "South Africa",
+          "champion": 0.542275,
+          "logistic": 0.623401
+        },
+        {
+          "id": "England",
+          "champion": 0.457725,
+          "logistic": 0.376599
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-16-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 1st ODI",
+      "format": "odi",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-16",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.609273,
+          "logistic": 0.693152
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.390727,
+          "logistic": 0.306848
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-19-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-19",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.609231,
+          "logistic": 0.693152
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.390769,
+          "logistic": 0.306848
+        }
+      ]
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-20-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Pakistan vs Ireland, 1st ODI",
+      "format": "odi",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-20",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Pakistan",
+          "champion": 0.53516,
+          "logistic": 0.617507
+        },
+        {
+          "id": "Ireland",
+          "champion": 0.46484,
+          "logistic": 0.382493
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-21-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Australia, 1st Test",
+      "format": "test",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-21",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.60838,
+          "logistic": 0.691646
+        },
+        {
+          "id": "Australia",
+          "champion": 0.39162,
+          "logistic": 0.308354
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-22",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.605597,
+          "logistic": 0.689573
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.394403,
+          "logistic": 0.310427
+        }
+      ]
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Pakistan vs Ireland, 2nd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-22",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Pakistan",
+          "champion": 0.535151,
+          "logistic": 0.617507
+        },
+        {
+          "id": "Ireland",
+          "champion": 0.464849,
+          "logistic": 0.382493
+        }
+      ]
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-24-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "Pakistan vs Ireland, 3rd ODI",
+      "format": "odi",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-24",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "Pakistan",
+          "champion": 0.535095,
+          "logistic": 0.617465
+        },
+        {
+          "id": "Ireland",
+          "champion": 0.464905,
+          "logistic": 0.382535
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 1st T20I",
+      "format": "t20",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-26",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.613091,
+          "logistic": 0.697349
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.386909,
+          "logistic": 0.302651
+        }
+      ]
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "India vs Australia, 2nd Test",
+      "format": "test",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-29",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "India",
+          "champion": 0.602965,
+          "logistic": 0.686365
+        },
+        {
+          "id": "Australia",
+          "champion": 0.397035,
+          "logistic": 0.313635
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-29-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 2nd T20I",
+      "format": "t20",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-29",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.613104,
+          "logistic": 0.697478
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.386896,
+          "logistic": 0.302522
+        }
+      ]
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-31-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "fixture": "New Zealand vs Sri Lanka, 3rd T20I",
+      "format": "t20",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "championModel": "cricket-0.2.0-draft",
+      "trainedBefore": "2027-01-31",
+      "homeUsed": true,
+      "sides": [
+        {
+          "id": "New Zealand",
+          "champion": 0.609579,
+          "logistic": 0.69401
+        },
+        {
+          "id": "Sri Lanka",
+          "champion": 0.390421,
+          "logistic": 0.30599
         }
       ]
     }

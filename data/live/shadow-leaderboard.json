@@ -6,7 +6,7 @@
   "officialForecast": "champion",
   "promotion": "manual-only",
   "autoPromote": false,
-  "updatedAt": "2026-12-25T05:20:55.043Z",
+  "updatedAt": "2026-12-31T05:20:53.071Z",
   "rules": {
     "lock": "A shadow forecast is written once per fixture, beside the champion lock, and only while the start is still ahead. It is never backfilled and never shown as the official forecast.",
     "score": "Champion and challenger are scored on the same fixtures, the ones with both a champion evaluation and a shadow forecast, using the same result.",
@@ -543,6 +543,481 @@
         {
           "id": "Van Foreest, Lucas",
           "probability": 0.217516
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-zim-odi-2027-01-03-logistic-rating-gap",
+      "fixtureId": "ind-zim-odi-2027-01-03",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-03",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.725142
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.274858
+        }
+      ]
+    },
+    {
+      "id": "shadow-sa-eng-test-2027-01-03-logistic-rating-gap",
+      "fixtureId": "sa-eng-test-2027-01-03",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-sa-eng-test-2027-01-03-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-03",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.633587
+        },
+        {
+          "id": "England",
+          "probability": 0.366413
+        }
+      ]
+    },
+    {
+      "id": "shadow-aus-nz-test-2027-01-04-logistic-rating-gap",
+      "fixtureId": "aus-nz-test-2027-01-04",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-aus-nz-test-2027-01-04-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-04",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.557431
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.442569
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-zim-odi-2027-01-06-logistic-rating-gap",
+      "fixtureId": "ind-zim-odi-2027-01-06",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-zim-odi-2027-01-06-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-06",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.726295
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.273705
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-zim-odi-2027-01-09-logistic-rating-gap",
+      "fixtureId": "ind-zim-odi-2027-01-09",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-zim-odi-2027-01-09-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-09",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.726531
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.273469
+        }
+      ]
+    },
+    {
+      "id": "shadow-sa-eng-odi-2027-01-10-logistic-rating-gap",
+      "fixtureId": "sa-eng-odi-2027-01-10",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-sa-eng-odi-2027-01-10-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-10",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.628731
+        },
+        {
+          "id": "England",
+          "probability": 0.371269
+        }
+      ]
+    },
+    {
+      "id": "shadow-sa-eng-odi-2027-01-13-logistic-rating-gap",
+      "fixtureId": "sa-eng-odi-2027-01-13",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-sa-eng-odi-2027-01-13-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-13",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.629386
+        },
+        {
+          "id": "England",
+          "probability": 0.370614
+        }
+      ]
+    },
+    {
+      "id": "shadow-sa-eng-odi-2027-01-15-logistic-rating-gap",
+      "fixtureId": "sa-eng-odi-2027-01-15",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-sa-eng-odi-2027-01-15-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-15",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.629386
+        },
+        {
+          "id": "England",
+          "probability": 0.370614
+        }
+      ]
+    },
+    {
+      "id": "shadow-nz-sl-odi-2027-01-16-logistic-rating-gap",
+      "fixtureId": "nz-sl-odi-2027-01-16",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nz-sl-odi-2027-01-16-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-16",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.696833
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.303167
+        }
+      ]
+    },
+    {
+      "id": "shadow-nz-sl-odi-2027-01-19-logistic-rating-gap",
+      "fixtureId": "nz-sl-odi-2027-01-19",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nz-sl-odi-2027-01-19-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-19",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.696833
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.303167
+        }
+      ]
+    },
+    {
+      "id": "shadow-pak-ire-odi-2027-01-20-logistic-rating-gap",
+      "fixtureId": "pak-ire-odi-2027-01-20",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-pak-ire-odi-2027-01-20-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-20",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.623684
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.376316
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-aus-test-2027-01-21-logistic-rating-gap",
+      "fixtureId": "ind-aus-test-2027-01-21",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-aus-test-2027-01-21-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-21",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.695376
+        },
+        {
+          "id": "Australia",
+          "probability": 0.304624
+        }
+      ]
+    },
+    {
+      "id": "shadow-nz-sl-odi-2027-01-22-logistic-rating-gap",
+      "fixtureId": "nz-sl-odi-2027-01-22",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nz-sl-odi-2027-01-22-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-22",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.693372
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.306628
+        }
+      ]
+    },
+    {
+      "id": "shadow-pak-ire-odi-2027-01-22-logistic-rating-gap",
+      "fixtureId": "pak-ire-odi-2027-01-22",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-pak-ire-odi-2027-01-22-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-22",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.623684
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.376316
+        }
+      ]
+    },
+    {
+      "id": "shadow-pak-ire-odi-2027-01-24-logistic-rating-gap",
+      "fixtureId": "pak-ire-odi-2027-01-24",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-pak-ire-odi-2027-01-24-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-24",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.623644
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.376356
+        }
+      ]
+    },
+    {
+      "id": "shadow-nz-sl-t20-2027-01-26-logistic-rating-gap",
+      "fixtureId": "nz-sl-t20-2027-01-26",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nz-sl-t20-2027-01-26-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-26",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.700892
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.299108
+        }
+      ]
+    },
+    {
+      "id": "shadow-ind-aus-test-2027-01-29-logistic-rating-gap",
+      "fixtureId": "ind-aus-test-2027-01-29",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-ind-aus-test-2027-01-29-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-29",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.69027
+        },
+        {
+          "id": "Australia",
+          "probability": 0.30973
+        }
+      ]
+    },
+    {
+      "id": "shadow-nz-sl-t20-2027-01-29-logistic-rating-gap",
+      "fixtureId": "nz-sl-t20-2027-01-29",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nz-sl-t20-2027-01-29-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-29",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.701016
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.298984
+        }
+      ]
+    },
+    {
+      "id": "shadow-nz-sl-t20-2027-01-31-logistic-rating-gap",
+      "fixtureId": "nz-sl-t20-2027-01-31",
+      "sport": "cricket",
+      "challengerId": "logistic-rating-gap",
+      "championPredictionId": "pred-nz-sl-t20-2027-01-31-cricket-0.2.0-draft",
+      "championModelId": "cricket-0.2.0-draft",
+      "shadowLockedAt": "2026-12-31T05:20:53.071Z",
+      "championLockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "official": false,
+      "trainedBefore": "2027-01-31",
+      "trainN": 4165,
+      "homeUsed": true,
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.697662
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.302338
         }
       ]
     }
@@ -1234,8 +1709,8 @@
       "sport": "cricket",
       "championId": "cricket-0.2.0-draft",
       "challengerId": "logistic-rating-gap",
-      "shadowLocked": 19,
-      "awaitingResult": 5,
+      "shadowLocked": 38,
+      "awaitingResult": 24,
       "skipped": 53,
       "windows": [
         {
