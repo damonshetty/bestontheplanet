@@ -219,6 +219,35 @@ describe('lichess lock-check discovery', () => {
     expect(calls.some((url) => url.endsWith('.pgn'))).toBe(false)
   })
 
+  it('rechecks known unpaired rounds without listing every broadcast again', async () => {
+    const calls: string[] = []
+    const start = Date.parse('2026-12-21T12:20:00.000Z')
+    const discovered = await discoverLichessBroadcasts({
+      now: '2026-12-21T12:15:00.000Z',
+      checkedOn: '2026-12-21',
+      mode: 'lock-check',
+      onlyRounds: [{ id: 'round-soon', startsAt: start, tourId: 'abc', tourName: 'Example Masters' }],
+      getText: async (url) => {
+        calls.push(url)
+        if (url.endsWith('/round/round-soon.pgn')) {
+          return `[Event "Round 4"]
+[White "Alpha"]
+[Black "Beta"]
+[WhiteElo "2700"]
+[BlackElo "2680"]
+[Result "*"]
+[TimeControl "90 min + 30 sec"]
+`
+        }
+        throw new Error(`unexpected fetch ${url}`)
+      },
+    })
+    expect(calls).toEqual(['https://lichess.org/api/broadcast/round/round-soon.pgn'])
+    expect(discovered.fixtures).toHaveLength(1)
+    expect(discovered.awaitingPairings).toBe(0)
+    expect(discovered.skipped).toBe(false)
+  })
+
   it('fetches a round that is still awaiting pairings when its scheduled start is imminent', async () => {
     const pgn = `[Event "Round 4"]
 [Result "*"]
@@ -246,7 +275,9 @@ describe('lichess lock-check discovery', () => {
     })
     expect(discovered.skipped).toBe(false)
     expect(discovered.awaitingPairings).toBe(1)
-    expect(discovered.awaitingRounds).toEqual([{ id: 'round-soon', startsAt: Date.parse('2026-12-21T12:20:00.000Z') }])
+    expect(discovered.awaitingRounds).toEqual([
+      { id: 'round-soon', startsAt: Date.parse('2026-12-21T12:20:00.000Z'), tourId: 'abc', tourName: 'Example Masters' },
+    ])
     expect(discovered.fixtures).toHaveLength(0)
   })
 
@@ -343,8 +374,8 @@ describe('pre-start pairing retry', () => {
           now += ms
         },
       },
-      recheck: async (roundIds, nowIso) => {
-        rechecked.push(roundIds)
+      recheck: async (rounds, nowIso) => {
+        rechecked.push(rounds.map((round) => round.id))
         expect(Date.parse(nowIso)).toBe(start - 5 * 60 * 1000)
         expect(Date.parse(nowIso)).toBeLessThan(start)
         return { awaiting: [], locked: ['pred-lichess-game-chess-0.3.0-draft'] }

@@ -8,7 +8,7 @@ import {
   type LichessRoundInfo,
   type LichessTourInfo,
 } from './lichess'
-import { approachingRounds, shouldVoidMissingRound, type ScheduledRound } from './lock-check'
+import { approachingRounds, shouldVoidMissingRound, type AwaitingRound, type ScheduledRound } from './lock-check'
 import type { LiveFixture } from './types'
 import { ukToday } from '../format'
 
@@ -17,7 +17,7 @@ export type DiscoverResult = {
   results: BacktestRecord[]
   tours: number
   awaitingPairings: number
-  awaitingRounds: { id: string; startsAt: number }[]
+  awaitingRounds: AwaitingRound[]
   missingRounds: string[]
   skipped: boolean
   errors: string[]
@@ -50,12 +50,17 @@ export async function discoverLichessBroadcasts(input: {
   pendingFixtures?: LiveFixture[]
   /** Recheck only these round ids. Used by the pre-start retry. */
   onlyRoundIds?: string[]
+  /** Known unpaired rounds for a cheap recheck. Skips the broadcast list. */
+  onlyRounds?: AwaitingRound[]
 }): Promise<DiscoverResult> {
+  const mode = input.mode ?? 'full'
+  if (mode === 'lock-check' && input.onlyRounds && input.onlyRounds.length > 0) {
+    return discoverKnownRounds(input, input.onlyRounds)
+  }
   const nowMs = Date.parse(input.now)
   const recentMs = nowMs - 14 * 86_400_000
   const horizonMs = nowMs + 21 * 86_400_000
   const from = ukToday(recentMs)
-  const mode = input.mode ?? 'full'
   const topUrl = 'https://lichess.org/api/broadcast/top'
   assertCollectionAllowed(topUrl)
   const top = JSON.parse(await input.getText(topUrl)) as BroadcastTop
@@ -66,7 +71,7 @@ export async function discoverLichessBroadcasts(input: {
   const errors: string[] = []
   const missingRounds: string[] = []
   let awaitingPairings = 0
-  const awaitingRounds: { id: string; startsAt: number }[] = []
+  const awaitingRounds: AwaitingRound[] = []
   const scheduled: ScheduledRound[] = []
   const details = new Map<string, { tour: LichessTourInfo; rounds: LichessRoundInfo[] }>()
 
@@ -128,7 +133,13 @@ export async function discoverLichessBroadcasts(input: {
         fixtures.push(...parsed.fixtures)
         if (parsed.awaitingPairings) {
           awaitingPairings += 1
-          awaitingRounds.push({ id: round.id, startsAt: round.startsAt })
+          awaitingRounds.push({
+            id: round.id,
+            startsAt: round.startsAt,
+            tourId: round.tourId,
+            tourName: round.tourName,
+            finished: round.finished,
+          })
         }
       }
       if (recentFinish || (mode === 'lock-check' && round.finished)) {
@@ -155,6 +166,84 @@ export async function discoverLichessBroadcasts(input: {
   errors.push(...locked.errors)
 
   return { fixtures, results, tours: tours.length, awaitingPairings, awaitingRounds, missingRounds, skipped: false, errors }
+}
+
+/** Recheck known unpaired rounds without listing every Lichess broadcast again. */
+async function discoverKnownRounds(
+  input: {
+    now: string
+    checkedOn: string
+    getText: FetchText
+    minElo?: number
+    pauseMs?: number
+  },
+  rounds: AwaitingRound[],
+): Promise<DiscoverResult> {
+  const fixtures: LiveFixture[] = []
+  const results: BacktestRecord[] = []
+  const errors: string[] = []
+  const awaitingRounds: AwaitingRound[] = []
+  let awaitingPairings = 0
+  const tours = new Set<string>()
+
+  for (const round of rounds) {
+    if (!round.id || !Number.isFinite(round.startsAt)) continue
+    const tour: LichessTourInfo = {
+      id: round.tourId ?? round.id,
+      name: round.tourName ?? 'Lichess broadcast',
+    }
+    tours.add(tour.id)
+    try {
+      const pgnUrl = `https://lichess.org/api/broadcast/round/${round.id}.pgn`
+      assertCollectionAllowed(pgnUrl)
+      await pause(input.pauseMs ?? 0)
+      const pgn = await input.getText(pgnUrl)
+      const parsed = fixturesFromRound({
+        tour,
+        round: { id: round.id, startsAt: round.startsAt, finished: round.finished },
+        pgn,
+        now: input.now,
+        checkedOn: input.checkedOn,
+        minElo: input.minElo,
+      })
+      fixtures.push(...parsed.fixtures)
+      if (parsed.awaitingPairings) {
+        awaitingPairings += 1
+        awaitingRounds.push(round)
+      }
+    } catch (error) {
+      errors.push(`${tour.name}: ${error instanceof Error ? error.message : String(error)}`)
+      awaitingRounds.push(round)
+    }
+  }
+
+  return {
+    fixtures,
+    results,
+    tours: tours.size,
+    awaitingPairings,
+    awaitingRounds,
+    missingRounds: [],
+    skipped: false,
+    errors,
+  }
+}
+
+/** Keep the first scan and overlay a later recheck of the same rounds. */
+export function mergeDiscoverResults(first: DiscoverResult, next: DiscoverResult): DiscoverResult {
+  const fixtures = new Map(first.fixtures.map((fixture) => [fixture.id, fixture]))
+  for (const fixture of next.fixtures) fixtures.set(fixture.id, fixture)
+  const results = mergeResultRecords(first.results, next.results)
+  return {
+    fixtures: [...fixtures.values()],
+    results: results.records,
+    tours: Math.max(first.tours, next.tours),
+    awaitingPairings: next.awaitingPairings,
+    awaitingRounds: next.awaitingRounds,
+    missingRounds: [...new Set([...first.missingRounds, ...next.missingRounds])],
+    skipped: first.skipped && next.skipped,
+    errors: [...first.errors, ...next.errors],
+  }
 }
 
 export async function collectLockedChessResults(input: {
