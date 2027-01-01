@@ -1,17 +1,17 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2027-01-01T05:20:54.569Z",
-  "asOf": "2027-01-01T05:20:54.569Z",
+  "generatedAt": "2027-01-01T08:45:00.000Z",
+  "asOf": "2027-01-01T08:45:00.000Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
   "disclaimer": "For demonstration only, not betting advice. 18+ if you gamble",
   "disclaimerUrl": "https://www.begambleaware.org/",
   "modelCard": {
-    "name": "cricket-0.2.0-draft",
-    "version": "0.2.0-draft",
+    "name": "cricket-0.3.0-draft",
+    "version": "0.3.0-draft",
     "role": "champion",
-    "summary": "The locked rows use cricket-0.2.0-draft, the champion stored on the track. Each row is a probability written down before the start. A scored row keeps Brier and log loss. Chess has a champion and no locked game in this file. The site walk-forward numbers are a separate published backtest. Nothing here is a recommendation."
+    "summary": "The live champion is cricket-0.3.0-draft. Each locked row keeps the model that wrote it, and a probability written down before the start. A scored row keeps Brier and log loss. Chess has a champion and no locked game in this file. The site walk-forward numbers are a separate published backtest. Nothing here is a recommendation."
   },
   "upcoming": [
     {

@@ -1,6 +1,17 @@
 # Methodology changelog
 
-The public demonstration stays on **0.2.0-draft**. Study version **0.3.0-draft** is cricket and chess only. From 1 Nov 2026 the private chess forecast champion is **0.3.0-draft**. Cricket’s private champion stays **0.2.0-draft**. A promotion does not rewrite a locked prediction. Real-data scores stay in `docs/backtests/`.
+The public demonstration stays on **0.2.0-draft**. Study version **0.3.0-draft** is cricket and chess only. From 1 Nov 2026 the private chess forecast champion was **0.3.0-draft**. Cricket’s private champion stayed **0.2.0-draft** until 1 Jan 2027. From 1 Jan 2027 the live champions are Glicko-2: **cricket-0.3.0-draft** and **chess-0.4.0-draft**. A promotion does not rewrite a locked prediction. Real-data scores stay in `docs/backtests/`.
+
+## Glicko-2 champions (2027-01-01)
+
+Damon approved promoting Glicko-2 after the December 2026 held-out study in PR #83. New locks use the new champions. Existing locked probabilities, lock times and scored results were not edited.
+
+| Sport | Champion | Held-out n | Log loss | Brier | Previous champion | Gain | 95% interval |
+| --- | --- | ---: | ---: | ---: | --- | ---: | --- |
+| Cricket | `cricket-0.3.0-draft` | 753 | 0.5689 | 0.3917 | `cricket-0.2.0-draft` 0.6579 / 0.4659 | 0.0890 | 0.0676 to 0.1118 |
+| Chess | `chess-0.4.0-draft` | 753 | 0.9156 | 0.5457 | `chess-0.3.0-draft` 0.9302 / 0.5520 | 0.0146 | 0.0047 to 0.0243 |
+
+Cricket Glicko-2 uses career ratings rather than a 12-month window, with a home term fit on training only. Chess Glicko-2 still predicts a draw for almost every game.
 
 ## 2026-12-01 (date re-run and live scores)
 

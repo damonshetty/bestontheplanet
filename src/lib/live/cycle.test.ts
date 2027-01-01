@@ -284,7 +284,8 @@ describe('live prediction cycle', () => {
     const original = promoted.track.predictions.find((prediction) => prediction.modelId === 'cricket-0.2.0-draft')
     const challenger = promoted.track.predictions.find((prediction) => prediction.modelId === 'cricket-0.2.1-draft')
     expect(original?.probabilities).toEqual(locked?.probabilities)
-    expect(challenger?.locked).toBe(true)
+    expect(challenger).toBeUndefined()
+    expect(promoted.track.predictions).toHaveLength(1)
     expect(nextVersionLabel('0.2.0-draft')).toBe('0.2.1-draft')
   })
 

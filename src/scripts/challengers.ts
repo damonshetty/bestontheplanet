@@ -53,6 +53,13 @@ function champion(track: TrackFile, sport: 'cricket' | 'chess'): TrackModel {
   return models[0]
 }
 
+function eloModel(track: TrackFile, sport: 'cricket' | 'chess'): TrackModel {
+  const id = sport === 'cricket' ? 'cricket-0.2.0-draft' : 'chess-0.3.0-draft'
+  const model = track.models.find((row) => row.id === id)
+  if (!model) throw new Error(`Expected Elo model ${id}.`)
+  return model
+}
+
 function round6(value: number): number {
   return Math.round(value * 1_000_000) / 1_000_000
 }
@@ -102,8 +109,10 @@ export async function writeChallengerPublic(root = process.cwd(), quiet = false)
   const short = await readBacktestDataset(path.join(root, 'data/backtests/cricket.json'))
   const chess = await readBacktestDataset(path.join(root, 'data/backtests/chess.json'))
   const track = JSON.parse(await readFile(path.join(root, 'data/live/track.json'), 'utf8')) as TrackFile
-  const cricketConfig = champion(track, 'cricket')
-  const chessConfig = champion(track, 'chess')
+  const cricketChampion = champion(track, 'cricket')
+  const chessChampion = champion(track, 'chess')
+  const cricketConfig = eloModel(track, 'cricket')
+  const chessConfig = eloModel(track, 'chess')
   const cricketRecords = mergeCricket(long.records, short.records)
   if (!quiet) console.error(`cricket: walk ${cricketRecords.length} rows`)
   const cricketRows = walkCricket({
@@ -127,21 +136,27 @@ export async function writeChallengerPublic(root = process.cwd(), quiet = false)
   })
   const cricket = scoreStudy({
     sport: 'cricket',
-    championId: cricketConfig.id,
-    championVersion: cricketConfig.versionLabel,
+    championId: cricketChampion.id,
+    championVersion: cricketChampion.versionLabel,
     rows: cricketRows,
     trainThrough: CRICKET_TRAIN_THROUGH,
     testFrom: CRICKET_TEST_FROM,
     features: CRICKET_FEATURES,
+    championEngine: cricketChampion.parameters.forecast?.engine === 'glicko-2' ? 'glicko-2' : 'elo',
+    eloChallengerId: cricketConfig.id,
+    eloChallengerVersion: cricketConfig.versionLabel,
   })
   const chessStudy = scoreStudy({
     sport: 'chess',
-    championId: chessConfig.id,
-    championVersion: chessConfig.versionLabel,
+    championId: chessChampion.id,
+    championVersion: chessChampion.versionLabel,
     rows: chessRows,
     trainThrough: CHESS_TRAIN_THROUGH,
     testFrom: CHESS_TEST_FROM,
     features: CHESS_FEATURES,
+    championEngine: chessChampion.parameters.forecast?.engine === 'glicko-2' ? 'glicko-2' : 'elo',
+    eloChallengerId: chessConfig.id,
+    eloChallengerVersion: chessConfig.versionLabel,
   })
   if (cricket.study.trainN !== 6127) {
     throw new Error(`Cricket training split is ${cricket.study.trainN}, expected 6127.`)

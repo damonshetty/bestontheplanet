@@ -153,7 +153,7 @@ export function HistoricalBacktests({ sport }: { sport?: ForecastSport }) {
       <div className="prose">
         <h4>Technical summary</h4>
         <p>
-          The live cricket model is Elo, version cricket 0.2.0-draft, not logistic regression. A change is scored on a
+          The live cricket champion is Glicko-2, version cricket-0.3.0-draft. The Elo study below is cricket 0.2.0-draft, not logistic regression. A change is scored on a
           time-based split, with every test match later than every training match. On a teaching test of{' '}
           {TEACHING_SPLIT.testN} decisive matches, from {TEACHING_SPLIT.testFrom} to {TEACHING_SPLIT.testTo}, a logistic
           regression that added a home flag to the rating gap improved log loss a little, from {TEACHING_SCORES[0].logLoss}{' '}
@@ -366,7 +366,7 @@ export function HistoricalBacktests({ sport }: { sport?: ForecastSport }) {
           of hit rate as a two-way cricket table.
         </p>
         <p>
-          The model is chess 0.3.0-draft. It was fit on earlier games only. Training occupied dates run from{' '}
+          The live chess champion is Glicko-2, version chess-0.4.0-draft. The study below is the retired Elo model chess 0.3.0-draft. It was fit on earlier games only. Training occupied dates run from{' '}
           {CHESS_SPLIT.trainOccupiedFrom} to {CHESS_SPLIT.trainOccupiedTo}. The calendar cut is training on or before{' '}
           {CHESS_SPLIT.calendarTrainThrough}, and held-out on or after {CHESS_SPLIT.calendarHeldOutFrom}. No game falls
           on those two cut days, so the held-out games that were actually played run from {CHESS_SPLIT.heldOutOccupiedFrom} to{' '}

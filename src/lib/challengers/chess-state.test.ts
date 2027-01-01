@@ -301,7 +301,7 @@ describe('chess batch-fit challenger state', () => {
       models: { id: string; sport: string; role: string; parameters: typeof CHESS_CONFIG }[]
     }
     const champion = track.models.find((model) => model.sport === 'chess' && model.role === 'champion')
-    expect(champion?.id).toBe('chess-0.3.0-draft')
+    expect(champion?.id).toBe('chess-0.4.0-draft')
     const rows = walkChess({ config: champion!.parameters, records: chess.records })
     const train = rows.filter((row) => row.date <= '2025-10-27')
     expect(train).toHaveLength(1643)
@@ -370,7 +370,7 @@ describe('nightly chess state refresh', () => {
         predictions: { id: string; modelId: string; probabilities: unknown }[]
       }
       const locked = track.predictions.filter((row) => row.modelId === 'chess-0.3.0-draft')
-      expect(track.models.find((model) => model.sport === 'chess' && model.role === 'champion')?.id).toBe('chess-0.3.0-draft')
+      expect(track.models.find((model) => model.sport === 'chess' && model.role === 'champion')?.id).toBe('chess-0.4.0-draft')
       expect(locked.length).toBeGreaterThan(0)
 
       const first = await refreshChessModelState(root, { incremental: true, quiet: true })
@@ -382,7 +382,7 @@ describe('nightly chess state refresh', () => {
       expect(second.matchCount).toBe(first.matchCount)
       expect(await readFile(path.join(root, 'data/live/track.json'), 'utf8')).toBe(trackBefore)
       const trackAfter = JSON.parse(await readFile(path.join(root, 'data/live/track.json'), 'utf8')) as typeof track
-      expect(trackAfter.models.find((model) => model.sport === 'chess' && model.role === 'champion')?.id).toBe('chess-0.3.0-draft')
+      expect(trackAfter.models.find((model) => model.sport === 'chess' && model.role === 'champion')?.id).toBe('chess-0.4.0-draft')
       expect(trackAfter.predictions.filter((row) => row.modelId === 'chess-0.3.0-draft')).toEqual(locked)
 
       const nightly = readFileSync('src/scripts/refresh-nightly.ts', 'utf8')

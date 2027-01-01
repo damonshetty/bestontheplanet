@@ -231,7 +231,7 @@ export function buildPublishedSnapshot(root: string): PublishedSnapshot {
       name,
       version,
       role: 'champion',
-      summary: `The locked rows use ${name}, the champion stored on the track. Each row is a probability written down before the start. A scored row keeps Brier and log loss. Chess has a champion and no locked game in this file. The site walk-forward numbers are a separate published backtest. Nothing here is a recommendation.`,
+      summary: `The live champion is ${name}. Each locked row keeps the model that wrote it, and a probability written down before the start. A scored row keeps Brier and log loss. Chess has a champion and no locked game in this file. The site walk-forward numbers are a separate published backtest. Nothing here is a recommendation.`,
     },
     upcoming: locked.map(publicRow),
     trackRecord: locked.filter((entry) => entry.status === 'scored').map(publicRow),

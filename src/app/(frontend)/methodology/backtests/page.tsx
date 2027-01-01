@@ -354,7 +354,7 @@ export default function BacktestsPage() {
             <CalibrationChart buckets={cricket.calibration} />
           </div>
           <div>
-            <h3>Chess, 0.3.0-draft (current)</h3>
+            <h3>Chess, 0.3.0-draft (retired Elo)</h3>
             <CalibrationChart buckets={study030.chess.v030Calibration} />
           </div>
           <div>
@@ -422,8 +422,12 @@ export default function BacktestsPage() {
       <section className="forecast-section prose" id="versions">
         <h2>Model versions</h2>
         <p>
-          0.2.0-draft (24 Oct 2026) is the version the cricket forecasts use. 0.3.0-draft (25 Oct) and 0.3.1-draft (1 Nov) were studies. Chess
-          moved to 0.3.0-draft on 1 Nov 2026; cricket stayed on 0.2.0-draft. Parameters and the changelog are on the{' '}
+          From 1 Jan 2027 the live champions are Glicko-2: cricket <code>{cricketChampion?.id ?? 'cricket-0.3.0-draft'}</code> and
+          chess <code>{chessChampion?.id ?? 'chess-0.4.0-draft'}</code>. Cricket held-out log loss 0.5689 / Brier 0.3917 on 753
+          matches. Chess held-out log loss 0.9156 / Brier 0.5457 on 753 games. Cricket Glicko-2 uses career ratings rather
+          than a 12-month window. Chess Glicko-2 still predicts a draw for almost every game. Earlier locked rows keep the
+          Elo model that wrote them. 0.2.0-draft and 0.3.0-draft remain the published Elo studies. Parameters and the
+          changelog are on the{' '}
           <Link href="/predictions/model-card">model card</Link>.
         </p>
       </section>

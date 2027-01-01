@@ -16,7 +16,7 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2027-01-01T05:20:54.569Z",
+    "trackUpdatedAt": "2027-01-01T08:45:00.000Z",
     "chessDatesFixedOn": "2027-01-01",
     "chessDatesRerunOn": "2026-12-01"
   },
@@ -571,7 +571,7 @@
       "id": "cricket-0.2.0-draft",
       "sport": "cricket",
       "version": "0.2.0-draft",
-      "role": "champion",
+      "role": "retired",
       "promotedAt": "2026-10-25T10:49:46.159Z",
       "heldOut": {
         "counted": 601,
@@ -629,7 +629,7 @@
       "id": "chess-0.3.0-draft",
       "sport": "chess",
       "version": "0.3.0-draft",
-      "role": "champion",
+      "role": "retired",
       "promotedAt": "2026-11-01T03:18:55.962Z",
       "heldOut": {
         "counted": 611,
@@ -637,6 +637,64 @@
         "brier": 0.5477545505914123,
         "logLoss": 0.9252945070439867,
         "gain": 0.37254098389034385
+      },
+      "windowMonths": 12,
+      "halfLifeMonths": 6,
+      "elo": {
+        "initial": 1500,
+        "kFactor": 24,
+        "scale": 400
+      },
+      "deviation": {
+        "initial": 350,
+        "volatility": 0.06,
+        "tau": 0.5,
+        "ratingPeriodDays": 7
+      },
+      "chessContext": true,
+      "cricketContext": false
+    },
+    {
+      "id": "cricket-0.3.0-draft",
+      "sport": "cricket",
+      "version": "0.3.0-draft",
+      "role": "champion",
+      "promotedAt": "2027-01-01T08:45:00.000Z",
+      "heldOut": {
+        "counted": 753,
+        "accuracy": 0.6826029216467463,
+        "brier": 0.39165433191694216,
+        "logLoss": 0.5688842601660552,
+        "gain": 0.08902625372842717
+      },
+      "windowMonths": 12,
+      "halfLifeMonths": 6,
+      "elo": {
+        "initial": 1500,
+        "kFactor": 24,
+        "scale": 400
+      },
+      "deviation": {
+        "initial": 350,
+        "volatility": 0.06,
+        "tau": 0.5,
+        "ratingPeriodDays": 7
+      },
+      "chessContext": false,
+      "cricketContext": false
+    },
+    {
+      "id": "chess-0.4.0-draft",
+      "sport": "chess",
+      "version": "0.4.0-draft",
+      "role": "champion",
+      "promotedAt": "2027-01-01T08:45:00.000Z",
+      "heldOut": {
+        "counted": 753,
+        "accuracy": 0.6122177954847278,
+        "brier": 0.5457495191193634,
+        "logLoss": 0.9155993407296539,
+        "gain": 0.014593943622322041
       },
       "windowMonths": 12,
       "halfLifeMonths": 6,

@@ -79,6 +79,7 @@ export function ForecastSportPage({ sport }: { sport: ForecastSport }) {
           {last ? formatUkDate(last.startsAt) : '—'}. They were locked{' '}
           {lockedOn.length === 1 ? `at ${formatUkDateTime(lockedOn[0])}` : `at ${lockedOn.length} different times`} by{' '}
           {modelsUsed.join(', ') || '—'}.
+          {champion ? ` New locks use champion ${champion.id}. Earlier rows keep the model that wrote them.` : ''}
           {cricketChecked
             ? ` Cricket fixtures come from the English Wikipedia article on international cricket in 2026–27 (CC BY-SA 4.0), checked on ${cricketChecked}.`
             : ''}

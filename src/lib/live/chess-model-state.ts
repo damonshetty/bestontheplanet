@@ -20,6 +20,7 @@ import { CHESS_STATE_PATHS, type ChessBatchModelState } from '../challengers/che
 import { trainMultinomial } from '../challengers/study'
 import { walkChess } from '../challengers/walk'
 import type { ScoringConfig } from '../scoring/types'
+import { CHESS_ELO_MODEL_ID, LIVE_CHESS_CHAMPION_ID } from './champions'
 
 /**
  * Rebuild or incrementally refresh saved chess model state.
@@ -84,9 +85,11 @@ export async function refreshChessModelState(
   const track = JSON.parse(await readFile(path.join(root, 'data/live/track.json'), 'utf8')) as TrackFile
   const champion = track.models.find((model) => model.sport === 'chess' && model.role === 'champion')
   if (!champion) throw new Error('No chess champion in data/live/track.json.')
-  if (champion.id !== 'chess-0.3.0-draft') {
-    throw new Error(`Chess champion is ${champion.id}, expected chess-0.3.0-draft.`)
+  if (champion.id !== LIVE_CHESS_CHAMPION_ID) {
+    throw new Error(`Chess champion is ${champion.id}, expected ${LIVE_CHESS_CHAMPION_ID}.`)
   }
+  const eloModel = track.models.find((model) => model.id === CHESS_ELO_MODEL_ID)
+  if (!eloModel) throw new Error(`Chess Elo challenger ${CHESS_ELO_MODEL_ID} is missing from data/live/track.json.`)
 
   const eloPath = path.join(root, CHESS_STATE_PATHS.elo)
   const savedEloRaw = incremental ? await readJson(eloPath) : null
@@ -96,9 +99,9 @@ export async function refreshChessModelState(
     ? updateEloChessFromState(parsedElo, records)
     : captureEloChessState({
         records,
-        config: champion.parameters,
-        championId: champion.id,
-        championVersion: champion.versionLabel,
+        config: eloModel.parameters,
+        championId: eloModel.id,
+        championVersion: eloModel.versionLabel,
       })
   await writeFile(eloPath, `${JSON.stringify(elo, null, 2)}\n`)
 
@@ -130,7 +133,7 @@ export async function refreshChessModelState(
 
   if (!options.quiet) console.error(`chess: walk ${records.length} games for batch-fit features`)
   const rows = walkChess({
-    config: champion.parameters,
+    config: eloModel.parameters,
     records,
     onProgress: options.quiet
       ? undefined

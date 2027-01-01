@@ -18,6 +18,8 @@ import { assertPrivateTrack } from './store'
 import type { CycleReport, LiveEvaluation, LiveFixture, LiveModel, LivePrediction, LiveTrack, LockedRow, ModelScore } from './types'
 import { ukDay } from '../format'
 import { sameChessPlayer } from './lichess'
+import { isGlickoChampion } from './champions'
+import { buildGlickoPrediction, type GlickoLockState } from './glicko-lock'
 
 type Sport = 'cricket' | 'chess'
 
@@ -35,6 +37,8 @@ export type CycleInput = {
     | false
     | ((input: { sport: Sport; config: ScoringConfig; people: EnginePerson[]; results: EngineResult[] }) => TuneResult)
   onRetuneProgress?: (message: string) => void
+  /** Required when a live champion locks with Glicko-2. */
+  glicko?: GlickoLockState
 }
 
 export function runLiveCycle(input: CycleInput): { track: LiveTrack; report: CycleReport } {
@@ -55,7 +59,7 @@ export function runLiveCycle(input: CycleInput): { track: LiveTrack; report: Cyc
   const results = { cricket: input.cricketResults, chess: input.chessResults }
   const locked: LockedRow[] = []
   const missed: string[] = []
-  lockOpenFixtures(track, input.now, nowMs, results, locked, missed)
+  lockOpenFixtures(track, input.now, nowMs, results, locked, missed, input.glicko)
 
   const evaluated: string[] = []
   const ambiguousResults: string[] = []
@@ -65,7 +69,7 @@ export function runLiveCycle(input: CycleInput): { track: LiveTrack; report: Cyc
   for (const sport of ['cricket', 'chess'] as const) {
     retune.push(promoteSport(track, sport, results[sport], input.now, input.retune, input.onRetuneProgress))
   }
-  lockOpenFixtures(track, input.now, nowMs, results, locked, missed)
+  lockOpenFixtures(track, input.now, nowMs, results, locked, missed, input.glicko)
 
   track.scoreboard = scoreboard(track)
   track.updatedAt = input.now
@@ -165,12 +169,15 @@ function lockOpenFixtures(
   results: Record<Sport, BacktestRecord[]>,
   locked: LockedRow[],
   missed: string[],
+  glicko?: GlickoLockState,
 ): void {
   for (const fixture of track.fixtures) {
     if (fixture.status === 'void' || fixture.status === 'completed') continue
     const champion = track.models.find((model) => model.sport === fixture.sport && model.role === 'champion')
     if (!champion) continue
-    if (track.predictions.some((prediction) => prediction.fixtureId === fixture.id && prediction.modelId === champion.id)) continue
+    // A fixture that already has a locked forecast keeps that row. A later
+    // champion writes only fixtures that have never been locked.
+    if (track.predictions.some((prediction) => prediction.fixtureId === fixture.id)) continue
     const start = Date.parse(fixture.startsAt)
     if (Number.isNaN(start) || start <= nowMs) {
       if (!fixture.lockMissed) {
@@ -179,7 +186,9 @@ function lockOpenFixtures(
       }
       continue
     }
-    const prediction = buildPrediction(fixture, champion, results[fixture.sport], now)
+    const prediction = isGlickoChampion(champion)
+      ? buildGlickoPrediction(fixture, champion, requireGlicko(glicko, fixture.sport), now)
+      : buildPrediction(fixture, champion, results[fixture.sport], now)
     track.predictions.push(prediction)
     locked.push({
       id: prediction.id,
@@ -192,6 +201,11 @@ function lockOpenFixtures(
       outcomes: prediction.probabilities,
     })
   }
+}
+
+function requireGlicko(state: GlickoLockState | undefined, sport: Sport): GlickoLockState {
+  if (!state) throw new Error(`Glicko-2 ${sport} champion cannot lock without saved Glicko-2 state.`)
+  return state
 }
 
 function buildPrediction(fixture: LiveFixture, model: LiveModel, records: BacktestRecord[], now: string): LivePrediction {
@@ -364,6 +378,15 @@ function promoteSport(
   if (retune === false) {
     return { sport, promoted: false, versionLabel: champion.versionLabel, gain: null, summary: `${sport}: retune deferred.` }
   }
+  if (isGlickoChampion(champion)) {
+    return {
+      sport,
+      promoted: false,
+      versionLabel: champion.versionLabel,
+      gain: null,
+      summary: `${sport}: Glicko-2 champion is not retuned on the Elo K / half-life grid.`,
+    }
+  }
   const engineResults = toStudyResults(records)
   const people = studyPeople(records)
   const tuned =
@@ -498,7 +521,7 @@ export function applyChessPromotion(
   return next
 }
 
-function scoreboard(track: LiveTrack): ModelScore[] {
+export function scoreboard(track: LiveTrack): ModelScore[] {
   return track.models.map((model) => {
     const rows = track.evaluations.filter((evaluation) => evaluation.modelId === model.id)
     const scored = rows.flatMap((evaluation) => {

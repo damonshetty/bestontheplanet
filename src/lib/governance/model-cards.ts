@@ -3,6 +3,8 @@ import { LAUNCH_SPORTS } from '@/lib/sports'
 import { categoryCopy, methodVersionSlug, methods, METHOD_VERSION } from '@/seed/methods'
 import type { ScoringConfig } from '@/lib/scoring/types'
 
+import { GLICKO_PROMOTION_RESEARCH } from '@/lib/live/champions'
+
 import { chessCoverage, cricketCoverage } from './coverage'
 import {
   chessDatesRerun,
@@ -17,14 +19,14 @@ import {
   serviceChampion,
   serviceChampionMetrics,
   SOURCE_COMMITS,
-  trackChampions,
+  trackForecastModels,
   calibrationLimitation,
   calibrationMetrics,
   walkForward020,
   walkForward030,
   type TrackChampion,
 } from './metrics'
-import { notMeasured, readRepoJson, type CardMetric, type MetricSource } from './repo'
+import { measured, notMeasured, readRepoJson, type CardMetric, type MetricSource } from './repo'
 
 export type CardSource = {
   name: string
@@ -194,9 +196,9 @@ function scoreCard(sport: keyof typeof methods): ModelCard {
   }
   const related =
     sport === 'cricket'
-      ? [{ href: '/methodology/model-cards/cricket-0-2-0-draft', label: 'Live cricket forecast card' }]
+        ? [{ href: '/methodology/model-cards/cricket-0-3-0-draft', label: 'Live cricket forecast card' }]
       : sport === 'chess'
-        ? [{ href: '/methodology/model-cards/chess-0-3-0-draft', label: 'Live chess forecast card' }]
+        ? [{ href: '/methodology/model-cards/chess-0-4-0-draft', label: 'Live chess forecast card' }]
         : []
   return {
     slug,
@@ -254,12 +256,43 @@ function forecastWindow(model: TrackChampion): string {
   return `${model.windowMonths} months, half-life ${model.halfLifeMonths} months. Elo starts at ${model.elo.initial}, K ${model.elo.kFactor}, scale ${model.elo.scale}. Deviation starts at ${model.deviation.initial}, volatility ${model.deviation.volatility}, tau ${model.deviation.tau}, one rating period every ${model.deviation.ratingPeriodDays} days.`
 }
 
+function glickoHeldOutMetric(sport: 'cricket' | 'chess'): CardMetric {
+  const row = GLICKO_PROMOTION_RESEARCH[sport]
+  return measured(
+    'Held-out Glicko-2, December 2026 study',
+    { counted: row.heldOutN, accuracy: row.accuracy, brier: row.brier, logLoss: row.logLoss },
+    {
+      file: 'data/live/track.json',
+      command: 'PR #83 walk-forward study',
+      commit: 'cb3a011717e77c418383a319736083f6c3de84ea',
+      date: '2026-12-31',
+      detail: `Walk-forward on ${row.heldOutN} ${sport === 'cricket' ? 'matches' : 'games'} from ${row.heldOutFrom} to ${row.heldOutTo}. Log-loss gain ${row.gain.toFixed(4)} versus the previous champion, paired bootstrap 95% interval ${row.gainLow.toFixed(4)} to ${row.gainHigh.toFixed(4)}.`,
+    },
+  )
+}
+
 function siteForecastCard(model: TrackChampion): ModelCard {
   const sport = model.sport as 'cricket' | 'chess'
   const slug = model.id.replaceAll('.', '-')
   const metrics: CardMetric[] = []
   const limitations: string[] = []
-  if (sport === 'cricket') {
+  const glicko = model.id === 'cricket-0.3.0-draft' || model.id === 'chess-0.4.0-draft'
+  if (glicko) {
+    metrics.push(glickoHeldOutMetric(sport))
+    if (sport === 'cricket') {
+      limitations.push(
+        'Glicko-2 uses career ratings from 2002, not the 12-month window of the retired Elo champion.',
+        'Home advantage is one offset fit on training matches only. December 2026 live matches barely moved on this model.',
+        'The model is team against team. It is not a model of players. A drawn Test, a tie or a no-result is not scored by this version.',
+      )
+    } else {
+      limitations.push(
+        'Chess Glicko-2 still predicts a draw for almost every game. On the December 2026 held-out set it picked Draw on 748 of 753 games.',
+        'The held-out gain is calibration and sharper winner probabilities, not a new ability to name decisive games.',
+        'The sample is elite broadcast games. It is not a random sample of chess. Rapid, blitz and Chess960 are left out.',
+      )
+    }
+  } else if (sport === 'cricket') {
     metrics.push(heldOut020('cricket'), walkForward020('cricket'), coinFlip020('cricket'), ...formatSlices020('cricket'), longCricket020())
     const gain = heldOutGain030('cricket')
     metrics.push(heldOut030('cricket', 'v030'))
@@ -315,23 +348,41 @@ function siteForecastCard(model: TrackChampion): ModelCard {
       GAMBLING_LIMIT,
       'It does not use team news, the weather, or a price from anyone else. It does not name a winner.',
     ],
-    inputs: [
-      'Results dated before the match, inside the rolling window.',
-      `Elo point rating and Glicko-2 deviation. ${forecastWindow(model)}`,
-      sport === 'chess'
-        ? 'A fitted White first-move offset and a Davidson draw term that can rise with the rating. Both are fit on earlier games only.'
-        : 'One shared team rating. Draft format weights are Test 1, ODI 0.75, T20 0.55. There is no home term and no draw.',
-    ],
+    inputs: glicko
+      ? sport === 'cricket'
+        ? [
+            'Results dated before the match. Glicko-2 keeps a career rating, rating deviation and volatility from 2002.',
+            'A home offset fit on training matches only. A neutral or unknown venue adds 0.',
+            'Same-day results stay out. Draws, ties and no-results are not scored.',
+          ]
+        : [
+            'Classical games dated before the start. Glicko-2 keeps a career rating, rating deviation and volatility.',
+            'A White first-move offset and a Davidson draw curve, both fit on training games only.',
+            'No FIDE rating is an input. Rapid, blitz and other time controls are left out.',
+          ]
+      : [
+          'Results dated before the match, inside the rolling window.',
+          `Elo point rating and Glicko-2 deviation. ${forecastWindow(model)}`,
+          sport === 'chess'
+            ? 'A fitted White first-move offset and a Davidson draw term that can rise with the rating. Both are fit on earlier games only.'
+            : 'One shared team rating. Draft format weights are Test 1, ODI 0.75, T20 0.55. There is no home term and no draw.',
+        ],
     dataSources: sport === 'cricket' ? cricketSources() : chessSources(false),
-    window: `The live champion was stored on ${model.promotedAt ?? 'an undated run'}. ${forecastWindow(model)} ${model.notes}`,
+    window: glicko
+      ? `The live champion was stored on ${model.promotedAt ?? 'an undated run'}. Career Glicko-2 ratings. ${model.notes}`
+      : `The live champion was stored on ${model.promotedAt ?? 'an undated run'}. ${forecastWindow(model)} ${model.notes}`,
     metrics,
     limitations,
     fairness: sport === 'cricket' ? cricketFairness() : chessFairness(),
     versioning: [
       `Live role: ${model.role}. Version ${model.version}. Id ${model.id}.`,
-      sport === 'chess'
-        ? 'Chess forecasts moved from 0.2.0-draft to 0.3.0-draft on 1 Nov 2026. The ranking method on the site stayed 0.2.0-draft. A promotion does not rewrite a locked forecast.'
-        : 'Cricket stayed on 0.2.0-draft. The 0.3.0-draft and 0.3.1-draft studies were not promoted.',
+      glicko
+        ? sport === 'chess'
+          ? 'Chess forecasts moved from 0.3.0-draft to Glicko-2 0.4.0-draft on 1 Jan 2027. Earlier locked games keep the model that wrote them.'
+          : 'Cricket forecasts moved from 0.2.0-draft to Glicko-2 0.3.0-draft on 1 Jan 2027. Earlier locked matches keep the model that wrote them.'
+        : sport === 'chess'
+          ? 'This Elo version is retired. Chess forecasts used 0.3.0-draft from 1 Nov 2026 until the Glicko-2 promotion. A promotion does not rewrite a locked forecast.'
+          : 'This Elo version is retired. Cricket stayed on 0.2.0-draft until the Glicko-2 promotion. A promotion does not rewrite a locked forecast.',
     ],
     approval: [
       'The operator promotes a forecast version. The track stores the role and the date. No outside reviewer is named in the repository.',
@@ -359,8 +410,8 @@ function serviceCard(): ModelCard {
     publicOnSite: false,
     methodologyHref: '/methodology/forecasting',
     related: [
-      { href: '/methodology/model-cards/cricket-0-2-0-draft', label: 'Site cricket forecast' },
-      { href: '/methodology/model-cards/chess-0-3-0-draft', label: 'Site chess forecast' },
+      { href: '/methodology/model-cards/cricket-0-3-0-draft', label: 'Site cricket forecast' },
+      { href: '/methodology/model-cards/chess-0-4-0-draft', label: 'Site chess forecast' },
     ],
     intendedUse: [
       'The champion the .NET forecast service seeds for chess and for cricket. Chess is win, draw and loss. Cricket is win and loss.',
@@ -408,7 +459,7 @@ let built: ModelCard[] | null = null
 export function modelCards(): ModelCard[] {
   if (built) return built
   const scores = (Object.keys(methods) as Array<keyof typeof methods>).map((sport) => scoreCard(sport))
-  const forecasts = trackChampions().map((model) => siteForecastCard(model))
+  const forecasts = trackForecastModels().map((model) => siteForecastCard(model))
   built = [...scores, ...forecasts, serviceCard()]
   return built
 }

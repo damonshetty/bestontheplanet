@@ -12,8 +12,11 @@ import {
   updateGlickoCricketFromState,
 } from '../challengers/glicko-cricket'
 
-/** Live cricket champion. Nightly state updates never promote or rewrite this. */
-export const LIVE_CRICKET_CHAMPION_ID = 'cricket-0.2.0-draft'
+import { CRICKET_ELO_MODEL_ID, LIVE_CRICKET_CHAMPION_ID } from './champions'
+
+export { LIVE_CRICKET_CHAMPION_ID }
+
+/** Saved Elo state keeps the retired Elo model's id. Nightly updates never promote. */
 
 export type CricketStateRefreshSummary = {
   championId: typeof LIVE_CRICKET_CHAMPION_ID
@@ -73,8 +76,8 @@ export async function updateCricketModelStateIncremental(root: string): Promise<
   const challengersPath = path.join(root, CRICKET_STATE_PATHS.challengers)
 
   const savedElo = parseEloCricketState(JSON.parse(await readFile(eloPath, 'utf8')))
-  if (savedElo.championId !== LIVE_CRICKET_CHAMPION_ID) {
-    throw new Error(`Saved cricket Elo state is for ${savedElo.championId}, not ${LIVE_CRICKET_CHAMPION_ID}.`)
+  if (savedElo.championId !== CRICKET_ELO_MODEL_ID) {
+    throw new Error(`Saved cricket Elo state is for ${savedElo.championId}, not ${CRICKET_ELO_MODEL_ID}.`)
   }
   const savedGlicko = parseGlickoCricketState(JSON.parse(await readFile(glickoPath, 'utf8')))
   parseCricketBatchModelState(JSON.parse(await readFile(challengersPath, 'utf8')))

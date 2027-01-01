@@ -108,7 +108,23 @@ export default function ForecastingPage() {
         zero. Each format keeps its own Elo, shrunk toward the pooled rating, and Tests use a Davidson draw term. Chess
         fits a White first-move offset and a Davidson draw parameter that can rise with the rating level. Both fits see
         earlier dates only. Chess forecasts moved to 0.3.0-draft on 1 Nov 2026 because it beat 0.2.0 on held-out dates.
-        Cricket stayed on 0.2.0-draft.{' '}
+        Cricket stayed on 0.2.0-draft until 1 Jan 2027.{' '}
+      </p>
+      <h2>Live champions from 1 January 2027</h2>
+      <p>
+        Damon approved Glicko-2 as the live champion for both sports after the December 2026 held-out study. New locks
+        use <code>cricket-0.3.0-draft</code> and <code>chess-0.4.0-draft</code>. A forecast that was already locked keeps
+        the model that wrote it.
+      </p>
+      <p>
+        Cricket Glicko-2 scored held-out log loss 0.5689 and Brier 0.3917 on 753 matches, against 0.6579 and 0.4659 for
+        <code>cricket-0.2.0-draft</code> (gain 0.0890, paired bootstrap 95% interval 0.0676 to 0.1118). It uses career
+        ratings rather than a 12-month window, and a home term fit on training matches only.
+      </p>
+      <p>
+        Chess Glicko-2 scored held-out log loss 0.9156 and Brier 0.5457 on 753 games, against 0.9302 and 0.5520 for
+        <code>chess-0.3.0-draft</code> (gain 0.0146, paired bootstrap 95% interval 0.0047 to 0.0243). It still predicts a
+        draw for almost every game.
         {showPredictions ? (
           <>
             The scores are in the <Link href="/methodology/backtests">backtest write-up</Link>.
