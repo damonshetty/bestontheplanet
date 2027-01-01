@@ -1,7 +1,7 @@
 {
   "schema": "glicko-chess/1",
-  "asOfDate": "2026-12-29",
-  "matchCount": 2396,
+  "asOfDate": "2026-12-31",
+  "matchCount": 2397,
   "whiteElo": 100,
   "nu0": 2.4,
   "nuSlope": 0.5,
@@ -917,10 +917,10 @@
       "lastDate": "2026-12-10"
     },
     "Kazakouski, Valery": {
-      "rating": 1440.4136346981888,
-      "rd": 187.8707822245379,
-      "sigma": 0.05999528501436564,
-      "lastDate": "2026-12-13"
+      "rating": 1385.7928870605688,
+      "rd": 173.301440132122,
+      "sigma": 0.05999444900831021,
+      "lastDate": "2026-12-31"
     },
     "Keinanen, Toivo": {
       "rating": 1446.5051170158358,
@@ -947,10 +947,10 @@
       "lastDate": "2026-08-19"
     },
     "Klimkowski, Jan": {
-      "rating": 1537.8198973739372,
-      "rd": 223.9076236281119,
-      "sigma": 0.059996789849876636,
-      "lastDate": "2026-12-19"
+      "rating": 1611.4689007335492,
+      "rd": 197.55804399767572,
+      "sigma": 0.059995842194798484,
+      "lastDate": "2026-12-31"
     },
     "Koellner, Ruben Gideon": {
       "rating": 1500,

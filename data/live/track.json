@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2026-12-31T05:20:53.071Z",
+  "updatedAt": "2027-01-01T05:20:54.569Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2024,7 +2024,7 @@
       "name": "India vs Sri Lanka, 1st T20I",
       "eventName": "Sri Lanka tour of India",
       "startsAt": "2026-12-22T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "India",
@@ -2045,7 +2045,7 @@
       "venue": "Niranjan Shah Stadium",
       "city": "Rajkot",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1529238",
       "lockMissed": false
     },
     {
@@ -2054,7 +2054,7 @@
       "name": "India vs Sri Lanka, 2nd T20I",
       "eventName": "Sri Lanka tour of India",
       "startsAt": "2026-12-24T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "India",
@@ -2075,7 +2075,7 @@
       "venue": "Barabati Stadium",
       "city": "Cuttack",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1529239",
       "lockMissed": false
     },
     {
@@ -2084,7 +2084,7 @@
       "name": "India vs Sri Lanka, 3rd T20I",
       "eventName": "Sri Lanka tour of India",
       "startsAt": "2026-12-27T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "India",
@@ -2105,7 +2105,7 @@
       "venue": "Maharashtra Cricket Association Stadium",
       "city": "Pune",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1529240",
       "lockMissed": false
     },
     {
@@ -2144,7 +2144,7 @@
       "name": "South Africa vs England, 2nd Test",
       "eventName": "World Test Championship, England tour of South Africa",
       "startsAt": "2026-12-26T00:00:00.000Z",
-      "status": "scheduled",
+      "status": "completed",
       "entrants": [
         {
           "personId": "South Africa",
@@ -2165,7 +2165,7 @@
       "venue": "Centurion Park",
       "city": "Centurion",
       "externalId": null,
-      "resultId": null,
+      "resultId": "cricsheet-1525672",
       "lockMissed": false
     },
     {
@@ -8117,6 +8117,78 @@
       "favouriteProbability": 0.58706,
       "bucket": "0.5–0.6",
       "resultId": "lichess-JS4wYjJz"
+    },
+    {
+      "id": "eval-pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-22",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "brier": 0.213862,
+      "logLoss": 0.396014,
+      "correct": true,
+      "probabilityOfActual": 0.672997,
+      "favouriteId": "India",
+      "favouriteProbability": 0.672997,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529238"
+    },
+    {
+      "id": "eval-pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-24",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "brier": 0.213916,
+      "logLoss": 0.396075,
+      "correct": true,
+      "probabilityOfActual": 0.672956,
+      "favouriteId": "India",
+      "favouriteProbability": 0.672956,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529239"
+    },
+    {
+      "id": "eval-pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "brier": 0.214001,
+      "logLoss": 0.396172,
+      "correct": true,
+      "probabilityOfActual": 0.672891,
+      "favouriteId": "India",
+      "favouriteProbability": 0.672891,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529240"
+    },
+    {
+      "id": "eval-pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-26",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "South Africa",
+      "brier": 0.581734,
+      "logLoss": 0.775054,
+      "correct": false,
+      "probabilityOfActual": 0.460679,
+      "favouriteId": "England",
+      "favouriteProbability": 0.539321,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1525672"
     }
   ],
   "models": [
@@ -8536,10 +8608,10 @@
       "versionLabel": "0.2.0-draft",
       "sport": "cricket",
       "role": "champion",
-      "n": 55,
-      "accuracy": 0.5636363636363636,
-      "brier": 0.49953716733781794,
-      "logLoss": 0.6930201325650883,
+      "n": 59,
+      "accuracy": 0.576271186440678,
+      "brier": 0.48640773832735573,
+      "logLoss": 0.6793122498841389,
       "calibration": [
         {
           "label": "0.0–0.1",
@@ -8585,17 +8657,17 @@
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 29,
-          "meanPredicted": 0.5423460344827586,
-          "observed": 0.5862068965517241
+          "count": 30,
+          "meanPredicted": 0.5422452,
+          "observed": 0.5666666666666667
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 22,
-          "meanPredicted": 0.635607909090909,
-          "observed": 0.5
+          "count": 25,
+          "meanPredicted": 0.6400887199999999,
+          "observed": 0.56
         },
         {
           "label": "0.7–0.8",

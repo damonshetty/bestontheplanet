@@ -16,8 +16,8 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2026-12-31T05:20:53.071Z",
-    "chessDatesFixedOn": "2026-12-31",
+    "trackUpdatedAt": "2027-01-01T05:20:54.569Z",
+    "chessDatesFixedOn": "2027-01-01",
     "chessDatesRerunOn": "2026-12-01"
   },
   "fide": {
@@ -3113,8 +3113,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "India",
+        "correct": true,
+        "brier": 0.213862,
+        "logLoss": 0.396014,
+        "favouriteId": "India"
+      }
     },
     {
       "id": "pred-lichess-5grRzp36-chess-0.3.0-draft",
@@ -3177,8 +3183,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "India",
+        "correct": true,
+        "brier": 0.213916,
+        "logLoss": 0.396075,
+        "favouriteId": "India"
+      }
     },
     {
       "id": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
@@ -3268,8 +3280,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "South Africa",
+        "correct": false,
+        "brier": 0.581734,
+        "logLoss": 0.775054,
+        "favouriteId": "England"
+      }
     },
     {
       "id": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
@@ -3295,8 +3313,14 @@
       "fixtureSource": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
       "fixtureCredit": "Wikipedia, International cricket in 2026–27, CC BY-SA 4.0.",
       "fixtureCheckedOn": "2026-11-30",
-      "resultRecorded": false,
-      "evaluation": null
+      "resultRecorded": true,
+      "evaluation": {
+        "actualId": "India",
+        "correct": true,
+        "brier": 0.214001,
+        "logLoss": 0.396172,
+        "favouriteId": "India"
+      }
     },
     {
       "id": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
@@ -3812,16 +3836,16 @@
       "evaluation": null
     }
   ],
-  "scored": 60,
+  "scored": 64,
   "trackRecord": {
     "locked": 97,
-    "scored": 60,
-    "favouritesWon": 33,
+    "scored": 64,
+    "favouritesWon": 36,
     "cricket": {
-      "n": 55,
-      "accuracy": 0.5636363636363636,
-      "brier": 0.49953716733781794,
-      "logLoss": 0.6930201325650883
+      "n": 59,
+      "accuracy": 0.576271186440678,
+      "brier": 0.48640773832735573,
+      "logLoss": 0.6793122498841389
     }
   }
 }

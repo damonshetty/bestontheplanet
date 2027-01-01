@@ -235,8 +235,8 @@
   },
   "builtAt": "2026-12-14T20:27:00.000Z",
   "coveredThrough": {
-    "cricket": "2026-12-21",
-    "chess": "2026-12-29"
+    "cricket": "2026-12-27",
+    "chess": "2026-12-31"
   },
   "columns": [
     "id",
@@ -50153,6 +50153,76 @@
       0.033579,
       0,
       1
+    ],
+    [
+      "cricsheet-1529238",
+      "2026-12-22",
+      "t20",
+      "India",
+      "Sri Lanka",
+      0.34572,
+      1,
+      0
+    ],
+    [
+      "cricsheet-1567472",
+      "2026-12-22",
+      "t20",
+      "Philippines",
+      "Thailand",
+      -0.037498,
+      0,
+      1
+    ],
+    [
+      "cricsheet-1529239",
+      "2026-12-24",
+      "t20",
+      "India",
+      "Sri Lanka",
+      0.370689,
+      1,
+      0
+    ],
+    [
+      "cricsheet-1568026",
+      "2026-12-25",
+      "t20",
+      "Thailand",
+      "Uzbekistan",
+      0.347739,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1568027",
+      "2026-12-25",
+      "t20",
+      "Thailand",
+      "Uzbekistan",
+      0.347739,
+      0,
+      0
+    ],
+    [
+      "cricsheet-1525672",
+      "2026-12-26",
+      "test",
+      "England",
+      "South Africa",
+      -0.08106,
+      -1,
+      1
+    ],
+    [
+      "cricsheet-1529240",
+      "2026-12-27",
+      "t20",
+      "India",
+      "Sri Lanka",
+      0.394265,
+      1,
+      0
     ]
   ],
   "chess": [
@@ -80926,6 +80996,16 @@
       0,
       0,
       0
+    ],
+    [
+      "lichess-LJUmBCUM",
+      "2026-12-31",
+      "classical",
+      "Kazakouski, Valery",
+      "Klimkowski, Jan",
+      -0.295518,
+      0,
+      2
     ]
   ]
 }

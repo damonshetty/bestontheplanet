@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2026-12-31T05:20:53.071Z",
-  "asOf": "2026-12-31T05:20:53.071Z",
+  "generatedAt": "2027-01-01T05:20:54.569Z",
+  "asOf": "2027-01-01T05:20:54.569Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -2039,7 +2039,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-22T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "India vs Sri Lanka, 1st T20I",
@@ -2056,7 +2056,11 @@
           "id": "Sri Lanka",
           "probability": 0.327003
         }
-      ]
+      ],
+      "actual": "India",
+      "brier": 0.213862,
+      "logLoss": 0.396014,
+      "correct": true
     },
     {
       "id": "fe204ca4-d829-785a-a186-bbc7ffb6213c",
@@ -2096,7 +2100,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-24T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "India vs Sri Lanka, 2nd T20I",
@@ -2113,7 +2117,11 @@
           "id": "Sri Lanka",
           "probability": 0.327044
         }
-      ]
+      ],
+      "actual": "India",
+      "brier": 0.213916,
+      "logLoss": 0.396075,
+      "correct": true
     },
     {
       "id": "fdcc3e19-4e1b-e85a-93f3-0893ce1ce563",
@@ -2178,7 +2186,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-26T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "South Africa vs England, 2nd Test",
@@ -2195,7 +2203,11 @@
           "id": "England",
           "probability": 0.539321
         }
-      ]
+      ],
+      "actual": "South Africa",
+      "brier": 0.581734,
+      "logLoss": 0.775054,
+      "correct": false
     },
     {
       "id": "93d4f42e-3e83-6d5c-8a94-d11046f4b1cb",
@@ -2203,7 +2215,7 @@
       "sport": "cricket",
       "startsAt": "2026-12-27T00:00:00.000Z",
       "lockedAt": "2026-11-30T23:59:50.000Z",
-      "status": "locked",
+      "status": "scored",
       "modelName": "cricket-0.2.0-draft",
       "modelVersion": "0.2.0-draft",
       "fixture": "India vs Sri Lanka, 3rd T20I",
@@ -2220,7 +2232,11 @@
           "id": "Sri Lanka",
           "probability": 0.327109
         }
-      ]
+      ],
+      "actual": "India",
+      "brier": 0.214001,
+      "logLoss": 0.396172,
+      "correct": true
     },
     {
       "id": "79646daa-ffed-0450-9850-4b870c5fbbce",
@@ -4391,6 +4407,35 @@
       "correct": false
     },
     {
+      "id": "a9b98d85-1c70-525f-980f-007a68849bd7",
+      "matchId": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Sri Lanka, 1st T20I",
+      "format": "t20",
+      "venue": "Niranjan Shah Stadium, Rajkot",
+      "sideA": "India",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.672997
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327003
+        }
+      ],
+      "actual": "India",
+      "brier": 0.213862,
+      "logLoss": 0.396014,
+      "correct": true
+    },
+    {
       "id": "fe204ca4-d829-785a-a186-bbc7ffb6213c",
       "matchId": "pred-lichess-5grRzp36-chess-0.3.0-draft",
       "sport": "chess",
@@ -4423,6 +4468,35 @@
       "correct": false
     },
     {
+      "id": "e464299e-2a94-e551-acf4-bd93935627a9",
+      "matchId": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Sri Lanka, 2nd T20I",
+      "format": "t20",
+      "venue": "Barabati Stadium, Cuttack",
+      "sideA": "India",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.672956
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327044
+        }
+      ],
+      "actual": "India",
+      "brier": 0.213916,
+      "logLoss": 0.396075,
+      "correct": true
+    },
+    {
       "id": "fdcc3e19-4e1b-e85a-93f3-0893ce1ce563",
       "matchId": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
       "sport": "chess",
@@ -4453,32 +4527,90 @@
       "brier": 0.25578,
       "logLoss": 0.532628,
       "correct": true
+    },
+    {
+      "id": "32ff64f4-bee2-9950-b979-29e016c67103",
+      "matchId": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "South Africa vs England, 2nd Test",
+      "format": "test",
+      "venue": "Centurion Park, Centurion",
+      "sideA": "South Africa",
+      "sideB": "England",
+      "outcomes": [
+        {
+          "id": "South Africa",
+          "probability": 0.460679
+        },
+        {
+          "id": "England",
+          "probability": 0.539321
+        }
+      ],
+      "actual": "South Africa",
+      "brier": 0.581734,
+      "logLoss": 0.775054,
+      "correct": false
+    },
+    {
+      "id": "93d4f42e-3e83-6d5c-8a94-d11046f4b1cb",
+      "matchId": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "sport": "cricket",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "status": "scored",
+      "modelName": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "fixture": "India vs Sri Lanka, 3rd T20I",
+      "format": "t20",
+      "venue": "Maharashtra Cricket Association Stadium, Pune",
+      "sideA": "India",
+      "sideB": "Sri Lanka",
+      "outcomes": [
+        {
+          "id": "India",
+          "probability": 0.672891
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327109
+        }
+      ],
+      "actual": "India",
+      "brier": 0.214001,
+      "logLoss": 0.396172,
+      "correct": true
     }
   ],
   "calibration": [
     {
       "sport": "cricket",
       "modelName": "cricket-0.2.0-draft",
-      "counted": 55,
-      "accuracy": 0.5636363636363636,
-      "brier": 0.49953716733781794,
-      "logLoss": 0.6930201325650883,
+      "counted": 59,
+      "accuracy": 0.576271186440678,
+      "brier": 0.48640773832735573,
+      "logLoss": 0.6793122498841389,
       "buckets": [
         {
           "label": "0.5–0.6",
           "lower": 0.5,
           "upper": 0.6,
-          "count": 29,
-          "meanPredicted": 0.5423460344827586,
-          "observed": 0.5862068965517241
+          "count": 30,
+          "meanPredicted": 0.5422452,
+          "observed": 0.5666666666666667
         },
         {
           "label": "0.6–0.7",
           "lower": 0.6,
           "upper": 0.7,
-          "count": 22,
-          "meanPredicted": 0.635607909090909,
-          "observed": 0.5
+          "count": 25,
+          "meanPredicted": 0.6400887199999999,
+          "observed": 0.56
         },
         {
           "label": "0.7–0.8",

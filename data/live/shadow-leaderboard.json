@@ -6,7 +6,7 @@
   "officialForecast": "champion",
   "promotion": "manual-only",
   "autoPromote": false,
-  "updatedAt": "2026-12-31T05:20:53.071Z",
+  "updatedAt": "2027-01-01T05:20:54.569Z",
   "rules": {
     "lock": "A shadow forecast is written once per fixture, beside the champion lock, and only while the start is still ahead. It is never backfilled and never shown as the official forecast.",
     "score": "Champion and challenger are scored on the same fixtures, the ones with both a champion evaluation and a shadow forecast, using the same result.",
@@ -1358,6 +1358,90 @@
         "logLoss": 0.534494,
         "brier": 0.257357
       }
+    },
+    {
+      "fixtureId": "ind-sl-t20-2026-12-22",
+      "sport": "cricket",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "scoredAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "resultId": "cricsheet-1529238",
+      "champion": {
+        "predictionId": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+        "modelId": "cricket-0.2.0-draft",
+        "probabilityOfActual": 0.672997,
+        "logLoss": 0.396014,
+        "brier": 0.213862
+      },
+      "challenger": {
+        "shadowId": "shadow-ind-sl-t20-2026-12-22-logistic-rating-gap",
+        "probabilityOfActual": 0.761472,
+        "logLoss": 0.272502,
+        "brier": 0.113791
+      }
+    },
+    {
+      "fixtureId": "ind-sl-t20-2026-12-24",
+      "sport": "cricket",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "scoredAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "resultId": "cricsheet-1529239",
+      "champion": {
+        "predictionId": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+        "modelId": "cricket-0.2.0-draft",
+        "probabilityOfActual": 0.672956,
+        "logLoss": 0.396075,
+        "brier": 0.213916
+      },
+      "challenger": {
+        "shadowId": "shadow-ind-sl-t20-2026-12-24-logistic-rating-gap",
+        "probabilityOfActual": 0.761472,
+        "logLoss": 0.272502,
+        "brier": 0.113791
+      }
+    },
+    {
+      "fixtureId": "ind-sl-t20-2026-12-27",
+      "sport": "cricket",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "scoredAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "resultId": "cricsheet-1529240",
+      "champion": {
+        "predictionId": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+        "modelId": "cricket-0.2.0-draft",
+        "probabilityOfActual": 0.672891,
+        "logLoss": 0.396172,
+        "brier": 0.214001
+      },
+      "challenger": {
+        "shadowId": "shadow-ind-sl-t20-2026-12-27-logistic-rating-gap",
+        "probabilityOfActual": 0.761471,
+        "logLoss": 0.272503,
+        "brier": 0.113792
+      }
+    },
+    {
+      "fixtureId": "sa-eng-test-2026-12-26",
+      "sport": "cricket",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "scoredAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "South Africa",
+      "resultId": "cricsheet-1525672",
+      "champion": {
+        "predictionId": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+        "modelId": "cricket-0.2.0-draft",
+        "probabilityOfActual": 0.460679,
+        "logLoss": 0.775054,
+        "brier": 0.581734
+      },
+      "challenger": {
+        "shadowId": "shadow-sa-eng-test-2026-12-26-logistic-rating-gap",
+        "probabilityOfActual": 0.665275,
+        "logLoss": 0.407555,
+        "brier": 0.224082
+      }
     }
   ],
   "skipped": [
@@ -1710,53 +1794,53 @@
       "championId": "cricket-0.2.0-draft",
       "challengerId": "logistic-rating-gap",
       "shadowLocked": 38,
-      "awaitingResult": 24,
+      "awaitingResult": 20,
       "skipped": 53,
       "windows": [
         {
           "window": "all",
-          "n": 14,
+          "n": 18,
           "complete": true,
           "champion": {
-            "logLoss": 0.6442251428571428,
-            "brier": 0.45227849999999997
+            "logLoss": 0.6101370555555555,
+            "brier": 0.41974511111111107
           },
           "challenger": {
-            "logLoss": 0.692176857142857,
-            "brier": 0.5016449999999999
+            "logLoss": 0.6064187777777778,
+            "brier": 0.42158255555555546
           },
-          "logLossGain": -0.04795171428571421,
-          "brierGain": -0.049366499999999924
+          "logLossGain": 0.0037182777777777787,
+          "brierGain": -0.0018374444444443916
         },
         {
           "window": "last-30",
-          "n": 14,
+          "n": 18,
           "complete": false,
           "champion": {
-            "logLoss": 0.6442251428571428,
-            "brier": 0.45227849999999997
+            "logLoss": 0.6101370555555555,
+            "brier": 0.41974511111111107
           },
           "challenger": {
-            "logLoss": 0.692176857142857,
-            "brier": 0.5016449999999999
+            "logLoss": 0.6064187777777778,
+            "brier": 0.42158255555555546
           },
-          "logLossGain": -0.04795171428571421,
-          "brierGain": -0.049366499999999924
+          "logLossGain": 0.0037182777777777787,
+          "brierGain": -0.0018374444444443916
         },
         {
           "window": "last-90",
-          "n": 14,
+          "n": 18,
           "complete": false,
           "champion": {
-            "logLoss": 0.6442251428571428,
-            "brier": 0.45227849999999997
+            "logLoss": 0.6101370555555555,
+            "brier": 0.41974511111111107
           },
           "challenger": {
-            "logLoss": 0.692176857142857,
-            "brier": 0.5016449999999999
+            "logLoss": 0.6064187777777778,
+            "brier": 0.42158255555555546
           },
-          "logLossGain": -0.04795171428571421,
-          "brierGain": -0.049366499999999924
+          "logLossGain": 0.0037182777777777787,
+          "brierGain": -0.0018374444444443916
         }
       ],
       "calibration": {
@@ -1806,17 +1890,17 @@
             "label": "0.5–0.6",
             "lower": 0.5,
             "upper": 0.6,
-            "count": 5,
-            "meanPredicted": 0.5361288,
-            "observed": 0.6
+            "count": 6,
+            "meanPredicted": 0.5366608333333334,
+            "observed": 0.5
           },
           {
             "label": "0.6–0.7",
             "lower": 0.6,
             "upper": 0.7,
-            "count": 7,
-            "meanPredicted": 0.6523381428571428,
-            "observed": 0.7142857142857143
+            "count": 10,
+            "meanPredicted": 0.6585211,
+            "observed": 0.8
           },
           {
             "label": "0.7–0.8",
@@ -1896,16 +1980,16 @@
             "label": "0.6–0.7",
             "lower": 0.6,
             "upper": 0.7,
-            "count": 3,
-            "meanPredicted": 0.6445013333333334,
-            "observed": 0
+            "count": 4,
+            "meanPredicted": 0.64969475,
+            "observed": 0.25
           },
           {
             "label": "0.7–0.8",
             "lower": 0.7,
             "upper": 0.8,
-            "count": 2,
-            "meanPredicted": 0.763909,
+            "count": 5,
+            "meanPredicted": 0.7624466,
             "observed": 1
           },
           {
@@ -1930,13 +2014,13 @@
         "sport": "cricket",
         "status": "insufficient-sample",
         "eligible": false,
-        "n": 14,
+        "n": 18,
         "minSample": 30,
         "bar": 0.01,
-        "championLogLoss": 0.6442251428571428,
-        "challengerLogLoss": 0.692176857142857,
-        "logLossGain": -0.04795171428571421,
-        "reason": "14 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
+        "championLogLoss": 0.6101370555555555,
+        "challengerLogLoss": 0.6064187777777778,
+        "logLossGain": 0.0037182777777777787,
+        "reason": "18 of 30 paired shadow forecasts have resolved. The gate waits for the minimum sample.",
         "autoPromoted": false,
         "promotion": "manual-only",
         "signOff": null
