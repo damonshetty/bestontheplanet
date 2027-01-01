@@ -21,7 +21,7 @@ import { fitBinaryLogistic, fitMultinomialLogistic, predictBinary, predictMultin
 import { CHALLENGER_LOG_LOSS_BAR, challengerPromotionAllowed } from './promotion'
 import type { ChallengerStudyPublic, FormatSlice, MetricTriple, ModelScorePublic } from './types'
 
-export type ExtraModelId = ChessModelId | CricketModelId
+export type ExtraModelId = ChessModelId | CricketModelId | 'elo'
 
 export type FeatureRow = {
   id: string
@@ -237,6 +237,10 @@ export function scoreStudy(input: {
   /** Held-out rows are `date >= testFrom`. */
   testFrom: string
   features: string
+  /** When `glicko-2`, the held-out champion column is the Glicko-2 challenger and Elo is scored beside it. */
+  championEngine?: 'elo' | 'glicko-2'
+  eloChallengerId?: string
+  eloChallengerVersion?: string
 }): { study: ChallengerStudyPublic; scored: ScoredRow[]; model: BinaryChallenger | MultinomialChallenger } {
   const train = input.rows.filter((row) => row.date <= input.trainThrough)
   const test = input.rows.filter((row) => row.date >= input.testFrom)
@@ -254,16 +258,20 @@ export function scoreStudy(input: {
     if (cricketFits) {
       for (const id of CRICKET_MODEL_IDS) extras[id] = predictCricketChallenger(cricketFits, id, row)
     }
+    const glicko = extras['glicko-2']
+    if (input.championEngine === 'glicko-2' && !glicko) {
+      throw new Error(`Glicko-2 champion probability missing for ${row.id}.`)
+    }
     return {
       id: row.id,
       date: row.date,
       format: row.format,
       outcomeIds: row.outcomeIds,
       actual: row.actual,
-      champion: row.champion,
+      champion: input.championEngine === 'glicko-2' ? glicko! : row.champion,
       logistic: predictLogistic(model, row),
       baseline: drawRates?.get(row.id) ?? coin(classes),
-      extras,
+      extras: input.championEngine === 'glicko-2' ? { ...extras, elo: row.champion } : extras,
     }
   })
   const formats = [...new Set(test.map((row) => row.format))]
@@ -273,9 +281,13 @@ export function scoreStudy(input: {
     label: `Champion ${input.championVersion}`,
     role: 'champion',
     description:
-      input.sport === 'cricket'
-        ? 'Elo-style champion, walk-forward on earlier matches only. Draws are not scored.'
-        : 'Elo-style champion with White offset and draw curve, fit on earlier games only.',
+      input.championEngine === 'glicko-2'
+        ? input.sport === 'cricket'
+          ? 'Glicko-2 champion. Career ratings, rating deviation and volatility, plus a home edge fit on training matches only. Draws are not scored.'
+          : 'Glicko-2 champion. Career ratings, White offset and draw curve fit on training games only.'
+        : input.sport === 'cricket'
+          ? 'Elo-style champion, walk-forward on earlier matches only. Draws are not scored.'
+          : 'Elo-style champion with White offset and draw curve, fit on earlier games only.',
     rows: scored,
     probabilities: (row) => row.champion,
     formats,
@@ -308,8 +320,27 @@ export function scoreStudy(input: {
     baselineLoss,
   })
   const models = [champion, logistic]
+  if (input.championEngine === 'glicko-2') {
+    models.push(
+      modelScore({
+        id: input.eloChallengerId ?? (input.sport === 'cricket' ? 'cricket-0.2.0-draft' : 'chess-0.3.0-draft'),
+        label: `Elo ${input.eloChallengerVersion ?? (input.sport === 'cricket' ? '0.2.0-draft' : '0.3.0-draft')}`,
+        role: 'challenger',
+        description:
+          input.sport === 'cricket'
+            ? 'Retired Elo-style champion, walk-forward on earlier matches only. Draws are not scored.'
+            : 'Retired Elo-style champion with White offset and draw curve, fit on earlier games only.',
+        rows: scored,
+        probabilities: (row) => row.extras.elo ?? coin(classes),
+        formats,
+        championLoss: champion.overall.logLoss,
+        baselineLoss,
+      }),
+    )
+  }
   if (input.sport === 'cricket') {
     for (const id of CRICKET_MODEL_IDS) {
+      if (input.championEngine === 'glicko-2' && id === 'glicko-2') continue
       models.push(
         modelScore({
           id,
@@ -327,6 +358,7 @@ export function scoreStudy(input: {
   }
   if (input.sport === 'chess') {
     for (const id of CHESS_MODEL_IDS) {
+      if (input.championEngine === 'glicko-2' && id === 'glicko-2') continue
       models.push(
         modelScore({
           id,

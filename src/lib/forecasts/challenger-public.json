@@ -5,8 +5,8 @@
   "studies": [
     {
       "sport": "cricket",
-      "championId": "cricket-0.2.0-draft",
-      "championVersion": "0.2.0-draft",
+      "championId": "cricket-0.3.0-draft",
+      "championVersion": "0.3.0-draft",
       "cutoff": "2025-12-31",
       "trainFrom": "2002-06-27",
       "trainTo": "2025-12-29",
@@ -20,15 +20,15 @@
       "outcomes": "Two outcomes, a win for either side. Draws are not scored.",
       "models": [
         {
-          "id": "cricket-0.2.0-draft",
-          "label": "Champion 0.2.0-draft",
+          "id": "cricket-0.3.0-draft",
+          "label": "Champion 0.3.0-draft",
           "role": "champion",
-          "description": "Elo-style champion, walk-forward on earlier matches only. Draws are not scored.",
+          "description": "Glicko-2 champion. Career ratings, rating deviation and volatility, plus a home edge fit on training matches only. Draws are not scored.",
           "overall": {
             "n": 753,
-            "logLoss": 0.657910513894483,
-            "brier": 0.46586870232255045,
-            "accuracy": 0.5922974767596282
+            "logLoss": 0.5688842601660552,
+            "brier": 0.39165433191694216,
+            "accuracy": 0.6826029216467463
           },
           "byFormat": [
             {
@@ -36,9 +36,9 @@
               "label": "Test",
               "metrics": {
                 "n": 26,
-                "logLoss": 0.6526469879514576,
-                "brier": 0.4607752676322293,
-                "accuracy": 0.5769230769230769
+                "logLoss": 0.5945622384421793,
+                "brier": 0.4116642701957961,
+                "accuracy": 0.6153846153846154
               }
             },
             {
@@ -46,9 +46,9 @@
               "label": "T20I",
               "metrics": {
                 "n": 577,
-                "logLoss": 0.6497432099550832,
-                "brier": 0.4580225201107302,
-                "accuracy": 0.6065857885615251
+                "logLoss": 0.5366765855848804,
+                "brier": 0.3644358551193828,
+                "accuracy": 0.7192374350086655
               }
             },
             {
@@ -56,14 +56,14 @@
               "label": "ODI",
               "metrics": {
                 "n": 150,
-                "logLoss": 0.6902397542114964,
-                "brier": 0.4969332119103413,
-                "accuracy": 0.54
+                "logLoss": 0.6883255988204456,
+                "brier": 0.4928863500298862,
+                "accuracy": 0.5533333333333333
               }
             }
           ],
           "logLossGainVsChampion": 0,
-          "skillVsBaseline": 0.05083576425572067,
+          "skillVsBaseline": 0.17927349901864598,
           "beatsChampionBy001": false
         },
         {
@@ -109,8 +109,55 @@
               }
             }
           ],
-          "logLossGainVsChampion": 0.007155049059791918,
+          "logLossGainVsChampion": -0.08187120466863584,
           "skillVsBaseline": 0.06115831805159977,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "cricket-0.2.0-draft",
+          "label": "Elo 0.2.0-draft",
+          "role": "challenger",
+          "description": "Retired Elo-style champion, walk-forward on earlier matches only. Draws are not scored.",
+          "overall": {
+            "n": 753,
+            "logLoss": 0.657910513894483,
+            "brier": 0.46586870232255045,
+            "accuracy": 0.5922974767596282
+          },
+          "byFormat": [
+            {
+              "format": "test",
+              "label": "Test",
+              "metrics": {
+                "n": 26,
+                "logLoss": 0.6526469879514576,
+                "brier": 0.4607752676322293,
+                "accuracy": 0.5769230769230769
+              }
+            },
+            {
+              "format": "t20",
+              "label": "T20I",
+              "metrics": {
+                "n": 577,
+                "logLoss": 0.6497432099550832,
+                "brier": 0.4580225201107302,
+                "accuracy": 0.6065857885615251
+              }
+            },
+            {
+              "format": "odi",
+              "label": "ODI",
+              "metrics": {
+                "n": 150,
+                "logLoss": 0.6902397542114964,
+                "brier": 0.4969332119103413,
+                "accuracy": 0.54
+              }
+            }
+          ],
+          "logLossGainVsChampion": -0.08902625372842776,
+          "skillVsBaseline": 0.05083576425572067,
           "beatsChampionBy001": false
         },
         {
@@ -156,56 +203,9 @@
               }
             }
           ],
-          "logLossGainVsChampion": 0.0015070853307355137,
+          "logLossGainVsChampion": -0.08751916839769225,
           "skillVsBaseline": 0.05301002878856931,
           "beatsChampionBy001": false
-        },
-        {
-          "id": "glicko-2",
-          "label": "Glicko-2",
-          "role": "challenger",
-          "description": "True Glicko-2 rating, RD and volatility, then a home edge fit on training matches. Cricket has no draw.",
-          "overall": {
-            "n": 753,
-            "logLoss": 0.5688842601660552,
-            "brier": 0.39165433191694216,
-            "accuracy": 0.6826029216467463
-          },
-          "byFormat": [
-            {
-              "format": "test",
-              "label": "Test",
-              "metrics": {
-                "n": 26,
-                "logLoss": 0.5945622384421793,
-                "brier": 0.4116642701957961,
-                "accuracy": 0.6153846153846154
-              }
-            },
-            {
-              "format": "t20",
-              "label": "T20I",
-              "metrics": {
-                "n": 577,
-                "logLoss": 0.5366765855848804,
-                "brier": 0.3644358551193828,
-                "accuracy": 0.7192374350086655
-              }
-            },
-            {
-              "format": "odi",
-              "label": "ODI",
-              "metrics": {
-                "n": 150,
-                "logLoss": 0.6883255988204456,
-                "brier": 0.4928863500298862,
-                "accuracy": 0.5533333333333333
-              }
-            }
-          ],
-          "logLossGainVsChampion": 0.08902625372842776,
-          "skillVsBaseline": 0.17927349901864598,
-          "beatsChampionBy001": true
         },
         {
           "id": "ordered-logit",
@@ -250,7 +250,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": 0.0063929580428903066,
+          "logLossGainVsChampion": -0.08263329568553746,
           "skillVsBaseline": 0.06005885312080972,
           "beatsChampionBy001": false
         },
@@ -297,7 +297,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.004214716686085085,
+          "logLossGainVsChampion": -0.09324097041451285,
           "skillVsBaseline": 0.04475521339395383,
           "beatsChampionBy001": false
         },
@@ -344,7 +344,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": 0.0003542265747840112,
+          "logLossGainVsChampion": -0.08867202715364375,
           "skillVsBaseline": 0.051346805178512644,
           "beatsChampionBy001": false
         },
@@ -391,7 +391,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.03523666666546288,
+          "logLossGainVsChampion": -0.12426292039389064,
           "skillVsBaseline": 0,
           "beatsChampionBy001": false
         }
@@ -399,8 +399,8 @@
     },
     {
       "sport": "chess",
-      "championId": "chess-0.3.0-draft",
-      "championVersion": "0.3.0-draft",
+      "championId": "chess-0.4.0-draft",
+      "championVersion": "0.4.0-draft",
       "cutoff": "2025-10-27",
       "trainFrom": "2023-10-12",
       "trainTo": "2025-10-01",
@@ -414,15 +414,15 @@
       "outcomes": "Three outcomes: White win, draw, Black win.",
       "models": [
         {
-          "id": "chess-0.3.0-draft",
-          "label": "Champion 0.3.0-draft",
+          "id": "chess-0.4.0-draft",
+          "label": "Champion 0.4.0-draft",
           "role": "champion",
-          "description": "Elo-style champion with White offset and draw curve, fit on earlier games only.",
+          "description": "Glicko-2 champion. Career ratings, White offset and draw curve fit on training games only.",
           "overall": {
             "n": 753,
-            "logLoss": 0.9301932843519752,
-            "brier": 0.5520093467753722,
-            "accuracy": 0.6108897742363878
+            "logLoss": 0.9155993407296539,
+            "brier": 0.5457495191193634,
+            "accuracy": 0.6122177954847278
           },
           "byFormat": [
             {
@@ -430,14 +430,14 @@
               "label": "Classical",
               "metrics": {
                 "n": 753,
-                "logLoss": 0.9301932843519752,
-                "brier": 0.5520093467753722,
-                "accuracy": 0.6108897742363878
+                "logLoss": 0.9155993407296539,
+                "brier": 0.5457495191193634,
+                "accuracy": 0.6122177954847278
               }
             }
           ],
           "logLossGainVsChampion": 0,
-          "skillVsBaseline": 0.0026679221873439074,
+          "skillVsBaseline": 0.01831521653055168,
           "beatsChampionBy001": false
         },
         {
@@ -463,8 +463,35 @@
               }
             }
           ],
-          "logLossGainVsChampion": 0.00022620599838951705,
+          "logLossGainVsChampion": -0.014367737623931842,
           "skillVsBaseline": 0.002910455112686061,
+          "beatsChampionBy001": false
+        },
+        {
+          "id": "chess-0.3.0-draft",
+          "label": "Elo 0.3.0-draft",
+          "role": "challenger",
+          "description": "Retired Elo-style champion with White offset and draw curve, fit on earlier games only.",
+          "overall": {
+            "n": 753,
+            "logLoss": 0.9301932843519752,
+            "brier": 0.5520093467753722,
+            "accuracy": 0.6108897742363878
+          },
+          "byFormat": [
+            {
+              "format": "classical",
+              "label": "Classical",
+              "metrics": {
+                "n": 753,
+                "logLoss": 0.9301932843519752,
+                "brier": 0.5520093467753722,
+                "accuracy": 0.6108897742363878
+              }
+            }
+          ],
+          "logLossGainVsChampion": -0.01459394362232136,
+          "skillVsBaseline": 0.0026679221873439074,
           "beatsChampionBy001": false
         },
         {
@@ -490,36 +517,9 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.00527405680003179,
+          "logLossGainVsChampion": -0.01986800042235315,
           "skillVsBaseline": -0.0029868015301488526,
           "beatsChampionBy001": false
-        },
-        {
-          "id": "glicko-2",
-          "label": "Glicko-2",
-          "role": "challenger",
-          "description": "True Glicko-2 rating, RD and volatility, then White edge and a draw curve.",
-          "overall": {
-            "n": 753,
-            "logLoss": 0.9155993407296539,
-            "brier": 0.5457495191193634,
-            "accuracy": 0.6122177954847278
-          },
-          "byFormat": [
-            {
-              "format": "classical",
-              "label": "Classical",
-              "metrics": {
-                "n": 753,
-                "logLoss": 0.9155993407296539,
-                "brier": 0.5457495191193634,
-                "accuracy": 0.6122177954847278
-              }
-            }
-          ],
-          "logLossGainVsChampion": 0.01459394362232136,
-          "skillVsBaseline": 0.01831521653055168,
-          "beatsChampionBy001": true
         },
         {
           "id": "ordered-logit",
@@ -544,7 +544,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.000677354418543441,
+          "logLossGainVsChampion": -0.0152712980408648,
           "skillVsBaseline": 0.0019416781894288082,
           "beatsChampionBy001": false
         },
@@ -571,7 +571,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.0002488528859198036,
+          "logLossGainVsChampion": -0.014842796508241163,
           "skillVsBaseline": 0.002401107784402945,
           "beatsChampionBy001": false
         },
@@ -598,7 +598,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.0004704190172862832,
+          "logLossGainVsChampion": -0.015064362639607642,
           "skillVsBaseline": 0.002163549618927063,
           "beatsChampionBy001": false
         },
@@ -625,7 +625,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.16841900431615386,
+          "logLossGainVsChampion": -0.18301294793847522,
           "skillVsBaseline": -0.17790710274931265,
           "beatsChampionBy001": false
         },
@@ -652,7 +652,7 @@
               }
             }
           ],
-          "logLossGainVsChampion": -0.0024883219511837584,
+          "logLossGainVsChampion": -0.017082265573505118,
           "skillVsBaseline": 0,
           "beatsChampionBy001": false
         }

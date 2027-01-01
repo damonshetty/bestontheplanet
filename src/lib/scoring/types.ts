@@ -88,6 +88,12 @@ export type ForecastConfig = {
    * `venue` adds an era slope and a shrunk venue draw rate. Absent keeps 0.3.0.
    */
   cricketStudy?: 'level' | 'gap' | 'venue'
+  /**
+   * Live lock engine. Absent or `elo` keeps the published Elo forecast.
+   * `glicko-2` locks from the saved Glicko-2 state, with the training-only home
+   * or White/draw fit used in the December 2026 held-out study.
+   */
+  engine?: 'elo' | 'glicko-2'
 }
 
 export type ScoringConfig = {

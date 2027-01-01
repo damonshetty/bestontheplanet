@@ -1,0 +1,5274 @@
+{
+  "predictions": [
+    {
+      "id": "pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "sa-aus-test-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.535199
+        },
+        {
+          "id": "Australia",
+          "probability": 0.464801
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1576.91,
+          "deviation": 89.19,
+          "low": 1402.09,
+          "high": 1751.72
+        },
+        {
+          "personId": "Australia",
+          "rating": 1564.53,
+          "deviation": 88.53,
+          "low": 1391.02,
+          "high": 1738.04
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.47863
+        },
+        {
+          "id": "India",
+          "probability": 0.52137
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1566.96,
+          "deviation": 88.85,
+          "low": 1392.81,
+          "high": 1741.1
+        },
+        {
+          "personId": "India",
+          "rating": 1581.77,
+          "deviation": 84.38,
+          "low": 1416.38,
+          "high": 1747.17
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.46205
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.53795
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Ireland",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1468.68,
+          "deviation": 96.53,
+          "low": 1279.49,
+          "high": 1657.87
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1483.76,
+          "deviation": 136.25,
+          "low": 1216.72,
+          "high": 1750.81
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Netherlands",
+          "probability": 0.60295
+        },
+        {
+          "id": "Oman",
+          "probability": 0.39705
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Netherlands",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Netherlands",
+          "rating": 1496.63,
+          "deviation": 145.07,
+          "low": 1212.29,
+          "high": 1780.97
+        },
+        {
+          "personId": "Oman",
+          "rating": 1445.44,
+          "deviation": 108.12,
+          "low": 1233.53,
+          "high": 1657.34
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-t20-2026-10-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.442875
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.557125
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Zimbabwe",
+          "rating": 1447.41,
+          "deviation": 98.05,
+          "low": 1255.24,
+          "high": 1639.59
+        },
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "fixtureId": "ban-wi-test-2026-10-28",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-28T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Bangladesh",
+          "probability": 0.51092
+        },
+        {
+          "id": "West Indies",
+          "probability": 0.48908
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Bangladesh",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Bangladesh",
+          "rating": 1504.32,
+          "deviation": 89.97,
+          "low": 1327.99,
+          "high": 1680.66
+        },
+        {
+          "personId": "West Indies",
+          "rating": 1490.46,
+          "deviation": 87.83,
+          "low": 1318.32,
+          "high": 1662.6
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-10-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.558297
+        },
+        {
+          "id": "Oman",
+          "probability": 0.441703
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1468.53,
+          "deviation": 102.3,
+          "low": 1268.02,
+          "high": 1669.04
+        },
+        {
+          "personId": "Oman",
+          "rating": 1445.82,
+          "deviation": 108.39,
+          "low": 1233.36,
+          "high": 1658.27
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-10-29-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-t20-2026-10-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.44304
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.55696
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Zimbabwe",
+          "rating": 1447.89,
+          "deviation": 98.24,
+          "low": 1255.33,
+          "high": 1640.45
+        },
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-30",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.475768
+        },
+        {
+          "id": "India",
+          "probability": 0.524232
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1563.37,
+          "deviation": 89.52,
+          "low": 1387.91,
+          "high": 1738.82
+        },
+        {
+          "personId": "India",
+          "rating": 1580.29,
+          "deviation": 84.77,
+          "low": 1414.14,
+          "high": 1746.44
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-30",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-30T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.461395
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.538605
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Ireland",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1467.97,
+          "deviation": 96.84,
+          "low": 1278.17,
+          "high": 1657.78
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1484.61,
+          "deviation": 137.38,
+          "low": 1215.35,
+          "high": 1753.86
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "fixtureId": "uae-ned-odi-2026-10-31",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-10-31T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.456007
+        },
+        {
+          "id": "Netherlands",
+          "probability": 0.543993
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Netherlands",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1471.86,
+          "deviation": 103.4,
+          "low": 1269.19,
+          "high": 1674.52
+        },
+        {
+          "personId": "Netherlands",
+          "rating": 1496.32,
+          "deviation": 145.74,
+          "low": 1210.67,
+          "high": 1781.98
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-11-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.472653
+        },
+        {
+          "id": "India",
+          "probability": 0.527347
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1559.89,
+          "deviation": 90.1,
+          "low": 1383.29,
+          "high": 1736.49
+        },
+        {
+          "personId": "India",
+          "rating": 1579.3,
+          "deviation": 85.01,
+          "low": 1412.68,
+          "high": 1745.92
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-11-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.461124
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.538876
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Ireland",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1467.83,
+          "deviation": 97.03,
+          "low": 1277.66,
+          "high": 1658
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1485.17,
+          "deviation": 138.53,
+          "low": 1213.65,
+          "high": 1756.69
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-t20-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-t20-2026-11-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443205
+        },
+        {
+          "id": "Afghanistan",
+          "probability": 0.556795
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Zimbabwe",
+          "rating": 1448.35,
+          "deviation": 98.58,
+          "low": 1255.14,
+          "high": 1641.56
+        },
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-11-02",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-02T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Netherlands",
+          "probability": 0.602409
+        },
+        {
+          "id": "Oman",
+          "probability": 0.397591
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Netherlands",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Netherlands",
+          "rating": 1496.46,
+          "deviation": 146.01,
+          "low": 1210.28,
+          "high": 1782.64
+        },
+        {
+          "personId": "Oman",
+          "rating": 1446.09,
+          "deviation": 109.09,
+          "low": 1232.27,
+          "high": 1659.92
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.468755
+        },
+        {
+          "id": "India",
+          "probability": 0.531245
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1557.28,
+          "deviation": 90.87,
+          "low": 1379.17,
+          "high": 1735.39
+        },
+        {
+          "personId": "India",
+          "rating": 1578.95,
+          "deviation": 85.89,
+          "low": 1410.61,
+          "high": 1747.29
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-11-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.557104
+        },
+        {
+          "id": "Oman",
+          "probability": 0.442896
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1468.57,
+          "deviation": 105.27,
+          "low": 1262.23,
+          "high": 1674.91
+        },
+        {
+          "personId": "Oman",
+          "rating": 1446.59,
+          "deviation": 109.41,
+          "low": 1232.15,
+          "high": 1661.03
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-05-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-test-2026-11-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Afghanistan",
+          "probability": 0.556572
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443428
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1448.97,
+          "deviation": 99.12,
+          "low": 1254.69,
+          "high": 1643.25
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ban-wi-test-2026-11-05-cricket-0.2.0-draft",
+      "fixtureId": "ban-wi-test-2026-11-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Bangladesh",
+          "probability": 0.534144
+        },
+        {
+          "id": "West Indies",
+          "probability": 0.465856
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Bangladesh",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Bangladesh",
+          "rating": 1512.89,
+          "deviation": 91.91,
+          "low": 1332.75,
+          "high": 1693.03
+        },
+        {
+          "personId": "West Indies",
+          "rating": 1479.56,
+          "deviation": 90.18,
+          "low": 1302.82,
+          "high": 1656.3
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.472267
+        },
+        {
+          "id": "India",
+          "probability": 0.527733
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1559.49,
+          "deviation": 91.64,
+          "low": 1379.89,
+          "high": 1739.1
+        },
+        {
+          "personId": "India",
+          "rating": 1579.68,
+          "deviation": 86.42,
+          "low": 1410.28,
+          "high": 1749.07
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-10-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.471615
+        },
+        {
+          "id": "India",
+          "probability": 0.528385
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1557.39,
+          "deviation": 92.28,
+          "low": 1376.52,
+          "high": 1738.25
+        },
+        {
+          "personId": "India",
+          "rating": 1577.28,
+          "deviation": 87.13,
+          "low": 1406.51,
+          "high": 1748.05
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.468403
+        },
+        {
+          "id": "India",
+          "probability": 0.531597
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1555.39,
+          "deviation": 92.9,
+          "low": 1373.31,
+          "high": 1737.47
+        },
+        {
+          "personId": "India",
+          "rating": 1577.49,
+          "deviation": 87.4,
+          "low": 1406.18,
+          "high": 1748.79
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-afg-zim-test-2026-11-13-cricket-0.2.0-draft",
+      "fixtureId": "afg-zim-test-2026-11-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Afghanistan",
+          "probability": 0.556917
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.443083
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Afghanistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Afghanistan",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1447.86,
+          "deviation": 100.34,
+          "low": 1251.2,
+          "high": 1644.53
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.465446
+        },
+        {
+          "id": "India",
+          "probability": 0.534554
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1553.8,
+          "deviation": 93.37,
+          "low": 1370.78,
+          "high": 1736.81
+        },
+        {
+          "personId": "India",
+          "rating": 1577.37,
+          "deviation": 87.58,
+          "low": 1405.71,
+          "high": 1749.04
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-19-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-test-2026-11-19",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-19T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.458517
+        },
+        {
+          "id": "India",
+          "probability": 0.541483
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1552.3,
+          "deviation": 94.28,
+          "low": 1367.51,
+          "high": 1737.09
+        },
+        {
+          "personId": "India",
+          "rating": 1580.9,
+          "deviation": 88.57,
+          "low": 1407.31,
+          "high": 1754.49
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-ind-test-2026-11-27-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-test-2026-11-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-10-25T10:49:46.159Z",
+      "startsAt": "2026-11-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.446819
+        },
+        {
+          "id": "India",
+          "probability": 0.553181
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1547.65,
+          "deviation": 96.26,
+          "low": 1358.98,
+          "high": 1736.33
+        },
+        {
+          "personId": "India",
+          "rating": 1585.69,
+          "deviation": 90.2,
+          "low": 1408.89,
+          "high": 1762.48
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "fixtureId": "aus-eng-t20-2026-12-02",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.412412
+        },
+        {
+          "id": "England",
+          "probability": 0.587588
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "England",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1559.86,
+          "deviation": 95.34,
+          "low": 1372.98,
+          "high": 1746.73
+        },
+        {
+          "personId": "England",
+          "rating": 1617.58,
+          "deviation": 92.02,
+          "low": 1437.22,
+          "high": 1797.94
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-01",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-01T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.609503
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.390497
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1568.65,
+          "deviation": 97.71,
+          "low": 1377.14,
+          "high": 1760.16
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1495.98,
+          "deviation": 97.34,
+          "low": 1305.18,
+          "high": 1686.77
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.619284
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.380716
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1572.33,
+          "deviation": 98.88,
+          "low": 1378.53,
+          "high": 1766.12
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1492.02,
+          "deviation": 97.94,
+          "low": 1300.07,
+          "high": 1683.98
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.616011
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.383989
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1567.32,
+          "deviation": 99.94,
+          "low": 1371.44,
+          "high": 1763.2
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1490.47,
+          "deviation": 98.34,
+          "low": 1297.72,
+          "high": 1683.22
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.621564
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.378436
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1571.77,
+          "deviation": 101.14,
+          "low": 1373.53,
+          "high": 1770.01
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1490.42,
+          "deviation": 98.59,
+          "low": 1297.19,
+          "high": 1683.66
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-12",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.626841
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.373159
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1574.75,
+          "deviation": 102.34,
+          "low": 1374.16,
+          "high": 1775.33
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1489.8,
+          "deviation": 98.78,
+          "low": 1296.19,
+          "high": 1683.41
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-ban-t20-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.623536
+        },
+        {
+          "id": "Bangladesh",
+          "probability": 0.376464
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1571.1,
+          "deviation": 102.94,
+          "low": 1369.34,
+          "high": 1772.85
+        },
+        {
+          "personId": "Bangladesh",
+          "rating": 1489.84,
+          "deviation": 98.87,
+          "low": 1296.05,
+          "high": 1683.63
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nep-ita-odi-2026-12-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.621876
+        },
+        {
+          "id": "Italy",
+          "probability": 0.378124
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.19,
+          "deviation": 104.1,
+          "low": 1312.15,
+          "high": 1720.23
+        },
+        {
+          "personId": "Italy",
+          "rating": 1475.43,
+          "deviation": 203.62,
+          "low": 1076.34,
+          "high": 1874.53
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nam-uga-odi-2026-12-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.375187
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.624813
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1466.75,
+          "deviation": 100.39,
+          "low": 1269.99,
+          "high": 1663.51
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.1,
+          "deviation": 157.92,
+          "low": 1212.58,
+          "high": 1831.61
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "jer-uae-odi-2026-12-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.671791
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.328209
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.42,
+          "deviation": 214.42,
+          "low": 1101.16,
+          "high": 1941.68
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1475.1,
+          "deviation": 111.26,
+          "low": 1257.02,
+          "high": 1693.17
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "can-kuw-odi-2026-12-05",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-05T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.284921
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.715079
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.67,
+          "deviation": 137.65,
+          "low": 1167.88,
+          "high": 1707.45
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.71,
+          "deviation": 174.58,
+          "low": 1170.53,
+          "high": 1854.89
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "nep-uga-odi-2026-12-06",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.456228
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.543772
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.37,
+          "deviation": 104.3,
+          "low": 1311.94,
+          "high": 1720.79
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.1,
+          "deviation": 158.12,
+          "low": 1212.18,
+          "high": 1832.02
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "ita-nam-odi-2026-12-06",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-06T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.45447
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.54553
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Namibia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1475.68,
+          "deviation": 204.02,
+          "low": 1075.8,
+          "high": 1875.57
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.3,
+          "deviation": 100.58,
+          "low": 1269.16,
+          "high": 1663.44
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "jer-kuw-odi-2026-12-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.572935
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.427065
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.47,
+          "deviation": 214.93,
+          "low": 1100.22,
+          "high": 1942.73
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.71,
+          "deviation": 174.67,
+          "low": 1170.35,
+          "high": 1855.07
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "can-uae-odi-2026-12-07",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.369166
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.630834
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.67,
+          "deviation": 137.77,
+          "low": 1167.65,
+          "high": 1707.7
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1475.1,
+          "deviation": 111.41,
+          "low": 1256.74,
+          "high": 1693.47
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "can-ita-odi-2026-12-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.427335
+        },
+        {
+          "id": "Italy",
+          "probability": 0.572665
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Italy",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.84,
+          "deviation": 138,
+          "low": 1167.36,
+          "high": 1708.32
+        },
+        {
+          "personId": "Italy",
+          "rating": 1475.7,
+          "deviation": 204.19,
+          "low": 1075.5,
+          "high": 1875.91
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "jer-uga-odi-2026-12-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.561672
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.438328
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.29,
+          "low": 1095.79,
+          "high": 1947.57
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.29,
+          "deviation": 158.73,
+          "low": 1211.18,
+          "high": 1833.39
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "nep-uae-odi-2026-12-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.582778
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.417222
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.36,
+          "deviation": 104.61,
+          "low": 1311.32,
+          "high": 1721.41
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1475.26,
+          "deviation": 111.67,
+          "low": 1256.38,
+          "high": 1694.14
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "kuw-nam-odi-2026-12-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.609491
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.390509
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Kuwait",
+          "rating": 1512.71,
+          "deviation": 174.81,
+          "low": 1170.09,
+          "high": 1855.33
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.39,
+          "deviation": 101.14,
+          "low": 1268.15,
+          "high": 1664.64
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "nep-jer-odi-2026-12-12",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.396162
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.603838
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.53,
+          "deviation": 104.85,
+          "low": 1311.01,
+          "high": 1722.04
+        },
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.4,
+          "low": 1095.58,
+          "high": 1947.78
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "can-nam-odi-2026-12-12",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-12T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.371668
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.628332
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Namibia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.72,
+          "deviation": 138.37,
+          "low": 1166.52,
+          "high": 1708.91
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.67,
+          "deviation": 101.46,
+          "low": 1267.81,
+          "high": 1665.53
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-kuw-uga-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "kuw-uga-odi-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.486869
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.513131
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Kuwait",
+          "rating": 1512.81,
+          "deviation": 175.6,
+          "low": 1168.63,
+          "high": 1856.98
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.48,
+          "deviation": 159.59,
+          "low": 1209.67,
+          "high": 1835.28
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-uae-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "ita-uae-odi-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.451702
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.548298
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.08,
+          "deviation": 204.94,
+          "low": 1074.4,
+          "high": 1877.75
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.78,
+          "deviation": 112.09,
+          "low": 1255.09,
+          "high": 1694.47
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-can-odi-2026-12-14-cricket-0.2.0-draft",
+      "fixtureId": "nep-can-odi-2026-12-14",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.703502
+        },
+        {
+          "id": "Canada",
+          "probability": 0.296498
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.46,
+          "deviation": 105.05,
+          "low": 1310.56,
+          "high": 1722.35
+        },
+        {
+          "personId": "Canada",
+          "rating": 1437.58,
+          "deviation": 138.62,
+          "low": 1165.88,
+          "high": 1709.27
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-jer-nam-odi-2026-12-14-cricket-0.2.0-draft",
+      "fixtureId": "jer-nam-odi-2026-12-14",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-14T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Jersey",
+          "probability": 0.675343
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.324657
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.47,
+          "low": 1095.43,
+          "high": 1947.93
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.18,
+          "deviation": 101.75,
+          "low": 1266.75,
+          "high": 1665.61
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "ita-uga-odi-2026-12-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.347115
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.652885
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.08,
+          "deviation": 205.01,
+          "low": 1074.25,
+          "high": 1877.9
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.48,
+          "deviation": 160.3,
+          "low": 1208.3,
+          "high": 1836.66
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "kuw-uae-odi-2026-12-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Kuwait",
+          "probability": 0.605278
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.394722
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Kuwait",
+          "rating": 1512.91,
+          "deviation": 176.49,
+          "low": 1166.99,
+          "high": 1858.82
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.5,
+          "deviation": 112.29,
+          "low": 1254.41,
+          "high": 1694.59
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "ita-kuw-odi-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.360832
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.639168
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.09,
+          "deviation": 205.16,
+          "low": 1073.98,
+          "high": 1878.21
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.91,
+          "deviation": 176.58,
+          "low": 1166.82,
+          "high": 1859
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "can-jer-odi-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.236131
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.763869
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.72,
+          "deviation": 138.92,
+          "low": 1165.43,
+          "high": 1710.01
+        },
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.58,
+          "low": 1095.22,
+          "high": 1948.14
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "nep-nam-odi-2026-12-18",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.587319
+        },
+        {
+          "id": "Namibia",
+          "probability": 0.412681
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Nepal",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.41,
+          "deviation": 105.38,
+          "low": 1309.86,
+          "high": 1722.96
+        },
+        {
+          "personId": "Namibia",
+          "rating": 1466.35,
+          "deviation": 102.3,
+          "low": 1265.84,
+          "high": 1666.85
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "uga-uae-odi-2026-12-18",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-18T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Uganda",
+          "probability": 0.620423
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.379577
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Uganda",
+          "rating": 1522.67,
+          "deviation": 160.72,
+          "low": 1207.65,
+          "high": 1837.68
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.63,
+          "deviation": 112.55,
+          "low": 1254.03,
+          "high": 1695.24
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "nam-uae-odi-2026-12-20",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Namibia",
+          "probability": 0.496354
+        },
+        {
+          "id": "United Arab Emirates",
+          "probability": 0.503646
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "United Arab Emirates",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Namibia",
+          "rating": 1466.23,
+          "deviation": 102.5,
+          "low": 1265.33,
+          "high": 1667.13
+        },
+        {
+          "personId": "United Arab Emirates",
+          "rating": 1474.41,
+          "deviation": 112.78,
+          "low": 1253.37,
+          "high": 1695.45
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "ita-jer-odi-2026-12-20",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-20T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Italy",
+          "probability": 0.30399
+        },
+        {
+          "id": "Jersey",
+          "probability": 0.69601
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Jersey",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Italy",
+          "rating": 1476.8,
+          "deviation": 206.22,
+          "low": 1072.61,
+          "high": 1880.98
+        },
+        {
+          "personId": "Jersey",
+          "rating": 1521.68,
+          "deviation": 217.69,
+          "low": 1095.01,
+          "high": 1948.35
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "nep-kuw-odi-2026-12-21",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Nepal",
+          "probability": 0.470958
+        },
+        {
+          "id": "Kuwait",
+          "probability": 0.529042
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Kuwait",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Nepal",
+          "rating": 1516.89,
+          "deviation": 105.73,
+          "low": 1309.65,
+          "high": 1724.13
+        },
+        {
+          "personId": "Kuwait",
+          "rating": 1512.91,
+          "deviation": 176.75,
+          "low": 1166.48,
+          "high": 1859.34
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "can-uga-odi-2026-12-21",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-21T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Canada",
+          "probability": 0.271261
+        },
+        {
+          "id": "Uganda",
+          "probability": 0.728739
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Uganda",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Canada",
+          "rating": 1437.6,
+          "deviation": 139.46,
+          "low": 1164.26,
+          "high": 1710.94
+        },
+        {
+          "personId": "Uganda",
+          "rating": 1522.67,
+          "deviation": 160.87,
+          "low": 1207.37,
+          "high": 1837.97
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.516225
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.483775
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Australia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1553.3,
+          "deviation": 97.09,
+          "low": 1363.01,
+          "high": 1743.58
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1548.08,
+          "deviation": 98.12,
+          "low": 1355.76,
+          "high": 1740.4
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.521019
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.478981
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Australia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1553.58,
+          "deviation": 97.8,
+          "low": 1361.9,
+          "high": 1745.26
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1544.16,
+          "deviation": 100.14,
+          "low": 1347.88,
+          "high": 1740.44
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2026-12-26-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-26",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.520073
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.479927
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Australia",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1547.74,
+          "deviation": 99.75,
+          "low": 1352.22,
+          "high": 1743.25
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1540.98,
+          "deviation": 102.03,
+          "low": 1341,
+          "high": 1740.96
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.678968
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.321032
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1583.62,
+          "deviation": 93.88,
+          "low": 1399.62,
+          "high": 1767.63
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1433.63,
+          "deviation": 101.23,
+          "low": 1235.21,
+          "high": 1632.05
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-16",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.676468
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.323532
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1580.79,
+          "deviation": 94.41,
+          "low": 1395.75,
+          "high": 1765.83
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1433.36,
+          "deviation": 101.45,
+          "low": 1234.51,
+          "high": 1632.2
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-19",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-19T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.676135
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.323865
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1581.98,
+          "deviation": 94.73,
+          "low": 1396.32,
+          "high": 1767.64
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.03,
+          "deviation": 102.1,
+          "low": 1234.91,
+          "high": 1635.15
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-22",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-22T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672997
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327003
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1578.73,
+          "deviation": 95.5,
+          "low": 1391.55,
+          "high": 1765.91
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.59,
+          "deviation": 102.4,
+          "low": 1234.89,
+          "high": 1636.29
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-24",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-24T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672956
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327044
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1578.73,
+          "deviation": 95.66,
+          "low": 1391.23,
+          "high": 1766.23
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.59,
+          "deviation": 102.55,
+          "low": 1234.59,
+          "high": 1636.58
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-27",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-27T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.672891
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.327109
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1578.73,
+          "deviation": 95.91,
+          "low": 1390.75,
+          "high": 1766.7
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1435.59,
+          "deviation": 102.78,
+          "low": 1234.15,
+          "high": 1637.03
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-17",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-17T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.460382
+        },
+        {
+          "id": "England",
+          "probability": 0.539618
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "England",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1574.91,
+          "deviation": 104,
+          "low": 1371.07,
+          "high": 1778.75
+        },
+        {
+          "personId": "England",
+          "rating": 1620.66,
+          "deviation": 94.33,
+          "low": 1435.77,
+          "high": 1805.55
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-26",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-11-30T23:59:50.000Z",
+      "startsAt": "2026-12-26T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.460679
+        },
+        {
+          "id": "England",
+          "probability": 0.539321
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "England",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1577.54,
+          "deviation": 105.95,
+          "low": 1369.87,
+          "high": 1785.2
+        },
+        {
+          "personId": "England",
+          "rating": 1624.24,
+          "deviation": 96.09,
+          "low": 1435.91,
+          "high": 1812.58
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "fixtureId": "lichess-JCsNRDzc",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-07T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399238
+        },
+        {
+          "id": "draw",
+          "probability": 0.491399
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109364
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Sindarov, Javokhir",
+        "personB": "Gukesh D",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 95.89,
+          "low": 1380.27,
+          "high": 1756.17
+        },
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.43,
+          "low": 1185.99,
+          "high": 1689.43
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "fixtureId": "lichess-AiVxfFne",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-08T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Gukesh D",
+          "probability": 0.222565
+        },
+        {
+          "id": "draw",
+          "probability": 0.540284
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.237151
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Gukesh D",
+        "personB": "Sindarov, Javokhir",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.49,
+          "low": 1185.88,
+          "high": 1689.55
+        },
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 95.97,
+          "low": 1380.11,
+          "high": 1756.33
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "fixtureId": "lichess-KZhwFyVX",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-10T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.399169
+        },
+        {
+          "id": "draw",
+          "probability": 0.491433
+        },
+        {
+          "id": "Gukesh D",
+          "probability": 0.109398
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Sindarov, Javokhir",
+        "personB": "Gukesh D",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 96.14,
+          "low": 1379.79,
+          "high": 1756.65
+        },
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.61,
+          "low": 1185.64,
+          "high": 1689.79
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-rslBKIa3-chess-0.3.0-draft",
+      "fixtureId": "lichess-rslBKIa3",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-07T05:20:53.931Z",
+      "startsAt": "2026-12-11T14:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Gukesh D",
+          "probability": 0.222567
+        },
+        {
+          "id": "draw",
+          "probability": 0.540285
+        },
+        {
+          "id": "Sindarov, Javokhir",
+          "probability": 0.237148
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Gukesh D",
+        "personB": "Sindarov, Javokhir",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Gukesh D",
+          "rating": 1437.71,
+          "deviation": 128.67,
+          "low": 1185.52,
+          "high": 1689.9
+        },
+        {
+          "personId": "Sindarov, Javokhir",
+          "rating": 1568.22,
+          "deviation": 96.22,
+          "low": 1379.63,
+          "high": 1756.8
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "fixtureId": "lichess-5grRzp36",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-23T05:20:52.043Z",
+      "startsAt": "2026-12-23T09:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.27146
+        },
+        {
+          "id": "draw",
+          "probability": 0.541211
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.187329
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Sethuraman, S.P.",
+        "personB": "Van Foreest, Lucas",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Sethuraman, S.P.",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Van Foreest, Lucas",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+      "fixtureId": "lichess-JS4wYjJz",
+      "sport": "chess",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-24T05:20:52.699Z",
+      "startsAt": "2026-12-24T09:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Beerdsen, Thomas",
+          "probability": 0.207072
+        },
+        {
+          "id": "draw",
+          "probability": 0.58706
+        },
+        {
+          "id": "Van Foreest, Lucas",
+          "probability": 0.205868
+        }
+      ],
+      "predictedScore": {
+        "unit": "game",
+        "a": "1/2",
+        "b": "1/2",
+        "personA": "Beerdsen, Thomas",
+        "personB": "Van Foreest, Lucas",
+        "note": "Mode is a draw."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Beerdsen, Thomas",
+          "rating": 1500,
+          "deviation": 350,
+          "low": 814,
+          "high": 2186
+        },
+        {
+          "personId": "Van Foreest, Lucas",
+          "rating": 1516,
+          "deviation": 290.48,
+          "low": 946.66,
+          "high": 2085.34
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
+      "fixtureId": "ind-zim-odi-2027-01-03",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.637692
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.362308
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1584.18,
+          "deviation": 82.33,
+          "low": 1422.82,
+          "high": 1745.54
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1464.81,
+          "deviation": 105.38,
+          "low": 1258.27,
+          "high": 1671.36
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-test-2027-01-03-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2027-01-03",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-03T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.54648
+        },
+        {
+          "id": "England",
+          "probability": 0.45352
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1628.44,
+          "deviation": 87.61,
+          "low": 1456.72,
+          "high": 1800.15
+        },
+        {
+          "personId": "England",
+          "rating": 1605,
+          "deviation": 81.85,
+          "low": 1444.58,
+          "high": 1765.43
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-aus-nz-test-2027-01-04-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2027-01-04",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-04T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Australia",
+          "probability": 0.473999
+        },
+        {
+          "id": "New Zealand",
+          "probability": 0.526001
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Australia",
+          "rating": 1502.19,
+          "deviation": 84.2,
+          "low": 1337.16,
+          "high": 1667.22
+        },
+        {
+          "personId": "New Zealand",
+          "rating": 1536.22,
+          "deviation": 87.27,
+          "low": 1365.16,
+          "high": 1707.28
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-06-cricket-0.2.0-draft",
+      "fixtureId": "ind-zim-odi-2027-01-06",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-06T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.638836
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.361164
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1585.64,
+          "deviation": 82.65,
+          "low": 1423.64,
+          "high": 1747.64
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1463.56,
+          "deviation": 105.67,
+          "low": 1256.45,
+          "high": 1670.67
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-zim-odi-2027-01-09-cricket-0.2.0-draft",
+      "fixtureId": "ind-zim-odi-2027-01-09",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-09T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.639028
+        },
+        {
+          "id": "Zimbabwe",
+          "probability": 0.360972
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1586.06,
+          "deviation": 82.93,
+          "low": 1423.51,
+          "high": 1748.6
+        },
+        {
+          "personId": "Zimbabwe",
+          "rating": 1463.42,
+          "deviation": 105.92,
+          "low": 1255.82,
+          "high": 1671.02
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-10-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-odi-2027-01-10",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-10T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.541672
+        },
+        {
+          "id": "England",
+          "probability": 0.458328
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1626.78,
+          "deviation": 88.33,
+          "low": 1453.65,
+          "high": 1799.91
+        },
+        {
+          "personId": "England",
+          "rating": 1608.43,
+          "deviation": 83.13,
+          "low": 1445.49,
+          "high": 1771.37
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-13-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-odi-2027-01-13",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-13T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.542286
+        },
+        {
+          "id": "England",
+          "probability": 0.457714
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1627.49,
+          "deviation": 88.66,
+          "low": 1453.72,
+          "high": 1801.26
+        },
+        {
+          "personId": "England",
+          "rating": 1607.83,
+          "deviation": 83.56,
+          "low": 1444.05,
+          "high": 1771.6
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-sa-eng-odi-2027-01-15-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-odi-2027-01-15",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "South Africa",
+          "probability": 0.542275
+        },
+        {
+          "id": "England",
+          "probability": 0.457725
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "South Africa",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "South Africa",
+          "rating": 1627.49,
+          "deviation": 88.83,
+          "low": 1453.38,
+          "high": 1801.61
+        },
+        {
+          "personId": "England",
+          "rating": 1607.83,
+          "deviation": 83.74,
+          "low": 1443.69,
+          "high": 1771.97
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-16-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-odi-2027-01-16",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-16T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609273
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390727
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1537.17,
+          "deviation": 89.32,
+          "low": 1362.11,
+          "high": 1712.23
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1429.04,
+          "deviation": 89.96,
+          "low": 1252.71,
+          "high": 1605.36
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-19-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-odi-2027-01-19",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-19T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609231
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390769
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1537.17,
+          "deviation": 89.58,
+          "low": 1361.6,
+          "high": 1712.74
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1429.04,
+          "deviation": 90.22,
+          "low": 1252.2,
+          "high": 1605.87
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-20-cricket-0.2.0-draft",
+      "fixtureId": "pak-ire-odi-2027-01-20",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-20T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.53516
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.46484
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Pakistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Pakistan",
+          "rating": 1529.77,
+          "deviation": 93.07,
+          "low": 1347.34,
+          "high": 1712.2
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1496.51,
+          "deviation": 129.34,
+          "low": 1243,
+          "high": 1750.01
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-21-cricket-0.2.0-draft",
+      "fixtureId": "ind-aus-test-2027-01-21",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-21T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.60838
+        },
+        {
+          "id": "Australia",
+          "probability": 0.39162
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1587.64,
+          "deviation": 85.22,
+          "low": 1420.61,
+          "high": 1754.67
+        },
+        {
+          "personId": "Australia",
+          "rating": 1497.63,
+          "deviation": 86.56,
+          "low": 1327.99,
+          "high": 1667.28
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-odi-2027-01-22-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-odi-2027-01-22",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.605597
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.394403
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1534.83,
+          "deviation": 90.37,
+          "low": 1357.69,
+          "high": 1711.96
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1429.39,
+          "deviation": 90.55,
+          "low": 1251.92,
+          "high": 1606.86
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-22-cricket-0.2.0-draft",
+      "fixtureId": "pak-ire-odi-2027-01-22",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-22T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535151
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464849
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Pakistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Pakistan",
+          "rating": 1529.77,
+          "deviation": 93.24,
+          "low": 1347.02,
+          "high": 1712.52
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1496.51,
+          "deviation": 129.46,
+          "low": 1242.77,
+          "high": 1750.24
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-pak-ire-odi-2027-01-24-cricket-0.2.0-draft",
+      "fixtureId": "pak-ire-odi-2027-01-24",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-24T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "Pakistan",
+          "probability": 0.535095
+        },
+        {
+          "id": "Ireland",
+          "probability": 0.464905
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "Pakistan",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "Pakistan",
+          "rating": 1529.45,
+          "deviation": 93.59,
+          "low": 1346.01,
+          "high": 1712.88
+        },
+        {
+          "personId": "Ireland",
+          "rating": 1496.26,
+          "deviation": 129.74,
+          "low": 1241.96,
+          "high": 1750.56
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-26-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-t20-2027-01-26",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-26T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613091
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386909
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1538.35,
+          "deviation": 91.36,
+          "low": 1359.28,
+          "high": 1717.43
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1428.96,
+          "deviation": 92.06,
+          "low": 1248.53,
+          "high": 1609.4
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-ind-aus-test-2027-01-29-cricket-0.2.0-draft",
+      "fixtureId": "ind-aus-test-2027-01-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "India",
+          "probability": 0.602965
+        },
+        {
+          "id": "Australia",
+          "probability": 0.397035
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "India",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "India",
+          "rating": 1583.3,
+          "deviation": 86.59,
+          "low": 1413.58,
+          "high": 1753.02
+        },
+        {
+          "personId": "Australia",
+          "rating": 1496.94,
+          "deviation": 87.4,
+          "low": 1325.63,
+          "high": 1668.25
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-29-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-t20-2027-01-29",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-29T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.613104
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.386896
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1539.97,
+          "deviation": 92.07,
+          "low": 1359.52,
+          "high": 1720.42
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1432.46,
+          "deviation": 92.68,
+          "low": 1250.81,
+          "high": 1614.11
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-nz-sl-t20-2027-01-31-cricket-0.2.0-draft",
+      "fixtureId": "nz-sl-t20-2027-01-31",
+      "sport": "cricket",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "locked": true,
+      "lockedAt": "2026-12-31T05:20:53.071Z",
+      "startsAt": "2027-01-31T00:00:00.000Z",
+      "probabilities": [
+        {
+          "id": "New Zealand",
+          "probability": 0.609579
+        },
+        {
+          "id": "Sri Lanka",
+          "probability": 0.390421
+        }
+      ],
+      "predictedScore": {
+        "unit": "result",
+        "winner": "New Zealand",
+        "note": "No distance was stored, so there is no predicted frame, leg or run margin."
+      },
+      "ratingsUsed": [
+        {
+          "personId": "New Zealand",
+          "rating": 1538.03,
+          "deviation": 92.78,
+          "low": 1356.19,
+          "high": 1719.88
+        },
+        {
+          "personId": "Sri Lanka",
+          "rating": 1432.69,
+          "deviation": 93.03,
+          "low": 1250.35,
+          "high": 1615.03
+        }
+      ],
+      "replay": false
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "eval-pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-aus-test-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "sa-aus-test-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "South Africa",
+      "brier": 0.43208,
+      "logLoss": 0.625117,
+      "correct": true,
+      "probabilityOfActual": 0.535199,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.535199,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1525661"
+    },
+    {
+      "id": "eval-pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-t20-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.458173,
+      "logLoss": 0.651295,
+      "correct": true,
+      "probabilityOfActual": 0.52137,
+      "favouriteId": "India",
+      "favouriteProbability": 0.52137,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539434"
+    },
+    {
+      "id": "eval-pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-ire-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Namibia",
+      "brier": 0.57878,
+      "logLoss": 0.772082,
+      "correct": false,
+      "probabilityOfActual": 0.46205,
+      "favouriteId": "Ireland",
+      "favouriteProbability": 0.53795,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1558233"
+    },
+    {
+      "id": "eval-pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "predictionId": "pred-ned-oma-odi-2026-10-27-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-10-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Netherlands",
+      "brier": 0.315297,
+      "logLoss": 0.505921,
+      "correct": true,
+      "probabilityOfActual": 0.60295,
+      "favouriteId": "Netherlands",
+      "favouriteProbability": 0.60295,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1559564"
+    },
+    {
+      "id": "eval-pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "predictionId": "pred-ban-wi-test-2026-10-28-cricket-0.2.0-draft",
+      "fixtureId": "ban-wi-test-2026-10-28",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "West Indies",
+      "brier": 0.522078,
+      "logLoss": 0.715229,
+      "correct": false,
+      "probabilityOfActual": 0.48908,
+      "favouriteId": "Bangladesh",
+      "favouriteProbability": 0.51092,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1553295"
+    },
+    {
+      "id": "eval-pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "predictionId": "pred-uae-oma-odi-2026-10-29-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-10-29",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.390203,
+      "logLoss": 0.582864,
+      "correct": true,
+      "probabilityOfActual": 0.558297,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.558297,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1559565"
+    },
+    {
+      "id": "eval-pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-t20-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-10-30",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "New Zealand",
+      "brier": 0.549638,
+      "logLoss": 0.742825,
+      "correct": false,
+      "probabilityOfActual": 0.475768,
+      "favouriteId": "India",
+      "favouriteProbability": 0.524232,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539435"
+    },
+    {
+      "id": "eval-pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-ire-odi-2026-10-30-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-10-30",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Ireland",
+      "brier": 0.425771,
+      "logLoss": 0.618773,
+      "correct": true,
+      "probabilityOfActual": 0.538605,
+      "favouriteId": "Ireland",
+      "favouriteProbability": 0.538605,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1558234"
+    },
+    {
+      "id": "eval-pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "predictionId": "pred-uae-ned-odi-2026-10-31-cricket-0.2.0-draft",
+      "fixtureId": "uae-ned-odi-2026-10-31",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.591857,
+      "logLoss": 0.785247,
+      "correct": false,
+      "probabilityOfActual": 0.456007,
+      "favouriteId": "Netherlands",
+      "favouriteProbability": 0.543993,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1559566"
+    },
+    {
+      "id": "eval-pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-t20-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-t20-2026-11-01",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "New Zealand",
+      "brier": 0.55619,
+      "logLoss": 0.749394,
+      "correct": false,
+      "probabilityOfActual": 0.472653,
+      "favouriteId": "India",
+      "favouriteProbability": 0.527347,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539436"
+    },
+    {
+      "id": "eval-pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-ire-odi-2026-11-01-cricket-0.2.0-draft",
+      "fixtureId": "nam-ire-odi-2026-11-01",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Namibia",
+      "brier": 0.580775,
+      "logLoss": 0.774088,
+      "correct": false,
+      "probabilityOfActual": 0.461124,
+      "favouriteId": "Ireland",
+      "favouriteProbability": 0.538876,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1558235"
+    },
+    {
+      "id": "eval-pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "predictionId": "pred-ned-oma-odi-2026-11-02-cricket-0.2.0-draft",
+      "fixtureId": "ned-oma-odi-2026-11-02",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "Netherlands",
+      "brier": 0.316157,
+      "logLoss": 0.506819,
+      "correct": true,
+      "probabilityOfActual": 0.602409,
+      "favouriteId": "Netherlands",
+      "favouriteProbability": 0.602409,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1559567"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.439463,
+      "logLoss": 0.632532,
+      "correct": true,
+      "probabilityOfActual": 0.531245,
+      "favouriteId": "India",
+      "favouriteProbability": 0.531245,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539437"
+    },
+    {
+      "id": "eval-pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "predictionId": "pred-uae-oma-odi-2026-11-04-cricket-0.2.0-draft",
+      "fixtureId": "uae-oma-odi-2026-11-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.392314,
+      "logLoss": 0.585003,
+      "correct": true,
+      "probabilityOfActual": 0.557104,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.557104,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1559568"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-07-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.446072,
+      "logLoss": 0.639165,
+      "correct": true,
+      "probabilityOfActual": 0.527733,
+      "favouriteId": "India",
+      "favouriteProbability": 0.527733,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539438"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-13-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-13",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "New Zealand",
+      "brier": 0.565191,
+      "logLoss": 0.758426,
+      "correct": false,
+      "probabilityOfActual": 0.468403,
+      "favouriteId": "India",
+      "favouriteProbability": 0.531597,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539440"
+    },
+    {
+      "id": "eval-pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "predictionId": "pred-nz-ind-odi-2026-11-15-cricket-0.2.0-draft",
+      "fixtureId": "nz-ind-odi-2026-11-15",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-01T00:01:10.037Z",
+      "actualId": "India",
+      "brier": 0.43328,
+      "logLoss": 0.626323,
+      "correct": true,
+      "probabilityOfActual": 0.534554,
+      "favouriteId": "India",
+      "favouriteProbability": 0.534554,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1539441"
+    },
+    {
+      "id": "eval-pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "predictionId": "pred-aus-eng-t20-2026-12-02-cricket-0.2.0-draft",
+      "fixtureId": "aus-eng-t20-2026-12-02",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Australia",
+      "brier": 0.690519,
+      "logLoss": 0.885732,
+      "correct": false,
+      "probabilityOfActual": 0.412412,
+      "favouriteId": "England",
+      "favouriteProbability": 0.587588,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1528710"
+    },
+    {
+      "id": "eval-pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-odi-2026-12-01-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-01",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "South Africa",
+      "brier": 0.304976,
+      "logLoss": 0.495111,
+      "correct": true,
+      "probabilityOfActual": 0.609503,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.609503,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525664"
+    },
+    {
+      "id": "eval-pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "South Africa",
+      "brier": 0.289889,
+      "logLoss": 0.479191,
+      "correct": true,
+      "probabilityOfActual": 0.619284,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.619284,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525665"
+    },
+    {
+      "id": "eval-pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-ita-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nep-ita-odi-2026-12-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Italy",
+      "brier": 0.77346,
+      "logLoss": 0.972533,
+      "correct": false,
+      "probabilityOfActual": 0.378124,
+      "favouriteId": "Nepal",
+      "favouriteProbability": 0.621876,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561100"
+    },
+    {
+      "id": "eval-pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-uga-odi-2026-12-04-cricket-0.2.0-draft",
+      "fixtureId": "nam-uga-odi-2026-12-04",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Namibia",
+      "brier": 0.780783,
+      "logLoss": 0.980331,
+      "correct": false,
+      "probabilityOfActual": 0.375187,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.624813,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561101"
+    },
+    {
+      "id": "eval-pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "predictionId": "pred-jer-uae-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "jer-uae-odi-2026-12-05",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.902606,
+      "logLoss": 1.114105,
+      "correct": false,
+      "probabilityOfActual": 0.328209,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.671791,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561102"
+    },
+    {
+      "id": "eval-pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "predictionId": "pred-can-kuw-odi-2026-12-05-cricket-0.2.0-draft",
+      "fixtureId": "can-kuw-odi-2026-12-05",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Kuwait",
+      "brier": 0.16236,
+      "logLoss": 0.335362,
+      "correct": true,
+      "probabilityOfActual": 0.715079,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.715079,
+      "bucket": "0.7–0.8",
+      "resultId": "cricsheet-1561103"
+    },
+    {
+      "id": "eval-pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-uga-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "nep-uga-odi-2026-12-06",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Nepal",
+      "brier": 0.591376,
+      "logLoss": 0.784763,
+      "correct": false,
+      "probabilityOfActual": 0.456228,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.543772,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561104"
+    },
+    {
+      "id": "eval-pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-nam-odi-2026-12-06-cricket-0.2.0-draft",
+      "fixtureId": "ita-nam-odi-2026-12-06",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-07T05:20:53.931Z",
+      "actualId": "Namibia",
+      "brier": 0.413086,
+      "logLoss": 0.605997,
+      "correct": true,
+      "probabilityOfActual": 0.54553,
+      "favouriteId": "Namibia",
+      "favouriteProbability": 0.54553,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561105"
+    },
+    {
+      "id": "eval-pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-odi-2026-12-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-08T05:20:46.015Z",
+      "actualId": "South Africa",
+      "brier": 0.294895,
+      "logLoss": 0.48449,
+      "correct": true,
+      "probabilityOfActual": 0.616011,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.616011,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525666"
+    },
+    {
+      "id": "eval-pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "predictionId": "pred-jer-kuw-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "jer-kuw-odi-2026-12-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-08T05:20:46.015Z",
+      "actualId": "Jersey",
+      "brier": 0.364769,
+      "logLoss": 0.556983,
+      "correct": true,
+      "probabilityOfActual": 0.572935,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.572935,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561106"
+    },
+    {
+      "id": "eval-pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "predictionId": "pred-can-uae-odi-2026-12-07-cricket-0.2.0-draft",
+      "fixtureId": "can-uae-odi-2026-12-07",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-08T05:20:46.015Z",
+      "actualId": "Canada",
+      "brier": 0.795903,
+      "logLoss": 0.996509,
+      "correct": false,
+      "probabilityOfActual": 0.369166,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.630834,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561107"
+    },
+    {
+      "id": "eval-pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-ban-t20-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "sa-ban-t20-2026-12-10",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "South Africa",
+      "brier": 0.286428,
+      "logLoss": 0.475516,
+      "correct": true,
+      "probabilityOfActual": 0.621564,
+      "favouriteId": "South Africa",
+      "favouriteProbability": 0.621564,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1525667"
+    },
+    {
+      "id": "eval-pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "predictionId": "pred-can-ita-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "can-ita-odi-2026-12-09",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Italy",
+      "brier": 0.36523,
+      "logLoss": 0.557454,
+      "correct": true,
+      "probabilityOfActual": 0.572665,
+      "favouriteId": "Italy",
+      "favouriteProbability": 0.572665,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561108"
+    },
+    {
+      "id": "eval-pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "predictionId": "pred-jer-uga-odi-2026-12-09-cricket-0.2.0-draft",
+      "fixtureId": "jer-uga-odi-2026-12-09",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Uganda",
+      "brier": 0.630951,
+      "logLoss": 0.824788,
+      "correct": false,
+      "probabilityOfActual": 0.438328,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.561672,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561109"
+    },
+    {
+      "id": "eval-pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-uae-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "nep-uae-odi-2026-12-10",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Nepal",
+      "brier": 0.348148,
+      "logLoss": 0.539949,
+      "correct": true,
+      "probabilityOfActual": 0.582778,
+      "favouriteId": "Nepal",
+      "favouriteProbability": 0.582778,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561110"
+    },
+    {
+      "id": "eval-pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "predictionId": "pred-kuw-nam-odi-2026-12-10-cricket-0.2.0-draft",
+      "fixtureId": "kuw-nam-odi-2026-12-10",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-11T05:21:00.315Z",
+      "actualId": "Namibia",
+      "brier": 0.742959,
+      "logLoss": 0.940304,
+      "correct": false,
+      "probabilityOfActual": 0.390509,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.609491,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561111"
+    },
+    {
+      "id": "eval-pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-jer-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "nep-jer-odi-2026-12-12",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-13T05:22:12.122Z",
+      "actualId": "Nepal",
+      "brier": 0.729241,
+      "logLoss": 0.925932,
+      "correct": false,
+      "probabilityOfActual": 0.396162,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.603838,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561112"
+    },
+    {
+      "id": "eval-pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "predictionId": "pred-can-nam-odi-2026-12-12-cricket-0.2.0-draft",
+      "fixtureId": "can-nam-odi-2026-12-12",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-13T05:22:12.122Z",
+      "actualId": "Canada",
+      "brier": 0.789602,
+      "logLoss": 0.989754,
+      "correct": false,
+      "probabilityOfActual": 0.371668,
+      "favouriteId": "Namibia",
+      "favouriteProbability": 0.628332,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561113"
+    },
+    {
+      "id": "eval-pred-kuw-uga-odi-2026-12-13-cricket-0.2.0-draft",
+      "predictionId": "pred-kuw-uga-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "kuw-uga-odi-2026-12-13",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-15T05:20:53.490Z",
+      "actualId": "Uganda",
+      "brier": 0.474083,
+      "logLoss": 0.667224,
+      "correct": true,
+      "probabilityOfActual": 0.513131,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.513131,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561114"
+    },
+    {
+      "id": "eval-pred-ita-uae-odi-2026-12-13-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-uae-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "ita-uae-odi-2026-12-13",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-15T05:20:53.490Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.408069,
+      "logLoss": 0.600936,
+      "correct": true,
+      "probabilityOfActual": 0.548298,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.548298,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561115"
+    },
+    {
+      "id": "eval-pred-nep-can-odi-2026-12-14-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-can-odi-2026-12-14-cricket-0.2.0-draft",
+      "fixtureId": "nep-can-odi-2026-12-14",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-15T05:20:53.490Z",
+      "actualId": "Nepal",
+      "brier": 0.175822,
+      "logLoss": 0.351685,
+      "correct": true,
+      "probabilityOfActual": 0.703502,
+      "favouriteId": "Nepal",
+      "favouriteProbability": 0.703502,
+      "bucket": "0.7–0.8",
+      "resultId": "cricsheet-1561116"
+    },
+    {
+      "id": "eval-pred-jer-nam-odi-2026-12-14-cricket-0.2.0-draft",
+      "predictionId": "pred-jer-nam-odi-2026-12-14-cricket-0.2.0-draft",
+      "fixtureId": "jer-nam-odi-2026-12-14",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-15T05:20:53.490Z",
+      "actualId": "Namibia",
+      "brier": 0.912176,
+      "logLoss": 1.124986,
+      "correct": false,
+      "probabilityOfActual": 0.324657,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.675343,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561117"
+    },
+    {
+      "id": "eval-pred-ind-sl-odi-2026-12-13-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-odi-2026-12-13-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-13",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-15T05:20:53.490Z",
+      "actualId": "Sri Lanka",
+      "brier": 0.921995,
+      "logLoss": 1.136214,
+      "correct": false,
+      "probabilityOfActual": 0.321032,
+      "favouriteId": "India",
+      "favouriteProbability": 0.678968,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529235"
+    },
+    {
+      "id": "eval-pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-uga-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "ita-uga-odi-2026-12-15",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-17T05:20:52.011Z",
+      "actualId": "Italy",
+      "brier": 0.852518,
+      "logLoss": 1.058099,
+      "correct": false,
+      "probabilityOfActual": 0.347115,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.652885,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561118"
+    },
+    {
+      "id": "eval-pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "predictionId": "pred-kuw-uae-odi-2026-12-15-cricket-0.2.0-draft",
+      "fixtureId": "kuw-uae-odi-2026-12-15",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-17T05:20:52.011Z",
+      "actualId": "Kuwait",
+      "brier": 0.311611,
+      "logLoss": 0.502067,
+      "correct": true,
+      "probabilityOfActual": 0.605278,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.605278,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561119"
+    },
+    {
+      "id": "eval-pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-odi-2026-12-16-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-16",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-17T05:20:52.011Z",
+      "actualId": "India",
+      "brier": 0.209346,
+      "logLoss": 0.39087,
+      "correct": true,
+      "probabilityOfActual": 0.676468,
+      "favouriteId": "India",
+      "favouriteProbability": 0.676468,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529236"
+    },
+    {
+      "id": "eval-pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-kuw-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "ita-kuw-odi-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-18T05:20:51.089Z",
+      "actualId": "Kuwait",
+      "brier": 0.260399,
+      "logLoss": 0.447588,
+      "correct": true,
+      "probabilityOfActual": 0.639168,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.639168,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561120"
+    },
+    {
+      "id": "eval-pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-can-jer-odi-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "can-jer-odi-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-18T05:20:51.089Z",
+      "actualId": "Jersey",
+      "brier": 0.111516,
+      "logLoss": 0.269359,
+      "correct": true,
+      "probabilityOfActual": 0.763869,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.763869,
+      "bucket": "0.7–0.8",
+      "resultId": "cricsheet-1561121"
+    },
+    {
+      "id": "eval-pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-nam-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "nep-nam-odi-2026-12-18",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-20T05:20:49.563Z",
+      "actualId": "Nepal",
+      "brier": 0.340611,
+      "logLoss": 0.532187,
+      "correct": true,
+      "probabilityOfActual": 0.587319,
+      "favouriteId": "Nepal",
+      "favouriteProbability": 0.587319,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561122"
+    },
+    {
+      "id": "eval-pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "predictionId": "pred-uga-uae-odi-2026-12-18-cricket-0.2.0-draft",
+      "fixtureId": "uga-uae-odi-2026-12-18",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-20T05:20:49.563Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.769849,
+      "logLoss": 0.968698,
+      "correct": false,
+      "probabilityOfActual": 0.379577,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.620423,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561123"
+    },
+    {
+      "id": "eval-pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-odi-2026-12-19-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-odi-2026-12-19",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-20T05:20:49.563Z",
+      "actualId": "India",
+      "brier": 0.209777,
+      "logLoss": 0.391363,
+      "correct": true,
+      "probabilityOfActual": 0.676135,
+      "favouriteId": "India",
+      "favouriteProbability": 0.676135,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529237"
+    },
+    {
+      "id": "eval-pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-JCsNRDzc-chess-0.3.0-draft",
+      "fixtureId": "lichess-JCsNRDzc",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-21T15:47:19.192Z",
+      "actualId": "Gukesh D",
+      "brier": 1.194096,
+      "logLoss": 2.213074,
+      "correct": false,
+      "probabilityOfActual": 0.109364,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.491399,
+      "bucket": "0.4–0.5",
+      "resultId": "lichess-JCsNRDzc"
+    },
+    {
+      "id": "eval-pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-AiVxfFne-chess-0.3.0-draft",
+      "fixtureId": "lichess-AiVxfFne",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-21T15:47:19.192Z",
+      "actualId": "Sindarov, Javokhir",
+      "brier": 0.923381,
+      "logLoss": 1.439058,
+      "correct": false,
+      "probabilityOfActual": 0.237151,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.540284,
+      "bucket": "0.5–0.6",
+      "resultId": "lichess-AiVxfFne"
+    },
+    {
+      "id": "eval-pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-KZhwFyVX-chess-0.3.0-draft",
+      "fixtureId": "lichess-KZhwFyVX",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-21T15:47:19.192Z",
+      "actualId": "draw",
+      "brier": 0.429944,
+      "logLoss": 0.71043,
+      "correct": true,
+      "probabilityOfActual": 0.491433,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.491433,
+      "bucket": "0.4–0.5",
+      "resultId": "lichess-KZhwFyVX"
+    },
+    {
+      "id": "eval-pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "predictionId": "pred-nam-uae-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "nam-uae-odi-2026-12-20",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "United Arab Emirates",
+      "brier": 0.492735,
+      "logLoss": 0.685882,
+      "correct": true,
+      "probabilityOfActual": 0.503646,
+      "favouriteId": "United Arab Emirates",
+      "favouriteProbability": 0.503646,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561124"
+    },
+    {
+      "id": "eval-pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "predictionId": "pred-ita-jer-odi-2026-12-20-cricket-0.2.0-draft",
+      "fixtureId": "ita-jer-odi-2026-12-20",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "Jersey",
+      "brier": 0.18482,
+      "logLoss": 0.362391,
+      "correct": true,
+      "probabilityOfActual": 0.69601,
+      "favouriteId": "Jersey",
+      "favouriteProbability": 0.69601,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1561125"
+    },
+    {
+      "id": "eval-pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "predictionId": "pred-nep-kuw-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "nep-kuw-odi-2026-12-21",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "Nepal",
+      "brier": 0.559771,
+      "logLoss": 0.752986,
+      "correct": false,
+      "probabilityOfActual": 0.470958,
+      "favouriteId": "Kuwait",
+      "favouriteProbability": 0.529042,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1561126"
+    },
+    {
+      "id": "eval-pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "predictionId": "pred-can-uga-odi-2026-12-21-cricket-0.2.0-draft",
+      "fixtureId": "can-uga-odi-2026-12-21",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "Canada",
+      "brier": 1.062121,
+      "logLoss": 1.304674,
+      "correct": false,
+      "probabilityOfActual": 0.271261,
+      "favouriteId": "Uganda",
+      "favouriteProbability": 0.728739,
+      "bucket": "0.7–0.8",
+      "resultId": "cricsheet-1561127"
+    },
+    {
+      "id": "eval-pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-aus-nz-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "aus-nz-test-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "New Zealand",
+      "brier": 0.542922,
+      "logLoss": 0.736094,
+      "correct": false,
+      "probabilityOfActual": 0.478981,
+      "favouriteId": "Australia",
+      "favouriteProbability": 0.521019,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1528712"
+    },
+    {
+      "id": "eval-pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-eng-test-2026-12-17-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-17",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2026-12-22T05:20:48.170Z",
+      "actualId": "England",
+      "brier": 0.423903,
+      "logLoss": 0.616894,
+      "correct": true,
+      "probabilityOfActual": 0.539618,
+      "favouriteId": "England",
+      "favouriteProbability": 0.539618,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1525671"
+    },
+    {
+      "id": "eval-pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-5grRzp36-chess-0.3.0-draft",
+      "fixtureId": "lichess-5grRzp36",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-23T13:32:04.380Z",
+      "actualId": "Van Foreest, Lucas",
+      "brier": 1.027034,
+      "logLoss": 1.674889,
+      "correct": false,
+      "probabilityOfActual": 0.187329,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.541211,
+      "bucket": "0.5–0.6",
+      "resultId": "lichess-5grRzp36"
+    },
+    {
+      "id": "eval-pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+      "predictionId": "pred-lichess-JS4wYjJz-chess-0.3.0-draft",
+      "fixtureId": "lichess-JS4wYjJz",
+      "modelId": "chess-0.3.0-draft",
+      "modelVersion": "0.3.0-draft",
+      "sport": "chess",
+      "evaluatedAt": "2026-12-24T14:46:15.688Z",
+      "actualId": "draw",
+      "brier": 0.25578,
+      "logLoss": 0.532628,
+      "correct": true,
+      "probabilityOfActual": 0.58706,
+      "favouriteId": "draw",
+      "favouriteProbability": 0.58706,
+      "bucket": "0.5–0.6",
+      "resultId": "lichess-JS4wYjJz"
+    },
+    {
+      "id": "eval-pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-t20-2026-12-22-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-22",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "brier": 0.213862,
+      "logLoss": 0.396014,
+      "correct": true,
+      "probabilityOfActual": 0.672997,
+      "favouriteId": "India",
+      "favouriteProbability": 0.672997,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529238"
+    },
+    {
+      "id": "eval-pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-t20-2026-12-24-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-24",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "brier": 0.213916,
+      "logLoss": 0.396075,
+      "correct": true,
+      "probabilityOfActual": 0.672956,
+      "favouriteId": "India",
+      "favouriteProbability": 0.672956,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529239"
+    },
+    {
+      "id": "eval-pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "predictionId": "pred-ind-sl-t20-2026-12-27-cricket-0.2.0-draft",
+      "fixtureId": "ind-sl-t20-2026-12-27",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "India",
+      "brier": 0.214001,
+      "logLoss": 0.396172,
+      "correct": true,
+      "probabilityOfActual": 0.672891,
+      "favouriteId": "India",
+      "favouriteProbability": 0.672891,
+      "bucket": "0.6–0.7",
+      "resultId": "cricsheet-1529240"
+    },
+    {
+      "id": "eval-pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "predictionId": "pred-sa-eng-test-2026-12-26-cricket-0.2.0-draft",
+      "fixtureId": "sa-eng-test-2026-12-26",
+      "modelId": "cricket-0.2.0-draft",
+      "modelVersion": "0.2.0-draft",
+      "sport": "cricket",
+      "evaluatedAt": "2027-01-01T05:20:54.569Z",
+      "actualId": "South Africa",
+      "brier": 0.581734,
+      "logLoss": 0.775054,
+      "correct": false,
+      "probabilityOfActual": 0.460679,
+      "favouriteId": "England",
+      "favouriteProbability": 0.539321,
+      "bucket": "0.5–0.6",
+      "resultId": "cricsheet-1525672"
+    }
+  ]
+}

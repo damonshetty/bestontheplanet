@@ -5,7 +5,10 @@ import { promisify } from 'node:util'
 
 import { readBacktestDataset, writeBacktestDataset } from '../backtests/dataset'
 import { adminFixturesToLive, type AdminFixtureFile } from './admin'
+import { refreshChessModelState } from './chess-model-state'
 import { runLiveCycle } from './cycle'
+import { updateCricketModelStateIncremental } from './cricket-state-refresh'
+import { advanceChessGlicko, loadGlickoLockState } from './glicko-lock'
 import { discoverLichessBroadcasts, mergeResultRecords, type DiscoverResult } from './discover'
 import { pendingChessScores, type AwaitingRound } from './lock-check'
 import { appendRunLog, readTrack, writeTrack } from './store'
@@ -179,12 +182,20 @@ export async function runLiveJob(options: LiveJobOptions = {}): Promise<LiveJobR
   }
 
   const track = await readTrack(trackPath, now)
+  // Advance saved ratings before a new lock. Existing locked rows are not rewritten.
+  if (!chessLock) await updateCricketModelStateIncremental(root)
+  if (!chessLock) await refreshChessModelState(root, { incremental: true, quiet: true })
+  const glicko = loadGlickoLockState(root)
+  if (chessLock) {
+    glicko.chess = advanceChessGlicko(glicko.chess, chess.records)
+  }
   const shared = {
     now,
     cricketResults: cricket.records,
     chessResults: chess.records,
     cricketConfig: methods.cricket,
     chessConfig: methods.chess,
+    glicko,
   }
   console.error('lock: predictions whose start is still ahead')
   const lockedPass = runLiveCycle({

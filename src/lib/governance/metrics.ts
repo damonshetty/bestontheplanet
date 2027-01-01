@@ -282,28 +282,35 @@ type TrackFile = {
   }>
 }
 
+function mapTrackModel(model: TrackFile['models'][number]): TrackChampion {
+  return {
+    id: model.id,
+    sport: model.sport,
+    version: model.versionLabel,
+    role: model.role,
+    promotedAt: model.promotedAt ?? null,
+    heldOut: model.heldOut ?? null,
+    windowMonths: model.parameters.windowMonths,
+    halfLifeMonths: model.parameters.decayHalfLifeMonths,
+    elo: model.parameters.elo,
+    deviation: {
+      initial: model.parameters.uncertainty.initialDeviation,
+      volatility: model.parameters.uncertainty.volatility,
+      tau: model.parameters.uncertainty.tau,
+      ratingPeriodDays: model.parameters.uncertainty.ratingPeriodDays,
+    },
+    notes: model.notes ?? '',
+  }
+}
+
 export function trackChampions(): TrackChampion[] {
   const track = readRepoJson<TrackFile>(TRACK.file)
-  return track.models
-    .filter((model) => model.role === 'champion')
-    .map((model) => ({
-      id: model.id,
-      sport: model.sport,
-      version: model.versionLabel,
-      role: model.role,
-      promotedAt: model.promotedAt ?? null,
-      heldOut: model.heldOut ?? null,
-      windowMonths: model.parameters.windowMonths,
-      halfLifeMonths: model.parameters.decayHalfLifeMonths,
-      elo: model.parameters.elo,
-      deviation: {
-        initial: model.parameters.uncertainty.initialDeviation,
-        volatility: model.parameters.uncertainty.volatility,
-        tau: model.parameters.uncertainty.tau,
-        ratingPeriodDays: model.parameters.uncertainty.ratingPeriodDays,
-      },
-      notes: model.notes ?? '',
-    }))
+  return track.models.filter((model) => model.role === 'champion').map(mapTrackModel)
+}
+
+export function trackForecastModels(): TrackChampion[] {
+  const track = readRepoJson<TrackFile>(TRACK.file)
+  return track.models.filter((model) => model.sport === 'cricket' || model.sport === 'chess').map(mapTrackModel)
 }
 
 export function lockedTrackScore(modelId: string): MeasuredMetric | null {

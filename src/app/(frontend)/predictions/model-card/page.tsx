@@ -96,29 +96,56 @@ export default function ModelCardPage() {
             <div key={model.id}>
               <h3>{model.id}</h3>
               <ul>
-                <li>
-                  Elo starts at {count(model.elo.initial)} at the opening of a {model.windowMonths}-month window. K{' '}
-                  {model.elo.kFactor}, scale {model.elo.scale}. Results lose half their weight every {model.halfLifeMonths}{' '}
-                  months.
-                </li>
-                <li>
-                  Glicko-2 rating deviation starts at {model.deviation.initial}, volatility {model.deviation.volatility}, τ{' '}
-                  {model.deviation.tau}, one rating period every {model.deviation.ratingPeriodDays} days. A wide deviation
-                  pulls a probability toward even.
-                </li>
-                {model.chessContext && chessFit ? (
-                  <li>
-                    White’s first move is worth +{chessFit.whiteElo} Elo. Draws use a Davidson term, ν = ν0 + slope ×
-                    (average rating − 1500) / 400, with ν0 {chessFit.nu0} and slope {chessFit.nuSlope}. Fit on{' '}
-                    {count(chessFit.matchesUsed ?? 0)} earlier games and frozen.
-                  </li>
-                ) : null}
-                {model.sport === 'cricket' && !model.cricketContext ? (
-                  <li>
-                    One shared team rating, with format weights Test 1, ODI 0.75, T20 0.55. No home term and no draw. A
-                    drawn Test, a tie or a no-result is not scored.
-                  </li>
-                ) : null}
+                {model.id === 'cricket-0.3.0-draft' || model.id === 'chess-0.4.0-draft' ? (
+                  <>
+                    <li>
+                      Glicko-2 career rating, rating deviation and volatility. Rating starts at 1500, deviation at 350,
+                      volatility at 0.06, τ 0.5, one rating period every 7 days.
+                    </li>
+                    {model.sport === 'cricket' ? (
+                      <li>
+                        Home advantage is +60 Elo, fit on training matches only. A neutral or unknown venue adds 0. Career
+                        ratings are used rather than a 12-month window. Draws are not scored.
+                      </li>
+                    ) : (
+                      <li>
+                        White offset and draw curve are fit on training games only. The model still predicts a draw for
+                        almost every game.
+                      </li>
+                    )}
+                    <li>
+                      Held-out log loss {fixed(model.heldOut?.logLoss ?? null, 4)} and Brier{' '}
+                      {fixed(model.heldOut?.brier ?? null, 4)} on {count(model.heldOut?.counted ?? 0)}{' '}
+                      {model.sport === 'chess' ? 'games' : 'matches'} from the December 2026 study.
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li>
+                      Elo starts at {count(model.elo.initial)} at the opening of a {model.windowMonths}-month window. K{' '}
+                      {model.elo.kFactor}, scale {model.elo.scale}. Results lose half their weight every {model.halfLifeMonths}{' '}
+                      months.
+                    </li>
+                    <li>
+                      Glicko-2 rating deviation starts at {model.deviation.initial}, volatility {model.deviation.volatility}, τ{' '}
+                      {model.deviation.tau}, one rating period every {model.deviation.ratingPeriodDays} days. A wide deviation
+                      pulls a probability toward even.
+                    </li>
+                    {model.chessContext && chessFit ? (
+                      <li>
+                        White’s first move is worth +{chessFit.whiteElo} Elo. Draws use a Davidson term, ν = ν0 + slope ×
+                        (average rating − 1500) / 400, with ν0 {chessFit.nu0} and slope {chessFit.nuSlope}. Fit on{' '}
+                        {count(chessFit.matchesUsed ?? 0)} earlier games and frozen.
+                      </li>
+                    ) : null}
+                    {model.sport === 'cricket' && !model.cricketContext ? (
+                      <li>
+                        One shared team rating, with format weights Test 1, ODI 0.75, T20 0.55. No home term and no draw. A
+                        drawn Test, a tie or a no-result is not scored.
+                      </li>
+                    ) : null}
+                  </>
+                )}
               </ul>
             </div>
           ))}
@@ -142,7 +169,14 @@ export default function ModelCardPage() {
           </li>
           <li>
             <strong>1 Nov 2026: chess promoted to 0.3.0-draft.</strong> Held-out log loss fell by more than the 0.01 bar.
-            Cricket stays on 0.2.0-draft because its 0.3.0 held-out score was worse.
+            Cricket stayed on 0.2.0-draft because its 0.3.0 held-out score was worse.
+          </li>
+          <li>
+            <strong>1 Jan 2027: Glicko-2 promoted for both sports.</strong> Cricket champion{' '}
+            <code>cricket-0.3.0-draft</code>, held-out log loss 0.5689 / Brier 0.3917 on 753 matches. Chess champion{' '}
+            <code>chess-0.4.0-draft</code>, held-out log loss 0.9156 / Brier 0.5457 on 753 games. Cricket Glicko-2 uses
+            career ratings rather than a 12-month window. Chess Glicko-2 still predicts a draw for almost every game.
+            Locked forecasts keep the model that wrote them.
           </li>
         </ul>
         <p>

@@ -21,6 +21,7 @@ import { CRICKET_STATE_PATHS } from '../challengers/cricket-state'
 import { methods } from '../../seed/methods'
 import { CORE_INDEXABLE_PATHS } from '../indexing'
 import { PUBLIC_DISCLAIMER, PUBLIC_DISCLAIMER_URL } from './publish-snapshot'
+import { CRICKET_ELO_MODEL_ID } from './champions'
 import {
   LIVE_CRICKET_CHAMPION_ID,
   mergeCricketRecords,
@@ -117,7 +118,7 @@ function trackFile() {
         id: LIVE_CRICKET_CHAMPION_ID,
         sport: 'cricket',
         role: 'champion',
-        versionLabel: '0.2.0-draft',
+        versionLabel: '0.3.0-draft',
       },
     ],
     predictions: [
@@ -144,7 +145,7 @@ async function writeRoot(root: string, records: BacktestRecord[], cutoff: string
   const elo = captureEloCricketState({
     records: prefix,
     config: methods.cricket,
-    championId: LIVE_CRICKET_CHAMPION_ID,
+    championId: CRICKET_ELO_MODEL_ID,
     championVersion: '0.2.0-draft',
   })
   const glicko = captureGlickoCricketState(glickoMatchesFromCricketRecords(prefix), 60)
@@ -190,7 +191,7 @@ describe('nightly cricket model state', () => {
       const replayedElo = captureEloCricketState({
         records: merged,
         config: methods.cricket,
-        championId: LIVE_CRICKET_CHAMPION_ID,
+        championId: CRICKET_ELO_MODEL_ID,
         championVersion: '0.2.0-draft',
       })
       const replayedGlicko = captureGlickoCricketState(glickoMatchesFromCricketRecords(merged), 60)
@@ -198,7 +199,7 @@ describe('nightly cricket model state', () => {
       expect(elo.matchCount).toBe(replayedElo.matchCount)
       expect(elo.teams).toEqual(replayedElo.teams)
       expect(elo.results).toEqual(replayedElo.results)
-      expect(elo.championId).toBe(LIVE_CRICKET_CHAMPION_ID)
+      expect(elo.championId).toBe(CRICKET_ELO_MODEL_ID)
       expect(glicko).toEqual(replayedGlicko)
       expect(await readFile(path.join(root, 'data/live/track.json'), 'utf8')).toBe(trackBefore)
       expect(await readFile(path.join(root, CRICKET_STATE_PATHS.challengers), 'utf8')).toBe(challengersBefore)
@@ -252,7 +253,7 @@ describe('nightly cricket model state', () => {
       const replayedElo = captureEloCricketState({
         records: merged,
         config: methods.cricket,
-        championId: LIVE_CRICKET_CHAMPION_ID,
+        championId: CRICKET_ELO_MODEL_ID,
         championVersion: '0.2.0-draft',
       })
       expect(elo.teams).toEqual(replayedElo.teams)
@@ -269,7 +270,7 @@ describe('nightly cricket model state', () => {
     const eloSaved = captureEloCricketState({
       records: prefix,
       config: methods.cricket,
-      championId: LIVE_CRICKET_CHAMPION_ID,
+      championId: CRICKET_ELO_MODEL_ID,
       championVersion: '0.2.0-draft',
     })
     const glickoSaved = captureGlickoCricketState(glickoMatchesFromCricketRecords(prefix), 60)
@@ -278,7 +279,7 @@ describe('nightly cricket model state', () => {
     const eloReplay = captureEloCricketState({
       records,
       config: methods.cricket,
-      championId: LIVE_CRICKET_CHAMPION_ID,
+      championId: CRICKET_ELO_MODEL_ID,
       championVersion: '0.2.0-draft',
     })
     const glickoReplay = captureGlickoCricketState(glickoMatchesFromCricketRecords(records), 60)

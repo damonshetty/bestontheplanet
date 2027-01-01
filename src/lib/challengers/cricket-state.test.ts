@@ -227,7 +227,7 @@ describe('cricket batch-fit challenger state', () => {
     expect(state.challengers.trainedThrough).toBe('2025-12-31')
     expect(state.challengers.featureNote).toContain('does not refit')
     const scored = predictAllCricketModelsFromState(
-      { sideA: 'India', sideB: 'Australia', date: '2026-12-26', homeId: 'India' },
+      { sideA: 'India', sideB: 'Australia', date: '2026-12-28', homeId: 'India' },
       state,
     )
     expect(scored.sideA).toBe('Australia')

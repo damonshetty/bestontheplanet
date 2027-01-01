@@ -132,20 +132,22 @@ describe('model cards follow the code and the backtest files', () => {
     }
   })
 
-  it('lists only the track champions as live site forecasts', () => {
+  it('lists the track forecast models, including retired Elo versions, as site forecasts', () => {
     const track = readJson('data/live/track.json') as {
       models: Array<{ id: string; role: string; versionLabel: string; sport: string }>
     }
     const champions = track.models.filter((model) => model.role === 'champion')
     const forecasts = cards.filter((card) => card.kind === 'site-forecast')
-    expect(forecasts.map((card) => card.slug).sort()).toEqual(champions.map((model) => model.id.replaceAll('.', '-')).sort())
+    expect(forecasts.map((card) => card.slug).sort()).toEqual(track.models.map((model) => model.id.replaceAll('.', '-')).sort())
     for (const champion of champions) {
       const card = modelCard(champion.id.replaceAll('.', '-'))
       expect(card?.version).toBe(champion.versionLabel)
       expect(card?.role).toBe('champion')
       expect(card?.sport).toBe(champion.sport)
     }
-    expect(forecasts.map((card) => card.version).sort()).toEqual(['0.2.0-draft', '0.3.0-draft'])
+    expect(champions.map((model) => model.id).sort()).toEqual(['chess-0.4.0-draft', 'cricket-0.3.0-draft'])
+    expect(modelCard('cricket-0-3-0-draft')?.metrics.some((metric) => metric.status === 'measured' && metric.logLoss === 0.5688842601660552)).toBe(true)
+    expect(modelCard('chess-0-4-0-draft')?.metrics.some((metric) => metric.status === 'measured' && metric.logLoss === 0.9155993407296539)).toBe(true)
   })
 
   it('reads the .NET champion name, version and role from ForecastHost.cs', () => {

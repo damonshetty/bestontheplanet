@@ -264,7 +264,7 @@ export function ForecastChallengers({ report, sport }: { report: ChallengerPubli
       <h2 id="challengers-heading">Champion and challengers</h2>
       <div className="prose">
         <p>
-          The live champion is the Elo-style rating. Challengers are fit in this repository, on causal pre-match
+          The live champion is Glicko-2. The retired Elo rating stays in the table as a challenger. Challengers are fit in this repository, on causal pre-match
           features. They are not hosted models and they do not call a paid service. A locked champion probability is
           copied here and is not replaced.
         </p>
