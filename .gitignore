@@ -56,3 +56,5 @@ data/reports/
 # Full challenger shadow. `npm run challengers` rebuilds it. The page reads
 # src/lib/forecasts/challenger-public.json instead.
 data/live/challengers.json
+# Walk caches for the offline accuracy research. Rebuild with npm run research:accuracy.
+data/research/cache/
