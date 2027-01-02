@@ -6,7 +6,7 @@
   "ownerApproved": false,
   "approvedAt": null,
   "approvalNote": null,
-  "updatedAt": "2027-01-01T08:45:00.000Z",
+  "updatedAt": "2027-01-02T15:02:05.207Z",
   "fixtures": [
     {
       "id": "sa-aus-test-2026-10-27",
@@ -2915,6 +2915,36 @@
       "venue": "Saxton Oval",
       "city": "Nelson",
       "externalId": null,
+      "resultId": null,
+      "lockMissed": false
+    },
+    {
+      "id": "lichess-JViHr4LA",
+      "sport": "chess",
+      "name": "Zilka, Stepan vs Sethuraman, S.P.",
+      "eventName": "Hastings International Chess Congress 2026: Masters",
+      "startsAt": "2027-01-02T14:45:00.000Z",
+      "status": "scheduled",
+      "entrants": [
+        {
+          "personId": "Zilka, Stepan",
+          "side": "a"
+        },
+        {
+          "personId": "Sethuraman, S.P.",
+          "side": "b"
+        }
+      ],
+      "timeControl": "classical",
+      "eventTier": 4,
+      "homeId": null,
+      "sourceUrl": "https://lichess.org/broadcast/hastings-international-chess-congress-2026-masters/round-6/sm3gdcWw/JViHr4LA",
+      "checkedOn": "2027-01-02",
+      "credit": "Lichess data, CC0. https://lichess.org/",
+      "enteredBy": "lichess",
+      "venue": "https://lichess.org/broadcast/hastings-international-chess-congress-2026-masters/round-6/sm3gdcWw/JViHr4LA",
+      "city": null,
+      "externalId": "JViHr4LA",
       "resultId": null,
       "lockMissed": false
     }
@@ -7032,6 +7062,48 @@
           "deviation": 93.03,
           "low": 1250.35,
           "high": 1615.03
+        }
+      ],
+      "replay": false
+    },
+    {
+      "id": "pred-lichess-JViHr4LA-chess-0.4.0-draft",
+      "fixtureId": "lichess-JViHr4LA",
+      "sport": "chess",
+      "modelId": "chess-0.4.0-draft",
+      "modelVersion": "0.4.0-draft",
+      "locked": true,
+      "lockedAt": "2027-01-02T14:24:47.293Z",
+      "startsAt": "2027-01-02T14:45:00.000Z",
+      "probabilities": [
+        {
+          "id": "Zilka, Stepan",
+          "probability": 0.256129
+        },
+        {
+          "id": "draw",
+          "probability": 0.549206
+        },
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.194665
+        }
+      ],
+      "predictedScore": null,
+      "ratingsUsed": [
+        {
+          "personId": "Zilka, Stepan",
+          "rating": 1449.7981191734511,
+          "deviation": 278.82487784825236,
+          "low": 903.3013585908766,
+          "high": 1996.2948797560257
+        },
+        {
+          "personId": "Sethuraman, S.P.",
+          "rating": 1530.2202266452937,
+          "deviation": 210.4749852826319,
+          "low": 1117.6892554913352,
+          "high": 1942.7511977992522
         }
       ],
       "replay": false

@@ -1,7 +1,7 @@
 {
   "schema": "public-forecast-snapshot/1",
-  "generatedAt": "2027-01-01T08:45:00.000Z",
-  "asOf": "2027-01-01T08:45:00.000Z",
+  "generatedAt": "2027-01-02T15:02:05.207Z",
+  "asOf": "2027-01-02T15:02:05.207Z",
   "publication": "locked-cricket-track",
   "containsBookmakerOdds": false,
   "sourceNote": "These rows are the locked cricket forecasts the site publishes on the forecasts page. Each probability was stored before the start. Scored rows keep Brier and log loss. This file stores model probabilities only. Nothing here is a recommendation.",
@@ -2237,6 +2237,34 @@
       "brier": 0.214001,
       "logLoss": 0.396172,
       "correct": true
+    },
+    {
+      "id": "8f0add85-55e1-bf5c-aac2-8d72bd7d795c",
+      "matchId": "pred-lichess-JViHr4LA-chess-0.4.0-draft",
+      "sport": "chess",
+      "startsAt": "2027-01-02T14:45:00.000Z",
+      "lockedAt": "2027-01-02T14:24:47.293Z",
+      "status": "locked",
+      "modelName": "chess-0.4.0-draft",
+      "modelVersion": "0.4.0-draft",
+      "fixture": "Zilka, Stepan vs Sethuraman, S.P.",
+      "venue": "https://lichess.org/broadcast/hastings-international-chess-congress-2026-masters/round-6/sm3gdcWw/JViHr4LA",
+      "sideA": "Zilka, Stepan",
+      "sideB": "Sethuraman, S.P.",
+      "outcomes": [
+        {
+          "id": "Zilka, Stepan",
+          "probability": 0.256129
+        },
+        {
+          "id": "draw",
+          "probability": 0.549206
+        },
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.194665
+        }
+      ]
     },
     {
       "id": "79646daa-ffed-0450-9850-4b870c5fbbce",

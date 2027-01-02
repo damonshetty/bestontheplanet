@@ -16,7 +16,7 @@
     "report020": "2026-10-25",
     "report030": "2026-10-25",
     "report031": "2026-11-01",
-    "trackUpdatedAt": "2027-01-01T08:45:00.000Z",
+    "trackUpdatedAt": "2027-01-02T15:02:05.207Z",
     "chessDatesFixedOn": "2027-01-01",
     "chessDatesRerunOn": "2026-12-01"
   },
@@ -3381,6 +3381,37 @@
       }
     },
     {
+      "id": "pred-lichess-JViHr4LA-chess-0.4.0-draft",
+      "sport": "chess",
+      "fixture": "Zilka, Stepan vs Sethuraman, S.P.",
+      "event": "Hastings International Chess Congress 2026: Masters",
+      "format": null,
+      "venue": "https://lichess.org/broadcast/hastings-international-chess-congress-2026-masters/round-6/sm3gdcWw/JViHr4LA",
+      "startsAt": "2027-01-02T14:45:00.000Z",
+      "lockedAt": "2027-01-02T14:24:47.293Z",
+      "model": "chess-0.4.0-draft",
+      "modelVersion": "0.4.0-draft",
+      "probabilities": [
+        {
+          "id": "Zilka, Stepan",
+          "probability": 0.256129
+        },
+        {
+          "id": "draw",
+          "probability": 0.549206
+        },
+        {
+          "id": "Sethuraman, S.P.",
+          "probability": 0.194665
+        }
+      ],
+      "fixtureSource": "https://lichess.org/broadcast/hastings-international-chess-congress-2026-masters/round-6/sm3gdcWw/JViHr4LA",
+      "fixtureCredit": "Lichess data, CC0. https://lichess.org/",
+      "fixtureCheckedOn": "2027-01-02",
+      "resultRecorded": false,
+      "evaluation": null
+    },
+    {
       "id": "pred-ind-zim-odi-2027-01-03-cricket-0.2.0-draft",
       "sport": "cricket",
       "fixture": "India vs Zimbabwe, 1st ODI",
@@ -3896,7 +3927,7 @@
   ],
   "scored": 64,
   "trackRecord": {
-    "locked": 97,
+    "locked": 98,
     "scored": 64,
     "favouritesWon": 36,
     "cricket": {
